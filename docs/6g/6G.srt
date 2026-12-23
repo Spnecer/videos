@@ -1,0 +1,333 @@
+1
+00:00:00,750 --> 00:00:03,480
+Two steel posts stand one metre apart.
+
+2
+00:00:03,480 --> 00:00:06,610
+Could a mobile network resolve both posts,
+
+3
+00:00:06,610 --> 00:00:09,220
+while sending live video to a crane?
+
+4
+00:00:09,500 --> 00:00:13,425
+The answer depends on what the
+radio can hear in the echo.
+
+5
+00:00:14,042 --> 00:00:17,872
+6G is the next generation
+of mobile networks.
+
+6
+00:00:17,872 --> 00:00:22,162
+The international
+framework, called IMT-2030,
+
+7
+00:00:22,162 --> 00:00:24,842
+describes six ways we might use it.
+
+8
+00:00:25,083 --> 00:00:27,853
+Three extend familiar ideas. Richer media,
+
+9
+00:00:27,853 --> 00:00:33,579
+more connected devices, and reliable
+links with very little delay.
+
+10
+00:00:33,833 --> 00:00:36,643
+The other three focus on wider coverage,
+
+11
+00:00:36,643 --> 00:00:40,633
+artificial intelligence, and
+the one we'll explore here.
+
+12
+00:00:40,633 --> 00:00:43,303
+Integrated sensing and communication.
+
+13
+00:00:43,583 --> 00:00:46,973
+Engineers are still
+developing the radio standard.
+
+14
+00:00:46,973 --> 00:00:52,139
+Let's build an example on paper, and
+see where the physics gets in the way.
+
+15
+00:00:52,750 --> 00:00:54,120
+Start with the video.
+
+16
+00:00:54,120 --> 00:00:58,621
+A base station has to send a stream
+of bits to a display in the cab.
+
+17
+00:00:58,875 --> 00:01:03,005
+One way to do that is to
+split a band of frequencies
+
+18
+00:01:03,005 --> 00:01:06,433
+into closely spaced tones.
+Each tone carries a symbol.
+
+19
+00:01:06,708 --> 00:01:11,168
+Watch this one. Hold the amplitude
+steady, and change the phase.
+
+20
+00:01:11,168 --> 00:01:15,552
+With four possible angles, each
+choice can represent two bits.
+
+21
+00:01:16,167 --> 00:01:18,487
+Now put eight antennas in a row.
+
+22
+00:01:18,487 --> 00:01:22,985
+Each sends a copy of the signal,
+with a small shift in phase.
+
+23
+00:01:23,250 --> 00:01:28,165
+Look along the centre line. The waves
+arrive in step, so their peaks add.
+
+24
+00:01:28,417 --> 00:01:31,437
+Change the phase from
+one antenna to the next,
+
+25
+00:01:31,437 --> 00:01:36,101
+and that direction swings towards
+the crane. That's beam steering.
+
+26
+00:01:36,708 --> 00:01:40,258
+We already do this in
+5G. Here's the twist.
+
+27
+00:01:40,258 --> 00:01:43,796
+The transmitter knows exactly
+which symbols it sent.
+
+28
+00:01:44,042 --> 00:01:46,122
+If the station can also listen,
+
+29
+00:01:46,122 --> 00:01:50,122
+it can compare the returning
+signal with that known pattern.
+
+30
+00:01:50,375 --> 00:01:53,915
+Slide the reference along.
+When the patterns line up,
+
+31
+00:01:53,915 --> 00:01:58,453
+the correlation peaks. The offset
+tells us how long the trip took.
+
+32
+00:01:59,083 --> 00:02:03,023
+Suppose the echo comes back
+two hundred nanoseconds later.
+
+33
+00:02:03,023 --> 00:02:06,688
+At the speed of light, that's
+sixty metres of travel.
+
+34
+00:02:06,958 --> 00:02:11,566
+Half of that was the journey back.
+So the post is thirty metres away.
+
+35
+00:02:11,833 --> 00:02:16,163
+Now add the second post, one
+metre farther from the station,
+
+36
+00:02:16,163 --> 00:02:18,383
+almost in the same direction.
+
+37
+00:02:18,383 --> 00:02:22,536
+Its echo arrives just six
+point seven nanoseconds later.
+
+38
+00:02:23,167 --> 00:02:28,074
+Can we separate those echoes? That
+depends on bandwidth. Here's why.
+
+39
+00:02:28,333 --> 00:02:32,643
+A narrow band of frequencies
+gives a broad correlation peak.
+
+40
+00:02:32,643 --> 00:02:37,661
+Add more frequencies across a wider
+band, and the peak gets narrower.
+
+41
+00:02:37,917 --> 00:02:39,877
+For an ideal flat spectrum,
+
+42
+00:02:39,877 --> 00:02:44,246
+the first zero is about one over
+the bandwidth away from the peak.
+
+43
+00:02:44,500 --> 00:02:49,070
+Convert that time to a round trip
+distance, then divide by two.
+
+44
+00:02:49,070 --> 00:02:52,482
+That's our rule of thumb
+for range resolution.
+
+45
+00:02:53,083 --> 00:02:57,893
+With a hundred megahertz, the resolution
+is about one and a half metres.
+
+46
+00:02:57,893 --> 00:03:00,059
+Our two returns blend together.
+
+47
+00:03:00,333 --> 00:03:04,553
+At four hundred megahertz, it's
+about thirty eight centimetres.
+
+48
+00:03:04,553 --> 00:03:06,685
+Now we can see both posts.
+
+49
+00:03:07,292 --> 00:03:12,302
+So why not always use a wider band?
+Let's go back to the video link,
+
+50
+00:03:12,302 --> 00:03:15,492
+and keep the total received
+signal power fixed.
+
+51
+00:03:15,750 --> 00:03:20,330
+Four times the bandwidth also lets
+in four times the noise power,
+
+52
+00:03:20,330 --> 00:03:22,933
+if the noise density stays the same.
+
+53
+00:03:23,208 --> 00:03:27,418
+For this ideal channel, Shannon's
+formula gives us a ceiling.
+
+54
+00:03:27,418 --> 00:03:30,597
+We start at four hundred
+megabits per second.
+
+55
+00:03:30,875 --> 00:03:35,455
+Quadruple the bandwidth, and the
+ceiling rises to about nine hundred.
+
+56
+00:03:35,455 --> 00:03:40,097
+That's a little over twice the
+capacity, for four times the spectrum.
+
+57
+00:03:40,708 --> 00:03:43,558
+And there's a harder
+problem at the receiver.
+
+58
+00:03:43,558 --> 00:03:47,148
+Its own transmitter can drown
+out the faint reflections.
+
+59
+00:03:47,417 --> 00:03:50,277
+An engineer might isolate the antennas,
+
+60
+00:03:50,277 --> 00:03:55,709
+cancel a copy of the outgoing signal,
+then search what's left for echoes.
+
+61
+00:03:56,333 --> 00:04:00,183
+Even then, a reflection
+from the quay can take
+
+62
+00:04:00,183 --> 00:04:02,512
+a longer path and look
+like another object.
+
+63
+00:04:02,792 --> 00:04:05,582
+So the two peaks tell us about two paths.
+
+64
+00:04:05,582 --> 00:04:10,746
+Deciding what made them takes more
+evidence, like a second viewing angle.
+
+65
+00:04:11,375 --> 00:04:15,375
+So what changes with 6G? Radar
+and beam steering already exist.
+
+66
+00:04:15,375 --> 00:04:20,485
+What's new in the international
+framework is that sensing
+
+67
+00:04:20,485 --> 00:04:23,806
+is an explicit goal for
+the mobile network itself.
+
+68
+00:04:24,083 --> 00:04:27,643
+Back at the port, four hundred
+megahertz was enough to
+
+69
+00:04:27,643 --> 00:04:32,613
+separate our two echoes. The
+real test is keeping the video
+
+70
+00:04:32,613 --> 00:04:35,837
+running while the radio sorts
+out which echoes to trust.
+

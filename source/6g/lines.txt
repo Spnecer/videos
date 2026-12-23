@@ -1,0 +1,36 @@
+Two steel posts stand one metre apart. Could a mobile network resolve both posts, while sending live video to a crane?
+The answer depends on what the radio can hear in the echo.
+Six G is the next generation of mobile networks. The international framework, called I M T twenty thirty, describes six ways we might use it.
+Three extend familiar ideas. Richer media, more connected devices, and reliable links with very little delay.
+The other three focus on wider coverage, artificial intelligence, and the one we'll explore here. Integrated sensing and communication.
+Engineers are still developing the radio standard. Let's build an example on paper, and see where the physics gets in the way.
+Start with the video. A base station has to send a stream of bits to a display in the cab.
+One way to do that is to split a band of frequencies into closely spaced tones. Each tone carries a symbol.
+Watch this one. Hold the amplitude steady, and change the phase. With four possible angles, each choice can represent two bits.
+Now put eight antennas in a row. Each sends a copy of the signal, with a small shift in phase.
+Look along the centre line. The waves arrive in step, so their peaks add.
+Change the phase from one antenna to the next, and that direction swings towards the crane. That's beam steering.
+We already do this in five G. Here's the twist. The transmitter knows exactly which symbols it sent.
+If the station can also listen, it can compare the returning signal with that known pattern.
+Slide the reference along. When the patterns line up, the correlation peaks. The offset tells us how long the trip took.
+Suppose the echo comes back two hundred nanoseconds later. At the speed of light, that's sixty metres of travel.
+Half of that was the journey back. So the post is thirty metres away.
+Now add the second post, one metre farther from the station, almost in the same direction. Its echo arrives just six point seven nanoseconds later.
+Can we separate those echoes? That depends on bandwidth. Here's why.
+A narrow band of frequencies gives a broad correlation peak. Add more frequencies across a wider band, and the peak gets narrower.
+For an ideal flat spectrum, the first zero is about one over the bandwidth away from the peak.
+Convert that time to a round trip distance, then divide by two. That's our rule of thumb for range resolution.
+With a hundred megahertz, the resolution is about one and a half metres. Our two returns blend together.
+At four hundred megahertz, it's about thirty eight centimetres. Now we can see both posts.
+So why not always use a wider band? Let's go back to the video link, and keep the total received signal power fixed.
+Four times the bandwidth also lets in four times the noise power, if the noise density stays the same.
+For this ideal channel, Shannon's formula gives us a ceiling. We start at four hundred megabits per second.
+Quadruple the bandwidth, and the ceiling rises to about nine hundred. That's a little over twice the capacity, for four times the spectrum.
+And there's a harder problem at the receiver. Its own transmitter can drown out the faint reflections.
+An engineer might isolate the antennas, cancel a copy of the outgoing signal, then search what's left for echoes.
+Even then, a reflection from the quay can take a longer path and look like another object.
+So the two peaks tell us about two paths. Deciding what made them takes more evidence, like a second viewing angle.
+That's the challenge for six G. Can one radio deliver the video, separate the echoes, and still tell a real obstacle from a reflection?
+
+So what changes with six G? Radar and beam steering already exist. What's new in the international framework is that sensing is an explicit goal for the mobile network itself.
+Back at the port, four hundred megahertz was enough to separate our two echoes. The real test is keeping the video running while the radio sorts out which echoes to trust.

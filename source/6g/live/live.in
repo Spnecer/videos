@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>6G / Harbour laboratory</title>
+<style>
+@font-face{font-family:Field;src:url(data:font/ttf;base64,__FONT__)}
+*{box-sizing:border-box}body{margin:0;background:#f6f2e7;color:#102538;font:16px Field,Arial,sans-serif}
+header,footer,.row,#tools,#bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{height:74px;padding:0 2.2vw;border-bottom:1px solid #10253830}h1{font-size:clamp(22px,2.1vw,38px);letter-spacing:-.04em;margin:0}em{color:#ed4b23;font-style:normal}small,time{font:600 12px monospace;letter-spacing:.07em}
+a{color:inherit;text-underline-offset:4px}button,select{cursor:pointer;background:transparent;color:inherit;font:inherit;padding:8px 13px;border:1px solid #10253850;border-radius:4px}
+button:hover,select:hover{border-color:currentColor}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ed4b23}button.on,#play{background:#102538;color:white}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(322px,29vw,536px);height:calc(100dvh - 180px);min-height:520px}
+#stage{position:relative;overflow:hidden;isolation:isolate}#view,#view canvas{width:100%;height:100%;display:block;touch-action:none}#view{position:absolute;inset:0;cursor:grab}#view:active{cursor:grabbing}
+#view button{position:absolute;background:#fffdf6ee;font:600 12px monospace;padding:6px 9px;border:none;transform:translate(-50%,-100%);box-shadow:0 2px 6px #10253822;white-space:nowrap;z-index:2}#view button:after{content:'';position:absolute;top:100%;left:50%;height:16px;border-left:1px solid #142839}
+#tools,#tip,#caption,#error{position:absolute;z-index:3;left:2vw}#tools{top:18px;gap:5px}#tools button{background:#f6f2e7e8;font-size:14px}#tools .on{background:#102538;color:white}#tip{bottom:18px;font-size:14px;padding:7px;background:#f6f2e7d9}#caption{bottom:62px;left:50%;transform:translateX(-50%);background:#091c2cee;color:white;padding:9px 16px;text-align:center;width:max-content;max-width:90%;font:20px/1.35 Field;pointer-events:none}
+#caption:empty,#error:empty{display:none}#error{top:30%;max-width:460px;padding:20px;background:white}
+aside{background:#102538;color:#fffdf6;overflow:auto;padding:17px 20px}
+aside .row{justify-content:space-between;margin-bottom:12px;color:#75e3c9}
+aside button{border-color:#ffffff60;font-size:14px}#dock{aspect-ratio:16/9;position:relative;background:#091c2c;overflow:hidden}
+video{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer;background:#091c2c}
+body.swap #stage #tools,body.swap #stage #tip{display:none}body.swap #dock #view button{display:none}
+h2{font-size:25px;letter-spacing:-.03em;margin:11px 0 6px}
+aside p{color:#dae2e3;line-height:1.38;margin:6px 0 12px;font-size:15px}
+#range{width:100%;accent-color:#ffd14c}#scope{width:100%;display:block;max-height:147px}
+#results{display:flex;justify-content:space-between;font-size:15px;color:#ffd14c;margin:8px 0}
+#bar{padding:18px 2vw;border-top:1px solid #10253838;gap:14px;min-height:76px}#play{min-width:88px}#seek{flex:1;min-width:120px;accent-color:#ed4b23}
+#chap{max-width:250px}footer{padding:0 2vw 5px;justify-content:space-between;font:13px Field;color:#406075}
+@media(max-width:930px){main{grid-template-columns:1fr;height:auto}#stage{height:65vh;min-height:400px}aside{max-height:unset}#dock{max-height:305px}#bar{position:sticky;bottom:0;background:#f6f2e7;z-index:5;gap:5px;padding:8px}#bar button,#bar select{font-size:14px}header{height:auto;padding:12px}#tools{top:7px}#tools button{padding:6px}#caption{font-size:16px}footer{padding:12px}header small{display:none}}
+</style>
+<header><h1><em>6G</em>　What a radio can see</h1><small> /　 INTERACTIVE EDITION</small><span style="flex:1"></span><a href="index.html">Viewing guide</a><button id="full">Full screen</button></header>
+<main><div id="stage"><div id="view"></div><div id="tools"><button id="follow" class="on">Follow film</button><button data-view="Port">Port</button><button data-view="Radio">Radio</button><button data-view="Posts">Posts</button><button data-view="Crane">Crane</button><button id="tags">Labels</button></div><div id="error" role="alert"></div><div id="caption"></div><div id="tip">Drag to orbit　·　Scroll to zoom　·　Right-drag to pan</div></div>
+<aside><div class="row"><small id="type">ORIGINAL FILM</small><button id="swap">Enlarge film ⇄</button></div>
+<div id="dock"><video playsinline preload="auto" src="6G.mp4" poster="Cover.jpg"></video></div>
+<h2 id="name"></h2><p id="description"></p>
+<div class="row"><small>RANGE EXPERIMENT</small><button id="sync">Sync to film</button></div>
+<canvas id="scope" width="680" height="196"></canvas>
+<input id="range" aria-label="Bandwidth in megahertz" type="range" min="50" max="500" step="1" value="100">
+<div id="results"></div><p>Change bandwidth to separate the echoes. The curve shows two ideal returns at 30 and 31 metres.</p>
+</aside></main>
+<div id="bar"><button id="play">▶ Play</button><time id="clock">00:00</time><input type="range" min="0" max="283.083" step=".01" id="seek" value="0" aria-label="Playback position"><time>04:43</time><select id="chap" aria-label="Go to chapter"></select><button id="cc">CC</button><button id="mute">Mute</button><select id="speed" aria-label="Speed"><option>0.75×</option><option selected>1×</option><option>1.25×</option><option>1.5×</option></select></div>
+<footer><span>WASD　Move　　Q/E　Down / up　　Space　Play　　← →　Seek　　F　Follow</span><span>Blender　/　FFrames　/　Three.js　　<a href="Harbour.blend">Model ↓</a></span></footer>
+<script>window.guide=__GUIDE__;window.motion=__TRACK__;window.mesh='__GLB__';</script>
+<script src="harbour.js"></script></html>

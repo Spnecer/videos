@@ -1,0 +1,7 @@
+[package]
+name="radio-timeline"
+version="0.1.0"
+edition="2024"
+
+[dependencies]
+fframes="=1.5.0"
