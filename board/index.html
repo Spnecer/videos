@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Project 2 · Project overview</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <i aria-hidden="true"></i><span>Projects</span><em>/</em><strong>Project 2</strong>
+        </div>
+        <button id="refresh" aria-label="Refresh tickets" title="Refresh tickets">
+          <svg viewBox="0 0 24 24"><path d="M20 5v6h-6M20 11a8.6 8.6 0 1 0-1.6 6.1" /></svg
+          ><span>Refresh</span>
+        </button>
+        <a
+          class="btn primary"
+          id="board"
+          href="https://github.com/users/Spnecer/projects/2/views/1"
+          target="_blank"
+          rel="noopener"
+          >Open board <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+        ></a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>Project overview</h1>
+          <p>GitHub Projects <em>/</em> View 1</p>
+        </div>
+        <div class="connection">
+          <span id="mode" role="status">Connecting</span
+          ><button class="link" id="connect">Connect board</button>
+        </div>
+      </section>
+      <p id="notice" role="status" hidden></p>
+      <section class="panel progress" aria-label="Ticket progress">
+        <h2>Progress</h2>
+        <div class="progressgrid">
+          <div class="amount">
+            <strong id="percent">—</strong><span id="total">Checking GitHub…</span>
+          </div>
+          <div class="chart">
+            <div id="bar"></div>
+            <div id="legend"></div>
+          </div>
+        </div>
+      </section>
+      <section class="list">
+        <div class="tools">
+          <h2>Tickets <span id="count" aria-live="polite">…</span></h2>
+          <label class="search"
+            ><svg viewBox="0 0 24 24">
+              <circle cx="10.5" cy="10.5" r="7.5" />
+              <path d="m16 16 6 6" /></svg
+            ><input
+              id="query"
+              type="search"
+              placeholder="Search tickets"
+              aria-label="Search tickets"
+          /></label>
+          <select id="status" aria-label="Status">
+            <option value="">Status</option>
+          </select>
+          <select id="label" aria-label="Label">
+            <option value="">Label</option>
+          </select>
+        </div>
+        <div id="active" hidden>
+          <span></span><button class="link" id="clear">Clear filters</button>
+        </div>
+        <div class="panel table">
+          <div class="head grid">
+            <span>Ticket</span><span>Status</span><span>Labels</span
+            ><button id="sort">Updated <span>↓</span></button>
+          </div>
+          <div id="rows"></div>
+        </div>
+        <div id="bottom"><span id="stamp"></span><button id="more" hidden>Show more</button></div>
+      </section>
+    </main>
+    <dialog id="modal">
+      <div class="dialogtop">
+        <strong id="eyebrow"></strong><button id="close" aria-label="Close dialog">×</button>
+      </div>
+      <div id="detail"></div>
+    </dialog>
+    <noscript
+      >Enable JavaScript to load and filter tickets. The Open board link still works without
+      it.</noscript
+    >
+  </body>
+</html>
