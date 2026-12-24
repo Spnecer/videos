@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; frame-src http://127.0.0.1:48127; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'"
     />
     <title>Project 2 · Project overview</title>
     <link rel="icon" href="data:," />
@@ -45,6 +45,32 @@
         </div>
       </section>
       <p id="notice" role="status" hidden></p>
+      <section class="panel gate" id="gate" hidden>
+        <h2 id="gate-title">Connect to View 1</h2>
+        <p id="gate-info"></p>
+        <div class="actions">
+          <button id="pair" class="primary">Connect live</button>
+          <a
+            id="direct"
+            class="btn"
+            href="http://127.0.0.1:48127/"
+            rel="noopener noreferrer"
+            target="_blank"
+            hidden
+            >Open locally ↗</a
+          >
+          <a
+            id="guide"
+            class="btn"
+            href="https://github.com/Spnecer/videos/tree/main/source/board"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Setup guide ↗</a
+          >
+          <button id="import">Import a file</button>
+          <button id="demo" class="link">Try demo</button>
+        </div>
+      </section>
       <section class="panel progress" aria-label="Ticket progress">
         <h2>Progress</h2>
         <div class="progressgrid">

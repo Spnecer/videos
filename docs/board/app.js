@@ -232,6 +232,7 @@ function apply(rows, kind) {
     label.value = '';
     if (modal.open) modal.close();
   }
+  $('gate').hidden = true;
   tickets = rows;
   source = kind;
   checked = Date.now();
@@ -247,6 +248,86 @@ function notice(msg) {
   $('notice').hidden = !msg;
   $('notice').textContent = msg;
 }
+const helper = 'http://127.0.0.1:48127';
+const pages = 'https://spnecer.github.io';
+const framed = local && location.pathname === '/embedded' && window !== parent;
+let viewer;
+function disconnected() {
+  $('gate').hidden = false;
+  $('mode').textContent = 'Disconnected';
+  $('connect').textContent = 'Data source';
+  $('gate-title').textContent = local ? 'Check your GitHub connection' : 'Connect to View 1';
+  $('gate-info').textContent = local
+    ? fail + ' Once you have access, select Refresh to try again.'
+    : fail +
+      ' Start Open Board.cmd on this computer and sign in with GitHub CLI. Then select Connect live to display your tickets here. You can also import a GitHub export or try the demo.';
+  $('pair').hidden = local;
+}
+function pair() {
+  if (local || viewer) return;
+  if (modal.open) modal.close();
+  $('pair').disabled = true;
+  $('pair').textContent = 'Connecting…';
+  $('gate-info').textContent =
+    'Looking for the local dashboard. If your browser asks, allow local access for this connection.';
+  const frame = el('iframe');
+  frame.id = 'private-view';
+  frame.allow = 'loopback-network';
+  frame.title = 'Project 2 · View 1 on this computer';
+  frame.hidden = true;
+  viewer = frame;
+  function cleanup() {
+    clearTimeout(timer);
+    window.removeEventListener('message', ready);
+    $('pair').disabled = false;
+    $('pair').textContent = 'Connect live';
+  }
+  function ready(e) {
+    if (e.origin !== helper || e.source !== frame.contentWindow || e.data !== 'view-1-ready')
+      return;
+    cleanup();
+    if (modal.open) modal.close();
+    frame.hidden = false;
+    frame.focus();
+  }
+  const timer = setTimeout(() => {
+    cleanup();
+    frame.remove();
+    viewer = undefined;
+    $('direct').hidden = false;
+    $('gate-info').textContent =
+      'The local dashboard did not respond. Run Open Board.cmd and keep its window open, then try again. If your browser blocks local connections, choose Open locally.';
+    if ($('gate').hidden) notice($('gate-info').textContent);
+  }, 9000);
+  window.addEventListener('message', ready);
+  frame.src = helper + '/embedded';
+  document.body.append(frame);
+}
+if (!local)
+  window.addEventListener('message', (e) => {
+    if (
+      viewer &&
+      e.origin === helper &&
+      e.source === viewer.contentWindow &&
+      e.data === 'close-view'
+    ) {
+      viewer.remove();
+      viewer = undefined;
+      if (location.hash === '#live') history.replaceState(null, '', location.pathname);
+      if (!source) disconnected();
+      $('connect').focus();
+    }
+  });
+$('pair').onclick = pair;
+$('demo').onclick = () => {
+  epoch++;
+  notice('');
+  apply(sample, 'Demo data');
+};
+$('import').onclick = () => {
+  connect();
+  detail.querySelector('input').click();
+};
 async function publicGet(path) {
   const u = new URL(API + path),
     all = [];
@@ -300,7 +381,10 @@ async function refresh(manual = true) {
         cache: 'no-store',
         signal: AbortSignal.timeout(60000),
       });
-      if (!r.ok) throw Error('Local GitHub access failed. Check the helper window.');
+      if (!r.ok) {
+        const error = await r.json().catch(() => ({}));
+        throw Error(error.message || 'Local GitHub access failed. Check the helper window.');
+      }
       data = await r.json();
     } else
       data = await fetchView(async (path) => {
@@ -318,7 +402,10 @@ async function refresh(manual = true) {
   } catch (e) {
     if (id !== epoch) return;
     fail = e.message;
-    if (!source) apply(sample, 'Demo data');
+    if (!source) {
+      disconnected();
+      return;
+    }
     if (source === 'Live board') {
       $('mode').className = '';
       $('mode').textContent = 'Last known data';
@@ -340,7 +427,8 @@ function connect() {
         ? 'Reading saved view 1. Refresh checks for changes every two minutes while the tab is visible.'
         : source === 'Local file'
           ? 'This snapshot stays in memory. Load a newer export to replace it.'
-          : (fail || 'No live data yet.') + ' The examples are fictional.',
+          : (fail || 'No live data yet.') +
+            (source === 'Demo data' ? ' The examples are fictional.' : ''),
     ),
   );
   detail.append(
@@ -371,7 +459,9 @@ function connect() {
     ),
   );
   const actions = el('div', 'actions');
-  actions.append(anchor('Open board ↗', BOARD, 'btn primary'));
+  if (!local) actions.append(button('Connect live', pair, 'primary'));
+  if (framed) actions.append(button('Disconnect', () => parent.postMessage('close-view', pages)));
+  actions.append(anchor('Open board ↗', BOARD));
   if (!local)
     actions.append(
       anchor('Setup guide ↗', 'https://github.com/Spnecer/videos/tree/main/source/board'),
@@ -380,7 +470,8 @@ function connect() {
     actions.append(
       button('Disconnect file', () => {
         modal.close();
-        apply(sample, 'Demo data');
+        source = '';
+        disconnected();
         refresh();
       }),
     );
@@ -398,10 +489,15 @@ $('sort').onclick = () => {
   render();
 };
 search.oninput = status.onchange = label.onchange = () => render();
-refresh(false);
+if (framed) parent.postMessage('view-1-ready', pages);
+if (!local && location.hash === '#live') {
+  disconnected();
+  pair();
+} else refresh(false);
 setInterval(() => {
   if (!document.hidden && source === 'Live board') refresh(false);
 }, 120000);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && source === 'Live board' && Date.now() - checked >= 120000) refresh(false);
 });
+

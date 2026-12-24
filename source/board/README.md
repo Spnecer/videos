@@ -6,9 +6,15 @@ Click a progress segment to filter by status. Combine it with a label or search,
 
 ## Choose a data source
 
-- **Demo data** appears when the signed-out request fails. All examples are fictional. Signing in on github.com does not authenticate the separate API request from Pages.
+- **Demo data** appears only after choosing **Try demo**. When GitHub requires authentication the dashboard shows **Disconnected**. All examples are fictional. Signing in on github.com does not authenticate the separate API request from Pages.
 - **Local file** shows a snapshot. In GitHub, use the menu next to the view name and choose [Export view](https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-your-project/exporting-your-projects-data). On the dashboard choose **Connect board** and select the TSV. Include Title, Status, Labels and URL where possible. The file stays in the tab and disappears on reload. Opening links sends the selected URL or filters to GitHub.
 - **Live board** uses the [view items API](https://docs.github.com/en/rest/projects/items#list-items-for-a-user-project-view) and refreshes every two minutes while the tab is visible. Use the local helper for a project that requires authentication. A failed refresh keeps the last successful result marked as stale.
+
+## Show a live view on Pages
+
+Start the local helper below and keep it open. On the [dashboard](https://spnecer.github.io/videos/board/) choose **Connect live** or use [the live link](https://spnecer.github.io/videos/board/#live). Allow local access if prompted. The dashboard displays a local frame that runs the signed-in GET requests on your computer. Only ready and disconnect messages pass between the two pages. No GitHub token or ticket list goes to the public site.
+
+If your browser blocks the frame, choose **Open locally**. You can also open the local dashboard directly. Closing the helper stops refreshes. Each visitor needs their own access.
 
 ## Run locally with GitHub CLI
 
