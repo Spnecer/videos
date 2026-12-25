@@ -625,6 +625,66 @@
       "paw-f1-07",
       "White Rabbit · First two",
       "Finer paw joints and a shorter palm pad"
+    ],
+    [
+      "gesture-07",
+      "Counting study · 07",
+      "Ten fingers per actor · Hold a pose and inspect it from another angle"
+    ],
+    [
+      "rear-d-07",
+      "Both figures · Back",
+      "The hands pass behind the skirt and around the tail. Check the gaps between fingers, coat, sleeves and tail."
+    ],
+    [
+      "side-r-d-07",
+      "White Rabbit · Side",
+      "The planted hind feet stay level while the shins, knees and hips fold."
+    ],
+    [
+      "side-a-d-07",
+      "Alice · Side",
+      "A view under the curls and down to the soles."
+    ],
+    [
+      "two-d-07",
+      "Count to five · Two",
+      "Both right palms turn forward. The open left paw leaves a small gap above the ring in this study."
+    ],
+    [
+      "reach-d-07",
+      "Guard · Quarter turn",
+      "The forearms roll and the elbows extend on separate beats."
+    ],
+    [
+      "hand-i1-07",
+      "Alice · Thumb web",
+      "A wider area around the thumb now shares the stretch when the two fingers rise."
+    ],
+    [
+      "hand-i2-07",
+      "Alice · Five open",
+      "The fans at the knuckles open before the thumb."
+    ],
+    [
+      "paw-i1-07",
+      "White Rabbit · Two raised",
+      "The palm shares the bend with the thumb."
+    ],
+    [
+      "paw-i2-07",
+      "White Rabbit · Five open",
+      "The four fingers spread at the knuckles while the thumb swings away."
+    ],
+    [
+      "hem-e-07",
+      "Coat · Back seam",
+      "New cuffs, ankle profiles and a longer back seam. The front edge rides up over the thigh."
+    ],
+    [
+      "hem-f-07",
+      "Coat · Sliding panels",
+      "Both front panels can slide over the legs. The back seam keeps its own swing."
     ]
   ],
   "studies": [
@@ -1056,6 +1116,16 @@
       "motion": "portrait",
       "pair": true,
       "preview": true
+    },
+    "gesture-07": {
+      "edition": "fitting7d",
+      "actor": "rabbit",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "pair": true,
+      "preview": true
     }
   },
   "catalogue": "v6",
@@ -1308,6 +1378,39 @@
     },
     "paw-f1-07": {
       "from": "paw-e1-07"
+    },
+    "rear-d-07": {
+      "from": "gesture-07"
+    },
+    "side-r-d-07": {
+      "from": "rear-d-07"
+    },
+    "side-a-d-07": {
+      "from": "rear-d-07"
+    },
+    "two-d-07": {
+      "from": "gesture-07"
+    },
+    "reach-d-07": {
+      "from": "two-d-07"
+    },
+    "hand-i1-07": {
+      "from": "hand-e1-07"
+    },
+    "hand-i2-07": {
+      "from": "hand-e2-07"
+    },
+    "paw-i1-07": {
+      "from": "paw-f1-07"
+    },
+    "paw-i2-07": {
+      "from": "paw-i1-07"
+    },
+    "hem-e-07": {
+      "from": "gesture-07"
+    },
+    "hem-f-07": {
+      "from": "hem-e-07"
     }
   }
 }

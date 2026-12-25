@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fcfaf6">
   <title>Wonderland · Model library</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='32' fill='%23243c28'%3E♠%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="gallery.css?count=1">
 </head>
 <body>
   <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -59,6 +59,15 @@
           <button id="playback"><svg><use href="#play"/></svg><span>Play motion</span></button>
           <button id="motions" title="Choose animation" aria-label="Choose animation" aria-haspopup="dialog"><svg><use href="#down"/></svg></button>
           <button id="reset-view" title="Reset view" aria-label="Reset view"><svg><use href="#reset"/></svg></button>
+          <div id="strip" hidden>
+            <select id="facing" aria-label="Turn each model" title="Turn each model">
+              <option value="front">Front</option><option value="quarter">¾ turn</option>
+              <option value="left">Face left</option><option value="back">Back</option>
+              <option value="right">Face right</option>
+            </select>
+            <input id="frame" type="range" min="1" max="193" step="1" value="97" aria-label="Animation frame">
+            <output id="counter" for="frame" aria-live="off">97 / 193</output>
+          </div>
         </div>
         <div class="caption" id="caption" hidden></div>
         <div id="status" role="status" hidden></div>
@@ -77,6 +86,6 @@
     <div id="options"></div>
   </dialog>
   <noscript>Enable JavaScript for the interactive gallery. <a href="versions/studio/cast.webp">View the portrait</a>.</noscript>
-  <script type="module" src="gallery.js"></script>
+  <script type="module" src="gallery.js?count=1"></script>
 </body>
 </html>

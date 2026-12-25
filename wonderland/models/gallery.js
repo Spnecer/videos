@@ -41,7 +41,7 @@ for(const number of new Set(['v4','v5',archive.catalogue].filter(Boolean))){
 const pieceFile=p=>'rig/'+p.kit+'/parts/'+p.key+'.glb'
 const modes={turntable:'Turntable',curious:'Curious glance',watch:'Check the time',greeting:'Greeting',clip:'Chain pull',
   turn:'Palm turn',reach:'Bend & grasp',bow:'Court bow',guard:'Guard & reach',balance:'Ballet balance',curiosity:'A second glance',portrait:'The invitation',
-  steps:'Side steps',drill:'Boxing footwork',suspension:'Suspension test'}
+  count:'Count to five',steps:'Side steps',drill:'Boxing footwork',suspension:'Suspension test'}
 let viewer,viewerReady,playing=false,seq=0,state,notice,query='',activeKey=''
 const stage=$('#stage'),modal=$('#panel'),webgl=$('#webgl'),still=$('#still')
 function message(txt,delay=0){
@@ -61,17 +61,21 @@ function parse(){
   const from=get(p.get('from'))?p.get('from'):previous(v)
   const rig=archive.rigs?.[v]
   const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
-  if(!piece?.names&&['v5','v6','fitting7'].includes(rig?.edition))choices.push('curiosity')
+  if(!piece?.names&&['v5','v6','fitting7','fitting7d'].includes(rig?.edition))choices.push('curiosity')
   if(!piece?.names&&(['v4','v5','v6'].includes(rig?.edition)||rig?.actor==='machine')){
     choices.push('steps','drill')
     if(!rig.pair&&rig.actor!=='rabbit')choices.push('suspension')
   }
+  if(!piece?.names&&['fitting7d','v7'].includes(rig?.edition))choices.splice(2,0,'count')
+  const tracked=!!rig?.pair&&!piece?.names&&actor!=='chain'&&p.get('view')==='3d'
+  const facing=Array.from($('#facing').options).find(o=>o.value===p.get('facing'))?.value||'front'
+  const frame=tracked?Math.max(0,Math.min(500,Math.round(Number(p.get('frame'))||0))):0
   const motion=choices.includes(p.get('motion'))?p.get('motion'):(!piece?.names&&rig?.motion)||choices[0]
-  return {v,view,from,piece,actor,choices,motion,proof,run:p.get('play')==='1'}
+  return {v,view,from,piece,actor,choices,motion,proof,tracked,facing,frame,run:p.get('play')==='1'}
 }
 function go(data,replace=false){
   const q=new URLSearchParams()
-  for(const key of ['v','view','from','actor','piece','motion','play'])if(data[key])q.set(key,data[key])
+  for(const key of ['v','view','from','actor','piece','motion','play','facing','frame'])if(data[key])q.set(key,data[key])
   history[replace?'replaceState':'pushState']({},'','#'+q)
   show()
 }
@@ -94,6 +98,36 @@ function live(run=false,motion=state.motion){
   if(!get(sel.v)[3])sel.v='studio'
   go({...sel,view:'3d',motion,play:run?'1':''})
 }
+function progress(current,last){
+  if(!state?.tracked||!last)return
+  const scrub=$('#frame')
+  scrub.max=last
+  scrub.value=current
+  scrub.setAttribute('aria-valuetext','Frame '+current+' of '+last)
+  $('#counter').value=current+' / '+last
+}
+function remember(){
+  if(!state.tracked||!viewerReady)return
+  const progress=viewer?.progress()
+  if(!progress)return
+  const q=new URLSearchParams(location.hash.slice(1))
+  q.set('frame',progress[0])
+  q.set('motion',state.motion)
+  if(state.facing==='front')q.delete('facing');else q.set('facing',state.facing)
+  history.replaceState({},'','#'+q)
+}
+$('#frame').oninput=e=>{
+  if(!viewerReady||!state.tracked)return
+  viewer.seek(state.motion,+e.target.value)
+  playing=false
+  updateMotion()
+}
+$('#facing').onchange=e=>{
+  state.facing=e.target.value
+  if(!viewerReady||!state.tracked)return
+  viewer.facing(state.facing)
+  remember()
+}
 function setMotion(mode){
   state.motion=mode
   playing=viewer.setMotion(mode)
@@ -106,7 +140,9 @@ function updateMotion(){
     const q=new URLSearchParams(location.hash.slice(1))
     q.set('motion',state.motion)
     if(playing)q.set('play','1');else q.delete('play')
+    if(playing)q.delete('frame')
     history.replaceState({},'','#'+q)
+    if(!playing)remember()
   }
 }
 function dialog(title){
@@ -253,6 +289,7 @@ $('#files').onclick=()=>{
   }else for(const actor of ['alice','rabbit','chain'])box.append(row(actor==='chain'?'Chain rig':person[actor],'3D model · GLB',model(actor,folder).url))
 }
 $('#copy').onclick=async()=>{
+  remember()
   const href=location.origin+location.pathname+(location.hash||'#v='+latest)
   try{await navigator.clipboard.writeText(href);message('View link copied',1750)}
   catch{const box=dialog('Copy view link');const el=document.createElement('input');el.value=href;el.readOnly=true;el.style.width='100%';box.append(el);el.select()}
@@ -401,9 +438,9 @@ async function load3D(ticket){
   viewerReady=false
   message('Loading 3D…')
   try{
-    const {createViewer}=await import('./viewer.js')
+    const {createViewer}=await import('./viewer.js?count=1')
     if(ticket!==seq)return
-    if(!viewer)viewer=await createViewer(webgl,{onError:()=>message('3D is unavailable. Use Render to see the still.')})
+    if(!viewer)viewer=await createViewer(webgl,{onFrame:progress,onError:()=>message('3D is unavailable. Use Render to see the still.')})
     if(ticket!==seq)return
     if(activeKey!==key)activeKey=''
     const ok=activeKey===key||await viewer.load(specs)
@@ -411,6 +448,12 @@ async function load3D(ticket){
     if(activeKey===key)viewer.reset()
     activeKey=key
     viewerReady=true
+    if(state.tracked){
+      if(state.facing!=='front')viewer.facing(state.facing)
+      if(state.frame)viewer.seek(state.motion,state.frame)
+      const now=viewer.progress()
+      if(now)progress(...now)
+    }
     webgl.dataset.loaded=state.v
     message('')
     if(state.run)setMotion(state.motion)
@@ -424,7 +467,14 @@ $('#playback').onclick=()=>{
 }
 $('#reset-view').onclick=()=>{
   if(state.view!=='3d'){go({v:latest});return}
-  viewer?.reset();playing=false;updateMotion()
+  viewer?.reset()
+  if(state.tracked){
+    $('#facing').value=state.facing='front'
+    const now=viewer?.progress()
+    if(now)progress(...now)
+    if(state.motion!==model(state.actor,family()).motion)viewer?.seek(state.motion,1)
+  }
+  playing=false;updateMotion()
 }
 for(const s of [$('#a'),$('#b')]){
   for(const [label,rows] of [['Cast',archive.renders],['Details',archive.studies]]){
@@ -447,6 +497,9 @@ function show(){
   still.hidden=is3d
   webgl.hidden=!is3d
   delete webgl.dataset.loaded
+  $('#strip').hidden=!state.tracked
+  $('#actions').classList.toggle('tracked',state.tracked)
+  $('#facing').value=state.facing
   for(const id of ['#before','#divider','#wipe','.compare-tools','#caption'])$(id).hidden=!compare
   for(const id of ['.top-tools','#actions'])$(id).hidden=compare
   $('#motions').hidden=!!state.proof||state.choices.length<2
