@@ -685,6 +685,76 @@
       "hem-f-07",
       "Coat · Sliding panels",
       "Both front panels can slide over the legs. The back seam keeps its own swing."
+    ],
+    [
+      "face-g-07",
+      "Alice · Lifted waves",
+      "Blender · Resting curls and raised side part"
+    ],
+    [
+      "face-h-07",
+      "Alice · First moving locks",
+      "Blender · The first strand pass dropped the copper dye"
+    ],
+    [
+      "face-j-07",
+      "Alice · Auburn in motion",
+      "Blender · Four curl joints and grouped strand colours"
+    ],
+    [
+      "rabbit-f-07",
+      "Rabbit · Folded fingers",
+      "Blender · A firmer grip and a fitted collar"
+    ],
+    [
+      "rabbit-g-07",
+      "Rabbit · Moving chin",
+      "Blender · Fur and front teeth follow the lower jaw"
+    ],
+    [
+      "voice-g-07",
+      "Rabbit · Face study",
+      "Blender · Muzzle and mouth from the front"
+    ],
+    [
+      "eyes-g-07",
+      "Rabbit · Past the glasses",
+      "Blender · A low angle on both lenses and eyelids"
+    ],
+    [
+      "grip-g-07",
+      "Rabbit · Carrying the watch",
+      "Blender · Counting with the watch in the other paw"
+    ],
+    [
+      "grip-side-g-07",
+      "Rabbit · Inside the grip",
+      "Blender · Checking the bow from the side"
+    ],
+    [
+      "grip-80-g-07",
+      "Rabbit · Frame 80",
+      "Blender · Deepest measured overlap in the first closed grip"
+    ],
+    [
+      "grip-80-side-g-07",
+      "Rabbit · Frame 80 from the side",
+      "Blender · The winding bow cuts into the paw"
+    ],
+    [
+      "hand-k1-07",
+      "Alice · Thumb saddle",
+      "Blender · Opposition starts at the new metacarpal joint"
+    ],
+    [
+      "hand-k2-07",
+      "Alice · Open palm",
+      "Blender · The thumb turns away from the fingers"
+    ],
+    [
+      "hand-side-k-07",
+      "Alice · Side of the hand",
+      "Blender · Four exposed hinges and a tucked thumb"
     ]
   ],
   "studies": [
@@ -1411,6 +1481,48 @@
     },
     "hem-f-07": {
       "from": "hem-e-07"
+    },
+    "face-g-07": {
+      "from": "face-f-07"
+    },
+    "face-h-07": {
+      "from": "face-g-07"
+    },
+    "face-j-07": {
+      "from": "face-h-07"
+    },
+    "rabbit-f-07": {
+      "from": "rabbit-e-07"
+    },
+    "rabbit-g-07": {
+      "from": "rabbit-f-07"
+    },
+    "voice-g-07": {
+      "from": "rabbit-g-07"
+    },
+    "eyes-g-07": {
+      "from": "voice-g-07"
+    },
+    "grip-g-07": {
+      "from": "paw-i2-07"
+    },
+    "grip-side-g-07": {
+      "from": "grip-g-07"
+    },
+    "grip-80-g-07": {
+      "from": "grip-g-07"
+    },
+    "grip-80-side-g-07": {
+      "from": "grip-80-g-07"
+    },
+    "hand-k1-07": {
+      "from": "hand-i1-07"
+    },
+    "hand-k2-07": {
+      "from": "hand-i2-07"
+    },
+    "hand-side-k-07": {
+      "from": "hand-k1-07"
     }
   }
 }
