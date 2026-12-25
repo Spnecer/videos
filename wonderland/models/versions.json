@@ -175,6 +175,21 @@
       "drill-04",
       "Boxing footwork",
       "Blender · A shared guard, step and punch sequence"
+    ],
+    [
+      "stance-05",
+      "Hock proportions",
+      "Longer hind legs · Fur still at the original ankle height"
+    ],
+    [
+      "coat-05",
+      "Fur at the new ankle",
+      "Fitted down, eyes and hair · Both actors in the new pose"
+    ],
+    [
+      "seams-05",
+      "Scallops and stitches",
+      "Collar, sleeve gathers, hem folds and watch grip"
     ]
   ],
   "studies": [
@@ -505,5 +520,16 @@
       "pair": true
     }
   },
-  "catalogue": "v4"
+  "catalogue": "v4",
+  "proofs": {
+    "stance-05": {
+      "from": "tailored-04"
+    },
+    "coat-05": {
+      "from": "stance-05"
+    },
+    "seams-05": {
+      "from": "coat-05"
+    }
+  }
 }

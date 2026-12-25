@@ -31,10 +31,13 @@ for(const [actor,name] of Object.entries(person)){
   }
 }
 let collection=pieces,libraryVersion=''
-const fitted=archive.catalogue?await json('./rig/'+archive.catalogue+'/parts/index.json'):[]
 const complete=['alice','rabbit'].map(actor=>({key:actor+'-complete',actor,label:person[actor],names:null}))
-const tiles=[...complete,...fitted].map(p=>({...p,kit:true}))
-const pieceFile=p=>'rig/'+archive.catalogue+'/parts/'+p.key+'.glb'
+const libraries=new Map()
+for(const number of new Set(['v4',archive.catalogue].filter(Boolean))){
+  const fitted=await json('./rig/'+number+'/parts/index.json')
+  libraries.set(number,[...complete,...fitted].map(p=>({...p,kit:number})))
+}
+const pieceFile=p=>'rig/'+p.kit+'/parts/'+p.key+'.glb'
 const modes={turntable:'Turntable',curious:'Curious glance',watch:'Check the time',greeting:'Greeting',clip:'Chain pull',
   turn:'Palm turn',reach:'Bend & grasp',bow:'Court bow',guard:'Guard & reach',balance:'Ballet balance',portrait:'The invitation',
   steps:'Side steps',drill:'Boxing footwork',suspension:'Suspension test'}
@@ -49,9 +52,9 @@ function message(txt,delay=0){
 function parse(){
   const p=new URLSearchParams(location.hash.slice(1))
   const v=get(p.get('v'))?p.get('v'):latest
-  const view=['3d','compare'].includes(p.get('view'))?p.get('view'):'render'
-  const kit=fitted.length&&archive.rigs?.[v]?.edition===archive.catalogue
-  collection=kit?tiles:pieces
+  const proof=archive.proofs?.[v]
+  const view=p.get('view')==='compare'?'compare':!proof&&p.get('view')==='3d'?'3d':'render'
+  collection=libraries.get(proof?archive.catalogue:archive.rigs?.[v]?.edition)||pieces
   const piece=collection.find(o=>o.key===p.get('piece'))
   const actor=piece?.actor||(['alice','rabbit','chain'].includes(p.get('actor'))?p.get('actor'):'cast')
   const from=get(p.get('from'))?p.get('from'):(v==='first-cast'?latest:'first-cast')
@@ -62,7 +65,7 @@ function parse(){
     if(!rig.pair&&rig.actor!=='rabbit')choices.push('suspension')
   }
   const motion=choices.includes(p.get('motion'))?p.get('motion'):(!piece?.names&&rig?.motion)||choices[0]
-  return {v,view,from,piece,actor,choices,motion,run:p.get('play')==='1'}
+  return {v,view,from,piece,actor,choices,motion,proof,run:p.get('play')==='1'}
 }
 function go(data,replace=false){
   const q=new URLSearchParams()
@@ -158,6 +161,7 @@ $('#files').onclick=()=>{
   if(state.piece?.kit&&state.piece.names)box.append(row(state.piece.label,'Separate 3D asset · GLB',pieceFile(state.piece)))
   box.append(row(get(state.v)[1],'Rendered image · WebP',source(state.v)))
   if(state.view==='compare')box.append(row(get(state.from)[1],'Left image · WebP',source(state.from)))
+  if(state.proof)return
   if(/^(cpp|rust)-/.test(state.v))for(const actor of ['alice','rabbit'])box.append(row(person[actor],'Individual render · WebP','versions/'+state.v+'/'+actor+'.webp'))
   const rig=archive.rigs?.[state.v]
   if(rig){
@@ -188,12 +192,12 @@ $('.dismiss').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
 function selectActor(actor,piece){
   if(piece?.kit&&piece.names){
-    go({v:state.v,view:'3d',actor,piece:piece.key})
+    go({v:state.proof?latest:state.v,view:'3d',actor,piece:piece.key})
     if(matchMedia('(max-width:790px), (max-aspect-ratio:4/5)').matches)window.scrollTo(0,0)
     return
   }
-  if(archive.rigs?.[state.v]&&!piece?.names&&['alice','rabbit'].includes(actor)){
-    const info=archive.rigs[state.v]
+  if((state.proof||archive.rigs?.[state.v])&&!piece?.names&&['alice','rabbit'].includes(actor)){
+    const info=archive.rigs[state.proof?latest:state.v]
     const q=new URLSearchParams({actor,edition:info.edition})
     if(info.pair&&info.motion){
       q.set('motion',info.motion)
@@ -212,8 +216,8 @@ for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>selectA
 function refreshLibrary(){
   const library=$('#library')
   library.replaceChildren()
-  const kit=collection===tiles
-  libraryVersion=kit?'kit':'studio'
+  const kit=collection[0]?.kit
+  libraryVersion=kit||'studio'
   const first=kit?15:12
   const visible=collection.filter(p=>(p.label+' '+(person[p.actor]||'chain')+' '+(p.layer||'')+' '+p.key.replaceAll('-',' ')+' '+(p.names||[]).join(' ')).toLowerCase().includes(query))
   for(const [label,items] of [['',collection.slice(0,first)],['Alice',collection.slice(first).filter(p=>p.actor==='alice')],
@@ -230,7 +234,7 @@ function refreshLibrary(){
       const title=piece.label
       el.title=(person[piece.actor]||'Chain')+' · '+title
       el.dataset.key=piece.key
-      const base=kit?'rig/'+archive.catalogue+'/cards/':'pieces/'
+      const base=kit?'rig/'+kit+'/cards/':'pieces/'
       const art=piece.key.replace(/chain-link-\d+$/,'chain-link-01')
       el.innerHTML='<span class="photo"><img alt="" loading="lazy" src="'+base+art+'.webp"></span><span>'+title+'</span>'
       el.onclick=()=>selectActor(piece.actor,piece)
@@ -333,7 +337,7 @@ async function load3D(ticket){
     if(state.run)setMotion(state.motion)
   }catch{if(ticket===seq)message('3D is unavailable. Use Render to see the still.')}
 }
-$('#mode').onclick=()=>state.view==='3d'?go({v:state.actor==='chain'?latest:state.v}):live()
+$('#mode').onclick=()=>state.proof?go({v:state.v,from:state.proof.from,view:'compare'}):state.view==='3d'?go({v:state.actor==='chain'?latest:state.v}):live()
 $('#playback').onclick=()=>{
   if(state.view!=='3d')return live(true)
   if(!viewerReady)return
@@ -366,17 +370,18 @@ function show(){
   delete webgl.dataset.loaded
   for(const id of ['#before','#divider','#wipe','.compare-tools','#caption'])$(id).hidden=!compare
   for(const id of ['.top-tools','#actions'])$(id).hidden=compare
-  $('#motions').hidden=state.choices.length<2
+  $('#motions').hidden=!!state.proof||state.choices.length<2
+  $('#playback').hidden=!!state.proof
   $('#playback').style.paddingRight=state.choices.length<2?'.6em':''
   $('#version span').textContent=is3d?state.piece?.label||person[state.actor]||(state.actor==='chain'?'Chain rig':'Three.js · Cast'):get(state.v)[1]
-  $('#mode').innerHTML=is3d?icon('image')+'Render':icon('cube')+'View in 3D'
+  $('#mode').innerHTML=state.proof?icon('split')+'Compare with previous':is3d?icon('image')+'Render':icon('cube')+'View in 3D'
   $('#playback').innerHTML=icon('play')+'<span>Play motion</span>'
   $('#motions').title='Animation · '+modes[state.motion]
   $('#reset-view').hidden=!is3d
   $('#a').value=state.from;$('#b').value=state.v
   $('#caption').textContent='Drag to compare'
   document.title=(compare?'Compare renders':$('#version span').textContent)+' · Wonderland'
-  if(libraryVersion!==(collection===tiles?'kit':'studio'))refreshLibrary()
+  if(libraryVersion!==(collection[0]?.kit||'studio'))refreshLibrary()
   highlight()
   if(is3d)load3D(ticket)
   else redraw()
