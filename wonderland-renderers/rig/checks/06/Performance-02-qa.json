@@ -1,0 +1,130 @@
+{
+  "scene": "Performance-02.blend",
+  "clips": {
+    "Alice steps": {
+      "tests": 1122,
+      "maxMM": 0.000312304247412284,
+      "maxBasisError": 7.80584638593318e-07,
+      "worst": [
+        "Little.R",
+        168,
+        0.000312304247412284,
+        6.463808239209889e-07
+      ]
+    },
+    "Alice drill": {
+      "tests": 858,
+      "maxMM": 0.0004282037508192427,
+      "maxBasisError": 8.162642601838854e-07,
+      "worst": [
+        "LittleTip.R",
+        48,
+        0.0004282037508192427,
+        3.4232402207345913e-07
+      ]
+    },
+    "Alice suspension": {
+      "tests": 990,
+      "maxMM": 0.0003972805140540709,
+      "maxBasisError": 1.1719669016363454e-06,
+      "worst": [
+        "Toes.L",
+        72,
+        0.0003972805140540709,
+        6.956222335929851e-07
+      ]
+    },
+    "Rabbit steps": {
+      "tests": 884,
+      "maxMM": 0.0007074706217480007,
+      "maxBasisError": 3.56967152323473e-06,
+      "worst": [
+        "Shin.R",
+        120,
+        0.0007074706217480007,
+        3.3851359483767513e-06
+      ]
+    },
+    "Rabbit drill": {
+      "tests": 676,
+      "maxMM": 0.0008102171929824189,
+      "maxBasisError": 3.854157966998607e-06,
+      "worst": [
+        "Shin.L",
+        132,
+        0.0008102171929824189,
+        3.618599498068746e-06
+      ]
+    }
+  },
+  "inside": {
+    "rigid": 206,
+    "segments": 110,
+    "maxGapMM": 0.00031828894262453654
+  },
+  "props": {
+    "A second glance": {
+      "enabled": false,
+      "objects": 51,
+      "bad": 0
+    },
+    "Ballet balance": {
+      "enabled": false,
+      "objects": 51,
+      "bad": 0
+    },
+    "Bend & grasp": {
+      "enabled": false,
+      "objects": 51,
+      "bad": 0
+    },
+    "Check the time": {
+      "enabled": true,
+      "objects": 51,
+      "bad": 0
+    },
+    "Court bow": {
+      "enabled": false,
+      "objects": 51,
+      "bad": 0
+    },
+    "Footwork": {
+      "enabled": false,
+      "objects": 51,
+      "bad": 0
+    },
+    "Guard & reach": {
+      "enabled": false,
+      "objects": 51,
+      "bad": 0
+    },
+    "Palm turn": {
+      "enabled": false,
+      "objects": 51,
+      "bad": 0
+    },
+    "Side steps": {
+      "enabled": false,
+      "objects": 51,
+      "bad": 0
+    },
+    "The invitation": {
+      "enabled": true,
+      "objects": 51,
+      "bad": 0
+    },
+    "Wave": {
+      "enabled": false,
+      "objects": 51,
+      "bad": 0
+    }
+  },
+  "extents": {
+    "The invitation": -9.67,
+    "Check the time": 116.37,
+    "Side steps": 81.29,
+    "Footwork": 116.37,
+    "Ballet balance": 23.46,
+    "Guard & reach": 116.37
+  }
+}

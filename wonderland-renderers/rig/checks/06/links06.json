@@ -1,0 +1,60 @@
+{
+  "pitchMM": 10.219999999999999,
+  "links": 39,
+  "clips": {
+    "turn": {
+      "samples": 49,
+      "peakCenterErrorMM": 0.000039715931161644666,
+      "peakPitchErrorMM": 0.000050581321996645556,
+      "tangentVectorError": 3.606930999334808e-7
+    },
+    "reach": {
+      "samples": 41,
+      "peakCenterErrorMM": 0.00008462443548736737,
+      "peakPitchErrorMM": 0.0000467875708132226,
+      "tangentVectorError": 0.00000535096445708242
+    },
+    "greeting": {
+      "samples": 121,
+      "peakCenterErrorMM": 0.00003079572750158745,
+      "peakPitchErrorMM": 0.00005496738625510034,
+      "tangentVectorError": 3.610085741813449e-7
+    },
+    "bow": {
+      "samples": 49,
+      "peakCenterErrorMM": 0.000051295835055966096,
+      "peakPitchErrorMM": 0.000045703217264048135,
+      "tangentVectorError": 3.148780576027311e-7
+    },
+    "watch": {
+      "samples": 145,
+      "peakCenterErrorMM": 0.00009565243910311629,
+      "peakPitchErrorMM": 0.00005276751678628955,
+      "tangentVectorError": 9.555405394191424e-7
+    },
+    "portrait": {
+      "samples": 193,
+      "peakCenterErrorMM": 0.00007152611677105834,
+      "peakPitchErrorMM": 0.000053591990448964566,
+      "tangentVectorError": 0.000003533913915122151
+    },
+    "guard": {
+      "samples": 41,
+      "peakCenterErrorMM": 0.000449415803719673,
+      "peakPitchErrorMM": 0.00005807990701001131,
+      "tangentVectorError": 0.000005240725640071799
+    },
+    "balance": {
+      "samples": 49,
+      "peakCenterErrorMM": 0.00006501798909459517,
+      "peakPitchErrorMM": 0.000045090406556980156,
+      "tangentVectorError": 3.649080934232582e-7
+    },
+    "curiosity": {
+      "samples": 145,
+      "peakCenterErrorMM": 0.00004152672391158523,
+      "peakPitchErrorMM": 0.00005288211864673542,
+      "tangentVectorError": 3.6586622672121356e-7
+    }
+  }
+}

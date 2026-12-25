@@ -1,0 +1,210 @@
+{
+  "Alice": {
+    "pairs": [
+      [
+        "Hand.L",
+        "Hand.R"
+      ],
+      [
+        "Hand.L",
+        "Skirt"
+      ],
+      [
+        "Hand.R",
+        "Skirt"
+      ],
+      [
+        "Hand.R",
+        "Hair"
+      ],
+      [
+        "Hand.L",
+        "Hair"
+      ],
+      [
+        "Boot.L",
+        "Boot.R"
+      ],
+      [
+        "Hand.R",
+        "Shirt"
+      ],
+      [
+        "Hand.L",
+        "Shirt"
+      ],
+      [
+        "Hand.R",
+        "Face"
+      ],
+      [
+        "Hand.L",
+        "Face"
+      ],
+      [
+        "Undersleeve.L",
+        "Skirt"
+      ],
+      [
+        "Undersleeve.R",
+        "Skirt"
+      ],
+      [
+        "Gathered sleeve.L",
+        "Skirt"
+      ],
+      [
+        "Gathered sleeve.R",
+        "Skirt"
+      ]
+    ],
+    "clips": {
+      "turn": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "watch": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "reach": {
+        "frames": 121,
+        "collisions": {}
+      },
+      "bow": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "balance": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "guard": {
+        "frames": 121,
+        "collisions": {}
+      },
+      "greeting": {
+        "frames": 121,
+        "collisions": {}
+      },
+      "curiosity": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "portrait": {
+        "frames": 193,
+        "collisions": {}
+      },
+      "steps": {
+        "frames": 193,
+        "collisions": {}
+      },
+      "drill": {
+        "frames": 145,
+        "collisions": {}
+      }
+    }
+  },
+  "White Rabbit": {
+    "pairs": [
+      [
+        "Paw.R",
+        "Cotton tail"
+      ],
+      [
+        "Paw.R",
+        "Tailcoat"
+      ],
+      [
+        "Paw.L",
+        "Tailcoat"
+      ],
+      [
+        "Foot.L",
+        "Foot.R"
+      ],
+      [
+        "Pocket watch",
+        "Tailcoat"
+      ],
+      [
+        "Pocket watch",
+        "Waistcoat"
+      ],
+      [
+        "Paw.L",
+        "Pocket watch"
+      ],
+      [
+        "Paw.R",
+        "Paw.L"
+      ],
+      [
+        "Paw.R",
+        "Face"
+      ],
+      [
+        "Paw.L",
+        "Face"
+      ],
+      [
+        "Paw.L",
+        "Cotton tail"
+      ],
+      [
+        "Paw.R",
+        "Waistcoat"
+      ],
+      [
+        "Paw.L",
+        "Waistcoat"
+      ]
+    ],
+    "clips": {
+      "turn": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "watch": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "reach": {
+        "frames": 121,
+        "collisions": {}
+      },
+      "bow": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "balance": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "guard": {
+        "frames": 121,
+        "collisions": {}
+      },
+      "greeting": {
+        "frames": 121,
+        "collisions": {}
+      },
+      "curiosity": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "portrait": {
+        "frames": 193,
+        "collisions": {}
+      },
+      "steps": {
+        "frames": 193,
+        "collisions": {}
+      },
+      "drill": {
+        "frames": 145,
+        "collisions": {}
+      }
+    }
+  }
+}

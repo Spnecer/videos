@@ -1,0 +1,584 @@
+{
+  "Alice": {
+    "1": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 0.035,
+        "Sole.R": 0.035
+      },
+      "nearestMM": {}
+    },
+    "17": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 0.035,
+        "Sole.R": 1.0106
+      },
+      "nearestMM": {}
+    },
+    "29": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 0.035,
+        "Sole.R": 10.0972
+      },
+      "nearestMM": {}
+    },
+    "39": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 3.9385,
+        "Sole.R": 0.035
+      },
+      "nearestMM": {}
+    },
+    "49": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 25.8833,
+        "Sole.R": 0.035
+      },
+      "nearestMM": {}
+    },
+    "59": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 3.759,
+        "Sole.R": 0.035
+      },
+      "nearestMM": {}
+    },
+    "69": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 0.035,
+        "Sole.R": 0.035
+      },
+      "nearestMM": {}
+    },
+    "76": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 0.035,
+        "Sole.R": 0.0351
+      },
+      "nearestMM": {}
+    },
+    "97": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 0.035,
+        "Sole.R": 0.0351
+      },
+      "nearestMM": {}
+    },
+    "117": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 0.035,
+        "Sole.R": 0.0351
+      },
+      "nearestMM": {}
+    },
+    "129": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 0.0351,
+        "Sole.R": 0.035
+      },
+      "nearestMM": {}
+    },
+    "139": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 12.7214,
+        "Sole.R": 0.0349
+      },
+      "nearestMM": {}
+    },
+    "149": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 22.691,
+        "Sole.R": 0.035
+      },
+      "nearestMM": {}
+    },
+    "159": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 0.035,
+        "Sole.R": 0.035
+      },
+      "nearestMM": {}
+    },
+    "169": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 0.035,
+        "Sole.R": 13.7694
+      },
+      "nearestMM": {}
+    },
+    "181": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 0.0351,
+        "Sole.R": 0.035
+      },
+      "nearestMM": {}
+    },
+    "193": {
+      "trianglePairs": {
+        "Hand.L vs Hand.R": 0,
+        "Hand.L vs Skirt": 0,
+        "Hand.R vs Skirt": 0,
+        "Hand.R vs Hair": 0,
+        "Hand.L vs Hair": 0,
+        "Boot.L vs Boot.R": 0
+      },
+      "lowestZmm": {
+        "Sole.L": 0.035,
+        "Sole.R": 0.035
+      },
+      "nearestMM": {}
+    }
+  },
+  "White Rabbit": {
+    "1": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 154,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 0.0011,
+        "Foot.R": 0.0011
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.0245
+      }
+    },
+    "17": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 144,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 0.0011,
+        "Foot.R": 0.001
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.0162
+      }
+    },
+    "29": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 124,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 13.0573,
+        "Foot.R": 0.0009
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.0065
+      }
+    },
+    "39": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 146,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 18.3711,
+        "Foot.R": 0.0008
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.0151
+      }
+    },
+    "49": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 156,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 0.0006,
+        "Foot.R": 3.1602
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.025
+      }
+    },
+    "59": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 150,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 0.0004,
+        "Foot.R": 10.3458
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.0137
+      }
+    },
+    "69": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 128,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 0.0004,
+        "Foot.R": 0.0008
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.0397
+      }
+    },
+    "76": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 130,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 0.0004,
+        "Foot.R": 0.0007
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.0096
+      }
+    },
+    "97": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 136,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 0.0004,
+        "Foot.R": 0.0007
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.0216
+      }
+    },
+    "117": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 126,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 0.0004,
+        "Foot.R": 0.0007
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.0449
+      }
+    },
+    "129": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 132,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 0.0005,
+        "Foot.R": 0.7639
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.031
+      }
+    },
+    "139": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 158,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 0.0005,
+        "Foot.R": 15.7507
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.006
+      }
+    },
+    "149": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 148,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 0.677,
+        "Foot.R": 0.0007
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.077
+      }
+    },
+    "159": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 144,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 26.2396,
+        "Foot.R": 0.0008
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.0042
+      }
+    },
+    "169": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 132,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 2.0884,
+        "Foot.R": 0.0009
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.1175
+      }
+    },
+    "181": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 146,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 0.0011,
+        "Foot.R": 0.0011
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.0295
+      }
+    },
+    "193": {
+      "trianglePairs": {
+        "Paw.L vs Winding bow": 154,
+        "Paw.R vs Cotton tail": 0,
+        "Paw.R vs Tailcoat": 0,
+        "Paw.L vs Tailcoat": 0,
+        "Foot.L vs Foot.R": 0,
+        "Pocket watch vs Tailcoat": 0,
+        "Pocket watch vs Waistcoat": 0,
+        "Paw.L vs Pocket watch": 0
+      },
+      "lowestZmm": {
+        "Foot.L": 0.0011,
+        "Foot.R": 0.0011
+      },
+      "nearestMM": {
+        "Bow to fur base": 0.0245
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "project": "Performance-06.blend",
+  "includes": {
+    "actions": 23,
+    "armatures": 2,
+    "collections": 447,
+    "objects": 643,
+    "materials": 98,
+    "meshes": 469,
+    "hair_curves": 48
+  },
+  "externalPaths": 0,
+  "hasRelativeOutput": true,
+  "missing": []
+}

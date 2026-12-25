@@ -1,0 +1,54 @@
+{
+ "Alice": {
+  "Foot.R drift mm": [
+   0.0,
+   193
+  ],
+  "Foot.R support mm": [
+   0.0,
+   193
+  ],
+  "Foot.R rotation matrix": [
+   0.0,
+   193
+  ],
+  "Foot.L drift mm": [
+   0.0,
+   193
+  ],
+  "Foot.L support mm": [
+   0.0,
+   193
+  ],
+  "Foot.L rotation matrix": [
+   0.0,
+   193
+  ]
+ },
+ "White Rabbit": {
+  "Foot.R drift mm": [
+   0.0,
+   193
+  ],
+  "Foot.R support mm": [
+   0.0,
+   193
+  ],
+  "Foot.R rotation matrix": [
+   0.0,
+   192
+  ],
+  "Foot.L drift mm": [
+   0.0,
+   193
+  ],
+  "Foot.L support mm": [
+   0.0,
+   193
+  ],
+  "Foot.L rotation matrix": [
+   0.0,
+   192
+  ]
+ }
+}
