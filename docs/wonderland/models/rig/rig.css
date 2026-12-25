@@ -75,3 +75,23 @@ details p{color:#5c5246;font-size:.94em;line-height:1.4;margin-bottom:.8em}
   .stage{--edge:10px}
   .tune{margin-bottom:.25em}
 }
+
+#editions{margin-top:1em}
+#editions .sides{font-size:clamp(15px,1.14vw,20px)}
+#editions .sides button{padding:.49em .76em}
+#anatomy,#restore{color:var(--accent);font-size:clamp(15px,1.19vw,22px);text-decoration:underline;text-underline-offset:.19em}
+#anatomy[aria-pressed=true]{font-weight:600}
+#restore{padding:.3em 0 .58em}
+#chosen{display:block}
+#chosen .row{margin-bottom:.55em}
+#chosen .tools{display:flex;align-items:center;gap:.45em}
+#chosen .tools button{padding:.31em .74em;border-radius:20px;border:1px solid #a79e92}
+#chosen .tools button:hover,#chosen .tools button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+#chosen[hidden],#editions[hidden]{display:none}
+#list .muted{color:#736758;text-decoration:line-through}
+#tension{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);background:var(--paper);color:#611d12;font-size:16px;padding:.5em 1em;text-align:center;border-radius:8px;pointer-events:none}
+@media(max-width:415px){
+  #editions .sides button{padding:.43em .59em}
+  #layers{gap:.65em .84em}
+}
+#layers label[hidden]{display:none}

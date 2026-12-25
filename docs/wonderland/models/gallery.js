@@ -31,7 +31,7 @@ for(const [actor,name] of Object.entries(person)){
   }
 }
 const modes={turntable:'Turntable',curious:'Curious glance',watch:'Check the time',greeting:'Greeting',clip:'Chain pull',
-  turn:'Palm turn',reach:'Bend & grasp',bow:'Court bow',guard:'Guard & reach',balance:'Ballet balance'}
+  turn:'Palm turn',reach:'Bend & grasp',bow:'Court bow',guard:'Guard & reach',balance:'Ballet balance',portrait:'The invitation'}
 let viewer,viewerReady,playing=false,seq=0,state,notice,query='',activeKey=''
 const stage=$('#stage'),modal=$('#panel'),webgl=$('#webgl'),still=$('#still')
 function message(txt,delay=0){
@@ -47,8 +47,9 @@ function parse(){
   const piece=pieces.find(o=>o.key===p.get('piece'))
   const actor=piece?.actor||(['alice','rabbit','chain'].includes(p.get('actor'))?p.get('actor'):'cast')
   const from=get(p.get('from'))?p.get('from'):(v==='first-cast'?latest:'first-cast')
-  const choices=archive.rigs?.[v]?['turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:piece?.names?['turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
-  const motion=choices.includes(p.get('motion'))?p.get('motion'):choices[0]
+  const rig=archive.rigs?.[v]
+  const choices=rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:piece?.names?['turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
+  const motion=choices.includes(p.get('motion'))?p.get('motion'):rig?.motion||choices[0]
   return {v,view,from,piece,actor,choices,motion,run:p.get('play')==='1'}
 }
 function go(data,replace=false){

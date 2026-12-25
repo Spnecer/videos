@@ -61,10 +61,17 @@
           <button title="Reset to neutral" aria-label="Reset to neutral" id="neutral"><svg><use href="#loop"/></svg></button>
         </div>
         <p id="status" role="status">Loading the articulated model…</p>
+        <p id="tension" hidden>Beyond the chain’s reach. Bring the paw closer to the waistcoat.</p>
       </div>
     </section>
     <aside aria-label="Pose editor">
       <div class="heading"><h1>Joint controls</h1><button id="reset">Reset pose</button></div>
+      <div id="editions" class="row" hidden>
+        <div class="sides" role="group" aria-label="Fitting">
+          <button data-version="v1">01 Base</button><button data-version="v2">02 Fit</button><button data-version="v3">03 Tailored</button>
+        </div>
+        <button id="anatomy" aria-pressed="false" hidden>See inside</button>
+      </div>
       <div id="layers" aria-label="Visible layers"></div>
       <section id="channels">
         <div class="row"><select id="joint" aria-label="Joint"></select>
@@ -78,7 +85,13 @@
       <section id="parts">
         <div class="heading"><h2>Parts</h2><span id="count"></span></div>
         <input type="search" id="filter" aria-label="Search parts" placeholder="Find a bone, muscle or tendon" autocomplete="off">
-        <div id="chosen" hidden><span></span><button id="clear" aria-label="Clear selection">Clear</button></div>
+        <div id="chosen" hidden>
+          <div class="row"><span></span><button id="clear" aria-label="Clear selection">Clear</button></div>
+          <div class="tools">
+            <button id="zoom">Zoom</button><button id="only">Isolate</button><button id="remove">Hide</button>
+          </div>
+        </div>
+        <button id="restore" hidden>Restore hidden parts</button>
         <div id="list"></div>
       </section>
       <details>
