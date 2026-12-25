@@ -540,6 +540,91 @@
       "fitting-07",
       "Moving fitting · 07",
       "Knuckles and hair strands · Watch can cross the coat outside the invitation"
+    ],
+    [
+      "hand-a-07",
+      "Alice · Open palm",
+      "First lift of the wrist to count to five"
+    ],
+    [
+      "hand-b-07",
+      "Alice · Joined fingers",
+      "The index followed the thumb, pulling skin into a triangular fold"
+    ],
+    [
+      "paw-a-07",
+      "White Rabbit · Open paw",
+      "First version of the new counting gesture"
+    ],
+    [
+      "paw-b-07",
+      "White Rabbit · Two fingers",
+      "The first raised pair still shares a skin surface"
+    ],
+    [
+      "hand-d1-07",
+      "Alice · Thumb axis",
+      "A diagonal thumb joint releases the side of the index finger"
+    ],
+    [
+      "hand-d2-07",
+      "Alice · Five open digits",
+      "The new palm in the open pose"
+    ],
+    [
+      "paw-d1-07",
+      "White Rabbit · Knuckle spread",
+      "The new thumb root and shorter finger weights"
+    ],
+    [
+      "paw-d2-07",
+      "White Rabbit · Five open digits",
+      "The new paw in the open pose"
+    ],
+    [
+      "hand-e1-07",
+      "Alice · Two fingers",
+      "Separate skin surfaces at the knuckles"
+    ],
+    [
+      "hand-e2-07",
+      "Alice · Finger spread",
+      "A separate sideways turn spreads each finger"
+    ],
+    [
+      "paw-e1-07",
+      "White Rabbit · Raised pair",
+      "Larger gaps between the middle joints"
+    ],
+    [
+      "paw-e2-07",
+      "White Rabbit · Open fan",
+      "Narrowed the paw pads to remove the bridges between them"
+    ],
+    [
+      "nails-e-07",
+      "Alice · Fingernails",
+      "Each nail is a closed surface attached to the last phalanx"
+    ],
+    [
+      "hand-f1-07",
+      "Alice · Palm crease",
+      "A wider transition at the roots of the fingers"
+    ],
+    [
+      "hand-f2-07",
+      "Alice · Side inspection",
+      "Curling around the thumb, seen from the index side"
+    ],
+    [
+      "hand-f3-07",
+      "Alice · First finger",
+      "First count viewed across the back of the hand"
+    ],
+    [
+      "paw-f1-07",
+      "White Rabbit · First two",
+      "Finer paw joints and a shorter palm pad"
     ]
   ],
   "studies": [
@@ -1172,6 +1257,57 @@
     },
     "stance-b-07": {
       "from": "stance-a-07"
+    },
+    "hand-a-07": {
+      "from": "fitting-07"
+    },
+    "hand-b-07": {
+      "from": "hand-a-07"
+    },
+    "paw-a-07": {
+      "from": "fitting-07"
+    },
+    "paw-b-07": {
+      "from": "paw-a-07"
+    },
+    "hand-d1-07": {
+      "from": "hand-b-07"
+    },
+    "hand-d2-07": {
+      "from": "hand-a-07"
+    },
+    "paw-d1-07": {
+      "from": "paw-b-07"
+    },
+    "paw-d2-07": {
+      "from": "paw-a-07"
+    },
+    "hand-e1-07": {
+      "from": "hand-d1-07"
+    },
+    "hand-e2-07": {
+      "from": "hand-d2-07"
+    },
+    "paw-e1-07": {
+      "from": "paw-d1-07"
+    },
+    "paw-e2-07": {
+      "from": "paw-d2-07"
+    },
+    "nails-e-07": {
+      "from": "hand-e2-07"
+    },
+    "hand-f1-07": {
+      "from": "hand-e1-07"
+    },
+    "hand-f2-07": {
+      "from": "hand-f1-07"
+    },
+    "hand-f3-07": {
+      "from": "nails-e-07"
+    },
+    "paw-f1-07": {
+      "from": "paw-e1-07"
     }
   }
 }
