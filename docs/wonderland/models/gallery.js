@@ -290,6 +290,7 @@ $('#files').onclick=()=>{
   }))
   box.append(row(get(state.v)[1],'Rendered image · WebP',source(state.v)))
   if(state.view==='compare')box.append(row(get(state.from)[1],'Left image · WebP',source(state.from)))
+  box.append(row('Compare watch fittings','Inspect two synchronized chains in 3D',()=>{location.href='links/'}))
   if(state.proof)return
   if(/^(cpp|rust)-/.test(state.v))for(const actor of ['alice','rabbit'])box.append(row(person[actor],'Individual render · WebP','versions/'+state.v+'/'+actor+'.webp'))
   const rig=archive.rigs?.[state.v]

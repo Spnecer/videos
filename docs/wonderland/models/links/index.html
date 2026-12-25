@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf6">
+  <title>Watch chain · Wonderland</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='32' fill='%23243c28'%3E♠%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="go" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.8 20 12 6 20.2Z"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a9 9 0 1 1 1.5 7M4 4v6h6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-7-7 7 7 7-7M3 21h18"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-2-3 2-2a4.25 4.25 0 0 1 6 6l-4 4a4 4 0 0 1-4 .8M11 18l-2 2a4.25 4.25 0 0 1-6-6l4-4a4 4 0 0 1 4-.8"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="turn" viewBox="0 0 24 24"><path d="M14 4C8.5 1 2 6 2 12s6.5 11 12 8m2-12 4 4-4 4m4-4H8"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="../"><span aria-hidden="true">♠</span>Wonderland</a>
+    <nav aria-label="Choose model">
+      <a href="../#v=ear-motion-07&amp;view=3d&amp;actor=cast">Cast</a>
+      <a href="../#v=ear-motion-07&amp;view=3d&amp;actor=alice">Alice</a>
+      <a href="../#v=ear-motion-07&amp;view=3d&amp;actor=rabbit">White Rabbit</a>
+      <a href="./" aria-current="page">Chain</a>
+      <a href="../rig/#actor=machine&amp;edition=v7&amp;motion=turn">Rig</a>
+    </nav>
+    <div class="utility">
+      <button id="copy" aria-label="Copy view link" title="Copy view link"><svg><use href="#link"/></svg></button>
+      <button id="files" aria-haspopup="dialog">Files<svg><use href="#download"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section aria-label="Synchronized 3D views">
+      <div id="bench">
+        <canvas id="pair" tabindex="0" aria-label="Both watch fittings. Drag to turn them together, scroll to zoom, or use the arrow and plus and minus keys."></canvas>
+        <div class="label" id="a"><span>07U · Fixed ring</span><strong></strong></div>
+        <div class="label" id="b"><span>07V · Swivel</span><strong></strong></div>
+        <div id="notice" role="status">Loading both watches…</div>
+      </div>
+      <div id="transport">
+        <button id="play" aria-label="Play motion"><svg><use href="#go"/></svg></button>
+        <input type="range" min="1" max="121" step="1" value="85" id="frame" aria-label="Animation frame">
+        <output for="frame" id="counter">85 / 121</output>
+        <button id="home" aria-label="Reset camera" title="Reset camera"><svg><use href="#reset"/></svg></button>
+      </div>
+    </section>
+    <aside aria-label="Watch chain controls">
+      <h1>Watch chain</h1>
+      <p class="lead">Drag either view to turn both chains. Scroll or pinch to zoom.</p>
+      <div class="examples" role="group" aria-label="Choose a fitting">
+        <button data-mode="bend"><img src="../versions/return-v-07/thumb.webp" alt=""><span>Pocket bend</span></button>
+        <button data-mode="end"><img src="../versions/socket-v-07/thumb.webp" alt=""><span>Watch swivel</span></button>
+        <button data-mode="start"><img src="../versions/stop-v-07/thumb.webp" alt=""><span>Chain stop</span></button>
+        <button data-mode="all"><img src="../versions/swivel-v-07/thumb.webp" alt=""><span>Full watch</span></button>
+      </div>
+      <div class="controls">
+        <label for="motion">Motion</label><select id="motion"></select>
+        <label for="pairno">Inspect</label>
+        <div class="stepper">
+          <button id="prev" aria-label="Previous pair"><svg><use href="#arrow"/></svg></button>
+          <select id="pairno"></select>
+          <button id="next" aria-label="Next pair"><svg><use href="#arrow"/></svg></button>
+        </div>
+        <label class="solo"><input type="checkbox" id="solo"> Isolate two links</label>
+        <label class="slow"><input type="checkbox" id="slow" checked> Slow motion</label>
+      </div>
+      <p id="note">Each loop is a separate rigid part. Both watches use the same timeline.</p>
+      <div class="links">
+        <a id="photo" href="../#v=return-v-07&amp;view=compare&amp;from=return-u-07">Blender close-up<svg><use href="#out"/></svg></a>
+        <a id="drag" href="../rig/#actor=rabbit&amp;edition=v6&amp;focus=chain&amp;motion=portrait&amp;time=.5&amp;drag=hands">Move the watch<svg><use href="#out"/></svg></a>
+      </div>
+    </aside>
+  </main>
+  <dialog id="downloads" aria-label="Download watches">
+    <div><h2>Watch files</h2><button aria-label="Close dialog">×</button></div>
+    <p>Separate gold parts on the Rabbit’s animated rig. Each file includes ten actions.</p>
+    <a href="./watch-07u.glb" download>07U · Fixed ring <span>3.0 MB · GLB <svg><use href="#download"/></svg></span></a>
+    <a href="./watch-07v.glb" download>07V · Swivel <span>3.1 MB · GLB <svg><use href="#download"/></svg></span></a>
+  </dialog>
+  <dialog id="share" aria-label="Copy link"><div><h2>Copy link</h2><button aria-label="Close dialog">×</button></div><input aria-label="View link" readonly></dialog>
+  <script type="module" src="study.js"></script>
+</body>
+</html>
