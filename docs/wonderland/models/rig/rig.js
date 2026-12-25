@@ -1,0 +1,452 @@
+import * as T from '../vendor/rig-three.js'
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)]
+const args=new URLSearchParams(location.hash.slice(1))
+const actor=['machine','alice','rabbit'].includes(args.get('actor')) ? args.get('actor') : 'machine'
+const mechanism=actor==='machine', rabbit=actor==='rabbit'
+const file=mechanism?'Mechanism':rabbit?'Rabbit':'Alice'
+const base='v1/'+file
+const pick=(id,value)=>{const s=$(id);if([...s.options].some(o=>o.value===value))s.value=value}
+const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), U=.00175
+const point=([x,f,z])=>V(x,z,f).multiplyScalar(U)
+const unit=([x,f,z])=>V(-x,-z,-f).normalize()
+const limit=(v,min,max)=>Math.min(max,Math.max(min,v))
+const dir=V(0,1,0), zero=V()
+const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.005,25)
+const view=$('#view')
+let model, data, renderer, orbit, focus, selection, list=[], anim=0, frameId=0, age=0, prev=0
+let playing=false, autoRotate=false, pose={}, overlay, grounding, boxWidth, boxHeight,freeView=false
+let side=['L','R','both'].includes(args.get('side'))?args.get('side'):'L'
+let chosenSide=()=>side==='R'?'R':'L'
+const byKey=new Map(),parts=[], paths=[], axes=new Map(),layers=new Map(), handles=[]
+const clean=key=>key.replace(/\.L$/,' · L').replace(/\.R$/,' · R').replace(/([a-z])([A-Z])/g,'$1 $2')
+const status=(msg='')=>{$('#status').textContent=msg;$('#status').hidden=!msg}
+const download=$('#download')
+download.href=base+'.glb'
+for(const b of $$('[data-actor]')){
+  if(actor===b.dataset.actor)b.setAttribute('aria-current','page')
+  b.onclick=()=>{location.hash='actor='+b.dataset.actor;location.reload()}
+}
+function materialMap(){
+  const W=192,H=96, d=new Uint8Array(W*H*4)
+  for(let i=0;i<W;i++)for(let j=0;j<H;j++){
+    const u=i/W,v=j/H
+    let level=.065+v*.085
+    if(v>.84 || v>.31&&v<.78&&(u>.09&&u<.21||u>.51&&u<.64||u>.82&&u<.85)) level=.97
+    d.set([255*level,245*level,226*level,255],(j*W+i)*4)
+  }
+  const map=new T.DataTexture(d,W,H)
+  map.mapping=T.EquirectangularReflectionMapping;map.needsUpdate=true
+  return map
+}
+function setup(){
+  renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'})
+  renderer.toneMapping=T.NeutralToneMapping
+  renderer.toneMappingExposure=.97
+  renderer.setClearColor(0,0)
+  view.append(renderer.domElement)
+  renderer.domElement.setAttribute('aria-label','Orbit the model or pick a visible part')
+  renderer.domElement.addEventListener('webglcontextlost',()=>status('3D view paused. Reload to restore it.'))
+  scene.environment=materialMap()
+  scene.environmentIntensity=.78
+  scene.add(new T.HemisphereLight(0xfffbef,0xe2bda6,.99))
+  for(const [x,y,z,int,color] of [[4,7,5,2.1,0xffebd8],[-4,3,2,.61,0xf1f6ff],[3,5,-4,2.14,0xffedd7]]){
+    const l=new T.DirectionalLight(color,int)
+    l.position.set(x,y,z);scene.add(l)
+  }
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=128
+  const ctx=canvas.getContext('2d'),g=ctx.createRadialGradient(64,64,0,64,64,64)
+  for(const [x,y] of [[0,.76],[.33,.41],[.7,.1],[1,0]])g.addColorStop(x,'rgba(61,35,19,'+y+')')
+  ctx.fillStyle=g;ctx.fillRect(0,0,128,128)
+  grounding=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:new T.CanvasTexture(canvas),transparent:true,opacity:.6,depthWrite:false,toneMapped:false}))
+  grounding.rotation.x=-Math.PI/2;grounding.scale.set(.83,.52,1)
+  grounding.position.y=mechanism?.017:0
+  scene.add(grounding)
+  orbit=new T.OrbitControls(camera,renderer.domElement)
+  orbit.minZoom=.42;orbit.maxZoom=26;orbit.rotateSpeed=.75
+  orbit.addEventListener('change',schedule)
+  orbit.addEventListener('start',()=>{freeView=true})
+  new ResizeObserver(resize).observe(view)
+  let down
+  view.onpointerdown=e=>{down=[e.clientX,e.clientY]}
+  view.onpointerup=e=>{
+    if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return
+    const box=view.getBoundingClientRect()
+    const rc=new T.Raycaster()
+    rc.setFromCamera(new T.Vector2((e.clientX-box.x)/box.width*2-1,1-(e.clientY-box.y)/box.height*2),camera)
+    const pick=rc.intersectObjects(parts.filter(p=>p.visible),true)[0]
+    let ob=pick?.object
+    while(ob&&!ob.userData.piece)ob=ob.parent
+    choose(ob?.userData.piece||'')
+  }
+}
+function resize(){
+  if(!renderer||!focus)return
+  const w=Math.max(view.clientWidth,1),h=Math.max(view.clientHeight,1)
+  const aspect=w/h
+  const pr=Math.min(1.7,Math.max(window.devicePixelRatio,1.22),Math.sqrt(1760000/w/h))
+  if(renderer.getPixelRatio()!==pr)renderer.setPixelRatio(pr)
+  renderer.setSize(w,h,false)
+  const top=($('.top-tools').offsetTop+$('.top-tools').offsetHeight+5)/h
+  const bottom=1-($('.command').offsetTop-6)/h
+  const span=Math.max(boxWidth/(aspect*.89),boxHeight/Math.max(.5,1-top-bottom))
+  camera.left=-span*aspect/2;camera.right=-camera.left
+  camera.top=span*(1+top-bottom)/2;camera.bottom=camera.top-span
+  camera.updateProjectionMatrix();schedule()
+}
+function locationOf(name){return byKey.get(name)?.getWorldPosition(V())||V()}
+function focusPoint(){
+  const l='.'+chosenSide(),key=$('#focus').value
+  if(key==='full')return V(0,(rabbit?335:410)*U,0)
+  if(key==='head')return locationOf('Head').add(V(0,(rabbit?101:59)*U,0))
+  if(key==='torso')return locationOf('Spine').add(V(0,.028,0))
+  if(key==='legs')return locationOf('Pelvis').multiplyScalar(.5)
+  const a=locationOf('Forearm'+l),w=locationOf('Hand'+l)
+  let tip=byKey.get((rabbit?'Middle':'MiddleTip')+l)
+  let end=tip?tip.localToWorld(V(...tip.userData.tip)):w
+  if(key==='forearm')return a.lerp(end,.48)
+  if(key==='hand')return w.lerp(end,.5)
+  return locationOf('UpperArm'+l).lerp(end,.5)
+}
+function aim(reset=true){
+  if(!model)return
+  const key=$('#focus').value
+  focus=focusPoint()
+  const size=({full:rabbit?[378,707]:[434,845],arm:rabbit?[211,214]:[278,303],
+    forearm:rabbit?[119,125]:[155,174],hand:rabbit?[64,64]:[76,76],head:rabbit?[284,296]:[216,195],
+    torso:rabbit?[212,254]:[213,262],legs:rabbit?[219,304]:[219,543]})[key]
+  boxWidth=size[0]*U;boxHeight=size[1]*U
+  if(reset){
+    const kind=$('#camera').value
+    let direction=({front:[0,.035,1],quarter:[.51,.079,1],left:[1,.013,0],
+       right:[-1,.013,0],back:[0,.035,-1],top:[0,1,.003],orbit:[.001,.05,1]})[kind]
+    if(['hand','forearm','arm'].includes(key)&&kind==='front')direction=[.001,0,1]
+    camera.up.set(0,1,0)
+    if(key==='full'&&kind==='top')boxHeight=boxWidth=U*(rabbit?414:465)
+    camera.position.copy(focus).add(V(...direction).normalize().multiplyScalar(5))
+    camera.zoom=1
+    orbit.target.copy(focus)
+    orbit.update();freeView=false
+    autoRotate=kind==='orbit'
+  }
+  grounding.visible=['full','legs'].includes(key)
+  resize();schedule()
+}
+function line(){
+  const g=new T.Group()
+  const mat=new T.MeshBasicMaterial({color:0xb0283d,depthTest:false,depthWrite:false,toneMapped:false})
+  const bar=new T.Mesh(new T.CylinderGeometry(.00098,.00098,1,10),mat)
+  const ball=new T.SphereGeometry(.0036,12,9)
+  const a=new T.Mesh(ball,mat),b=new T.Mesh(ball,mat)
+  for(const m of [bar,a,b])m.renderOrder=10
+  g.add(bar,a,b)
+  scene.add(g)
+  return function(from,to,enabled){
+    g.visible=enabled
+    if(!enabled)return
+    const d=to.clone().sub(from)
+    bar.scale.y=d.length()
+    bar.position.copy(from).lerp(to,.5)
+    bar.quaternion.setFromUnitVectors(dir,d.normalize())
+    a.position.copy(from);b.position.copy(to)
+  }
+}
+function drawAxes(){
+  const enabled=layers.get('axis')
+  if(!overlay)overlay=[line(),line()]
+  const baseline=$('#joint').value
+  for(const [i,l] of ['L','R'].entries()){
+    const enabledOn=enabled&&(side===l||side==='both')
+    const key=baseline==='Arm study'?'Radius':baseline
+    const name=byKey.has(key)?key:key+'.'+l
+    const bone=byKey.get(name)
+    if(!bone||!enabledOn||(key===name&&i)){overlay[i](null,null,false);continue}
+    const start=locationOf(name),rot=bone.getWorldQuaternion(new T.Quaternion())
+    const end=bone.localToWorld(V(...bone.userData.tip))
+    if(key==='Radius')overlay[i](start,end,true)
+    else {
+      const current=handles.find(q=>q.node===key&&q.input===document.activeElement)
+      const a=axes.get(name)?.[current?.num||0]?.axis.clone().applyQuaternion(rot)
+      const scale=U*(['Eye','Hand'].includes(key)?16:33)
+      overlay[i](a?start.clone().addScaledVector(a,-scale):start,a?start.clone().addScaledVector(a,scale):end,true)
+    }
+  }
+}
+
+function apply(){
+  if(!model)return
+  const q=new T.Quaternion()
+  for(const [name,channels] of axes){
+    const ob=byKey.get(name);if(!ob)continue
+    ob.quaternion.identity()
+    const values=pose[name]||[]
+    channels.forEach(({axis,min,max},i)=>ob.quaternion.multiply(q.setFromAxisAngle(axis,limit(+values[i]||0,min,max)*Math.PI/180)))
+  }
+  byKey.get('Root').position.copy(point(pose.shift||[0,0,0]))
+  model.updateMatrixWorld(true)
+  for(const {o,end,target,inv,rest,bulge} of paths){
+    const b=end.localToWorld(target.clone())
+    const delta=b.sub(o.getWorldPosition(V()))
+    const len=delta.length(),ratio=Math.max(.08,len/rest)
+    const w=bulge?ratio**(-.425):1
+    o.quaternion.setFromUnitVectors(dir,delta.normalize().applyQuaternion(o.parent.getWorldQuaternion(inv).invert()))
+    o.scale.set(w,ratio,w)
+  }
+  if(focus&&!freeView){
+    const next=focusPoint()
+    const d=next.clone().sub(focus)
+    orbit.target.add(d);camera.position.add(d);focus=next
+  }
+  drawAxes()
+  updateControls()
+  schedule()
+}
+function schedule(){
+  if(!frameId&&!document.hidden)frameId=requestAnimationFrame(draw)
+}
+function draw(now){
+  frameId=0
+  if(!model)return
+  const dt=prev?Math.min(.125,(now-prev)/1000):0
+  if((playing||autoRotate)&&prev&&now-prev<30){schedule();return}
+  prev=now
+  if(playing){
+    const length=data.motions[$('#clip').value][1]
+    age=(age+dt/length)%1
+    sample()
+  }
+  if(autoRotate){
+    const rel=camera.position.clone().sub(orbit.target).applyAxisAngle(dir,dt*Math.PI/8)
+    camera.position.copy(orbit.target).add(rel);orbit.update()
+    schedule()
+  }
+  renderer.render(scene,camera)
+}
+function sample(){
+  const bank=data.motionsData[$('#clip').value]
+  pose={}
+  const t=age*(bank.length-1)
+  const a=Math.floor(t),b=Math.min(bank.length-1,a+1)
+  for(const [k,v] of Object.entries(bank[a])){
+    if(!layers.get('secondary')&&/^(Skirt|Ear|Tail|Coattail)/.test(k))continue
+    const to=bank[b][k]||v
+    pose[k]=v.map((x,j)=>x+(to[j]-x)*(t-a))
+  }
+  apply()
+}
+function play(go){
+  playing=go;prev=0
+  $('#toggle use').setAttribute('href',go?'#pause':'#play')
+  $('#toggle').setAttribute('aria-label',go?'Pause clip':'Play clip')
+  if(go)schedule()
+}
+function reset(){
+  play(false);age=0;pose={};apply();save()
+}
+function bars(el){
+  const pct=(+el.value-Number(el.min))*100/(Number(el.max)-Number(el.min))
+  el.style.setProperty('--pct',pct+'%')
+}
+function updateControls(){
+  $('#time').value=age*1000
+  bars($('#time'))
+  $('#sec').value=(age*data.motions[$('#clip').value][1]).toFixed(1)+' s'
+  for(const row of handles){
+    const val=pose[row.key]?.[row.num]||0
+    row.output.value=Math.round(val)+'°'
+    row.input.value=val
+    bars(row.input)
+  }
+}
+function controls(){
+  const joint=$('#joint').value
+  const common=axes.has(joint)
+  for(const b of $$('[data-side]')){
+    b.disabled=common
+    b.setAttribute('aria-pressed',String(!common&&b.dataset.side===side))
+  }
+  const dom=$('#ranges');dom.replaceChildren();handles.length=0
+  const suffix=common?'':'.'+chosenSide()
+  function slider(node,num,title){
+    const key=node+suffix
+    const c=axes.get(key)[num]
+    const label=document.createElement('label')
+    label.className='tune'
+    label.innerHTML='<span class="row"><span></span><output></output></span><input type="range" step="1">'
+    label.querySelector('span span').textContent=title||c.title
+    const input=label.querySelector('input'),output=label.querySelector('output')
+    input.min=c.min;input.max=c.max;input.setAttribute('aria-label',title||c.title)
+    input.oninput=()=>{
+      play(false)
+      for(const k of !common&&side==='both'?[node+'.L',node+'.R']:[key]){
+        const v=pose[k]||Array(axes.get(k).length).fill(0)
+        v[num]=+input.value
+        pose[k]=v
+      }
+      apply()
+    }
+    input.onchange=save
+    input.onfocus=()=>{drawAxes();schedule()}
+    handles.push({node,key,num,input,output})
+    dom.append(label)
+  }
+  if(joint==='Arm study'){
+    slider('Forearm',0,'Elbow bend');slider('Radius',0,'Palm turn');slider('Hand',0,'Wrist curl')
+  }else axes.get(joint+suffix).forEach((_,i)=>slider(joint,i))
+  $('#legend').hidden=!mechanism||!['Radius','Arm study'].includes(joint)
+  $('#legend span:last-child').hidden=!layers.get('axis')
+  if(data.motions[$('#clip').value])updateControls()
+}
+function choose(name){
+  selection=selection===name?'':name
+  for(const ob of parts){
+    const on=selection===ob.userData.piece
+    ob.traverse(m=>{
+      if(!m.isMesh)return
+      if(on&&!m._base){
+        m._base=m.material
+        m.material=m.material.clone()
+        m.material.emissive.set(0xa34b15);m.material.emissiveIntensity=.73
+      }else if(!on&&m._base){
+        m.material.dispose();m.material=m._base;delete m._base
+      }
+    })
+  }
+  const hit=parts.find(o=>o.userData.piece===selection)
+  $('#chosen').hidden=!hit
+  if(hit){
+    const {piece,start,end,attachment}=hit.userData
+    const desc=start?clean(start)+' → '+clean(end):typeof attachment==='string'?clean(attachment):'Weighted mesh'
+    $('#chosen span').textContent=clean(piece)+' · '+desc
+    if(!hit.visible){
+      layers.set(hit.userData.layer,true)
+      const check=$('#layers input[data-key="'+hit.userData.layer+'"]')
+      if(check)check.checked=true
+      show()
+    }
+  }
+  $$('#list button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.name===selection)))
+  save();schedule()
+}
+function filter(){
+  const q=$('#filter').value.toLowerCase().trim(),box=$('#list')
+  const rows=list.filter(a=>(clean(a.piece)+' '+a.category+' '+(a.kind||a.layer)).toLowerCase().includes(q))
+  box.replaceChildren()
+  $('#count').textContent=q?rows.length+' matches':mechanism?'206 bones · '+data.paths.length+' paths':rows.length+' pieces'
+  for(const item of rows){
+    const b=document.createElement('button')
+    b.type='button';b.dataset.name=item.piece
+    b.setAttribute('aria-pressed',String(item.piece===selection))
+    b.textContent=clean(item.piece)
+    const desc=document.createElement('small');desc.textContent=item.kind||item.category
+    b.append(desc);b.onclick=()=>choose(item.piece);box.append(b)
+  }
+  if(!rows.length)box.textContent='No matching parts.'
+}
+function show(){
+  for(const o of parts)o.visible=!!layers.get(o.userData.layer)
+  drawAxes()
+  schedule()
+}
+function initUI(){
+  const q=$('#clip')
+  for(const [k,[name]] of Object.entries(data.motions)){
+    if(mechanism&&k==='watch')continue
+    q.add(new Option(name,k))
+  }
+  pick('#clip',args.get('motion'))
+  const joint=$('#joint')
+  joint.add(new Option('Arm study','Arm study'))
+  const groups=new Set([...axes.keys()].map(k=>k.replace(/\.[LR]$/,'')))
+  for(const k of groups)if(!(mechanism&&['Skirt','Eye'].includes(k)))joint.add(new Option(clean(k),k))
+  pick('#joint',args.get('joint'))
+  const layersUI=$('#layers')
+  const isArm=['forearm','arm','hand'].includes($('#focus').value)
+  const opts=mechanism?[['Skeleton','Bones',true],['Tissue','Soft tissue',!isArm]]:
+      [...new Set(parts.map(o=>o.userData.layer))].map(k=>[k,k,!['Props'].includes(k)])
+  if(!mechanism)opts.push(['secondary','Secondary motion',true])
+  opts.push(['axis','Show axis',isArm&&mechanism])
+  const active=args.has('show')?args.get('show').split(','):null
+  for(const [k,name,start] of opts){
+    const el=document.createElement('label')
+    const cb=document.createElement('input');cb.type='checkbox';cb.dataset.key=k
+    cb.checked=active?active.includes(k):start
+    layers.set(k,cb.checked)
+    el.append(cb,name);layersUI.append(el)
+    cb.onchange=()=>{
+      layers.set(k,cb.checked)
+      if(!parts.some(o=>layers.get(o.userData.layer))){cb.checked=true;layers.set(k,true);return}
+      if(k==='secondary'&&age)sample()
+      controls();show();save()
+    }
+  }
+  controls()
+  $('#toggle').onclick=()=>{play(!playing);save()}
+  $('#time').oninput=e=>{play(false);age=Number(e.target.value)/1000;sample()}
+  $('#time').onchange=save
+  $('#neutral').onclick=$('#reset').onclick=reset
+  $('#filter').oninput=filter
+  $('#clear').onclick=()=>choose('')
+  for(const b of $$('[data-side]'))b.onclick=()=>{
+    side=b.dataset.side;controls();aim();apply();save()
+  }
+  $('#joint').onchange=()=>{controls();apply();save()}
+  $('#fit').onclick=()=>{pick('#camera','front');aim();save()}
+  $('#camera').onchange=()=>{aim();save()}
+  $('#focus').onchange=()=>{aim();save()}
+  q.onchange=()=>{age=0;sample();play(true);save()}
+  $('#copy').onclick=async()=>{
+    save()
+    try{await navigator.clipboard.writeText(location.href);status('Pose link copied')}
+    catch{status('Copy the link in your address bar')}
+    setTimeout(()=>status(),2400)
+  }
+}
+function save(){
+  if(!model||!$('#joint').value)return
+  const params=new URLSearchParams({actor,focus:$('#focus').value,camera:$('#camera').value,side,
+    joint:$('#joint').value,motion:$('#clip').value,show:[...layers].filter(([k,on])=>on).map(([k])=>k).join(',')})
+  if(playing)params.set('play','1')
+  if(age>0)params.set('time',age.toFixed(5))
+  if(!playing&&Object.keys(pose).length)params.set('pose',JSON.stringify(pose,(_,v)=>typeof v==='number'?Math.round(v*100)/100:v))
+  if(selection)params.set('part',selection)
+  history.replaceState(null,'','#'+params)
+}
+async function init(){
+  setup()
+  const [asset,config]=await Promise.all([new T.GLTFLoader().loadAsync(base+'.glb'),fetch(base+'.json').then(r=>r.json())])
+  model=asset.scene;data=config
+  scene.add(model)
+  model.traverse(o=>{
+    const d=o.userData
+    if(d.joint)byKey.set(d.joint,o)
+    if(d.piece)parts.push(o)
+    if(o.isSkinnedMesh)o.frustumCulled=false
+  })
+  for(const o of parts)if(o.userData.start){
+    const {end,insertion,rest,bulge}=o.userData
+    paths.push({o,end:byKey.get(end),target:V(...insertion).sub(point(data.joints[end][1])),inv:new T.Quaternion(),rest,bulge})
+  }
+  for(const [name,channels] of Object.entries(data.controls)){
+    axes.set(name,channels.map(([title,a,min,max])=>({title,axis:unit(a),min,max})))
+  }
+  list=[...new Map(parts.map(p=>[p.userData.piece,p.userData])).values()]
+  pick('#focus',args.get('focus'));pick('#camera',args.get('camera'))
+  initUI()
+  age=limit(Number(args.get('time'))||0,0,1)
+  if(age)sample()
+  if(args.get('pose')){
+    try{
+      const raw=JSON.parse(args.get('pose'))
+      for(const [key,value] of Object.entries(raw)){
+        if((axes.has(key)||key==='shift')&&Array.isArray(value)&&value.length<=3&&value.every(Number.isFinite))pose[key]=value
+      }
+    }catch{}
+  }
+  apply();aim();filter();show()
+  if(args.get('part'))choose(args.get('part'))
+  play(args.get('play')==='1')
+  status()
+  view.dataset.loaded=file
+  document.addEventListener('visibilitychange',()=>{prev=0;schedule()})
+}
+init().catch(error=>{console.error(error);status('3D could not load. Check WebGL or download the GLB below.')})
