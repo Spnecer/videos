@@ -1,5 +1,5 @@
 import * as T from '../vendor/rig-three.js?v=6'
-import {fitting,studioMap} from './mechanism.js'
+import {fitting,studioMap} from './mechanism.js?r=2'
 
 const $=q=>document.querySelector(q),bench=$('#bench'),cv=$('#pair')
 const frame=$('#frame'),inspect=$('#pairno'),motion=$('#motion'),play=$('#play'),solo=$('#solo'),slow=$('#slow')
