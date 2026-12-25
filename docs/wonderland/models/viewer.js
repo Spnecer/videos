@@ -7,7 +7,7 @@ const vec = (x=0, y=0, z=0) => new T.Vector3(x, y, z)
 const key = name => String(name || '').split('|').pop().trim().toLowerCase()
   .replace(/[-_ ]+/g,' ').replace(/^(alice|white rabbit) /,'')
 const tau = Math.PI * 2
-const modes = new Set(['turntable','curious','greeting','watch','curiosity','clip','portrait','turn','reach','bow','guard','balance','steps','drill'])
+const modes = new Set(['turntable','count','curious','greeting','watch','curiosity','clip','portrait','turn','reach','bow','guard','balance','steps','drill'])
 const pairedWidth=mode=>({balance:1.328,guard:1.19,portrait:.954,steps:1.43,drill:1.24})[mode]||1.074
 
 // A tiny equirectangular studio. Pale panels and dark flags give reflective
@@ -94,18 +94,19 @@ function assembleTailored(asset,spec,pair){
   const scale=1/(.00175*836)
   pivot.scale.setScalar(scale)
   node.position.y=-(rabbit?.78:spec.edition==='v1'?5.38:0)*.00175
-  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(['v5','v6','fitting7'].includes(spec.edition)?.865:.804):1,.45)
+  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(['v5','v6','fitting7','fitting7d'].includes(spec.edition)?.865:.804):1,.45)
   const contacts=[{x:-.044,z:.012,w:.067},{x:.044,z:0,w:.067}]
   const mixer=new T.AnimationMixer(node),actions=new Map(asset.animations.map(clip=>[clip.name,mixer.clipAction(clip)]))
-  const staged=pair&&['v6','fitting7'].includes(spec.edition)
+  const staged=pair&&['v6','fitting7','fitting7d'].includes(spec.edition)
   const shot=staged?{height:1095}:null
-  let active,phase=0
+  let active,phase=0,frame=1
   function pose(t){
     if(!active)return
     const duration=active.getClip().duration
     const name=active.getClip().name
     const position=(t/duration+phase)%1
     mixer.setTime(position*duration)
+    frame=1+Math.round(position*duration*24)
     if(staged){
       // These are the same marks, keyed on frames 48, 76, 118 and 146 in Blender.
       const f=1+position*duration*24
@@ -130,12 +131,13 @@ function assembleTailored(asset,spec,pair){
     const clip=next||spec.motion||'portrait'
     mixer.stopAllAction()
     active=actions.get(clip)||actions.values().next().value
-    for(const o of props)o.visible=['portrait','watch'].includes(clip)
+    for(const o of props)o.visible=['portrait','watch','count'].includes(clip)
     phase=!next&&spec.time?spec.time:0
     if(active)active.reset().play()
     pose(0)
   }
-  return {stand,pivot,size,contacts,begin,animate:(mode,t)=>pose(t),tailored:true,shot,defaultMotion:spec.motion,
+  function progress(){return [frame,Math.round((active?.getClip().duration||0)*24)+1]}
+  return {stand,pivot,size,contacts,begin,animate:(mode,t)=>pose(t),tailored:true,shot,defaultMotion:spec.motion,progress,
     dispose(){
       mixer.stopAllAction();mixer.uncacheRoot(node)
       node.traverse(m=>{if(m.isSkinnedMesh)m.skeleton.dispose()})
@@ -284,7 +286,7 @@ function assemble(asset, spec, pair) {
   return {stand,pivot,size,contacts,begin,animate,dispose(){mixer.stopAllAction();mixer.uncacheRoot(node)}}
 }
 
-export async function createViewer(container,{onError=()=>{}}={}) {
+export async function createViewer(container,{onError=()=>{},onFrame=()=>{}}={}) {
   const scene=new T.Scene()
   const flat=new T.OrthographicCamera(-1,1,1,-1,.01,50)
   const lens=new T.PerspectiveCamera(18,1,.005,50)
@@ -351,6 +353,7 @@ export async function createViewer(container,{onError=()=>{}}={}) {
       last=now
       for (const m of loaded) m.animate(mode,age)
     }
+    if(loaded[0]?.progress)onFrame(...loaded[0].progress())
     if(camera===lens&&priorHeight!==loaded[0]?.shot?.height)project()
     try { renderer.render(scene,camera) }
     catch(error) {stopMotion();onError(error);return}
@@ -358,7 +361,9 @@ export async function createViewer(container,{onError=()=>{}}={}) {
   }
   function project(){
     priorHeight=loaded[0]?.shot?.height||973
-    const top=width<635?36:0,bottom=Math.max(0,73-height*.102)
+    const bar=container.parentElement?.querySelector('#actions')
+    const margin=bar?.classList.contains('tracked')?bar.offsetHeight+height*.031+14:73
+    const top=width<635?42:0,bottom=Math.max(0,margin-height*.102)
     const span=priorHeight*Math.max(height/Math.max(1,height-top-bottom),853/973/aspect)
     lens.fov=360*Math.atan(span/(2*3200))/Math.PI
     lens.setViewOffset(width,height,0,(bottom-top)*.5,width,height)
@@ -418,8 +423,30 @@ export async function createViewer(container,{onError=()=>{}}={}) {
     mode=null
     age=0
     loaded.forEach(model=>model.begin(null))
-    camera.zoom=1
+    facing('front')
     if(loaded.length===2&&loaded[0].tailored)widthHint=loaded[0].defaultMotion==='portrait'?.918:pairedWidth(loaded[0].defaultMotion)
+    resize()
+  }
+  function seek(next,value) {
+    if(!loaded[0]?.progress)return
+    stopMotion()
+    if(mode!==next){
+      loaded.forEach(model=>model.begin(next))
+      mode=next
+      widthHint=loaded.length===2?pairedWidth(next):widthHint
+    }
+    const lastFrame=loaded[0].progress()[1]
+    const f=Math.min(Math.max(1,Math.round(value)),lastFrame)
+    age=(f-1)/24-(f===lastFrame ? .00001 : 0)
+    for(const m of loaded)m.animate(mode,age)
+    onFrame(f,lastFrame)
+    resize()
+  }
+  function facing(side='front'){
+    // Keep the figures side by side even when checking their profiles.
+    const yaw=({front:0,left:-.5,back:1,right:.5,quarter:.25}[side]||0)*Math.PI
+    for(const m of loaded)m.stand.rotation.y=yaw
+    camera.zoom=1
     if(camera===lens){
       focus.set(-33.5/836,372.5/836,0)
       const tilt=2.28*Math.PI/180
@@ -523,5 +550,5 @@ export async function createViewer(container,{onError=()=>{}}={}) {
     renderer.dispose()
     canvas.remove()
   }
-  return {load,reset,toggleMotion,setMotion,stopMotion,dispose}
+  return {load,reset,toggleMotion,setMotion,stopMotion,dispose,seek,facing,progress:()=>loaded[0]?.progress?.()}
 }
