@@ -1035,6 +1035,26 @@
       "guard-u-07",
       "Cuff · Guard and reach",
       "Blender · The old right sleeve in frame 64"
+    ],
+    [
+      "sole-u-07",
+      "Boot · Inside the old sole",
+      "Blender · The old arch let the stocking pass through the sole"
+    ],
+    [
+      "sole-v-07",
+      "Boot · A continuous sole",
+      "Blender · Lifting the arch leaves 0.804 mm of clearance"
+    ],
+    [
+      "tight-v-07",
+      "Chain · Links 15 and 16",
+      "Blender · The tightest bend in the Invitation at frame 68"
+    ],
+    [
+      "stop-v-07",
+      "Chain · Sliding stop",
+      "Blender · Counterweight and first loop in Check the time at frame 23"
     ]
   ],
   "studies": [
@@ -2024,6 +2044,18 @@
     },
     "guard-u-07": {
       "from": "rabbit-u-07"
+    },
+    "sole-u-07": {
+      "from": "alice-t-07"
+    },
+    "sole-v-07": {
+      "from": "sole-u-07"
+    },
+    "tight-v-07": {
+      "from": "return-v-07"
+    },
+    "stop-v-07": {
+      "from": "return-v-07"
     }
   }
 }
