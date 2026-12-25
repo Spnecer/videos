@@ -1,5 +1,7 @@
 # Wonderland model gallery
 
+The [articulated cast](https://spnecer.github.io/videos/wonderland/models/#v=tailored-04&view=3d&actor=cast&motion=portrait&play=1) has a [Blender and FreeCAD build guide](rig/README.md), a [complete portable library](https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wonderland-portable-04.zip) and a [matching software render comparison](https://spnecer.github.io/videos/wonderland/models/#v=rust-04&view=compare&from=cpp-04). In this edition each of the 141 individual parts and ten sets has a separate GLB. Open its tile and choose **Files**.
+
 [Open the gallery](https://spnecer.github.io/videos/wonderland/models/) · [Compare C++ and Rust](https://spnecer.github.io/videos/wonderland/models/#v=rust-01&view=compare&from=cpp-01) · [Watch the Rabbit](https://spnecer.github.io/videos/wonderland/models/#v=studio&view=3d&actor=rabbit&motion=watch&play=1)
 
 The gallery loads compressed stills first. Choose **History** to revisit a render or **Compare** to slide between two versions. Choose **View in 3D** to load the GLBs and Three.js. Drag to orbit and scroll or pinch to zoom. The arrow beside **Play motion** selects an animation. The link icon copies the selected version, comparison or motion.

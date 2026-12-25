@@ -1,0 +1,1238 @@
+[
+  {
+    "name":"Humerus.L",
+    "joint":"UpperArm.L",
+    "region":"Upper limb",
+    "mm3":76571.361
+  },
+  {
+    "name":"Ulna.L",
+    "joint":"Forearm.L",
+    "region":"Upper limb",
+    "mm3":16238.291
+  },
+  {
+    "name":"Radius.L",
+    "joint":"Radius.L",
+    "region":"Upper limb",
+    "mm3":14225.104
+  },
+  {
+    "name":"Scaphoid.L",
+    "joint":"Hand.L",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Lunate.L",
+    "joint":"Hand.L",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Triquetrum.L",
+    "joint":"Hand.L",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Pisiform.L",
+    "joint":"Hand.L",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Trapezium.L",
+    "joint":"Hand.L",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Trapezoid.L",
+    "joint":"Hand.L",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Capitate.L",
+    "joint":"Hand.L",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Hamate.L",
+    "joint":"Hand.L",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Metacarpal 1.L",
+    "joint":"Hand.L",
+    "region":"Upper limb",
+    "mm3":141.915
+  },
+  {
+    "name":"Thumb Proximal.L",
+    "joint":"Thumb.L",
+    "region":"Upper limb",
+    "mm3":193.923
+  },
+  {
+    "name":"Thumb Distal.L",
+    "joint":"ThumbTip.L",
+    "region":"Upper limb",
+    "mm3":133.698
+  },
+  {
+    "name":"Metacarpal 2.L",
+    "joint":"Hand.L",
+    "region":"Upper limb",
+    "mm3":345.902
+  },
+  {
+    "name":"Index Proximal.L",
+    "joint":"Index.L",
+    "region":"Upper limb",
+    "mm3":189.162
+  },
+  {
+    "name":"Index Middle.L",
+    "joint":"IndexMid.L",
+    "region":"Upper limb",
+    "mm3":92.052
+  },
+  {
+    "name":"Index Distal.L",
+    "joint":"IndexTip.L",
+    "region":"Upper limb",
+    "mm3":61.311
+  },
+  {
+    "name":"Metacarpal 3.L",
+    "joint":"Hand.L",
+    "region":"Upper limb",
+    "mm3":320.58
+  },
+  {
+    "name":"Middle Proximal.L",
+    "joint":"Middle.L",
+    "region":"Upper limb",
+    "mm3":222.029
+  },
+  {
+    "name":"Middle Middle.L",
+    "joint":"MiddleMid.L",
+    "region":"Upper limb",
+    "mm3":108.467
+  },
+  {
+    "name":"Middle Distal.L",
+    "joint":"MiddleTip.L",
+    "region":"Upper limb",
+    "mm3":72.737
+  },
+  {
+    "name":"Metacarpal 4.L",
+    "joint":"Hand.L",
+    "region":"Upper limb",
+    "mm3":312.117
+  },
+  {
+    "name":"Ring Proximal.L",
+    "joint":"Ring.L",
+    "region":"Upper limb",
+    "mm3":205.584
+  },
+  {
+    "name":"Ring Middle.L",
+    "joint":"RingMid.L",
+    "region":"Upper limb",
+    "mm3":100.256
+  },
+  {
+    "name":"Ring Distal.L",
+    "joint":"RingTip.L",
+    "region":"Upper limb",
+    "mm3":67.03
+  },
+  {
+    "name":"Metacarpal 5.L",
+    "joint":"Hand.L",
+    "region":"Upper limb",
+    "mm3":320.386
+  },
+  {
+    "name":"Little Proximal.L",
+    "joint":"Little.L",
+    "region":"Upper limb",
+    "mm3":148.215
+  },
+  {
+    "name":"Little Middle.L",
+    "joint":"LittleMid.L",
+    "region":"Upper limb",
+    "mm3":71.563
+  },
+  {
+    "name":"Little Distal.L",
+    "joint":"LittleTip.L",
+    "region":"Upper limb",
+    "mm3":46.911
+  },
+  {
+    "name":"Humerus.R",
+    "joint":"UpperArm.R",
+    "region":"Upper limb",
+    "mm3":76571.361
+  },
+  {
+    "name":"Ulna.R",
+    "joint":"Forearm.R",
+    "region":"Upper limb",
+    "mm3":16238.291
+  },
+  {
+    "name":"Radius.R",
+    "joint":"Radius.R",
+    "region":"Upper limb",
+    "mm3":14225.104
+  },
+  {
+    "name":"Scaphoid.R",
+    "joint":"Hand.R",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Lunate.R",
+    "joint":"Hand.R",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Triquetrum.R",
+    "joint":"Hand.R",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Pisiform.R",
+    "joint":"Hand.R",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Trapezium.R",
+    "joint":"Hand.R",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Trapezoid.R",
+    "joint":"Hand.R",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Capitate.R",
+    "joint":"Hand.R",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Hamate.R",
+    "joint":"Hand.R",
+    "region":"Upper limb",
+    "mm3":211.392
+  },
+  {
+    "name":"Metacarpal 1.R",
+    "joint":"Hand.R",
+    "region":"Upper limb",
+    "mm3":141.915
+  },
+  {
+    "name":"Thumb Proximal.R",
+    "joint":"Thumb.R",
+    "region":"Upper limb",
+    "mm3":193.923
+  },
+  {
+    "name":"Thumb Distal.R",
+    "joint":"ThumbTip.R",
+    "region":"Upper limb",
+    "mm3":133.698
+  },
+  {
+    "name":"Metacarpal 2.R",
+    "joint":"Hand.R",
+    "region":"Upper limb",
+    "mm3":345.902
+  },
+  {
+    "name":"Index Proximal.R",
+    "joint":"Index.R",
+    "region":"Upper limb",
+    "mm3":189.162
+  },
+  {
+    "name":"Index Middle.R",
+    "joint":"IndexMid.R",
+    "region":"Upper limb",
+    "mm3":92.052
+  },
+  {
+    "name":"Index Distal.R",
+    "joint":"IndexTip.R",
+    "region":"Upper limb",
+    "mm3":61.311
+  },
+  {
+    "name":"Metacarpal 3.R",
+    "joint":"Hand.R",
+    "region":"Upper limb",
+    "mm3":320.58
+  },
+  {
+    "name":"Middle Proximal.R",
+    "joint":"Middle.R",
+    "region":"Upper limb",
+    "mm3":222.029
+  },
+  {
+    "name":"Middle Middle.R",
+    "joint":"MiddleMid.R",
+    "region":"Upper limb",
+    "mm3":108.467
+  },
+  {
+    "name":"Middle Distal.R",
+    "joint":"MiddleTip.R",
+    "region":"Upper limb",
+    "mm3":72.737
+  },
+  {
+    "name":"Metacarpal 4.R",
+    "joint":"Hand.R",
+    "region":"Upper limb",
+    "mm3":312.117
+  },
+  {
+    "name":"Ring Proximal.R",
+    "joint":"Ring.R",
+    "region":"Upper limb",
+    "mm3":205.584
+  },
+  {
+    "name":"Ring Middle.R",
+    "joint":"RingMid.R",
+    "region":"Upper limb",
+    "mm3":100.256
+  },
+  {
+    "name":"Ring Distal.R",
+    "joint":"RingTip.R",
+    "region":"Upper limb",
+    "mm3":67.03
+  },
+  {
+    "name":"Metacarpal 5.R",
+    "joint":"Hand.R",
+    "region":"Upper limb",
+    "mm3":320.386
+  },
+  {
+    "name":"Little Proximal.R",
+    "joint":"Little.R",
+    "region":"Upper limb",
+    "mm3":148.215
+  },
+  {
+    "name":"Little Middle.R",
+    "joint":"LittleMid.R",
+    "region":"Upper limb",
+    "mm3":71.563
+  },
+  {
+    "name":"Little Distal.R",
+    "joint":"LittleTip.R",
+    "region":"Upper limb",
+    "mm3":46.911
+  },
+  {
+    "name":"Femur.L",
+    "joint":"Thigh.L",
+    "region":"Lower limb",
+    "mm3":181849.073
+  },
+  {
+    "name":"Tibia.L",
+    "joint":"Shin.L",
+    "region":"Lower limb",
+    "mm3":142978.498
+  },
+  {
+    "name":"Fibula.L",
+    "joint":"Shin.L",
+    "region":"Lower limb",
+    "mm3":19802.589
+  },
+  {
+    "name":"Patella.L",
+    "joint":"Shin.L",
+    "region":"Lower limb",
+    "mm3":5934.295
+  },
+  {
+    "name":"Talus.L",
+    "joint":"Foot.L",
+    "region":"Lower limb",
+    "mm3":10560.97
+  },
+  {
+    "name":"Calcaneus.L",
+    "joint":"Foot.L",
+    "region":"Lower limb",
+    "mm3":22334.825
+  },
+  {
+    "name":"Navicular.L",
+    "joint":"Foot.L",
+    "region":"Lower limb",
+    "mm3":3566.696
+  },
+  {
+    "name":"Cuboid.L",
+    "joint":"Foot.L",
+    "region":"Lower limb",
+    "mm3":4966.124
+  },
+  {
+    "name":"Medial cuneiform.L",
+    "joint":"Foot.L",
+    "region":"Lower limb",
+    "mm3":1602.721
+  },
+  {
+    "name":"Intermediate cuneiform.L",
+    "joint":"Foot.L",
+    "region":"Lower limb",
+    "mm3":1178.813
+  },
+  {
+    "name":"Lateral cuneiform.L",
+    "joint":"Foot.L",
+    "region":"Lower limb",
+    "mm3":1136.395
+  },
+  {
+    "name":"Metatarsal 1.L",
+    "joint":"Foot.L",
+    "region":"Lower limb",
+    "mm3":901.229
+  },
+  {
+    "name":"Hallux Proximal.L",
+    "joint":"Toes.L",
+    "region":"Lower limb",
+    "mm3":480.755
+  },
+  {
+    "name":"Hallux Distal.L",
+    "joint":"Toes.L",
+    "region":"Lower limb",
+    "mm3":368.877
+  },
+  {
+    "name":"Metatarsal 2.L",
+    "joint":"Foot.L",
+    "region":"Lower limb",
+    "mm3":584.738
+  },
+  {
+    "name":"Toe II Proximal.L",
+    "joint":"Toes.L",
+    "region":"Lower limb",
+    "mm3":144.458
+  },
+  {
+    "name":"Toe II Middle.L",
+    "joint":"Toes.L",
+    "region":"Lower limb",
+    "mm3":90.842
+  },
+  {
+    "name":"Toe II Distal.L",
+    "joint":"Toes.L",
+    "region":"Lower limb",
+    "mm3":84.857
+  },
+  {
+    "name":"Metatarsal 3.L",
+    "joint":"Foot.L",
+    "region":"Lower limb",
+    "mm3":556.597
+  },
+  {
+    "name":"Toe III Proximal.L",
+    "joint":"Toes.L",
+    "region":"Lower limb",
+    "mm3":135.679
+  },
+  {
+    "name":"Toe III Middle.L",
+    "joint":"Toes.L",
+    "region":"Lower limb",
+    "mm3":85.257
+  },
+  {
+    "name":"Toe III Distal.L",
+    "joint":"Toes.L",
+    "region":"Lower limb",
+    "mm3":82.254
+  },
+  {
+    "name":"Metatarsal 4.L",
+    "joint":"Foot.L",
+    "region":"Lower limb",
+    "mm3":535.264
+  },
+  {
+    "name":"Toe IV Proximal.L",
+    "joint":"Toes.L",
+    "region":"Lower limb",
+    "mm3":126.887
+  },
+  {
+    "name":"Toe IV Middle.L",
+    "joint":"Toes.L",
+    "region":"Lower limb",
+    "mm3":79.644
+  },
+  {
+    "name":"Toe IV Distal.L",
+    "joint":"Toes.L",
+    "region":"Lower limb",
+    "mm3":79.644
+  },
+  {
+    "name":"Metatarsal 5.L",
+    "joint":"Foot.L",
+    "region":"Lower limb",
+    "mm3":521.577
+  },
+  {
+    "name":"Toe V Proximal.L",
+    "joint":"Toes.L",
+    "region":"Lower limb",
+    "mm3":118.075
+  },
+  {
+    "name":"Toe V Middle.L",
+    "joint":"Toes.L",
+    "region":"Lower limb",
+    "mm3":73.998
+  },
+  {
+    "name":"Toe V Distal.L",
+    "joint":"Toes.L",
+    "region":"Lower limb",
+    "mm3":77.027
+  },
+  {
+    "name":"Femur.R",
+    "joint":"Thigh.R",
+    "region":"Lower limb",
+    "mm3":181849.073
+  },
+  {
+    "name":"Tibia.R",
+    "joint":"Shin.R",
+    "region":"Lower limb",
+    "mm3":142978.498
+  },
+  {
+    "name":"Fibula.R",
+    "joint":"Shin.R",
+    "region":"Lower limb",
+    "mm3":19802.589
+  },
+  {
+    "name":"Patella.R",
+    "joint":"Shin.R",
+    "region":"Lower limb",
+    "mm3":5934.295
+  },
+  {
+    "name":"Talus.R",
+    "joint":"Foot.R",
+    "region":"Lower limb",
+    "mm3":10560.97
+  },
+  {
+    "name":"Calcaneus.R",
+    "joint":"Foot.R",
+    "region":"Lower limb",
+    "mm3":22334.825
+  },
+  {
+    "name":"Navicular.R",
+    "joint":"Foot.R",
+    "region":"Lower limb",
+    "mm3":3566.696
+  },
+  {
+    "name":"Cuboid.R",
+    "joint":"Foot.R",
+    "region":"Lower limb",
+    "mm3":4966.124
+  },
+  {
+    "name":"Medial cuneiform.R",
+    "joint":"Foot.R",
+    "region":"Lower limb",
+    "mm3":1602.721
+  },
+  {
+    "name":"Intermediate cuneiform.R",
+    "joint":"Foot.R",
+    "region":"Lower limb",
+    "mm3":1178.813
+  },
+  {
+    "name":"Lateral cuneiform.R",
+    "joint":"Foot.R",
+    "region":"Lower limb",
+    "mm3":1136.395
+  },
+  {
+    "name":"Metatarsal 1.R",
+    "joint":"Foot.R",
+    "region":"Lower limb",
+    "mm3":901.229
+  },
+  {
+    "name":"Hallux Proximal.R",
+    "joint":"Toes.R",
+    "region":"Lower limb",
+    "mm3":480.755
+  },
+  {
+    "name":"Hallux Distal.R",
+    "joint":"Toes.R",
+    "region":"Lower limb",
+    "mm3":368.877
+  },
+  {
+    "name":"Metatarsal 2.R",
+    "joint":"Foot.R",
+    "region":"Lower limb",
+    "mm3":584.738
+  },
+  {
+    "name":"Toe II Proximal.R",
+    "joint":"Toes.R",
+    "region":"Lower limb",
+    "mm3":144.458
+  },
+  {
+    "name":"Toe II Middle.R",
+    "joint":"Toes.R",
+    "region":"Lower limb",
+    "mm3":90.842
+  },
+  {
+    "name":"Toe II Distal.R",
+    "joint":"Toes.R",
+    "region":"Lower limb",
+    "mm3":84.857
+  },
+  {
+    "name":"Metatarsal 3.R",
+    "joint":"Foot.R",
+    "region":"Lower limb",
+    "mm3":556.597
+  },
+  {
+    "name":"Toe III Proximal.R",
+    "joint":"Toes.R",
+    "region":"Lower limb",
+    "mm3":135.679
+  },
+  {
+    "name":"Toe III Middle.R",
+    "joint":"Toes.R",
+    "region":"Lower limb",
+    "mm3":85.257
+  },
+  {
+    "name":"Toe III Distal.R",
+    "joint":"Toes.R",
+    "region":"Lower limb",
+    "mm3":82.254
+  },
+  {
+    "name":"Metatarsal 4.R",
+    "joint":"Foot.R",
+    "region":"Lower limb",
+    "mm3":535.264
+  },
+  {
+    "name":"Toe IV Proximal.R",
+    "joint":"Toes.R",
+    "region":"Lower limb",
+    "mm3":126.887
+  },
+  {
+    "name":"Toe IV Middle.R",
+    "joint":"Toes.R",
+    "region":"Lower limb",
+    "mm3":79.644
+  },
+  {
+    "name":"Toe IV Distal.R",
+    "joint":"Toes.R",
+    "region":"Lower limb",
+    "mm3":79.644
+  },
+  {
+    "name":"Metatarsal 5.R",
+    "joint":"Foot.R",
+    "region":"Lower limb",
+    "mm3":521.577
+  },
+  {
+    "name":"Toe V Proximal.R",
+    "joint":"Toes.R",
+    "region":"Lower limb",
+    "mm3":118.075
+  },
+  {
+    "name":"Toe V Middle.R",
+    "joint":"Toes.R",
+    "region":"Lower limb",
+    "mm3":73.998
+  },
+  {
+    "name":"Toe V Distal.R",
+    "joint":"Toes.R",
+    "region":"Lower limb",
+    "mm3":77.027
+  },
+  {
+    "name":"Sacrum",
+    "joint":"Pelvis",
+    "region":"Spine",
+    "mm3":41709.173
+  },
+  {
+    "name":"Coccyx",
+    "joint":"Pelvis",
+    "region":"Spine",
+    "mm3":719.553
+  },
+  {
+    "name":"L5 vertebra",
+    "joint":"Pelvis",
+    "region":"Spine",
+    "mm3":8936.509
+  },
+  {
+    "name":"L4 vertebra",
+    "joint":"Pelvis",
+    "region":"Spine",
+    "mm3":8936.509
+  },
+  {
+    "name":"L3 vertebra",
+    "joint":"Pelvis",
+    "region":"Spine",
+    "mm3":8936.509
+  },
+  {
+    "name":"L2 vertebra",
+    "joint":"Spine",
+    "region":"Spine",
+    "mm3":8936.509
+  },
+  {
+    "name":"L1 vertebra",
+    "joint":"Spine",
+    "region":"Spine",
+    "mm3":8936.509
+  },
+  {
+    "name":"T12 vertebra",
+    "joint":"Spine",
+    "region":"Spine",
+    "mm3":4223.199
+  },
+  {
+    "name":"T11 vertebra",
+    "joint":"Spine",
+    "region":"Spine",
+    "mm3":4223.199
+  },
+  {
+    "name":"T10 vertebra",
+    "joint":"Spine",
+    "region":"Spine",
+    "mm3":4223.199
+  },
+  {
+    "name":"T9 vertebra",
+    "joint":"Spine",
+    "region":"Spine",
+    "mm3":4223.199
+  },
+  {
+    "name":"T8 vertebra",
+    "joint":"Spine",
+    "region":"Spine",
+    "mm3":4223.199
+  },
+  {
+    "name":"T7 vertebra",
+    "joint":"Chest",
+    "region":"Spine",
+    "mm3":4223.199
+  },
+  {
+    "name":"T6 vertebra",
+    "joint":"Chest",
+    "region":"Spine",
+    "mm3":4223.199
+  },
+  {
+    "name":"T5 vertebra",
+    "joint":"Chest",
+    "region":"Spine",
+    "mm3":4223.199
+  },
+  {
+    "name":"T4 vertebra",
+    "joint":"Chest",
+    "region":"Spine",
+    "mm3":4223.199
+  },
+  {
+    "name":"T3 vertebra",
+    "joint":"Chest",
+    "region":"Spine",
+    "mm3":4223.199
+  },
+  {
+    "name":"T2 vertebra",
+    "joint":"Chest",
+    "region":"Spine",
+    "mm3":4223.199
+  },
+  {
+    "name":"T1 vertebra",
+    "joint":"Chest",
+    "region":"Spine",
+    "mm3":4223.199
+  },
+  {
+    "name":"C7 vertebra",
+    "joint":"Neck",
+    "region":"Spine",
+    "mm3":2470.486
+  },
+  {
+    "name":"C6 vertebra",
+    "joint":"Neck",
+    "region":"Spine",
+    "mm3":2470.486
+  },
+  {
+    "name":"C5 vertebra",
+    "joint":"Neck",
+    "region":"Spine",
+    "mm3":2470.486
+  },
+  {
+    "name":"C4 vertebra",
+    "joint":"Neck",
+    "region":"Spine",
+    "mm3":2470.486
+  },
+  {
+    "name":"C3 vertebra",
+    "joint":"Neck",
+    "region":"Spine",
+    "mm3":2470.486
+  },
+  {
+    "name":"C2 vertebra",
+    "joint":"Neck",
+    "region":"Spine",
+    "mm3":2470.486
+  },
+  {
+    "name":"C1 vertebra",
+    "joint":"Neck",
+    "region":"Spine",
+    "mm3":2470.486
+  },
+  {
+    "name":"Rib 1.L",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":2021.209
+  },
+  {
+    "name":"Rib 1.R",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":2021.207
+  },
+  {
+    "name":"Rib 2.L",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":2409.59
+  },
+  {
+    "name":"Rib 2.R",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":2409.591
+  },
+  {
+    "name":"Rib 3.L",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":2670.974
+  },
+  {
+    "name":"Rib 3.R",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":2670.972
+  },
+  {
+    "name":"Rib 4.L",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":2866.859
+  },
+  {
+    "name":"Rib 4.R",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":2866.864
+  },
+  {
+    "name":"Rib 5.L",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":3008.204
+  },
+  {
+    "name":"Rib 5.R",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":3008.212
+  },
+  {
+    "name":"Rib 6.L",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":3107.633
+  },
+  {
+    "name":"Rib 6.R",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":3107.641
+  },
+  {
+    "name":"Rib 7.L",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":3145.087
+  },
+  {
+    "name":"Rib 7.R",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":3145.092
+  },
+  {
+    "name":"Rib 8.L",
+    "joint":"Spine",
+    "region":"Thorax",
+    "mm3":2754.023
+  },
+  {
+    "name":"Rib 8.R",
+    "joint":"Spine",
+    "region":"Thorax",
+    "mm3":2754.029
+  },
+  {
+    "name":"Rib 9.L",
+    "joint":"Spine",
+    "region":"Thorax",
+    "mm3":2353.829
+  },
+  {
+    "name":"Rib 9.R",
+    "joint":"Spine",
+    "region":"Thorax",
+    "mm3":2353.827
+  },
+  {
+    "name":"Rib 10.L",
+    "joint":"Spine",
+    "region":"Thorax",
+    "mm3":1934.646
+  },
+  {
+    "name":"Rib 10.R",
+    "joint":"Spine",
+    "region":"Thorax",
+    "mm3":1934.647
+  },
+  {
+    "name":"Rib 11.L",
+    "joint":"Spine",
+    "region":"Thorax",
+    "mm3":1558.149
+  },
+  {
+    "name":"Rib 11.R",
+    "joint":"Spine",
+    "region":"Thorax",
+    "mm3":1558.15
+  },
+  {
+    "name":"Rib 12.L",
+    "joint":"Spine",
+    "region":"Thorax",
+    "mm3":1209.903
+  },
+  {
+    "name":"Rib 12.R",
+    "joint":"Spine",
+    "region":"Thorax",
+    "mm3":1209.902
+  },
+  {
+    "name":"Sternum",
+    "joint":"Chest",
+    "region":"Thorax",
+    "mm3":9536.546
+  },
+  {
+    "name":"Clavicle.L",
+    "joint":"Clavicle.L",
+    "region":"Girdles",
+    "mm3":5312.58
+  },
+  {
+    "name":"Scapula.L",
+    "joint":"Scapula.L",
+    "region":"Girdles",
+    "mm3":28574.275
+  },
+  {
+    "name":"Hip bone.L",
+    "joint":"Pelvis",
+    "region":"Girdles",
+    "mm3":132489.218
+  },
+  {
+    "name":"Clavicle.R",
+    "joint":"Clavicle.R",
+    "region":"Girdles",
+    "mm3":5312.58
+  },
+  {
+    "name":"Scapula.R",
+    "joint":"Scapula.R",
+    "region":"Girdles",
+    "mm3":28574.275
+  },
+  {
+    "name":"Hip bone.R",
+    "joint":"Pelvis",
+    "region":"Girdles",
+    "mm3":132489.218
+  },
+  {
+    "name":"Frontal",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":325487.555
+  },
+  {
+    "name":"Parietal.L",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":345689.917
+  },
+  {
+    "name":"Parietal.R",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":345689.917
+  },
+  {
+    "name":"Occipital",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":545406.228
+  },
+  {
+    "name":"Temporal.L",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":166640.201
+  },
+  {
+    "name":"Temporal.R",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":166640.201
+  },
+  {
+    "name":"Sphenoid",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":85756.093
+  },
+  {
+    "name":"Ethmoid",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":13629.76
+  },
+  {
+    "name":"Vomer",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":3050.534
+  },
+  {
+    "name":"Maxilla.L",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":28938.206
+  },
+  {
+    "name":"Zygomatic.L",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":23773.191
+  },
+  {
+    "name":"Nasal.L",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":3215.154
+  },
+  {
+    "name":"Lacrimal.L",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":881.057
+  },
+  {
+    "name":"Palatine.L",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":2731.414
+  },
+  {
+    "name":"Inferior nasal concha.L",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":695.594
+  },
+  {
+    "name":"Malleus.L",
+    "joint":"Head",
+    "region":"Middle ear",
+    "mm3":26.178
+  },
+  {
+    "name":"Incus.L",
+    "joint":"Head",
+    "region":"Middle ear",
+    "mm3":26.178
+  },
+  {
+    "name":"Stapes.L",
+    "joint":"Head",
+    "region":"Middle ear",
+    "mm3":26.178
+  },
+  {
+    "name":"Maxilla.R",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":28938.206
+  },
+  {
+    "name":"Zygomatic.R",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":23773.191
+  },
+  {
+    "name":"Nasal.R",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":3215.154
+  },
+  {
+    "name":"Lacrimal.R",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":881.057
+  },
+  {
+    "name":"Palatine.R",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":2731.414
+  },
+  {
+    "name":"Inferior nasal concha.R",
+    "joint":"Head",
+    "region":"Skull",
+    "mm3":695.594
+  },
+  {
+    "name":"Malleus.R",
+    "joint":"Head",
+    "region":"Middle ear",
+    "mm3":26.178
+  },
+  {
+    "name":"Incus.R",
+    "joint":"Head",
+    "region":"Middle ear",
+    "mm3":26.178
+  },
+  {
+    "name":"Stapes.R",
+    "joint":"Head",
+    "region":"Middle ear",
+    "mm3":26.178
+  },
+  {
+    "name":"Mandible",
+    "joint":"Jaw",
+    "region":"Skull",
+    "mm3":63417.492
+  },
+  {
+    "name":"Hyoid",
+    "joint":"Neck",
+    "region":"Hyoid",
+    "mm3":1335.976
+  }
+]

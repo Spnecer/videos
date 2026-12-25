@@ -1,0 +1,1226 @@
+[
+ {
+  "file": "Alice.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-bloomers-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-bloomers-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-blouse-set.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-body.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-boot-eyelets-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-boot-eyelets-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-boot-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-boot-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-bootlaces-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-bootlaces-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-boots-set.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-brow-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-brow-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-cuff-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-cuff-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-cufflinks-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-cufflinks-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-ear-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-ear-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-eye-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-eye-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-eyelids-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-eyelids-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-face.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-foot-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-foot-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-freckles.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-gathered-sleeve-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-gathered-sleeve-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-hair-clip.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-hair.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-hand-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-hand-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-high-collar.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-lace-edging.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-leather-panels-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-leather-panels-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-mouth.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-petticoat.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-shirt-stud-01.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-shirt-stud-02.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-shirt-stud-03.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-shirt-stud-04.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-shirt-stud-05.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-shirt.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-skirt-hem.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-skirt-set.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-skirt.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-sole-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-sole-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-stocking-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-stocking-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-stockings-set.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-undersleeve-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-undersleeve-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/alice-waistband.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-body.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-01.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-02.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-03.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-04.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-05.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-06.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-07.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-08.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-09.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-10.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-11.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-12.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-13.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-14.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-15.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-16.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-17.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-18.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-19.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-20.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-21.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-22.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-23.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-24.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-25.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-26.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-27.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-28.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-29.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-30.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-31.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-32.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-33.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-34.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-35.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-36.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-37.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-38.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-link-39.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-chain-set.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-coat-buttons-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-coat-buttons-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-coat-set.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-collar.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-cotton-tail.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-cravat.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-cuff-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-cuff-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-down-body.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-down-foot-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-down-foot-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-down-paw-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-down-paw-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-ear-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-ear-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-ears-set.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-enamel-dial.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-eye-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-eye-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-eyelids-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-eyelids-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-face.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-foot-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-foot-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-hour-hand.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-jump-ring.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-lapel-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-lapel-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-minute-hand.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-mouth.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-neck-ribbon.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-nose.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-paw-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-paw-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-paws-set.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-pocket-watch.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-roman-chapter-ring.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-second-hand.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-shirt-cuff-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-shirt-cuff-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-shirt.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-sleeve-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-sleeve-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-spectacles.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-tailcoat.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-timepiece.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-vest-set.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-waistcoat-buttons.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-waistcoat-clasp.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-waistcoat.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-whiskers-l.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-whiskers-r.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-winding-bow.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Parts/rabbit-winding-crown.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Rabbit.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ }
+]

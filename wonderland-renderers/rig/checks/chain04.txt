@@ -1,0 +1,12 @@
+White Rabbit • Ballet balance 4.2e-05
+White Rabbit • Bend & grasp 4.3e-05
+White Rabbit • Check the time 3.6e-05
+White Rabbit • Court bow 4.4e-05
+White Rabbit • Guard & reach 3.6e-05
+White Rabbit • Palm turn 5.5e-05
+White Rabbit • The invitation 3.4e-05
+White Rabbit • Wave 4.3e-05
+Pose edit 0.03 1.7125843114307315e-05
+Pose edit 0.45 2.5452897490119142e-05
+Pose edit 1.1 2.652303196626349e-05
+Worst link pitch delta in mm 9.569037248446932e-05

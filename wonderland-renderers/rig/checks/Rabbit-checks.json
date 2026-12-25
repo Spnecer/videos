@@ -1,0 +1,212 @@
+{
+  "actor": "White Rabbit",
+  "joints": {
+    "Clavicle.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Thigh.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Shin.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Foot.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Ear.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Coattail.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Scapula.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Toes.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Eye.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "UpperArm.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Forearm.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Radius.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Hand.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Little.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Ring.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Middle.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Index.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Thumb.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    }
+  },
+  "meshes": {
+    "Body": {
+      "vertices": 40564,
+      "paired": false,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 2.220446049250313e-16
+    },
+    "Paw.L": {
+      "vertices": 4020,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Foot.L": {
+      "vertices": 9016,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Face": {
+      "vertices": 33472,
+      "paired": false,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Nose": {
+      "vertices": 1196,
+      "paired": false,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Mouth": {
+      "vertices": 338,
+      "paired": false,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Spectacles": {
+      "vertices": 4764,
+      "paired": false,
+      "maxMM": 1.4490596292818242e-13,
+      "meanMM": 2.270346000318909e-16,
+      "maxWeightError": 0.0
+    },
+    "Eye.L": {
+      "vertices": 3084,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Whiskers.L": {
+      "vertices": 660,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Eyelids.L": {
+      "vertices": 432,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Ear.L": {
+      "vertices": 2940,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Shirt": {
+      "vertices": 3360,
+      "paired": false,
+      "maxMM": 3.124655904201096e-14,
+      "meanMM": 3.9239363284311824e-16,
+      "maxWeightError": 0.0
+    },
+    "Waistcoat": {
+      "vertices": 13080,
+      "paired": false,
+      "maxMM": 4.1859018294547836e-14,
+      "meanMM": 1.709926751257564e-16,
+      "maxWeightError": 0.0
+    },
+    "Tailcoat": {
+      "vertices": 13352,
+      "paired": false,
+      "maxMM": 3.469446953607976e-15,
+      "meanMM": 4.378358175843e-18,
+      "maxWeightError": 2.220446049250313e-16
+    },
+    "Coat buttons.L": {
+      "vertices": 1728,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Lapel.L": {
+      "vertices": 1176,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Sleeve.L": {
+      "vertices": 3332,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Cuff.L": {
+      "vertices": 3468,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Shirt cuff.L": {
+      "vertices": 1080,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    }
+  }
+}
