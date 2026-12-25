@@ -1055,6 +1055,21 @@
       "stop-v-07",
       "Chain · Sliding stop",
       "Blender · Counterweight and first loop in Check the time at frame 23"
+    ],
+    [
+      "alice-w-07",
+      "Alice · Sleeves and boots",
+      "Blender · Shaping the shoulders, curving the boot tongue and tapering the curls"
+    ],
+    [
+      "rabbit-w-07",
+      "Rabbit · Set the guide",
+      "Blender · Offset guide, groomed cheeks and a new gaze"
+    ],
+    [
+      "pocket-x-07",
+      "Watch · A sewn opening",
+      "Blender · Cut into brocade and edged in silk"
     ]
   ],
   "studies": [
@@ -2056,6 +2071,15 @@
     },
     "stop-v-07": {
       "from": "return-v-07"
+    },
+    "alice-w-07": {
+      "from": "alice-v-07"
+    },
+    "rabbit-w-07": {
+      "from": "rabbit-u-07"
+    },
+    "pocket-x-07": {
+      "from": "swivel-v-07"
     }
   }
 }
