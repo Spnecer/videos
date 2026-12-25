@@ -460,6 +460,61 @@
       "coat-c-07",
       "Tailcoat · Opening the curved seam",
       "Bias trim and a graded lining ease the curve into the vent"
+    ],
+    [
+      "face-e-07",
+      "Alice · Softer eyelids",
+      "New ear cups, brows, cheeks and upper lid curves"
+    ],
+    [
+      "face-f-07",
+      "Alice · Temple waves",
+      "Swept coils above each ear. Physical depth of field through a nine-bladed aperture."
+    ],
+    [
+      "rabbit-d-07",
+      "White Rabbit · Frames",
+      "Moved the wire and lenses together and reshaped the muzzle"
+    ],
+    [
+      "rabbit-e-07",
+      "White Rabbit · Tied silk",
+      "A folded ribbon and a standing collar replace the rounded bow"
+    ],
+    [
+      "coat-d-07",
+      "Tailcoat · Ballet fitting",
+      "No fur contacts in 28 sampled poses. Two buttons still slide during a bow."
+    ],
+    [
+      "blouse-start-07",
+      "Blouse · First pattern",
+      "Blouse and cuffs in the 06 portrait"
+    ],
+    [
+      "blouse-a-07",
+      "Blouse · Individual cufflinks",
+      "Separated all nine fasteners and reshaped the gathers at the shoulder"
+    ],
+    [
+      "gown-start-07",
+      "Skirt · First pattern",
+      "Hem and boot detail in the 06 portrait"
+    ],
+    [
+      "gown-a-07",
+      "Skirt · Turned hem",
+      "A smoother skirt flare, quieter yarn and two rows of lace loops"
+    ],
+    [
+      "watch-start-07",
+      "Watch · Grip baseline",
+      "Wrist and winding bow in the 06 portrait"
+    ],
+    [
+      "watch-a-07",
+      "Watch · First grip",
+      "The watch reaches the right height. The fur still obscures the fingertips."
     ]
   ],
   "studies": [
@@ -1037,6 +1092,39 @@
     },
     "coat-c-07": {
       "from": "coat-b-07"
+    },
+    "face-e-07": {
+      "from": "face-d-07"
+    },
+    "face-f-07": {
+      "from": "face-e-07"
+    },
+    "rabbit-d-07": {
+      "from": "rabbit-c-07"
+    },
+    "rabbit-e-07": {
+      "from": "rabbit-d-07"
+    },
+    "coat-d-07": {
+      "from": "coat-c-07"
+    },
+    "blouse-start-07": {
+      "from": "tailored-06"
+    },
+    "blouse-a-07": {
+      "from": "blouse-start-07"
+    },
+    "gown-start-07": {
+      "from": "tailored-06"
+    },
+    "gown-a-07": {
+      "from": "gown-start-07"
+    },
+    "watch-start-07": {
+      "from": "tailored-06"
+    },
+    "watch-a-07": {
+      "from": "watch-start-07"
     }
   }
 }
