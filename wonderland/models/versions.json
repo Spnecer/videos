@@ -760,6 +760,61 @@
       "articulation-07",
       "Moving together",
       "A fitted watch grip, sliding coat panels, new thumb joints and swinging curls"
+    ],
+    [
+      "grip-44-k-07",
+      "Rabbit · The winding bow",
+      "Blender · The new grip is tightest at frame 44."
+    ],
+    [
+      "grip-44-side-k-07",
+      "Rabbit · Grip in profile",
+      "Blender · Watch the tips of the fingers where they meet the ring."
+    ],
+    [
+      "grip-80-k-07",
+      "Rabbit · Closing the paw",
+      "Blender · A shallower grip at frame 80. The pendant pivots inside the fingers."
+    ],
+    [
+      "case-166-k-07",
+      "Watch · Swing back",
+      "Blender · The chain crosses the front of the case on the return swing."
+    ],
+    [
+      "case-26-k-07",
+      "Watch · The catch",
+      "Blender · The coat catches the metal rim at frame 26."
+    ],
+    [
+      "face-l-07",
+      "Alice · Softer outline",
+      "Blender · Narrower temples and a rounder edge under the jaw."
+    ],
+    [
+      "rabbit-l-07",
+      "Rabbit · Looking up",
+      "Blender · Revised ear angles and a tilt of the eyes."
+    ],
+    [
+      "face-m-07",
+      "Alice · Nose and lids",
+      "Blender · A shorter nose, a softer lower lid and a small change to the pin."
+    ],
+    [
+      "case-29-m-07",
+      "Watch · Closest pass",
+      "Blender · At frame 29 the case clears the coat by about 7.4 mm."
+    ],
+    [
+      "case-26-m-07",
+      "Watch · Clearing the coat",
+      "Blender · Same camera and frame 26. The elbow now carries the watch past the coat."
+    ],
+    [
+      "silhouette-m-07",
+      "The invitation · Fitting M",
+      "Blender · A new chain guide, a narrower front paw and a softer expression."
     ]
   ],
   "studies": [
@@ -1538,6 +1593,39 @@
     },
     "hand-side-k-07": {
       "from": "hand-k1-07"
+    },
+    "grip-44-k-07": {
+      "from": "grip-g-07"
+    },
+    "grip-44-side-k-07": {
+      "from": "grip-side-g-07"
+    },
+    "grip-80-k-07": {
+      "from": "grip-80-g-07"
+    },
+    "case-166-k-07": {
+      "from": "grip-80-k-07"
+    },
+    "case-26-k-07": {
+      "from": "case-166-k-07"
+    },
+    "face-l-07": {
+      "from": "face-j-07"
+    },
+    "rabbit-l-07": {
+      "from": "rabbit-g-07"
+    },
+    "face-m-07": {
+      "from": "face-l-07"
+    },
+    "case-29-m-07": {
+      "from": "case-26-k-07"
+    },
+    "case-26-m-07": {
+      "from": "case-26-k-07"
+    },
+    "silhouette-m-07": {
+      "from": "articulation-07"
     }
   }
 }
