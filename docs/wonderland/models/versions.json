@@ -235,6 +235,36 @@
       "p-right-05",
       "The invitation · Other side",
       "Watch depth, held pose and sleeve at frame 97"
+    ],
+    [
+      "fit-05",
+      "Longer curls and new stance",
+      "First pass at the hand clasp · The skirt still crossed the hands during the transition"
+    ],
+    [
+      "clear-05",
+      "Clear of the skirt",
+      "Revised elbow paths, fingers and raised watch"
+    ],
+    [
+      "hands-back-05",
+      "Hand clasp · Back",
+      "The back of the case, clasped hands and free paw by the tail"
+    ],
+    [
+      "waves-05",
+      "Revised curls · Profile",
+      "A closer fall of hair over the shoulders"
+    ],
+    [
+      "lens-a-05",
+      "Spectacles · First glass",
+      "Full internal reflection obscured the far eye"
+    ],
+    [
+      "lens-b-05",
+      "Spectacles · Clear glass",
+      "Shallower reflection on the same pair of lenses"
     ]
   ],
   "studies": [
@@ -602,6 +632,24 @@
     },
     "p-right-05": {
       "from": "p-side-05"
+    },
+    "fit-05": {
+      "from": "hands-05"
+    },
+    "clear-05": {
+      "from": "fit-05"
+    },
+    "hands-back-05": {
+      "from": "p-back-05"
+    },
+    "waves-05": {
+      "from": "a-side-05"
+    },
+    "lens-a-05": {
+      "from": "clear-05"
+    },
+    "lens-b-05": {
+      "from": "lens-a-05"
     }
   }
 }

@@ -130,3 +130,24 @@ details p{color:#5c5246;font-size:.94em;line-height:1.4;margin-bottom:.8em}
 
 #motion-lab .response{margin:.92em 0 .45em}
 #energy{border:1px solid #a79e92;padding:.34em .5em;background-color:transparent;border-radius:20px}
+
+#editions .sides{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;width:100%;font-size:clamp(14px,1vw,17px)}
+#editions .sides button{padding:.49em .15em}
+@media (max-width:370px){#editions .sides{font-size:12px}}
+
+.reach-mode{margin-top:.7em;font-size:clamp(15px,1.08vw,19px)}
+.reach-mode .sides button{padding:.49em .73em}
+#targets{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#targets button{
+ position:absolute;display:grid;place-items:center;top:0;left:0;pointer-events:auto;
+ background:#fff8e9c9;color:var(--accent);border:2px solid currentColor;border-radius:100%;
+ font:600 13px/1 Georgia,serif;width:31px;height:31px;cursor:grab;
+ box-shadow:0 0 0 2px #fff8e9cf,0 2px 6px #42210c5e;
+ user-select:none;touch-action:none;will-change:transform;
+}
+#targets button:is(:hover,:focus-visible,.moving){color:var(--paper);background:var(--accent)}
+#targets button.moving{cursor:grabbing}
+#targets button.limited{background:#89451b;color:white}
+#targets button[hidden],#targets[hidden],#reach-help[hidden]{display:none}
+#reach-help{margin:.48em 0;max-width:37em;color:var(--muted);font-size:.79em;line-height:1.28}
+@media (pointer:coarse){#targets button{width:37px;height:37px}}
