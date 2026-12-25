@@ -151,6 +151,15 @@ $('#files').onclick=()=>{
   if(rig){
     for(const actor of rig.actor==='machine'?['Mechanism']:['Alice','Rabbit'])
       box.append(row(actor,'Joint study · GLB','rig/'+rig.edition+'/'+actor+'.glb'))
+    if(rig.edition==='v4'){
+      box.append(row('Complete library','Two characters, mechanism and 151 assets · ZIP · 45 MB',
+        'https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wonderland-portable-04.zip'))
+      const guide=row('Build files & guide','Blender, FreeCAD and GLB sources ↗','https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig')
+      guide.removeAttribute('download')
+      guide.querySelector('svg')?.remove()
+      guide.target='_blank';guide.rel='noopener'
+      box.append(guide)
+    }
   }else for(const actor of ['alice','rabbit','chain'])box.append(row(actor==='chain'?'Chain rig':person[actor],'3D model · GLB',model(actor,folder).url))
 }
 $('#copy').onclick=async()=>{
