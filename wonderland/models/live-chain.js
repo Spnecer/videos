@@ -1,6 +1,6 @@
 // Follow both moving anchor frames after AnimationMixer interpolation.
 // Inputs are the joint hierarchy and the rest offsets embedded in the Rabbit GLB.
-import {chainPath} from './rig/chain.js'
+import {chainPath} from './rig/chain.js?edition=7y'
 
 export function watchChain(T,figure,subset=false){
   const joints=new Map(),links=[]
@@ -12,7 +12,7 @@ export function watchChain(T,figure,subset=false){
   if(!spec||!root||!links.length||(!subset&&links.length!==spec.intervals+(spec.takeup?.swivel?1:0)))return null
   const vec=()=>new T.Vector3(),basis=figure.matrix.clone()
   const fall=vec().fromArray(spec.gravity).normalize()
-  const origin=vec(),x=vec(),y=vec(),z=vec(),tangent=vec(),normal=vec()
+  const origin=vec(),x=vec(),y=vec(),z=vec(),tangent=vec(),normal=vec(),lateral=vec()
   function anchor(target,ref){
     // Solve inside Root. The stage can be translated, scaled or rotated independently.
     target.fromArray(ref[1])
@@ -32,11 +32,13 @@ export function watchChain(T,figure,subset=false){
     y.crossVectors(z,x)
     const path=chainPath(spec,span,x.dot(fall),spec.unit)
     for(const o of links){
-      const [u,v,a]=path.link(o.userData.link),s=Math.sin(a),c=Math.cos(a)
-      o.position.copy(origin).addScaledVector(x,u).addScaledVector(y,v)
+      const [u,v,a,w=0,b=0]=path.link(o.userData.link),s=Math.sin(a),c=Math.cos(a)
+      o.position.copy(origin).addScaledVector(x,u).addScaledVector(y,v).addScaledVector(z,w)
       tangent.copy(x).multiplyScalar(c).addScaledVector(y,s)
       normal.copy(y).multiplyScalar(c).addScaledVector(x,-s)
-      o.quaternion.setFromRotationMatrix(basis.makeBasis(tangent,normal,z))
+      lateral.copy(z).multiplyScalar(Math.cos(b)).addScaledVector(tangent,-Math.sin(b))
+      tangent.multiplyScalar(Math.cos(b)).addScaledVector(z,Math.sin(b))
+      o.quaternion.setFromRotationMatrix(basis.makeBasis(tangent,normal,lateral))
     }
     return span-spec.unit*spec.pitch*spec.intervals
   }

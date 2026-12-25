@@ -1070,6 +1070,11 @@
       "pocket-x-07",
       "Watch · A sewn opening",
       "Blender · Cut into brocade and edged in silk"
+    ],
+    [
+      "balance-x-07",
+      "The balance study",
+      "Light 3D · Fitted sleeves, planted feet in Ballet and a swivel. The hidden return still needs a second bend."
     ]
   ],
   "studies": [
@@ -1582,6 +1587,16 @@
     "ear-motion-07": {
       "edition": "fitting7u",
       "actor": "rabbit",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "balance-x-07": {
+      "edition": "fitting7x",
+      "actor": "alice",
       "focus": "full",
       "time": 0.5,
       "camera": "front",
