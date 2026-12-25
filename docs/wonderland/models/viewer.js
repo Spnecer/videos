@@ -4,6 +4,7 @@ import * as T from './vendor/rig-three.js?v=6'
 import {finishSurface} from './fabrics.js'
 import {finish07} from './finish07.js'
 import {trackFootShadows} from './footShadows.js'
+import {readModel} from './load07.js'
 const articulated = spec => ['fitting7k','v7'].includes(spec.edition) && !spec.isolated
 
 const vec = (x=0, y=0, z=0) => new T.Vector3(x, y, z)
@@ -65,13 +66,19 @@ function assembleTailored(asset,spec,pair){
     src.children.forEach((v,i)=>index(v,copy.children[i]))
   }
   index(asset.scene,node)
-  const props=[]
+  const props=[],skins=new Map()
+  function disposeSkins(){for(const skin of skins.values())skin.dispose()}
   const rabbit=spec.actor==='White Rabbit'
   for(const [src,o] of map){
     if(src.isSkinnedMesh){
-      o.skeleton=src.skeleton.clone()
-      o.skeleton.bones=src.skeleton.bones.map(b=>map.get(b))
-      o.bind(o.skeleton,src.bindMatrix)
+      // GLTFLoader can bind many materials and separate parts to the same rig.
+      // Share a palette within this figure, never across animation mixers.
+      if(!skins.has(src.skeleton)){
+        const skeleton=src.skeleton.clone()
+        skeleton.bones=src.skeleton.bones.map(b=>map.get(b))
+        skins.set(src.skeleton,skeleton)
+      }
+      o.bind(skins.get(src.skeleton),src.bindMatrix)
     }
     if(rabbit&&o.userData.layer==='Props')props.push(o)
     finishSurface(o)
@@ -93,7 +100,7 @@ function assembleTailored(asset,spec,pair){
     size.x=width
     return {stand,pivot,size,contacts:[],begin(){pivot.rotation.y=0},
       animate:(mode,t)=>{pivot.rotation.y=t*.66},
-      dispose(){node.traverse(m=>{if(m.isSkinnedMesh)m.skeleton.dispose()})}}
+      dispose:disposeSkins}
   }
   const scale=1/(.00175*836)
   pivot.scale.setScalar(scale)
@@ -144,7 +151,7 @@ function assembleTailored(asset,spec,pair){
   return {stand,pivot,size,contacts,begin,animate:(mode,t)=>pose(t),tailored:true,shot,defaultMotion:spec.motion,progress,
     dispose(){
       mixer.stopAllAction();mixer.uncacheRoot(node)
-      node.traverse(m=>{if(m.isSkinnedMesh)m.skeleton.dispose()})
+      disposeSkins()
     }}
 }
 
@@ -492,7 +499,7 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{}}={})
   function acquire(url) {
     const old=cache.get(url)
     if (old) {cache.delete(url);cache.set(url,old);return old}
-    const promise=loader.loadAsync(url).catch(error=>{cache.delete(url);throw error})
+    const promise=readModel(loader,url).then(({scene,animations})=>({scene,animations})).catch(error=>{cache.delete(url);throw error})
     cache.set(url,promise)
     return promise
   }
