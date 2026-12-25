@@ -330,6 +330,26 @@
       "steps-b-06",
       "Two steps · Perspective",
       "Softer sleeve caps, an adjusted ear axis and the new waistcoat guide"
+    ],
+    [
+      "steps-c-06",
+      "Two steps · Detail pass",
+      "Softer hairline, blouse hem, back clasp and muzzle"
+    ],
+    [
+      "a-front-06",
+      "Sixth fitting · Rest",
+      "Both armatures at zero · Outfit fitted over the mirrored base"
+    ],
+    [
+      "reaching-06",
+      "Two steps · Hand clasp",
+      "Adjusted wrist and elbow paths · Fingers meet behind the skirt"
+    ],
+    [
+      "weight-06",
+      "Profile · Weight and balance",
+      "Foot placement, sleeves and ear roll in profile"
     ]
   ],
   "studies": [
@@ -811,6 +831,18 @@
     },
     "steps-b-06": {
       "from": "steps-a-06"
+    },
+    "steps-c-06": {
+      "from": "steps-b-06"
+    },
+    "a-front-06": {
+      "from": "a-front-05"
+    },
+    "reaching-06": {
+      "from": "rear-a-06"
+    },
+    "weight-06": {
+      "from": "profile-05"
     }
   }
 }
