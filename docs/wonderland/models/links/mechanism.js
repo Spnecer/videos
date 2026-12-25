@@ -109,7 +109,7 @@ export function fitting(asset,revision,env,tag){
   scene.environmentIntensity=1.15
   group.add(figure)
   const basis=figure.matrix.clone(),arc=V(),t=V(),up=V(),mid=V(),bounds=new T.Box3()
-  let prevMode=null,clipName=''
+  let prevMode=null,clipName='',action
   function display(pair,solo){
     for(const {o,k,name,solids} of parts){
       const near=k===pair||k===pair+1
@@ -125,7 +125,7 @@ export function fitting(asset,revision,env,tag){
     if(clipName!==motion){
       mixer.stopAllAction()
       const clip=asset.animations.find(c=>c.name===motion)
-      const action=mixer.clipAction(clip).reset()
+      action=mixer.clipAction(clip).reset()
       action.clampWhenFinished=true
       action.repetitions=1
       action.play()
@@ -133,6 +133,8 @@ export function fitting(asset,revision,env,tag){
     }
     group.position.set(0,0,0)
     group.quaternion.identity()
+    // Finishing a clamped clip pauses it. Allow scrubbing back from its last frame.
+    if(action.paused||!action.enabled)action.reset().play()
     mixer.setTime(seconds)
     follow()
     group.updateMatrixWorld(true)
