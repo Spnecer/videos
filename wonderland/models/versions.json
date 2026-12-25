@@ -845,6 +845,21 @@
       "hinge-03j",
       "Mechanism · Wrist clearance",
       "Blender · Frame 51 of the wave has the smallest wrist clearance."
+    ],
+    [
+      "silhouette-n-07",
+      "The invitation · Fitting N",
+      "Blender · The Rabbit tucks his free paw behind his coat. Alice’s sleeves gather at the cuff."
+    ],
+    [
+      "rabbit-o-07",
+      "Rabbit · A closer fit",
+      "Blender · The rims sit in a shallow recess in the cheek fur. Shorter hairs line the ear."
+    ],
+    [
+      "face-o-07",
+      "Alice · Copper strands",
+      "Blender · Individual flyaways, a scalloped collar and a new brow shape."
     ]
   ],
   "studies": [
@@ -1713,6 +1728,15 @@
     },
     "silhouette-m-07": {
       "from": "articulation-07"
+    },
+    "silhouette-n-07": {
+      "from": "silhouette-m-07"
+    },
+    "rabbit-o-07": {
+      "from": "rabbit-l-07"
+    },
+    "face-o-07": {
+      "from": "face-m-07"
     }
   }
 }
