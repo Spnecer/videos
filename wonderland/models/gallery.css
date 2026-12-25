@@ -105,3 +105,11 @@ details summary{padding:14px 0;cursor:pointer}
   .panel-top{padding:15px 18px}#options{padding:0 18px 12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.library-nav{gap:clamp(15px,2.85vw,51px)}
+.library-nav a{padding:9px .18em;white-space:nowrap}
+@media(max-width:980px){.library-nav{gap:1.75vw;font-size:.97em}}
+@media(max-width:790px),(max-aspect-ratio:4/5){
+  .library-nav{gap:4px}
+  .library-nav button,.library-nav a{padding:4px 2px 7px;font-size:clamp(14px,4.2vw,21px)}
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf6">
+  <title>Joint studies · Wonderland</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../gallery.css">
+  <link rel="stylesheet" href="rig.css">
+</head>
+<body>
+  <svg class="defs" aria-hidden="true">
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 9V3h6M3 15v6h6M15 3h6v6m-6 12h6v-6"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="loop" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 10A9 9 0 1 1 5 18"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-2-3 2-2a4.25 4.25 0 0 1 6 6l-4 4a4.25 4.25 0 0 1-6 0m-1 6-2 2a4.25 4.25 0 0 1-6-6l4-4a4.25 4.25 0 0 1 6 0"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h3v16H6zM15 4h3v16h-3z"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="m3 12 18 0m-8-8 8 8-8 8"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="../"><span aria-hidden="true">♠</span>Wonderland</a>
+    <nav aria-label="Model" id="actors">
+      <button data-actor="machine">Mechanism</button>
+      <a href="../#v=studio&view=3d&actor=alice">Alice</a>
+      <a href="../#v=studio&view=3d&actor=rabbit">White Rabbit</a>
+    </nav>
+    <div class="utility">
+      <button id="copy" aria-label="Copy pose link" title="Copy pose link"><svg><use href="#link"/></svg></button>
+      <a href="../">Gallery <svg><use href="#arr"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <section class="frame" aria-label="Interactive model">
+      <div class="stage">
+        <div class="layer" id="view"></div>
+        <div class="top-tools">
+          <select class="chip" aria-label="Focus" id="focus">
+            <option value="full">Full figure</option>
+            <option value="arm">Arm &amp; hand</option>
+            <option value="forearm">Forearm</option>
+            <option value="hand">Hand</option>
+            <option value="head">Head &amp; neck</option>
+            <option value="torso">Torso</option>
+            <option value="legs">Legs &amp; feet</option>
+          </select>
+          <div class="perspective">
+            <select class="chip" aria-label="View" id="camera">
+              <option value="front">Front</option><option value="quarter">¾ view</option>
+              <option value="left">Left</option><option value="back">Back</option>
+              <option value="right">Right</option><option value="top">Top</option>
+              <option value="orbit">Orbit</option>
+            </select>
+            <button class="chip" id="fit" title="Fit model to view" aria-label="Fit model to view"><svg><use href="#home"/></svg></button>
+          </div>
+        </div>
+        <div class="command controls">
+          <button id="toggle" aria-label="Play clip"><svg><use href="#play"/></svg></button>
+          <select id="clip" aria-label="Motion"></select>
+          <input type="range" min="0" max="1000" value="0" id="time" aria-label="Scrub motion">
+          <output id="sec" for="time">0.0 s</output>
+          <button title="Reset to neutral" aria-label="Reset to neutral" id="neutral"><svg><use href="#loop"/></svg></button>
+        </div>
+        <p id="status" role="status">Loading the articulated model…</p>
+      </div>
+    </section>
+    <aside aria-label="Pose editor">
+      <div class="heading"><h1>Joint controls</h1><button id="reset">Reset pose</button></div>
+      <div id="layers" aria-label="Visible layers"></div>
+      <section id="channels">
+        <div class="row"><select id="joint" aria-label="Joint"></select>
+          <div class="sides" role="group" aria-label="Edit side">
+            <button data-side="L">Left</button><button data-side="R">Right</button><button data-side="both">Both</button>
+          </div>
+        </div>
+        <div id="ranges"></div>
+        <div id="legend"><span><i></i>Radius</span><span><i></i>Ulna</span><span><i></i>Rotation axis</span></div>
+      </section>
+      <section id="parts">
+        <div class="heading"><h2>Parts</h2><span id="count"></span></div>
+        <input type="search" id="filter" aria-label="Search parts" placeholder="Find a bone, muscle or tendon" autocomplete="off">
+        <div id="chosen" hidden><span></span><button id="clear" aria-label="Clear selection">Clear</button></div>
+        <div id="list"></div>
+      </section>
+      <details>
+        <summary>About this model</summary>
+        <p id="note">A mechanical study with 206 stylized rigid pieces and selected muscle, tendon and band paths. Each path follows attachment points. Its shape illustrates movement without simulating forces. Joint ranges are animation controls.</p>
+        <p>Drag to orbit. Pinch or scroll to zoom. Pick a part to highlight it. The link button saves the current pose in a URL.</p>
+        <div class="downloads"><a id="download" href="v1/Mechanism.glb" download>Download GLB</a><a href="https://pubmed.ncbi.nlm.nih.gov/8118987/" id="reference">Forearm study ↗</a></div>
+      </details>
+    </aside>
+  </main>
+  <script type="module" src="rig.js"></script>
+</body>
+</html>
