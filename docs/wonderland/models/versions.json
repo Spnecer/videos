@@ -960,6 +960,21 @@
       "face-s-07",
       "Alice · Shoulder roll",
       "Blender · A level waistband, a gilt rosette and the shape of the mouth"
+    ],
+    [
+      "alice-t-07",
+      "Alice · Broader pleats",
+      "Blender · Thirteen folds, revised shoulders and a barrette seated in the curls"
+    ],
+    [
+      "rabbit-t-07",
+      "Rabbit · Fitted spectacles",
+      "Blender · See through the whole rim and check the tucked wrist"
+    ],
+    [
+      "rabbit-u-07",
+      "Rabbit · Moving ear tips",
+      "Blender · A separate tip joint carries the outer shell and fur"
     ]
   ],
   "studies": [
@@ -1897,6 +1912,15 @@
     },
     "face-s-07": {
       "from": "face-r-07"
+    },
+    "alice-t-07": {
+      "from": "face-s-07"
+    },
+    "rabbit-t-07": {
+      "from": "rabbit-s-07"
+    },
+    "rabbit-u-07": {
+      "from": "rabbit-t-07"
     }
   }
 }
