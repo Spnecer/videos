@@ -905,6 +905,26 @@
       "alice-neutral-p-07",
       "Alice · Rest pose",
       "Blender · Matched shoulders and facial features before posing"
+    ],
+    [
+      "silhouette-q-07",
+      "The invitation · Q",
+      "Blender · Shoulder, wrist and tail in the complete pose"
+    ],
+    [
+      "lighting-r-07",
+      "Studio light · R",
+      "Blender · Test the bounce on the face, boots and fur of the Q pair"
+    ],
+    [
+      "face-r-07",
+      "Alice · Copper curls",
+      "Blender · Clip, iris, mouth and sleeve details in the portrait lighting"
+    ],
+    [
+      "rabbit-r-07",
+      "Rabbit · Turned knees",
+      "Blender · Swivel from the hip with the feet planted"
     ]
   ],
   "studies": [
@@ -1809,6 +1829,18 @@
     },
     "alice-neutral-p-07": {
       "from": "face-p-07"
+    },
+    "silhouette-q-07": {
+      "from": "silhouette-n-07"
+    },
+    "lighting-r-07": {
+      "from": "silhouette-q-07"
+    },
+    "face-r-07": {
+      "from": "face-p-07"
+    },
+    "rabbit-r-07": {
+      "from": "rabbit-p-07"
     }
   }
 }
