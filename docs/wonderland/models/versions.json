@@ -980,6 +980,61 @@
       "ear-motion-07",
       "Following the bow",
       "Light 3D study · Ear tips, lining and hair follow the pose. The watch swivel still needs fitting."
+    ],
+    [
+      "alice-v-07",
+      "Alice · Curls behind the sleeves",
+      "Blender · A raised arch and a darker tweed skirt"
+    ],
+    [
+      "profile-v-07",
+      "Rabbit · Tapered ears",
+      "Blender · Slimmer ears on the original hinges and temples refitted against the cheeks"
+    ],
+    [
+      "swivel-u-07",
+      "Watch · Earlier attachment",
+      "Blender · Rigid ring at the end of the chain"
+    ],
+    [
+      "swivel-v-07",
+      "Watch · A moving swivel",
+      "Blender · Gold swivel, wider links and a round guide"
+    ],
+    [
+      "socket-u-07",
+      "Watch · Fixed loop",
+      "Blender · The last link cuts the fixed loop in Invitation frame 97"
+    ],
+    [
+      "socket-v-07",
+      "Watch · Ball and socket",
+      "Blender · The loop turns with link 39 in Invitation frame 97"
+    ],
+    [
+      "return-u-07",
+      "Chain · A missed link",
+      "Blender · Links 16 and 17 separate in Guard frame 85"
+    ],
+    [
+      "return-v-07",
+      "Chain · The repaired bend",
+      "Blender · Limiting the bend keeps links 16 and 17 interlocked in Guard frame 85"
+    ],
+    [
+      "cuff-u-07",
+      "Cuff · Check the time",
+      "Blender · Before the elbow adjustment at frame 38"
+    ],
+    [
+      "reach-u-07",
+      "Cuff · Bend and grasp",
+      "Blender · The old right sleeve in frame 52"
+    ],
+    [
+      "guard-u-07",
+      "Cuff · Guard and reach",
+      "Blender · The old right sleeve in frame 64"
     ]
   ],
   "studies": [
@@ -1936,6 +1991,39 @@
     },
     "rabbit-u-07": {
       "from": "rabbit-t-07"
+    },
+    "alice-v-07": {
+      "from": "alice-t-07"
+    },
+    "profile-v-07": {
+      "from": "rabbit-u-07"
+    },
+    "swivel-u-07": {
+      "from": "rabbit-u-07"
+    },
+    "swivel-v-07": {
+      "from": "swivel-u-07"
+    },
+    "socket-u-07": {
+      "from": "swivel-u-07"
+    },
+    "socket-v-07": {
+      "from": "socket-u-07"
+    },
+    "return-u-07": {
+      "from": "swivel-u-07"
+    },
+    "return-v-07": {
+      "from": "return-u-07"
+    },
+    "cuff-u-07": {
+      "from": "rabbit-u-07"
+    },
+    "reach-u-07": {
+      "from": "rabbit-u-07"
+    },
+    "guard-u-07": {
+      "from": "rabbit-u-07"
     }
   }
 }
