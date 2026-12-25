@@ -370,6 +370,16 @@
       "steps-d-06",
       "Two steps · Hocks",
       "The first recut of the tailcoat parts over the raised thigh"
+    ],
+    [
+      "step-clear-06",
+      "Fitting · Coat clearance",
+      "More thigh influence at the opening. The back seam and vent still swing from separate pivots."
+    ],
+    [
+      "step-opposite-06",
+      "Fitting · Opposite side",
+      "Look across both feet toward the planted heel and the coat hem"
     ]
   ],
   "studies": [
@@ -875,6 +885,12 @@
     },
     "steps-d-06": {
       "from": "steps-c-06"
+    },
+    "step-clear-06": {
+      "from": "step-gap-06"
+    },
+    "step-opposite-06": {
+      "from": "step-side-06"
     }
   }
 }
