@@ -30,6 +30,11 @@ for(const [actor,name] of Object.entries(person)){
     if(!pieces.some(p=>p.key===key))add(actor,part,[part],key)
   }
 }
+let collection=pieces,libraryVersion=''
+const fitted=archive.catalogue?await json('./rig/'+archive.catalogue+'/parts/index.json'):[]
+const complete=['alice','rabbit'].map(actor=>({key:actor+'-complete',actor,label:person[actor],names:null}))
+const tiles=[...complete,...fitted].map(p=>({...p,kit:true}))
+const pieceFile=p=>'rig/'+archive.catalogue+'/parts/'+p.key+'.glb'
 const modes={turntable:'Turntable',curious:'Curious glance',watch:'Check the time',greeting:'Greeting',clip:'Chain pull',
   turn:'Palm turn',reach:'Bend & grasp',bow:'Court bow',guard:'Guard & reach',balance:'Ballet balance',portrait:'The invitation'}
 let viewer,viewerReady,playing=false,seq=0,state,notice,query='',activeKey=''
@@ -44,12 +49,14 @@ function parse(){
   const p=new URLSearchParams(location.hash.slice(1))
   const v=get(p.get('v'))?p.get('v'):latest
   const view=['3d','compare'].includes(p.get('view'))?p.get('view'):'render'
-  const piece=pieces.find(o=>o.key===p.get('piece'))
+  const kit=fitted.length&&archive.rigs?.[v]?.edition===archive.catalogue
+  collection=kit?tiles:pieces
+  const piece=collection.find(o=>o.key===p.get('piece'))
   const actor=piece?.actor||(['alice','rabbit','chain'].includes(p.get('actor'))?p.get('actor'):'cast')
   const from=get(p.get('from'))?p.get('from'):(v==='first-cast'?latest:'first-cast')
   const rig=archive.rigs?.[v]
-  const choices=rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:piece?.names?['turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
-  const motion=choices.includes(p.get('motion'))?p.get('motion'):rig?.motion||choices[0]
+  const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
+  const motion=choices.includes(p.get('motion'))?p.get('motion'):(!piece?.names&&rig?.motion)||choices[0]
   return {v,view,from,piece,actor,choices,motion,run:p.get('play')==='1'}
 }
 function go(data,replace=false){
@@ -63,6 +70,10 @@ function selection(){
 }
 function live(run=false,motion=state.motion){
   const target=archive.rigs?.[state.v]
+  if(target?.pair){
+    go({v:state.v,view:'3d',actor:'cast',motion,play:run?'1':''})
+    return
+  }
   if(target){
     const params=new URLSearchParams(target)
     if(run){params.set('play','1');params.set('motion',motion)}
@@ -70,7 +81,7 @@ function live(run=false,motion=state.motion){
     return
   }
   const sel=selection()
-  if(!get(sel.v)[3])sel.v=latest
+  if(!get(sel.v)[3])sel.v='studio'
   go({...sel,view:'3d',motion,play:run?'1':''})
 }
 function setMotion(mode){
@@ -132,9 +143,10 @@ $('#motions').onclick=()=>{
 $('#files').onclick=()=>{
   const box=dialog('Download files')
   const folder=family()
+  if(state.piece?.kit&&state.piece.names)box.append(row(state.piece.label,'Separate 3D asset · GLB',pieceFile(state.piece)))
   box.append(row(get(state.v)[1],'Rendered image · WebP',source(state.v)))
   if(state.view==='compare')box.append(row(get(state.from)[1],'Left image · WebP',source(state.from)))
-  if(['cpp-01','rust-01'].includes(state.v))for(const actor of ['alice','rabbit'])box.append(row(person[actor],'Individual render · WebP','versions/'+state.v+'/'+actor+'.webp'))
+  if(/^(cpp|rust)-/.test(state.v))for(const actor of ['alice','rabbit'])box.append(row(person[actor],'Individual render · WebP','versions/'+state.v+'/'+actor+'.webp'))
   const rig=archive.rigs?.[state.v]
   if(rig){
     for(const actor of rig.actor==='machine'?['Mechanism']:['Alice','Rabbit'])
@@ -149,11 +161,22 @@ $('#copy').onclick=async()=>{
 $('.dismiss').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
 function selectActor(actor,piece){
-  if(archive.rigs?.[state.v]&&!piece?.names&&['alice','rabbit'].includes(actor)){
-    location.href='rig/#actor='+actor+'&edition='+archive.rigs[state.v].edition
+  if(piece?.kit&&piece.names){
+    go({v:state.v,view:'3d',actor,piece:piece.key})
+    if(matchMedia('(max-width:790px), (max-aspect-ratio:4/5)').matches)window.scrollTo(0,0)
     return
   }
-  const folder=actor==='chain'?'first-cast':piece?.names?latest:get(state.v)[3]?state.v:latest
+  if(archive.rigs?.[state.v]&&!piece?.names&&['alice','rabbit'].includes(actor)){
+    const info=archive.rigs[state.v]
+    const q=new URLSearchParams({actor,edition:info.edition})
+    if(info.pair&&info.motion){
+      q.set('motion',info.motion)
+      q.set('time',info.time||0)
+    }
+    location.href='rig/#'+q
+    return
+  }
+  const folder=actor==='chain'?'first-cast':piece?.names?'studio':get(state.v)[3]?state.v:'studio'
   const v=state.actor==='chain'&&actor!=='chain'?latest:folder
   if(actor==='cast')go({v:state.actor==='chain'?latest:state.v})
   else go({v,view:'3d',actor,piece:piece?.names?piece.key:''})
@@ -163,8 +186,13 @@ for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>selectA
 function refreshLibrary(){
   const library=$('#library')
   library.replaceChildren()
-  const visible=pieces.filter(p=>(p.label+' '+(person[p.actor]||'chain')+' '+p.key.replaceAll('-',' ')+' '+(p.names||[]).join(' ')).toLowerCase().includes(query))
-  for(const [label,items] of [['',pieces.slice(0,12)],['Alice',pieces.slice(12).filter(p=>p.actor==='alice')],['White Rabbit',pieces.slice(12).filter(p=>p.actor==='rabbit')]]){
+  const kit=collection===tiles
+  libraryVersion=kit?'kit':'studio'
+  const first=kit?15:12
+  const visible=collection.filter(p=>(p.label+' '+(person[p.actor]||'chain')+' '+(p.layer||'')+' '+p.key.replaceAll('-',' ')+' '+(p.names||[]).join(' ')).toLowerCase().includes(query))
+  for(const [label,items] of [['',collection.slice(0,first)],['Alice',collection.slice(first).filter(p=>p.actor==='alice')],
+      ['White Rabbit',collection.slice(first).filter(p=>p.actor==='rabbit'&&!p.key.includes('chain-link-'))],
+      ['Watch links',collection.filter(p=>p.key.includes('chain-link-'))]]){
     const found=items.filter(p=>visible.includes(p))
     if(!found.length)continue
     if(label){const h=document.createElement('h2');h.className='group-title';h.textContent=label;library.append(h)}
@@ -172,11 +200,13 @@ function refreshLibrary(){
     grid.className='grid'
     for(const piece of found){
       const el=document.createElement('button')
-      el.className='tile'+(pieces.indexOf(piece)<3?' full':'')
+      el.className='tile'+(collection.indexOf(piece)<3?' full':'')
       const title=piece.label
       el.title=(person[piece.actor]||'Chain')+' · '+title
       el.dataset.key=piece.key
-      el.innerHTML='<span class="photo"><img alt="" loading="lazy" src="pieces/'+piece.key+'.webp"></span><span>'+title+'</span>'
+      const base=kit?'rig/'+archive.catalogue+'/cards/':'pieces/'
+      const art=piece.key.replace(/chain-link-\d+$/,'chain-link-01')
+      el.innerHTML='<span class="photo"><img alt="" loading="lazy" src="'+base+art+'.webp"></span><span>'+title+'</span>'
       el.onclick=()=>selectActor(piece.actor,piece)
       grid.append(el)
     }
@@ -187,7 +217,7 @@ function refreshLibrary(){
 }
 function highlight(){
   for(const b of document.querySelectorAll('nav button'))b.toggleAttribute('aria-current',state.actor===b.dataset.actor)
-  const key=state.piece?.key||pieces.find(p=>p.actor===state.actor)?.key
+  const key=state.piece?.key||collection.find(p=>p.actor===state.actor)?.key
   for(const b of document.querySelectorAll('.tile'))b.toggleAttribute('aria-current',b.dataset.key===key)
 }
 $('#find input').oninput=e=>{query=e.target.value.trim().toLowerCase();$('aside').scrollTop=0;refreshLibrary()}
@@ -244,6 +274,12 @@ new ResizeObserver(redraw).observe(stage)
 function family(){return get(state.v)[3]||'studio'}
 function model(actor,folder){
   if(actor==='chain')return {url:'models/original/chain-studio.glb',actor:'part'}
+  const rig=archive.rigs?.[state.v]
+  if(state.piece?.kit&&state.piece.names)return {url:pieceFile(state.piece),actor:person[actor],edition:rig.edition,isolated:true,item:state.piece.key}
+  if(rig?.pair&&!state.piece?.names){
+    return {url:'rig/'+rig.edition+'/'+(actor==='rabbit'?'Rabbit':'Alice')+'.glb',actor:person[actor],
+      motion:state.motion,time:rig.time||0,edition:rig.edition}
+  }
   const title=person[actor]
   const file=folder==='original'?slug(title):title.replace(' ','-')
   return {url:'models/'+folder+'/'+file+'.glb',actor:title}
@@ -266,6 +302,7 @@ async function load3D(ticket){
     if(activeKey===key)viewer.reset()
     activeKey=key
     viewerReady=true
+    webgl.dataset.loaded=state.v
     message('')
     if(state.run)setMotion(state.motion)
   }catch{if(ticket===seq)message('3D is unavailable. Use Render to see the still.')}
@@ -300,6 +337,7 @@ function show(){
   if(modal.open)modal.close()
   still.hidden=is3d
   webgl.hidden=!is3d
+  delete webgl.dataset.loaded
   for(const id of ['#before','#divider','#wipe','.compare-tools','#caption'])$(id).hidden=!compare
   for(const id of ['.top-tools','#actions'])$(id).hidden=compare
   $('#motions').hidden=state.choices.length<2
@@ -312,10 +350,10 @@ function show(){
   $('#a').value=state.from;$('#b').value=state.v
   $('#caption').textContent='Drag to compare'
   document.title=(compare?'Compare renders':$('#version span').textContent)+' · Wonderland'
+  if(libraryVersion!==(collection===tiles?'kit':'studio'))refreshLibrary()
   highlight()
   if(is3d)load3D(ticket)
   else redraw()
 }
 addEventListener('hashchange',show)
 show()
-refreshLibrary()

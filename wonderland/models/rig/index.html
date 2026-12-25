@@ -68,7 +68,7 @@
       <div class="heading"><h1>Joint controls</h1><button id="reset">Reset pose</button></div>
       <div id="editions" class="row" hidden>
         <div class="sides" role="group" aria-label="Fitting">
-          <button data-version="v1">01 Base</button><button data-version="v2">02 Fit</button><button data-version="v3">03 Tailored</button>
+          <button data-version="v1">01 Base</button><button data-version="v2">02 Fit</button><button data-version="v3">03 Cut</button><button data-version="v4">04 Cast</button>
         </div>
         <button id="anatomy" aria-pressed="false" hidden>See inside</button>
       </div>
@@ -89,6 +89,7 @@
           <div class="row"><span></span><button id="clear" aria-label="Clear selection">Clear</button></div>
           <div class="tools">
             <button id="zoom">Zoom</button><button id="only">Isolate</button><button id="remove">Hide</button>
+            <a id="take" download hidden>Save GLB</a>
           </div>
         </div>
         <button id="restore" hidden>Restore hidden parts</button>

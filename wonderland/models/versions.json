@@ -1,5 +1,5 @@
 {
-  "featured": "studio",
+  "featured": "tailored-04",
   "renders": [
     [
       "first-cast",
@@ -135,6 +135,31 @@
       "tailored-03",
       "The invitation",
       "Blender · Complete costumes, expressive ears and articulated watch"
+    ],
+    [
+      "cpp-03",
+      "Copper and wool",
+      "C++ · Shaded triangles · Fitting 03"
+    ],
+    [
+      "rust-03",
+      "Ink on paper",
+      "Rust · Illustrated contours · Fitting 03"
+    ],
+    [
+      "tailored-04",
+      "Wonderland · 04",
+      "Blender · Jointed figures with detachable outfits"
+    ],
+    [
+      "cpp-04",
+      "Copper and wool",
+      "C++ · Shaded triangles · Fitting 04"
+    ],
+    [
+      "rust-04",
+      "Ink on paper",
+      "Rust · Illustrated contours · Fitting 04"
     ]
   ],
   "studies": [
@@ -266,7 +291,8 @@
     "dolls-01": {
       "edition": "v1",
       "actor": "alice",
-      "focus": "full"
+      "focus": "full",
+      "pair": true
     },
     "alice-face": {
       "edition": "v1",
@@ -297,7 +323,8 @@
       "focus": "full",
       "time": 0.5,
       "camera": "front",
-      "motion": "portrait"
+      "motion": "portrait",
+      "pair": true
     },
     "fitting-rear": {
       "edition": "v2",
@@ -313,7 +340,8 @@
       "focus": "full",
       "time": 0.5,
       "camera": "front",
-      "motion": "balance"
+      "motion": "balance",
+      "pair": true
     },
     "knee-02": {
       "edition": "v2",
@@ -337,7 +365,8 @@
       "focus": "full",
       "time": 0,
       "camera": "front",
-      "motion": "turn"
+      "motion": "turn",
+      "pair": true
     },
     "turn-side": {
       "edition": "v3",
@@ -377,7 +406,8 @@
       "focus": "full",
       "time": 0.5,
       "camera": "front",
-      "motion": "balance"
+      "motion": "balance",
+      "pair": true
     },
     "tailored-03": {
       "edition": "v3",
@@ -385,7 +415,54 @@
       "focus": "full",
       "time": 0.5,
       "camera": "front",
-      "motion": "portrait"
+      "motion": "portrait",
+      "pair": true
+    },
+    "cpp-03": {
+      "edition": "v3",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "pair": true
+    },
+    "rust-03": {
+      "edition": "v3",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "pair": true
+    },
+    "tailored-04": {
+      "edition": "v4",
+      "actor": "rabbit",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "pair": true
+    },
+    "cpp-04": {
+      "edition": "v4",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "pair": true
+    },
+    "rust-04": {
+      "edition": "v4",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "pair": true
     }
-  }
+  },
+  "catalogue": "v4"
 }

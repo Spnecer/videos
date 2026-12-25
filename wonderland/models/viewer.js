@@ -1,12 +1,13 @@
 // Three.js r188, GLTFLoader and OrbitControls are bundled in vendor/three.js.
 // No external texture, font, CDN or frame loop is needed for a still model.
-import * as T from './vendor/three.js'
+import * as T from './vendor/rig-three.js'
+import {finishSurface} from './fabrics.js'
 
 const vec = (x=0, y=0, z=0) => new T.Vector3(x, y, z)
 const key = name => String(name || '').split('|').pop().trim().toLowerCase()
   .replace(/[-_ ]+/g,' ').replace(/^(alice|white rabbit) /,'')
 const tau = Math.PI * 2
-const modes = new Set(['turntable','curious','greeting','watch','clip'])
+const modes = new Set(['turntable','curious','greeting','watch','clip','portrait','turn','reach','bow','guard','balance'])
 
 // A tiny equirectangular studio. Pale panels and dark flags give reflective
 // gold distinct edges even on devices without the budget for a full HDR dome.
@@ -51,9 +52,86 @@ function disposeAsset(asset) {
   buffers.forEach(resource => resource.dispose())
 }
 
+// Play authored joint animation for each character on its own skeleton.
+// A plain Object3D clone leaves a skinned mesh linked to the source skeleton.
+function assembleTailored(asset,spec,pair){
+  const node=asset.scene.clone(true),map=new Map()
+  function index(src,copy){
+    map.set(src,copy)
+    src.children.forEach((v,i)=>index(v,copy.children[i]))
+  }
+  index(asset.scene,node)
+  const props=[]
+  const rabbit=spec.actor==='White Rabbit'
+  for(const [src,o] of map){
+    if(src.isSkinnedMesh){
+      o.skeleton=src.skeleton.clone()
+      o.skeleton.bones=src.skeleton.bones.map(b=>map.get(b))
+      o.bind(o.skeleton,src.bindMatrix)
+    }
+    if(rabbit&&o.userData.layer==='Props')props.push(o)
+    finishSurface(o)
+  }
+  const stand=new T.Group(),pivot=new T.Group()
+  stand.add(pivot);pivot.add(node)
+  if(spec.isolated){
+    const oblique=/hair-clip/.test(spec.item)?.85:/spectacles|timepiece|chain/.test(spec.item)?.23:-.28
+    node.rotation.y=oblique
+    node.updateMatrixWorld(true)
+    const box=new T.Box3().expandByObject(node,true)
+    const size=box.getSize(vec()),c=box.getCenter(vec())
+    const scale=1/Math.max(...size.toArray(),.00001)
+    node.position.set(-c.x,-box.min.y,-c.z)
+    pivot.scale.setScalar(scale)
+    size.multiplyScalar(scale)
+    const width=Math.max(size.x,size.z)
+    size.x=width
+    return {stand,pivot,size,contacts:[],begin(){pivot.rotation.y=0},
+      animate:(mode,t)=>{pivot.rotation.y=t*.66},
+      dispose(){node.traverse(m=>{if(m.isSkinnedMesh)m.skeleton.dispose()})}}
+  }
+  const scale=1/(.00175*836)
+  pivot.scale.setScalar(scale)
+  node.position.y=-(rabbit?.78:spec.edition==='v1'?5.38:0)*.00175
+  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?.804:1,.45)
+  const contacts=[{x:-.044,z:.012,w:.067},{x:.044,z:0,w:.067}]
+  const mixer=new T.AnimationMixer(node),actions=new Map(asset.animations.map(clip=>[clip.name,mixer.clipAction(clip)]))
+  let active,phase=0
+  function pose(t){
+    if(!active)return
+    const duration=active.getClip().duration
+    const name=active.getClip().name
+    const position=(t/duration+phase)%1
+    mixer.setTime(position*duration)
+    if(pair){
+      let gap=.535
+      if(name==='portrait'){
+        const s=Math.min(1,Math.min(position,1-position)/.36)
+        gap-=.14*(s*s*(3-2*s))
+      }else if(['balance','guard'].includes(name))gap=.655
+      stand.position.x=(rabbit?.5:-.5)*gap+.011
+    }
+  }
+  function begin(next){
+    const clip=next||spec.motion||'portrait'
+    mixer.stopAllAction()
+    active=actions.get(clip)||actions.values().next().value
+    for(const o of props)o.visible=['portrait','watch'].includes(clip)
+    phase=!next&&spec.time?spec.time:0
+    if(active)active.reset().play()
+    pose(0)
+  }
+  return {stand,pivot,size,contacts,begin,animate:(mode,t)=>pose(t),tailored:true,
+    dispose(){
+      mixer.stopAllAction();mixer.uncacheRoot(node)
+      node.traverse(m=>{if(m.isSkinnedMesh)m.skeleton.dispose()})
+    }}
+}
+
 // GLTFLoader groups multi-material parts. Only the nearest named GLB node
 // owns a primitive. Hiding an ancestor via layers leaves its children usable.
 function assemble(asset, spec, pair) {
+  if(spec.edition)return assembleTailored(asset,spec,pair)
   const node = asset.scene.clone(true)
   const allowed = spec.parts?.length ? new Set(spec.parts.map(key)) : null
   const full = !allowed && (spec.actor==='Alice' || spec.actor==='White Rabbit')
@@ -293,6 +371,10 @@ export async function createViewer(container,{onError=()=>{}}={}) {
       loaded.forEach(model=>model.begin(next))
       mode=next
       age=0
+      if(loaded.length===2&&loaded[0].tailored){
+        widthHint=next==='balance'?1.328:next==='guard'?1.19:next==='portrait'?.954:1.074
+        resize()
+      }
     }
     last=0
     running=true
@@ -309,6 +391,7 @@ export async function createViewer(container,{onError=()=>{}}={}) {
     age=0
     loaded.forEach(model=>model.begin(null))
     camera.zoom=1
+    if(loaded.length===2&&loaded[0].tailored)widthHint=.918
     camera.position.copy(focus).add(vec(0,.39,5))
     controls.target.copy(focus)
     controls.update()

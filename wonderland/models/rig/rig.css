@@ -95,3 +95,9 @@ details p{color:#5c5246;font-size:.94em;line-height:1.4;margin-bottom:.8em}
   #layers{gap:.65em .84em}
 }
 #layers label[hidden]{display:none}
+#editions{flex-wrap:wrap}
+#editions .sides{max-width:100%}
+#editions .sides button{padding:.49em .66em;white-space:nowrap}
+#chosen .tools{flex-wrap:wrap}
+#chosen .tools a{margin-left:auto;text-decoration:underline;text-underline-offset:.2em;color:var(--accent)}
+@media(max-width:415px){#editions .sides button{padding:.49em .52em}#chosen .tools a{margin-left:0}}
