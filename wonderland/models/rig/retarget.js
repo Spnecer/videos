@@ -255,3 +255,56 @@ export function compose(keys,seconds,axes){
   poses.push(dense.poses.at(-1))
   return {...dense,poses}
 }
+
+/* Given an already solved body, integrate damped angular offsets for garments.
+   Restoring torques are design parameters. This is additive motion, not contact
+   simulation. Input frames stay untouched so either take can be selected. */
+export function followThrough(frames,seconds,axes,amount=1){
+  if(frames.length<2||!(seconds>0))throw Error('Choose a motion with at least two frames.')
+  const dt=seconds/(frames.length-1)
+  const steps=Math.max(1,Math.ceil(dt*120)),h=dt/steps
+  const poses=[],state=new Map(),constrained=new Set()
+  const at=(i,k,j=0)=>frames[clamp(i,0,frames.length-1)][k]?.[j]||0
+  const diff=(a,b)=>((a-b+540)%360+360)%360-180
+  function angular(i,k,j){return diff(at(i+1,k,j),at(i-1,k,j))/(2*dt)}
+  function acceleration(i,j){
+    if(i===0||i===frames.length-1)return 0
+    return clamp((at(i+1,'shift',j)-2*at(i,'shift',j)+at(i-1,'shift',j))/(dt*dt),-3100,3100)
+  }
+  for(let i=0;i<frames.length;i++){
+    const pose={...frames[i]}
+    const ax=acceleration(i,0),af=acceleration(i,1)
+    const head=j=>['Head','Neck','Chest','Spine','Pelvis','Root'].reduce((n,k)=>n+angular(i,k,j),0)
+    const heading=angular(i,'Pelvis',2)+angular(i,'Root',2)
+    function add(k,targets,hz,damping){
+      if(!axes.has(k))return
+      if(!state.has(k))state.set(k,targets.map(()=>({x:0,v:0})))
+      pose[k]=targets.map((target,j)=>{
+        const spring=state.get(k)[j],limit=axes.get(k)[j]
+        const omega=2*Math.PI*hz
+        for(let s=0;s<steps;s++){
+          const a=omega*omega*(target*amount-spring.x)-2*damping*omega*spring.v
+          spring.v+=a*h
+          spring.x+=spring.v*h
+        }
+        const v=at(i,k,j)+spring.x,bounded=clamp(v,limit.min,limit.max)
+        if(Math.abs(bounded-v)>.05)constrained.add(k)
+        return Math.round(bounded*1e4)/1e4
+      })
+    }
+    const hp=head(0),ht=head(1),hy=head(2)
+    add('Hair',[clamp(.015*hp-.0018*af,-3.15,3.15),clamp(-.016*ht+.0022*ax,-2.61,2.61),clamp(-.017*hy,-3.25,3.25)],1.86,.51)
+    for(const [side,s] of [['.L',1],['.R',-1]]){
+      const hip=at(i,'Thigh'+side,1),knee=at(i,'Shin'+side)
+      const stride=angular(i,'Thigh'+side,1),reach=Math.abs(angular(i,'Thigh'+side,0))
+      const swing=hip-.45*knee
+      add('Skirt'+side,[.145*swing-.024*stride-.004*af,.14*Math.max(0,at(i,'Thigh'+side))+.031*reach-.0038*s*ax+.021*s*heading],1.29,.53)
+      add('Coattail'+side,[.26*knee-.12*hip+.05*stride+.006*af,.06*reach+.0041*s*ax+.026*s*heading],1.53,.61)
+      add('Ear'+side,[s*(-.044*ht-.005*ax),.056*hp+.005*af,-.041*s*hy],2.08,.41)
+    }
+    add('Tail',[-.08*angular(i,'Spine',0)+.0045*af],2.53,.49)
+    poses.push(pose)
+  }
+  if(!state.size)throw Error('Open a dressed character to add follow-through.')
+  return {poses,seconds,matched:state.size,constrained:[...constrained]}
+}

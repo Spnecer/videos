@@ -190,6 +190,51 @@
       "seams-05",
       "Scallops and stitches",
       "Collar, sleeve gathers, hem folds and watch grip"
+    ],
+    [
+      "hands-05",
+      "The watch grip",
+      "Reworked wrist, articulated fingers and eyelids"
+    ],
+    [
+      "a-front-05",
+      "A-pose · Front",
+      "Symmetric bodies · Removable barrette on one side"
+    ],
+    [
+      "a-side-05",
+      "A-pose · Profile",
+      "Side view · The first long groom floats above the shoulders"
+    ],
+    [
+      "a-back-05",
+      "A-pose · Back",
+      "Back seams, petticoat and paired arms"
+    ],
+    [
+      "p-back-05",
+      "The invitation · Back",
+      "Hand positions and case engraving at frame 97"
+    ],
+    [
+      "p-side-05",
+      "The invitation · Profile",
+      "Hock flexion and skirt volume at frame 97"
+    ],
+    [
+      "grip-a-05",
+      "Pocket watch · First grip",
+      "Long guard hairs cover the fingers"
+    ],
+    [
+      "grip-b-05",
+      "Pocket watch · Short down",
+      "Adjusted winding bow and shorter fur over the knuckles"
+    ],
+    [
+      "p-right-05",
+      "The invitation · Other side",
+      "Watch depth, held pose and sleeve at frame 97"
     ]
   ],
   "studies": [
@@ -530,6 +575,33 @@
     },
     "seams-05": {
       "from": "coat-05"
+    },
+    "hands-05": {
+      "from": "seams-05"
+    },
+    "a-front-05": {
+      "from": "hands-05"
+    },
+    "a-side-05": {
+      "from": "a-front-05"
+    },
+    "a-back-05": {
+      "from": "a-side-05"
+    },
+    "p-back-05": {
+      "from": "a-back-05"
+    },
+    "p-side-05": {
+      "from": "a-side-05"
+    },
+    "grip-a-05": {
+      "from": "hands-05"
+    },
+    "grip-b-05": {
+      "from": "grip-a-05"
+    },
+    "p-right-05": {
+      "from": "p-side-05"
     }
   }
 }
