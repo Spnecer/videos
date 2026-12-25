@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fcfaf6">
   <title>Wonderland · Model library</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='32' fill='%23243c28'%3E♠%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="gallery.css?count=1">
+  <link rel="stylesheet" href="gallery.css?edition=7">
 </head>
 <body>
   <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -47,6 +47,9 @@
         <div class="layer" id="webgl" hidden></div>
         <div class="top-tools">
           <button class="chip" id="version" aria-haspopup="dialog"><svg><use href="#history"/></svg><span></span><svg><use href="#down"/></svg></button>
+          <select class="chip" id="detail" aria-label="3D detail" title="3D detail" hidden>
+            <option value="lite">Lite 3D</option><option value="full">Full 3D</option>
+          </select>
           <button class="chip" id="compare"><svg><use href="#split"/></svg>Compare</button>
         </div>
         <div class="compare-tools" hidden>
@@ -86,6 +89,6 @@
     <div id="options"></div>
   </dialog>
   <noscript>Enable JavaScript for the interactive gallery. <a href="versions/studio/cast.webp">View the portrait</a>.</noscript>
-  <script type="module" src="gallery.js?hands=1"></script>
+  <script type="module" src="gallery.js?edition=7"></script>
 </body>
 </html>

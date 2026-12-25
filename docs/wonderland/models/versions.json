@@ -975,6 +975,11 @@
       "rabbit-u-07",
       "Rabbit · Moving ear tips",
       "Blender · A separate tip joint carries the outer shell and fur"
+    ],
+    [
+      "ear-motion-07",
+      "Following the bow",
+      "Light 3D study · Ear tips, lining and hair follow the pose. The watch swivel still needs fitting."
     ]
   ],
   "studies": [
@@ -1483,6 +1488,16 @@
       "show": "Skeleton,Tissue",
       "motion": "greeting",
       "side": "R"
+    },
+    "ear-motion-07": {
+      "edition": "fitting7u",
+      "actor": "rabbit",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
     }
   },
   "catalogue": "v6",

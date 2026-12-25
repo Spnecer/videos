@@ -29,6 +29,14 @@ main{height:calc(100vh - var(--top));height:calc(100dvh - var(--top));display:gr
 .chip,.compare-tools select{padding:.49em .86em;min-height:37px}
 .chip:hover,.command:hover,.compare-tools select:hover{background:#fffcf6}
 #version{max-width:48%}
+#detail{cursor:pointer;color:var(--ink);font:inherit;margin-left:auto}
+.top-tools:has(#detail:not([hidden])) #version{min-width:0;flex-shrink:1}
+.top-tools:has(#detail:not([hidden])) #compare,#detail{flex-shrink:0}
+@media(max-width:415px){
+ .top-tools:has(#detail:not([hidden])){gap:5px}
+ .top-tools #detail{font-size:14px;padding-inline:.46em}
+ .top-tools:has(#detail:not([hidden])) #compare svg{display:none}
+}
 #version span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #version svg:last-child{width:.9em}
 .command,.caption,#status{display:flex;align-items:center;position:absolute;bottom:3.5%;left:50%;transform:translateX(-50%);white-space:nowrap}
