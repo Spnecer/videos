@@ -1,0 +1,15 @@
+{
+  "project": "Mechanism-03.blend",
+  "includes": {
+    "actions": 10,
+    "armatures": 1,
+    "collections": 331,
+    "objects": 868,
+    "materials": 20,
+    "meshes": 540,
+    "hair_curves": 0
+  },
+  "externalPaths": 0,
+  "hasRelativeOutput": false,
+  "missing": []
+}

@@ -1,0 +1,554 @@
+{
+  "bonesSHA": "6be7e92cea8575bfd0e5b37be8f77aa2679fb25e9873b318f40008f8550046e6",
+  "controlsSHA": "5397229c4421cf49fc2254c81ce6f444c768c1a017df69bb0af8ed0bcab65292",
+  "measure": "deepest sampled vertex inside opposite triangle mesh, mm",
+  "stepDeg": 1,
+  "sides": {
+    ".L": {
+      "neutral": {
+        "frames": 1,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 18.404006606487794,
+          "mm": 7.507480951182552,
+          "arm": "Radius.L",
+          "carpal": "Scaphoid.L",
+          "kind": "carpal vertex",
+          "indices": [
+            175
+          ],
+          "clip": "neutral",
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "pairs": {},
+        "summaries": {
+          "neutral": {
+            "frames": 1,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "grid": {
+        "frames": 4536,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 0.08961921924112425,
+          "mm": 0.5238882122418322,
+          "arm": "Ulna.L",
+          "carpal": "Pisiform.L",
+          "kind": "edge-edge",
+          "indices": [
+            5,
+            96,
+            347,
+            351
+          ],
+          "clip": "grid",
+          "frame": 4495,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 0
+        },
+        "pairs": {},
+        "summaries": {
+          "grid": {
+            "frames": 4536,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "stress": {
+        "frames": 504,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 0.08600077249097846,
+          "mm": 0.5132030453471818,
+          "arm": "Ulna.L",
+          "carpal": "Pisiform.L",
+          "kind": "forearm vertex",
+          "indices": [
+            345
+          ],
+          "clip": "roll13",
+          "frame": 319,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 13
+        },
+        "pairs": {},
+        "summaries": {
+          "roll-78": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-72": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-52": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-39": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-26": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-13": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-6": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll6": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll13": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll26": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll39": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll52": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll72": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll78": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "corner": {
+        "frames": 157,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 0.08458854800369431,
+          "mm": 0.5089719326852059,
+          "arm": "Ulna.L",
+          "carpal": "Pisiform.L",
+          "kind": "edge-edge",
+          "indices": [
+            5,
+            96,
+            345,
+            347
+          ],
+          "clip": "corner",
+          "frame": 87,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 8
+        },
+        "pairs": {},
+        "summaries": {
+          "corner": {
+            "frames": 157,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "animation": {
+        "frames": 1788,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 11.210471026129603,
+          "mm": 5.859357261468352,
+          "arm": "Radius.L",
+          "carpal": "Scaphoid.L",
+          "kind": "carpal vertex",
+          "indices": [
+            143
+          ],
+          "clip": "steps",
+          "frame": 42,
+          "curl": -15,
+          "deviation": 6.99627,
+          "palmTurn": -19.22885
+        },
+        "pairs": {},
+        "summaries": {
+          "turn": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "reach": {
+            "frames": 121,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "greeting": {
+            "frames": 121,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "bow": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "watch": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "portrait": {
+            "frames": 193,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "guard": {
+            "frames": 121,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "balance": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "curiosity": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "count": {
+            "frames": 169,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "steps": {
+            "frames": 193,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "drill": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      }
+    },
+    ".R": {
+      "neutral": {
+        "frames": 1,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 18.403861393389278,
+          "mm": 7.507451332992753,
+          "arm": "Radius.R",
+          "carpal": "Scaphoid.R",
+          "kind": "edge-edge",
+          "indices": [
+            130,
+            158,
+            63,
+            64
+          ],
+          "clip": "neutral",
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "pairs": {},
+        "summaries": {
+          "neutral": {
+            "frames": 1,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "grid": {
+        "frames": 4536,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 0.10081519995896217,
+          "mm": 0.5556496646937903,
+          "arm": "Ulna.R",
+          "carpal": "Pisiform.R",
+          "kind": "forearm vertex",
+          "indices": [
+            495
+          ],
+          "clip": "grid",
+          "frame": 4495,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 0
+        },
+        "pairs": {},
+        "summaries": {
+          "grid": {
+            "frames": 4536,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "stress": {
+        "frames": 504,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 0.10772827060845516,
+          "mm": 0.5743847392979673,
+          "arm": "Ulna.R",
+          "carpal": "Pisiform.R",
+          "kind": "edge-edge",
+          "indices": [
+            149,
+            151,
+            494,
+            495
+          ],
+          "clip": "roll6",
+          "frame": 283,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 6
+        },
+        "pairs": {},
+        "summaries": {
+          "roll-78": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-72": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-52": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-39": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-26": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-13": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-6": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll6": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll13": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll26": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll39": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll52": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll72": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll78": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "corner": {
+        "frames": 157,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 0.1006903997277304,
+          "mm": 0.5553056358134449,
+          "arm": "Ulna.R",
+          "carpal": "Pisiform.R",
+          "kind": "forearm vertex",
+          "indices": [
+            495
+          ],
+          "clip": "corner",
+          "frame": 80,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 1
+        },
+        "pairs": {},
+        "summaries": {
+          "corner": {
+            "frames": 157,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "animation": {
+        "frames": 1788,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 5.038114975261896,
+          "mm": 3.9280054877430555,
+          "arm": "Radius.R",
+          "carpal": "Scaphoid.R",
+          "kind": "carpal vertex",
+          "indices": [
+            130
+          ],
+          "clip": "greeting",
+          "frame": 51,
+          "curl": 7,
+          "deviation": 18,
+          "palmTurn": 18
+        },
+        "pairs": {},
+        "summaries": {
+          "turn": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "reach": {
+            "frames": 121,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "greeting": {
+            "frames": 121,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "bow": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "watch": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "portrait": {
+            "frames": 193,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "guard": {
+            "frames": 121,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "balance": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "curiosity": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "count": {
+            "frames": 169,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "steps": {
+            "frames": 193,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "drill": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      }
+    }
+  }
+}

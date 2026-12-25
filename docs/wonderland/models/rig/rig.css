@@ -127,6 +127,11 @@ details p{color:#5c5246;font-size:.94em;line-height:1.4;margin-bottom:.8em}
 #path-change{color:var(--accent);padding-left:.6em}
 #path-rest,#path-anchors{font-size:.92em;line-height:1.35;color:var(--muted)}
 #path-anchors{padding:.29em 0 0}
+#path-anchors button{text-decoration:underline;text-underline-offset:.18em;padding:3px 0;color:var(--accent)}
+#gauge{font-variant-numeric:tabular-nums;padding-inline:.75em}
+#gauge[hidden],#trace[hidden]{display:none}
+@media(max-width:415px){#gauge{font-size:13px;padding-inline:.5em}}
+@media(max-width:355px){#gauge{display:none}}
 
 #motion-lab .response{margin:.92em 0 .45em}
 #energy{border:1px solid #a79e92;padding:.34em .5em;background-color:transparent;border-radius:20px}
@@ -160,3 +165,9 @@ details p{color:#5c5246;font-size:.94em;line-height:1.4;margin-bottom:.8em}
 #reveal{text-decoration:underline;text-underline-offset:.18em;color:var(--accent)}
 #feed small{font-size:.865em;font-variant-numeric:tabular-nums}
 @media(max-width:455px){#editions .sides{font-size:clamp(11px,3.55vw,14px)}#editions .sides button{padding:.49em .07em}}
+#editions button[hidden],.downloads [hidden]{display:none}
+#editions .sides{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:row}
+#editions.study .sides{grid-template-columns:repeat(2,minmax(0,1fr))}
+#editions:not(.study) .sides button{white-space:normal;line-height:1.08;word-spacing:5em;padding:.35em .08em}
+.downloads{flex-wrap:wrap}
+@media(min-width:1490px){#editions:not(.study) .sides button{word-spacing:normal}}

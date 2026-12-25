@@ -146,7 +146,11 @@ export function decodeBVH(text,data,axes){
   if(mapped.size<4)throw Error('Use a humanoid BVH with named hips, limbs and spine.')
   for(const side of ['.L','.R']){
     const thumb=source.nodes.find(n=>n.key==='ThumbMid'+side)
-    if(thumb&&!mapped.has('ThumbTip'+side)&&axes.has('ThumbTip'+side))mapped.set('ThumbTip'+side,thumb)
+    if(thumb&&axes.has('ThumbBase'+side)&&mapped.has('Thumb'+side)){
+      // The first link of a three-segment BVH thumb is the metacarpal.
+      mapped.set('ThumbBase'+side,mapped.get('Thumb'+side))
+      mapped.set('Thumb'+side,thumb)
+    }else if(thumb&&!mapped.has('ThumbTip'+side)&&axes.has('ThumbTip'+side))mapped.set('ThumbTip'+side,thumb)
   }
   const up=worldBasis(mapped), inv=up.clone().invert()
   const dst=k=>xyz(joints[k][1]),src=k=>mapped.get(k).rest.clone().applyQuaternion(up)
@@ -300,6 +304,11 @@ export function followThrough(frames,seconds,axes,amount=1){
       const swing=hip-.45*knee
       add('Skirt'+side,[.145*swing-.024*stride-.004*af,.14*Math.max(0,at(i,'Thigh'+side))+.031*reach-.0038*s*ax+.021*s*heading],1.29,.53)
       add('Coattail'+side,[.26*knee-.12*hip+.05*stride+.006*af,.06*reach+.0041*s*ax+.026*s*heading],1.53,.61)
+      add('Panel'+side,[.024*s*heading+.035*stride,.074*Math.max(0,hip)-.016*stride,.024*reach-.003*s*ax],1.61,.62)
+      const curl=[.021*hp-.0023*af,s*(-.018*ht+.0023*ax),-.032*s*hy]
+      add('Curl'+side,curl,1.81,.53)
+      const lag=pose['Curl'+side]||[]
+      add('CurlTip'+side,curl.map((v,j)=>.63*v+.81*((lag[j]||0)-at(i,'Curl'+side,j))),1.33,.46)
       add('Ear'+side,[s*(-.044*ht-.005*ax),.056*hp+.005*af,-.041*s*hy],2.08,.41)
     }
     add('Tail',[-.08*angular(i,'Spine',0)+.0045*af],2.53,.49)

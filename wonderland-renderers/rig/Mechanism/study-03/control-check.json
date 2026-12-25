@@ -1,0 +1,1104 @@
+{
+  "count": 206,
+  "maxPlacementErrorMM": 3.2405734631855066e-13,
+  "distancesMM": [
+    [
+      -78,
+      0.609123
+    ],
+    [
+      -77,
+      0.616483
+    ],
+    [
+      -76,
+      0.623889
+    ],
+    [
+      -75,
+      0.63134
+    ],
+    [
+      -74,
+      0.638836
+    ],
+    [
+      -73,
+      0.646375
+    ],
+    [
+      -72,
+      0.653956
+    ],
+    [
+      -71,
+      0.661578
+    ],
+    [
+      -70,
+      0.669241
+    ],
+    [
+      -69,
+      0.676944
+    ],
+    [
+      -68,
+      0.684684
+    ],
+    [
+      -67,
+      0.692462
+    ],
+    [
+      -66,
+      0.700276
+    ],
+    [
+      -65,
+      0.708125
+    ],
+    [
+      -64,
+      0.716007
+    ],
+    [
+      -63,
+      0.723921
+    ],
+    [
+      -62,
+      0.731865
+    ],
+    [
+      -61,
+      0.739839
+    ],
+    [
+      -60,
+      0.747841
+    ],
+    [
+      -59,
+      0.755868
+    ],
+    [
+      -58,
+      0.76392
+    ],
+    [
+      -57,
+      0.771994
+    ],
+    [
+      -56,
+      0.780089
+    ],
+    [
+      -55,
+      0.788203
+    ],
+    [
+      -54,
+      0.796333
+    ],
+    [
+      -53,
+      0.804478
+    ],
+    [
+      -52,
+      0.812636
+    ],
+    [
+      -51,
+      0.820803
+    ],
+    [
+      -50,
+      0.828979
+    ],
+    [
+      -49,
+      0.83716
+    ],
+    [
+      -48,
+      0.845344
+    ],
+    [
+      -47,
+      0.853528
+    ],
+    [
+      -46,
+      0.86171
+    ],
+    [
+      -45,
+      0.869888
+    ],
+    [
+      -44,
+      0.878057
+    ],
+    [
+      -43,
+      0.886216
+    ],
+    [
+      -42,
+      0.894361
+    ],
+    [
+      -41,
+      0.90249
+    ],
+    [
+      -40,
+      0.910599
+    ],
+    [
+      -39,
+      0.918685
+    ],
+    [
+      -38,
+      0.926745
+    ],
+    [
+      -37,
+      0.934775
+    ],
+    [
+      -36,
+      0.942773
+    ],
+    [
+      -35,
+      0.950735
+    ],
+    [
+      -34,
+      0.958657
+    ],
+    [
+      -33,
+      0.966536
+    ],
+    [
+      -32,
+      0.974368
+    ],
+    [
+      -31,
+      0.98215
+    ],
+    [
+      -30,
+      0.989877
+    ],
+    [
+      -29,
+      0.997548
+    ],
+    [
+      -28,
+      1.005156
+    ],
+    [
+      -27,
+      1.0127
+    ],
+    [
+      -26,
+      1.020175
+    ],
+    [
+      -25,
+      1.027577
+    ],
+    [
+      -24,
+      1.034903
+    ],
+    [
+      -23,
+      1.042149
+    ],
+    [
+      -22,
+      1.049311
+    ],
+    [
+      -21,
+      1.056384
+    ],
+    [
+      -20,
+      1.063367
+    ],
+    [
+      -19,
+      1.070254
+    ],
+    [
+      -18,
+      1.077043
+    ],
+    [
+      -17,
+      1.083728
+    ],
+    [
+      -16,
+      1.090308
+    ],
+    [
+      -15,
+      1.096778
+    ],
+    [
+      -14,
+      1.103134
+    ],
+    [
+      -13,
+      1.109374
+    ],
+    [
+      -12,
+      1.115494
+    ],
+    [
+      -11,
+      1.121491
+    ],
+    [
+      -10,
+      1.127361
+    ],
+    [
+      -9,
+      1.133102
+    ],
+    [
+      -8,
+      1.13871
+    ],
+    [
+      -7,
+      1.144183
+    ],
+    [
+      -6,
+      1.149518
+    ],
+    [
+      -5,
+      1.154712
+    ],
+    [
+      -4,
+      1.159762
+    ],
+    [
+      -3,
+      1.164667
+    ],
+    [
+      -2,
+      1.169425
+    ],
+    [
+      -1,
+      1.174033
+    ],
+    [
+      0,
+      1.178489
+    ],
+    [
+      1,
+      1.182792
+    ],
+    [
+      2,
+      1.18694
+    ],
+    [
+      3,
+      1.190932
+    ],
+    [
+      4,
+      1.194766
+    ],
+    [
+      5,
+      1.198443
+    ],
+    [
+      6,
+      1.20196
+    ],
+    [
+      7,
+      1.205318
+    ],
+    [
+      8,
+      1.208515
+    ],
+    [
+      9,
+      1.211553
+    ],
+    [
+      10,
+      1.21443
+    ],
+    [
+      11,
+      1.217147
+    ],
+    [
+      12,
+      1.219705
+    ],
+    [
+      13,
+      1.222104
+    ],
+    [
+      14,
+      1.224344
+    ],
+    [
+      15,
+      1.226428
+    ],
+    [
+      16,
+      1.228356
+    ],
+    [
+      17,
+      1.230129
+    ],
+    [
+      18,
+      1.231749
+    ],
+    [
+      19,
+      1.233218
+    ],
+    [
+      20,
+      1.234537
+    ],
+    [
+      21,
+      1.23571
+    ],
+    [
+      22,
+      1.236737
+    ],
+    [
+      23,
+      1.237622
+    ],
+    [
+      24,
+      1.238367
+    ],
+    [
+      25,
+      1.238975
+    ],
+    [
+      26,
+      1.239449
+    ],
+    [
+      27,
+      1.239791
+    ],
+    [
+      28,
+      1.240005
+    ],
+    [
+      29,
+      1.240094
+    ],
+    [
+      30,
+      1.240061
+    ],
+    [
+      31,
+      1.239909
+    ],
+    [
+      32,
+      1.239643
+    ],
+    [
+      33,
+      1.239265
+    ],
+    [
+      34,
+      1.238779
+    ],
+    [
+      35,
+      1.238189
+    ],
+    [
+      36,
+      1.237498
+    ],
+    [
+      37,
+      1.23671
+    ],
+    [
+      38,
+      1.235828
+    ],
+    [
+      39,
+      1.234857
+    ],
+    [
+      40,
+      1.233799
+    ],
+    [
+      41,
+      1.232659
+    ],
+    [
+      42,
+      1.23144
+    ],
+    [
+      43,
+      1.230145
+    ],
+    [
+      44,
+      1.228778
+    ],
+    [
+      45,
+      1.227343
+    ],
+    [
+      46,
+      1.225842
+    ],
+    [
+      47,
+      1.224279
+    ],
+    [
+      48,
+      1.222657
+    ],
+    [
+      49,
+      1.220979
+    ],
+    [
+      50,
+      1.219248
+    ],
+    [
+      51,
+      1.217466
+    ],
+    [
+      52,
+      1.215636
+    ],
+    [
+      53,
+      1.213761
+    ],
+    [
+      54,
+      1.211843
+    ],
+    [
+      55,
+      1.209885
+    ],
+    [
+      56,
+      1.207887
+    ],
+    [
+      57,
+      1.205853
+    ],
+    [
+      58,
+      1.203783
+    ],
+    [
+      59,
+      1.20168
+    ],
+    [
+      60,
+      1.199544
+    ],
+    [
+      61,
+      1.197377
+    ],
+    [
+      62,
+      1.195179
+    ],
+    [
+      63,
+      1.192952
+    ],
+    [
+      64,
+      1.190696
+    ],
+    [
+      65,
+      1.188412
+    ],
+    [
+      66,
+      1.186099
+    ],
+    [
+      67,
+      1.183758
+    ],
+    [
+      68,
+      1.181388
+    ],
+    [
+      69,
+      1.178989
+    ],
+    [
+      70,
+      1.17656
+    ],
+    [
+      71,
+      1.174102
+    ],
+    [
+      72,
+      1.171612
+    ],
+    [
+      73,
+      1.16909
+    ],
+    [
+      74,
+      1.166534
+    ],
+    [
+      75,
+      1.163943
+    ],
+    [
+      76,
+      1.161316
+    ],
+    [
+      77,
+      1.15865
+    ],
+    [
+      78,
+      1.155943
+    ]
+  ],
+  "seats": [
+    {
+      "name": "Calcaneus.L",
+      "seat": "Talus.L",
+      "removedMM3": 3.31507,
+      "retained": 0.999852
+    },
+    {
+      "name": "Navicular.L",
+      "seat": "Talus.L",
+      "removedMM3": 4.37102,
+      "retained": 0.998774
+    },
+    {
+      "name": "Medial cuneiform.L",
+      "seat": "Navicular.L",
+      "removedMM3": 2.57594,
+      "retained": 0.998393
+    },
+    {
+      "name": "Intermediate cuneiform.L",
+      "seat": "Navicular.L",
+      "removedMM3": 1.82854,
+      "retained": 0.998449
+    },
+    {
+      "name": "Intermediate cuneiform.L",
+      "seat": "Medial cuneiform.L",
+      "removedMM3": 0.89183,
+      "retained": 0.999242
+    },
+    {
+      "name": "Lateral cuneiform.L",
+      "seat": "Cuboid.L",
+      "removedMM3": 255.48951,
+      "retained": 0.775175
+    },
+    {
+      "name": "Metatarsal 1.L",
+      "seat": "Medial cuneiform.L",
+      "removedMM3": 13.88916,
+      "retained": 0.984589
+    },
+    {
+      "name": "Metatarsal 2.L",
+      "seat": "Intermediate cuneiform.L",
+      "removedMM3": 11.68704,
+      "retained": 0.980013
+    },
+    {
+      "name": "Metatarsal 2.L",
+      "seat": "Metatarsal 1.L",
+      "removedMM3": 1.57955,
+      "retained": 0.997244
+    },
+    {
+      "name": "Metatarsal 3.L",
+      "seat": "Intermediate cuneiform.L",
+      "removedMM3": 15.82652,
+      "retained": 0.971566
+    },
+    {
+      "name": "Metatarsal 3.L",
+      "seat": "Lateral cuneiform.L",
+      "removedMM3": 0.34609,
+      "retained": 0.99936
+    },
+    {
+      "name": "Metatarsal 4.L",
+      "seat": "Lateral cuneiform.L",
+      "removedMM3": 55.4492,
+      "retained": 0.896408
+    },
+    {
+      "name": "Calcaneus.R",
+      "seat": "Talus.R",
+      "removedMM3": 3.31507,
+      "retained": 0.999852
+    },
+    {
+      "name": "Navicular.R",
+      "seat": "Talus.R",
+      "removedMM3": 4.37202,
+      "retained": 0.998774
+    },
+    {
+      "name": "Medial cuneiform.R",
+      "seat": "Navicular.R",
+      "removedMM3": 2.57699,
+      "retained": 0.998392
+    },
+    {
+      "name": "Intermediate cuneiform.R",
+      "seat": "Navicular.R",
+      "removedMM3": 1.82962,
+      "retained": 0.998448
+    },
+    {
+      "name": "Intermediate cuneiform.R",
+      "seat": "Medial cuneiform.R",
+      "removedMM3": 0.89183,
+      "retained": 0.999242
+    },
+    {
+      "name": "Lateral cuneiform.R",
+      "seat": "Cuboid.R",
+      "removedMM3": 255.48391,
+      "retained": 0.77518
+    },
+    {
+      "name": "Metatarsal 1.R",
+      "seat": "Medial cuneiform.R",
+      "removedMM3": 13.88921,
+      "retained": 0.984589
+    },
+    {
+      "name": "Metatarsal 2.R",
+      "seat": "Intermediate cuneiform.R",
+      "removedMM3": 11.2524,
+      "retained": 0.980757
+    },
+    {
+      "name": "Metatarsal 2.R",
+      "seat": "Metatarsal 1.R",
+      "removedMM3": 1.90921,
+      "retained": 0.996671
+    },
+    {
+      "name": "Metatarsal 3.R",
+      "seat": "Intermediate cuneiform.R",
+      "removedMM3": 16.43048,
+      "retained": 0.97048
+    },
+    {
+      "name": "Metatarsal 3.R",
+      "seat": "Lateral cuneiform.R",
+      "removedMM3": 0.32645,
+      "retained": 0.999396
+    },
+    {
+      "name": "Metatarsal 4.R",
+      "seat": "Lateral cuneiform.R",
+      "removedMM3": 55.76119,
+      "retained": 0.895825
+    },
+    {
+      "name": "Coccyx",
+      "seat": "Sacrum",
+      "removedMM3": 3.73293,
+      "retained": 0.994812
+    },
+    {
+      "name": "L5 vertebra",
+      "seat": "Sacrum",
+      "removedMM3": 14.45621,
+      "retained": 0.998382
+    },
+    {
+      "name": "Rib 1.L",
+      "seat": "T1 vertebra",
+      "removedMM3": 50.85282,
+      "retained": 0.97484
+    },
+    {
+      "name": "Rib 1.R",
+      "seat": "T1 vertebra",
+      "removedMM3": 50.93318,
+      "retained": 0.974801
+    },
+    {
+      "name": "Rib 2.L",
+      "seat": "T2 vertebra",
+      "removedMM3": 20.40465,
+      "retained": 0.991532
+    },
+    {
+      "name": "Rib 2.R",
+      "seat": "T2 vertebra",
+      "removedMM3": 20.52575,
+      "retained": 0.991482
+    },
+    {
+      "name": "Rib 3.L",
+      "seat": "T3 vertebra",
+      "removedMM3": 5.9332,
+      "retained": 0.997779
+    },
+    {
+      "name": "Rib 3.R",
+      "seat": "T3 vertebra",
+      "removedMM3": 6.00424,
+      "retained": 0.997752
+    },
+    {
+      "name": "Rib 4.L",
+      "seat": "T4 vertebra",
+      "removedMM3": 1.43886,
+      "retained": 0.999498
+    },
+    {
+      "name": "Rib 4.R",
+      "seat": "T4 vertebra",
+      "removedMM3": 1.42401,
+      "retained": 0.999503
+    },
+    {
+      "name": "Rib 5.L",
+      "seat": "T5 vertebra",
+      "removedMM3": 0.30047,
+      "retained": 0.9999
+    },
+    {
+      "name": "Rib 5.R",
+      "seat": "T5 vertebra",
+      "removedMM3": 0.30445,
+      "retained": 0.999899
+    },
+    {
+      "name": "Rib 6.L",
+      "seat": "T6 vertebra",
+      "removedMM3": 0.08871,
+      "retained": 0.999971
+    },
+    {
+      "name": "Rib 6.R",
+      "seat": "T6 vertebra",
+      "removedMM3": 0.09288,
+      "retained": 0.99997
+    },
+    {
+      "name": "Rib 7.L",
+      "seat": "T7 vertebra",
+      "removedMM3": 0.05603,
+      "retained": 0.999982
+    },
+    {
+      "name": "Rib 7.R",
+      "seat": "T7 vertebra",
+      "removedMM3": 0.05896,
+      "retained": 0.999981
+    },
+    {
+      "name": "Rib 8.L",
+      "seat": "T8 vertebra",
+      "removedMM3": 0.12289,
+      "retained": 0.999955
+    },
+    {
+      "name": "Rib 8.R",
+      "seat": "T8 vertebra",
+      "removedMM3": 0.12601,
+      "retained": 0.999954
+    },
+    {
+      "name": "Rib 9.L",
+      "seat": "T9 vertebra",
+      "removedMM3": 0.6178,
+      "retained": 0.999738
+    },
+    {
+      "name": "Rib 9.R",
+      "seat": "T9 vertebra",
+      "removedMM3": 0.63786,
+      "retained": 0.999729
+    },
+    {
+      "name": "Rib 10.L",
+      "seat": "T10 vertebra",
+      "removedMM3": 3.75685,
+      "retained": 0.998058
+    },
+    {
+      "name": "Rib 10.R",
+      "seat": "T10 vertebra",
+      "removedMM3": 3.87651,
+      "retained": 0.997996
+    },
+    {
+      "name": "Rib 11.L",
+      "seat": "T11 vertebra",
+      "removedMM3": 12.18314,
+      "retained": 0.992181
+    },
+    {
+      "name": "Rib 11.R",
+      "seat": "T11 vertebra",
+      "removedMM3": 12.23281,
+      "retained": 0.992149
+    },
+    {
+      "name": "Rib 12.L",
+      "seat": "T12 vertebra",
+      "removedMM3": 26.23302,
+      "retained": 0.978318
+    },
+    {
+      "name": "Rib 12.R",
+      "seat": "T12 vertebra",
+      "removedMM3": 26.2315,
+      "retained": 0.978319
+    },
+    {
+      "name": "Sternum",
+      "seat": "Rib 1.L",
+      "removedMM3": 69.34916,
+      "retained": 0.992728
+    },
+    {
+      "name": "Sternum",
+      "seat": "Rib 1.R",
+      "removedMM3": 69.34596,
+      "retained": 0.992675
+    },
+    {
+      "name": "Sternum",
+      "seat": "Rib 2.L",
+      "removedMM3": 38.04237,
+      "retained": 0.995952
+    },
+    {
+      "name": "Sternum",
+      "seat": "Rib 2.R",
+      "removedMM3": 38.04186,
+      "retained": 0.995936
+    },
+    {
+      "name": "Sternum",
+      "seat": "Rib 3.L",
+      "removedMM3": 0.26994,
+      "retained": 0.999971
+    },
+    {
+      "name": "Sternum",
+      "seat": "Rib 3.R",
+      "removedMM3": 0.2722,
+      "retained": 0.999971
+    },
+    {
+      "name": "Hip bone.L",
+      "seat": "Sacrum",
+      "removedMM3": 598.69121,
+      "retained": 0.995229
+    },
+    {
+      "name": "Hip bone.R",
+      "seat": "Sacrum",
+      "removedMM3": 577.00407,
+      "retained": 0.995402
+    },
+    {
+      "name": "Sphenoid",
+      "seat": "Parietal.L",
+      "removedMM3": 1154.9408,
+      "retained": 0.986532
+    },
+    {
+      "name": "Sphenoid",
+      "seat": "Parietal.R",
+      "removedMM3": 1154.94272,
+      "retained": 0.986348
+    },
+    {
+      "name": "Sphenoid",
+      "seat": "Temporal.L",
+      "removedMM3": 2861.66571,
+      "retained": 0.965706
+    },
+    {
+      "name": "Sphenoid",
+      "seat": "Temporal.R",
+      "removedMM3": 2861.65527,
+      "retained": 0.964489
+    },
+    {
+      "name": "Ethmoid",
+      "seat": "Sphenoid",
+      "removedMM3": 27.22431,
+      "retained": 0.998003
+    },
+    {
+      "name": "Vomer",
+      "seat": "Ethmoid",
+      "removedMM3": 2.07136,
+      "retained": 0.999321
+    },
+    {
+      "name": "Maxilla.L",
+      "seat": "Vomer",
+      "removedMM3": 12.11862,
+      "retained": 0.999581
+    },
+    {
+      "name": "Zygomatic.L",
+      "seat": "Parietal.L",
+      "removedMM3": 2589.8757,
+      "retained": 0.891059
+    },
+    {
+      "name": "Zygomatic.L",
+      "seat": "Temporal.L",
+      "removedMM3": 3978.93456,
+      "retained": 0.812167
+    },
+    {
+      "name": "Zygomatic.L",
+      "seat": "Maxilla.L",
+      "removedMM3": 3.37056,
+      "retained": 0.999804
+    },
+    {
+      "name": "Nasal.L",
+      "seat": "Ethmoid",
+      "removedMM3": 0.02643,
+      "retained": 0.999992
+    },
+    {
+      "name": "Palatine.L",
+      "seat": "Maxilla.L",
+      "removedMM3": 3.43694,
+      "retained": 0.998742
+    },
+    {
+      "name": "Inferior nasal concha.L",
+      "seat": "Maxilla.L",
+      "removedMM3": 118.81663,
+      "retained": 0.829187
+    },
+    {
+      "name": "Maxilla.R",
+      "seat": "Vomer",
+      "removedMM3": 12.1235,
+      "retained": 0.999581
+    },
+    {
+      "name": "Zygomatic.R",
+      "seat": "Parietal.R",
+      "removedMM3": 2589.87702,
+      "retained": 0.891059
+    },
+    {
+      "name": "Zygomatic.R",
+      "seat": "Temporal.R",
+      "removedMM3": 3978.94021,
+      "retained": 0.812166
+    },
+    {
+      "name": "Zygomatic.R",
+      "seat": "Maxilla.R",
+      "removedMM3": 3.36959,
+      "retained": 0.999804
+    },
+    {
+      "name": "Nasal.R",
+      "seat": "Ethmoid",
+      "removedMM3": 0.01397,
+      "retained": 0.999996
+    },
+    {
+      "name": "Palatine.R",
+      "seat": "Maxilla.R",
+      "removedMM3": 3.43674,
+      "retained": 0.998742
+    },
+    {
+      "name": "Inferior nasal concha.R",
+      "seat": "Maxilla.R",
+      "removedMM3": 118.81613,
+      "retained": 0.829187
+    }
+  ]
+}

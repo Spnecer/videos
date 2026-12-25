@@ -1,0 +1,382 @@
+{
+  "framesEachSide": 1788,
+  "stride": 1,
+  "sides": {
+    ".L": {
+      "elbow": {
+        "turn": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "reach": {
+          "overlapFrames": 0,
+          "frames": 121,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "greeting": {
+          "overlapFrames": 0,
+          "frames": 121,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "bow": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "watch": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "portrait": {
+          "overlapFrames": 0,
+          "frames": 193,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "guard": {
+          "overlapFrames": 0,
+          "frames": 121,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "balance": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "curiosity": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "count": {
+          "overlapFrames": 0,
+          "frames": 169,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "steps": {
+          "overlapFrames": 0,
+          "frames": 193,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "drill": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "axis": {
+          "overlapFrames": 0,
+          "frames": 1820,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        }
+      },
+      "knee": {
+        "turn": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "reach": {
+          "overlapFrames": 0,
+          "frames": 121,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "greeting": {
+          "overlapFrames": 0,
+          "frames": 121,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "bow": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "watch": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "portrait": {
+          "overlapFrames": 0,
+          "frames": 193,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "guard": {
+          "overlapFrames": 0,
+          "frames": 121,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "balance": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "curiosity": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "count": {
+          "overlapFrames": 0,
+          "frames": 169,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "steps": {
+          "overlapFrames": 0,
+          "frames": 193,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "drill": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "axis": {
+          "overlapFrames": 0,
+          "frames": 130,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        }
+      }
+    },
+    ".R": {
+      "elbow": {
+        "turn": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "reach": {
+          "overlapFrames": 0,
+          "frames": 121,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "greeting": {
+          "overlapFrames": 0,
+          "frames": 121,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "bow": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "watch": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "portrait": {
+          "overlapFrames": 0,
+          "frames": 193,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "guard": {
+          "overlapFrames": 0,
+          "frames": 121,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "balance": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "curiosity": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "count": {
+          "overlapFrames": 0,
+          "frames": 169,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "steps": {
+          "overlapFrames": 0,
+          "frames": 193,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "drill": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "axis": {
+          "overlapFrames": 0,
+          "frames": 1820,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        }
+      },
+      "knee": {
+        "turn": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "reach": {
+          "overlapFrames": 0,
+          "frames": 121,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "greeting": {
+          "overlapFrames": 0,
+          "frames": 121,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "bow": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "watch": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "portrait": {
+          "overlapFrames": 0,
+          "frames": 193,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "guard": {
+          "overlapFrames": 0,
+          "frames": 121,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "balance": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "curiosity": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "count": {
+          "overlapFrames": 0,
+          "frames": 169,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "steps": {
+          "overlapFrames": 0,
+          "frames": 193,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "drill": {
+          "overlapFrames": 0,
+          "frames": 145,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        },
+        "axis": {
+          "overlapFrames": 0,
+          "frames": 130,
+          "maxTrianglePairs": 0,
+          "deepestSampleMM": 0,
+          "worst": {}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "study": "study-03",
+  "hashes": {
+    "tissue.py": "1c90aec36a79430b9fe32513f52e4bd1731d5b229552bf7692231fa7a3bd105b",
+    "axes.py": "f4c55593350b3593d70aa68d3b797a6a1e810c6f23b219058d84d714a6fc992d",
+    "frames.json": "c6ce7e9470450813567579ad8cb9441170dfd2c9d18aeeee90c5f072f0a71b88",
+    "bones.json": "6be7e92cea8575bfd0e5b37be8f77aa2679fb25e9873b318f40008f8550046e6"
+  },
+  "scope": "Neutral. Negative signedMM is inside the mesh.",
+  "paths": 104,
+  "segments": 318,
+  "shortestMM": [
+    2.2165462921309067,
+    "Little extensor tendon.L",
+    "LittleMid.L",
+    "LittleTip.L"
+  ],
+  "failed": [],
+  "worstMirrorMM": 0.05686328245844324,
+  "rows": [
+    {
+      "name": "Thumb flexor tendon",
+      ".L": {
+        "joint": "ThumbTip.L",
+        "shaft": "Thumb Distal.L",
+        "signedMM": -0.12419034230304435,
+        "planeDistanceMM": 0.1302661789109413,
+        "ringRadiusMM": 0.653415,
+        "status": "inside",
+        "proximalBone": "Ulna.L",
+        "muscleRootSignedMM": -0.40838860109006425,
+        "proximalPlaneMM": 0.42023764260240215
+      },
+      "maxAnchorMirrorMM": 0.0,
+      ".R": {
+        "joint": "ThumbTip.R",
+        "shaft": "Thumb Distal.R",
+        "signedMM": -0.0673270598446011,
+        "planeDistanceMM": 0.0707118047879572,
+        "ringRadiusMM": 0.653415,
+        "status": "inside",
+        "proximalBone": "Ulna.R",
+        "muscleRootSignedMM": -0.49698310173226146,
+        "proximalPlaneMM": 0.5113238424063624
+      },
+      "surfaceMirrorDifferenceMM": 0.05686328245844324
+    },
+    {
+      "name": "Thumb extensor tendon",
+      ".L": {
+        "joint": "ThumbTip.L",
+        "shaft": "Thumb Distal.L",
+        "signedMM": -0.06732082640098576,
+        "planeDistanceMM": 0.07688429266838831,
+        "ringRadiusMM": 0.53508,
+        "status": "inside",
+        "proximalBone": "Radius.L",
+        "muscleRootSignedMM": -1.2260769103152367,
+        "proximalPlaneMM": 1.226124252645919
+      },
+      "maxAnchorMirrorMM": 0.0,
+      ".R": {
+        "joint": "ThumbTip.R",
+        "shaft": "Thumb Distal.R",
+        "signedMM": -0.08874503752955133,
+        "planeDistanceMM": 0.11194372744531478,
+        "ringRadiusMM": 0.53508,
+        "status": "inside",
+        "proximalBone": "Radius.R",
+        "muscleRootSignedMM": -1.2121227068056033,
+        "proximalPlaneMM": 1.2205597103356467
+      },
+      "surfaceMirrorDifferenceMM": 0.021424211128565573
+    },
+    {
+      "name": "Index flexor tendon",
+      ".L": {
+        "joint": "IndexTip.L",
+        "shaft": "Index Distal.L",
+        "signedMM": -0.14484684815500642,
+        "planeDistanceMM": 0.1513266291087272,
+        "ringRadiusMM": 0.653415,
+        "status": "inside",
+        "proximalBone": "Ulna.L",
+        "muscleRootSignedMM": -1.2731717039074635,
+        "proximalPlaneMM": 1.2748266826843417
+      },
+      "maxAnchorMirrorMM": 0.0,
+      ".R": {
+        "joint": "IndexTip.R",
+        "shaft": "Index Distal.R",
+        "signedMM": -0.11417828731017034,
+        "planeDistanceMM": 0.12165567600369893,
+        "ringRadiusMM": 0.653415,
+        "status": "inside",
+        "proximalBone": "Ulna.R",
+        "muscleRootSignedMM": -1.2975619214866487,
+        "proximalPlaneMM": 1.303898744080073
+      },
+      "surfaceMirrorDifferenceMM": 0.030668560844836087
+    },
+    {
+      "name": "Index extensor tendon",
+      ".L": {
+        "joint": "IndexTip.L",
+        "shaft": "Index Distal.L",
+        "signedMM": -0.11418409959038456,
+        "planeDistanceMM": 0.14038951232287564,
+        "ringRadiusMM": 0.53508,
+        "status": "inside",
+        "proximalBone": "Radius.L",
+        "muscleRootSignedMM": -1.069497167747976,
+        "proximalPlaneMM": 1.071760230876488
+      },
+      "maxAnchorMirrorMM": 0.0,
+      ".R": {
+        "joint": "IndexTip.R",
+        "shaft": "Index Distal.R",
+        "signedMM": -0.14485304926246503,
+        "planeDistanceMM": 0.16721213304965438,
+        "ringRadiusMM": 0.53508,
+        "status": "inside",
+        "proximalBone": "Radius.R",
+        "muscleRootSignedMM": -1.0424400035575456,
+        "proximalPlaneMM": 1.0433107570284197
+      },
+      "surfaceMirrorDifferenceMM": 0.030668949672080476
+    },
+    {
+      "name": "Middle flexor tendon",
+      ".L": {
+        "joint": "MiddleTip.L",
+        "shaft": "Middle Distal.L",
+        "signedMM": -0.05811179828902911,
+        "planeDistanceMM": 0.059614197792613954,
+        "ringRadiusMM": 0.653415,
+        "status": "inside",
+        "proximalBone": "Ulna.L",
+        "muscleRootSignedMM": -1.4758758909368745,
+        "proximalPlaneMM": 1.4812644690303562
+      },
+      "maxAnchorMirrorMM": 0.0,
+      ".R": {
+        "joint": "MiddleTip.R",
+        "shaft": "Middle Distal.R",
+        "signedMM": -0.1136000816985869,
+        "planeDistanceMM": 0.11591969824825747,
+        "ringRadiusMM": 0.653415,
+        "status": "inside",
+        "proximalBone": "Ulna.R",
+        "muscleRootSignedMM": -1.5546934333174605,
+        "proximalPlaneMM": 1.5547447975656774
+      },
+      "surfaceMirrorDifferenceMM": 0.05548828340955779
+    },
+    {
+      "name": "Middle extensor tendon",
+      ".L": {
+        "joint": "MiddleTip.L",
+        "shaft": "Middle Distal.L",
+        "signedMM": -0.1136109660998636,
+        "planeDistanceMM": 0.12257586234994289,
+        "ringRadiusMM": 0.53508,
+        "status": "inside",
+        "proximalBone": "Radius.L",
+        "muscleRootSignedMM": -0.9100780426882511,
+        "proximalPlaneMM": 0.9117816435196043
+      },
+      "maxAnchorMirrorMM": 0.0,
+      ".R": {
+        "joint": "MiddleTip.R",
+        "shaft": "Middle Distal.R",
+        "signedMM": -0.0581044130543797,
+        "planeDistanceMM": 0.06359734271456498,
+        "ringRadiusMM": 0.53508,
+        "status": "inside",
+        "proximalBone": "Radius.R",
+        "muscleRootSignedMM": -0.7368377258284571,
+        "proximalPlaneMM": 0.746257261404949
+      },
+      "surfaceMirrorDifferenceMM": 0.055506553045483895
+    },
+    {
+      "name": "Ring flexor tendon",
+      ".L": {
+        "joint": "RingTip.L",
+        "shaft": "Ring Distal.L",
+        "signedMM": -0.13549914497639434,
+        "planeDistanceMM": 0.14095792460207748,
+        "ringRadiusMM": 0.653415,
+        "status": "inside",
+        "proximalBone": "Ulna.L",
+        "muscleRootSignedMM": -1.0638555723615615,
+        "proximalPlaneMM": 1.0704076173456805
+      },
+      "maxAnchorMirrorMM": 0.0,
+      ".R": {
+        "joint": "RingTip.R",
+        "shaft": "Ring Distal.R",
+        "signedMM": -0.1196503589532717,
+        "planeDistanceMM": 0.12851295013456016,
+        "ringRadiusMM": 0.653415,
+        "status": "inside",
+        "proximalBone": "Ulna.R",
+        "muscleRootSignedMM": -1.1619489349218948,
+        "proximalPlaneMM": 1.1621601627727836
+      },
+      "surfaceMirrorDifferenceMM": 0.015848786023122646
+    },
+    {
+      "name": "Ring extensor tendon",
+      ".L": {
+        "joint": "RingTip.L",
+        "shaft": "Ring Distal.L",
+        "signedMM": -0.11964349998517429,
+        "planeDistanceMM": 0.1430424460949075,
+        "ringRadiusMM": 0.53508,
+        "status": "inside",
+        "proximalBone": "Radius.L",
+        "muscleRootSignedMM": -0.7335664631394032,
+        "proximalPlaneMM": 0.7354883119513692
+      },
+      "maxAnchorMirrorMM": 0.0,
+      ".R": {
+        "joint": "RingTip.R",
+        "shaft": "Ring Distal.R",
+        "signedMM": -0.13547613269606373,
+        "planeDistanceMM": 0.15379368305658384,
+        "ringRadiusMM": 0.53508,
+        "status": "inside",
+        "proximalBone": "Radius.R",
+        "muscleRootSignedMM": -0.4627197018257868,
+        "proximalPlaneMM": 0.4628248702001107
+      },
+      "surfaceMirrorDifferenceMM": 0.015832632710889444
+    },
+    {
+      "name": "Little flexor tendon",
+      ".L": {
+        "joint": "LittleTip.L",
+        "shaft": "Little Distal.L",
+        "signedMM": -0.09973459650155783,
+        "planeDistanceMM": 0.10352530474665467,
+        "ringRadiusMM": 0.653415,
+        "status": "inside",
+        "proximalBone": "Ulna.L",
+        "muscleRootSignedMM": -0.3511625042176083,
+        "proximalPlaneMM": 0.3512796406482171
+      },
+      "maxAnchorMirrorMM": 0.0,
+      ".R": {
+        "joint": "LittleTip.R",
+        "shaft": "Little Distal.R",
+        "signedMM": -0.14493015108918061,
+        "planeDistanceMM": 0.15968052742342453,
+        "ringRadiusMM": 0.653415,
+        "status": "inside",
+        "proximalBone": "Ulna.R",
+        "muscleRootSignedMM": -0.27386507858735837,
+        "proximalPlaneMM": 0.2811589489459981
+      },
+      "surfaceMirrorDifferenceMM": 0.04519555458762278
+    },
+    {
+      "name": "Little extensor tendon",
+      ".L": {
+        "joint": "LittleTip.L",
+        "shaft": "Little Distal.L",
+        "signedMM": -0.14491498944349931,
+        "planeDistanceMM": 0.18943650155505462,
+        "ringRadiusMM": 0.53508,
+        "status": "inside",
+        "proximalBone": "Radius.L",
+        "muscleRootSignedMM": -0.5750338467878586,
+        "proximalPlaneMM": 0.5782690618738152
+      },
+      "maxAnchorMirrorMM": 0.0,
+      ".R": {
+        "joint": "LittleTip.R",
+        "shaft": "Little Distal.R",
+        "signedMM": -0.0997604196252649,
+        "planeDistanceMM": 0.11691541428222904,
+        "ringRadiusMM": 0.53508,
+        "status": "inside",
+        "proximalBone": "Radius.R",
+        "muscleRootSignedMM": -0.5172986451366587,
+        "proximalPlaneMM": 0.5215437573081226
+      },
+      "surfaceMirrorDifferenceMM": 0.045154569818234416
+    }
+  ]
+}

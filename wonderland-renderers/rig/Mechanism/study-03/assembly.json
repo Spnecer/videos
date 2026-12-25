@@ -1,0 +1,385 @@
+{
+  "stride": 1,
+  "bodies": 206,
+  "movingPairs": 19896,
+  "fixedSeats": [
+    [
+      "Talus.L",
+      "Calcaneus.L"
+    ],
+    [
+      "Talus.L",
+      "Navicular.L"
+    ],
+    [
+      "Navicular.L",
+      "Medial cuneiform.L"
+    ],
+    [
+      "Navicular.L",
+      "Intermediate cuneiform.L"
+    ],
+    [
+      "Cuboid.L",
+      "Lateral cuneiform.L"
+    ],
+    [
+      "Medial cuneiform.L",
+      "Intermediate cuneiform.L"
+    ],
+    [
+      "Medial cuneiform.L",
+      "Metatarsal 1.L"
+    ],
+    [
+      "Intermediate cuneiform.L",
+      "Metatarsal 2.L"
+    ],
+    [
+      "Intermediate cuneiform.L",
+      "Metatarsal 3.L"
+    ],
+    [
+      "Lateral cuneiform.L",
+      "Metatarsal 4.L"
+    ],
+    [
+      "Metatarsal 1.L",
+      "Metatarsal 2.L"
+    ],
+    [
+      "Talus.R",
+      "Calcaneus.R"
+    ],
+    [
+      "Talus.R",
+      "Navicular.R"
+    ],
+    [
+      "Navicular.R",
+      "Medial cuneiform.R"
+    ],
+    [
+      "Navicular.R",
+      "Intermediate cuneiform.R"
+    ],
+    [
+      "Cuboid.R",
+      "Lateral cuneiform.R"
+    ],
+    [
+      "Medial cuneiform.R",
+      "Intermediate cuneiform.R"
+    ],
+    [
+      "Medial cuneiform.R",
+      "Metatarsal 1.R"
+    ],
+    [
+      "Intermediate cuneiform.R",
+      "Metatarsal 2.R"
+    ],
+    [
+      "Intermediate cuneiform.R",
+      "Metatarsal 3.R"
+    ],
+    [
+      "Lateral cuneiform.R",
+      "Metatarsal 4.R"
+    ],
+    [
+      "Metatarsal 1.R",
+      "Metatarsal 2.R"
+    ],
+    [
+      "Sacrum",
+      "Coccyx"
+    ],
+    [
+      "Sacrum",
+      "L5 vertebra"
+    ],
+    [
+      "Sacrum",
+      "Hip bone.L"
+    ],
+    [
+      "Sacrum",
+      "Hip bone.R"
+    ],
+    [
+      "T12 vertebra",
+      "Rib 12.L"
+    ],
+    [
+      "T12 vertebra",
+      "Rib 12.R"
+    ],
+    [
+      "T11 vertebra",
+      "Rib 11.L"
+    ],
+    [
+      "T11 vertebra",
+      "Rib 11.R"
+    ],
+    [
+      "T10 vertebra",
+      "Rib 10.L"
+    ],
+    [
+      "T10 vertebra",
+      "Rib 10.R"
+    ],
+    [
+      "T9 vertebra",
+      "Rib 9.L"
+    ],
+    [
+      "T9 vertebra",
+      "Rib 9.R"
+    ],
+    [
+      "T8 vertebra",
+      "Rib 8.L"
+    ],
+    [
+      "T5 vertebra",
+      "Rib 5.L"
+    ],
+    [
+      "T5 vertebra",
+      "Rib 5.R"
+    ],
+    [
+      "T4 vertebra",
+      "Rib 4.L"
+    ],
+    [
+      "T4 vertebra",
+      "Rib 4.R"
+    ],
+    [
+      "T3 vertebra",
+      "Rib 3.L"
+    ],
+    [
+      "T3 vertebra",
+      "Rib 3.R"
+    ],
+    [
+      "T2 vertebra",
+      "Rib 2.L"
+    ],
+    [
+      "T2 vertebra",
+      "Rib 2.R"
+    ],
+    [
+      "T1 vertebra",
+      "Rib 1.L"
+    ],
+    [
+      "T1 vertebra",
+      "Rib 1.R"
+    ],
+    [
+      "Rib 1.L",
+      "Sternum"
+    ],
+    [
+      "Rib 1.R",
+      "Sternum"
+    ],
+    [
+      "Rib 2.L",
+      "Sternum"
+    ],
+    [
+      "Rib 2.R",
+      "Sternum"
+    ],
+    [
+      "Rib 3.L",
+      "Sternum"
+    ],
+    [
+      "Rib 3.R",
+      "Sternum"
+    ],
+    [
+      "Frontal",
+      "Parietal.L"
+    ],
+    [
+      "Frontal",
+      "Parietal.R"
+    ],
+    [
+      "Frontal",
+      "Occipital"
+    ],
+    [
+      "Parietal.L",
+      "Parietal.R"
+    ],
+    [
+      "Parietal.L",
+      "Occipital"
+    ],
+    [
+      "Parietal.L",
+      "Sphenoid"
+    ],
+    [
+      "Parietal.L",
+      "Zygomatic.L"
+    ],
+    [
+      "Parietal.R",
+      "Occipital"
+    ],
+    [
+      "Parietal.R",
+      "Sphenoid"
+    ],
+    [
+      "Parietal.R",
+      "Zygomatic.R"
+    ],
+    [
+      "Occipital",
+      "Temporal.L"
+    ],
+    [
+      "Occipital",
+      "Temporal.R"
+    ],
+    [
+      "Temporal.L",
+      "Temporal.R"
+    ],
+    [
+      "Temporal.L",
+      "Sphenoid"
+    ],
+    [
+      "Temporal.L",
+      "Zygomatic.L"
+    ],
+    [
+      "Temporal.R",
+      "Sphenoid"
+    ],
+    [
+      "Temporal.R",
+      "Zygomatic.R"
+    ],
+    [
+      "Sphenoid",
+      "Ethmoid"
+    ],
+    [
+      "Ethmoid",
+      "Vomer"
+    ],
+    [
+      "Maxilla.L",
+      "Zygomatic.L"
+    ],
+    [
+      "Maxilla.L",
+      "Palatine.L"
+    ],
+    [
+      "Maxilla.L",
+      "Inferior nasal concha.L"
+    ],
+    [
+      "Maxilla.R",
+      "Zygomatic.R"
+    ],
+    [
+      "Maxilla.R",
+      "Palatine.R"
+    ],
+    [
+      "Maxilla.R",
+      "Inferior nasal concha.R"
+    ]
+  ],
+  "clips": {
+    "turn": {
+      "frames": 145,
+      "hitFrames": 0,
+      "peakTrianglePairs": 0,
+      "hits": {}
+    },
+    "reach": {
+      "frames": 121,
+      "hitFrames": 0,
+      "peakTrianglePairs": 0,
+      "hits": {}
+    },
+    "greeting": {
+      "frames": 121,
+      "hitFrames": 0,
+      "peakTrianglePairs": 0,
+      "hits": {}
+    },
+    "bow": {
+      "frames": 145,
+      "hitFrames": 0,
+      "peakTrianglePairs": 0,
+      "hits": {}
+    },
+    "watch": {
+      "frames": 145,
+      "hitFrames": 0,
+      "peakTrianglePairs": 0,
+      "hits": {}
+    },
+    "portrait": {
+      "frames": 193,
+      "hitFrames": 0,
+      "peakTrianglePairs": 0,
+      "hits": {}
+    },
+    "guard": {
+      "frames": 121,
+      "hitFrames": 0,
+      "peakTrianglePairs": 0,
+      "hits": {}
+    },
+    "balance": {
+      "frames": 145,
+      "hitFrames": 0,
+      "peakTrianglePairs": 0,
+      "hits": {}
+    },
+    "curiosity": {
+      "frames": 145,
+      "hitFrames": 0,
+      "peakTrianglePairs": 0,
+      "hits": {}
+    },
+    "count": {
+      "frames": 169,
+      "hitFrames": 0,
+      "peakTrianglePairs": 0,
+      "hits": {}
+    },
+    "steps": {
+      "frames": 193,
+      "hitFrames": 0,
+      "peakTrianglePairs": 0,
+      "hits": {}
+    },
+    "drill": {
+      "frames": 145,
+      "hitFrames": 0,
+      "peakTrianglePairs": 0,
+      "hits": {}
+    }
+  }
+}
