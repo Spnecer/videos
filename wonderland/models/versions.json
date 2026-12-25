@@ -925,6 +925,41 @@
       "rabbit-r-07",
       "Rabbit · Turned knees",
       "Blender · Swivel from the hip with the feet planted"
+    ],
+    [
+      "hock-r-07",
+      "Rabbit · Folded stance",
+      "Blender · Front inspection of the knees at frame 76"
+    ],
+    [
+      "hock-back-r-07",
+      "Rabbit · Behind the knees",
+      "Blender · Check the heel and coat from the back at frame 76"
+    ],
+    [
+      "lift-r-07",
+      "Rabbit · Weight transfer",
+      "Blender · Heel lift in the turn at frame 46"
+    ],
+    [
+      "rest-r-07",
+      "Rabbit · Matching legs",
+      "Blender · Both feet on the floor in the neutral stance"
+    ],
+    [
+      "paw-back-r-07",
+      "Rabbit · Tucked fingers",
+      "Blender · Check the cuff and tail from behind at frame 120"
+    ],
+    [
+      "rabbit-s-07",
+      "Rabbit · Coat lining",
+      "Blender · Separate silk lining and a trial muzzle that crowds the bridge of the spectacles"
+    ],
+    [
+      "face-s-07",
+      "Alice · Shoulder roll",
+      "Blender · A level waistband, a gilt rosette and the shape of the mouth"
     ]
   ],
   "studies": [
@@ -1841,6 +1876,27 @@
     },
     "rabbit-r-07": {
       "from": "rabbit-p-07"
+    },
+    "hock-r-07": {
+      "from": "rabbit-r-07"
+    },
+    "hock-back-r-07": {
+      "from": "hock-r-07"
+    },
+    "lift-r-07": {
+      "from": "hock-r-07"
+    },
+    "rest-r-07": {
+      "from": "hock-r-07"
+    },
+    "paw-back-r-07": {
+      "from": "back-p-07"
+    },
+    "rabbit-s-07": {
+      "from": "rabbit-r-07"
+    },
+    "face-s-07": {
+      "from": "face-r-07"
     }
   }
 }
