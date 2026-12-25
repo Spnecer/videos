@@ -12,6 +12,12 @@
 - [Open Alice with the skeleton visible](https://spnecer.github.io/videos/wonderland/models/rig/#actor=alice&edition=v5&inside=1&motion=turn&drag=hands). Click a moving muscle or tendon. The **Parts** panel reports its current path length, neutral length and attachment order.
 - In **Motion studio** save two or more poses and select **Play sequence**. **Add follow-through** generates a new take with damped accessory motion. **Save motion** downloads the JSON. The BVH and JSON importer reads local files in the browser. The share button can capture a pose, but it does not upload imported motion.
 
+## Fitting checks
+
+The [frame sweep](../checks/05/tailored05-sweep.json) checks 14 mesh pairs on Alice and 13 on the Rabbit. It skips watch pairs when the prop is stowed. Each actor has nine authored clips and two supplemental actions in this report. The initial **Footwork** guard brings Alice’s fists through each other. That early take is retained here for comparison. No tested pair overlaps in the nine original clips. In the separate Blender [grip check](../checks/05/tailored05.contacts.json), the paw intentionally meets the winding bow. Neither check covers arbitrary poses in the editor.
+
+The [camera report](../checks/05/Performance-02-bounds.json) samples every third frame of the paired Blender stage. **Gap** is the smallest horizontal distance between silhouettes in a common height band. **Margin** is the minimum room to the camera boundary, both measured in model units.
+
 ## Inspect the construction
 
 The neutral armatures contain 66 controls for Alice and 52 for the White Rabbit, with 49 mirrored pairs across the two figures. Body weights, garment weights and rigid attachments are created in the neutral frame. A pose is a list of angles in degrees, with optional root travel. Distances in the pose source use 1.75 mm per unit. GLBs use metres.

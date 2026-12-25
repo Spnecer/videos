@@ -280,6 +280,21 @@
       "rust-05",
       "Ink on paper",
       "Rust · Illustrated contours · Fitting 05"
+    ],
+    [
+      "profile-05",
+      "Fitting 05 · Profile",
+      "Held pose with the watch, cravat, hocks and raised hem"
+    ],
+    [
+      "steps-a-06",
+      "First turn into place",
+      "Two short steps · The right cuff still catches the skirt in transition"
+    ],
+    [
+      "rear-a-06",
+      "Arms from behind",
+      "The Rabbit’s paw passes into the tail in this early pose"
     ]
   ],
   "studies": [
@@ -388,6 +403,21 @@
       "alice-hair",
       "Symmetric curls",
       "Alice · Mirrored locks and detachable clip"
+    ],
+    [
+      "blink-05",
+      "Alice · Eyelid closure",
+      "A second glance · The lids meet at frame 22"
+    ],
+    [
+      "gaze-05",
+      "Alice · Gaze and jaw",
+      "A second glance · Frame 97"
+    ],
+    [
+      "ears-05",
+      "White Rabbit · Ear movement",
+      "A second glance · Frame 93"
     ]
   ],
   "rigs": {
@@ -635,6 +665,33 @@
       "camera": "front",
       "motion": "portrait",
       "pair": true
+    },
+    "blink-05": {
+      "edition": "v5",
+      "actor": "alice",
+      "focus": "head",
+      "time": 0.14583333333333334,
+      "camera": "front",
+      "show": null,
+      "motion": "curiosity"
+    },
+    "gaze-05": {
+      "edition": "v5",
+      "actor": "alice",
+      "focus": "head",
+      "time": 0.6666666666666666,
+      "camera": "front",
+      "show": null,
+      "motion": "curiosity"
+    },
+    "ears-05": {
+      "edition": "v5",
+      "actor": "rabbit",
+      "focus": "head",
+      "time": 0.6388888888888888,
+      "camera": "front",
+      "show": null,
+      "motion": "curiosity"
     }
   },
   "catalogue": "v5",
@@ -692,6 +749,15 @@
     },
     "lens-b-05": {
       "from": "lens-a-05"
+    },
+    "profile-05": {
+      "from": "p-side-05"
+    },
+    "steps-a-06": {
+      "from": "tailored-05"
+    },
+    "rear-a-06": {
+      "from": "hands-back-05"
     }
   }
 }

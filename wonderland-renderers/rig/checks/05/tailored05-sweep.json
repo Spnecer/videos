@@ -1,0 +1,409 @@
+{
+  "Alice": {
+    "pairs": [
+      [
+        "Hand.L",
+        "Hand.R"
+      ],
+      [
+        "Hand.L",
+        "Skirt"
+      ],
+      [
+        "Hand.R",
+        "Skirt"
+      ],
+      [
+        "Hand.R",
+        "Hair"
+      ],
+      [
+        "Hand.L",
+        "Hair"
+      ],
+      [
+        "Boot.L",
+        "Boot.R"
+      ],
+      [
+        "Hand.R",
+        "Shirt"
+      ],
+      [
+        "Hand.L",
+        "Shirt"
+      ],
+      [
+        "Hand.R",
+        "Face"
+      ],
+      [
+        "Hand.L",
+        "Face"
+      ],
+      [
+        "Undersleeve.L",
+        "Skirt"
+      ],
+      [
+        "Undersleeve.R",
+        "Skirt"
+      ],
+      [
+        "Gathered sleeve.L",
+        "Skirt"
+      ],
+      [
+        "Gathered sleeve.R",
+        "Skirt"
+      ]
+    ],
+    "clips": {
+      "turn": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "watch": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "reach": {
+        "frames": 121,
+        "collisions": {}
+      },
+      "bow": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "balance": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "guard": {
+        "frames": 121,
+        "collisions": {}
+      },
+      "greeting": {
+        "frames": 121,
+        "collisions": {}
+      },
+      "curiosity": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "portrait": {
+        "frames": 193,
+        "collisions": {}
+      },
+      "steps": {
+        "frames": 193,
+        "collisions": {}
+      },
+      "drill": {
+        "frames": 145,
+        "collisions": {
+          "Hand.L / Hand.R": [
+            [
+              19,
+              204
+            ],
+            [
+              20,
+              330
+            ],
+            [
+              21,
+              424
+            ],
+            [
+              22,
+              552
+            ],
+            [
+              23,
+              604
+            ],
+            [
+              24,
+              616
+            ],
+            [
+              25,
+              616
+            ],
+            [
+              26,
+              616
+            ],
+            [
+              27,
+              616
+            ],
+            [
+              28,
+              616
+            ],
+            [
+              29,
+              616
+            ],
+            [
+              30,
+              616
+            ],
+            [
+              31,
+              616
+            ],
+            [
+              32,
+              616
+            ],
+            [
+              33,
+              906
+            ],
+            [
+              34,
+              1058
+            ],
+            [
+              35,
+              1006
+            ],
+            [
+              36,
+              22
+            ],
+            [
+              53,
+              296
+            ],
+            [
+              54,
+              1059
+            ],
+            [
+              55,
+              1120
+            ],
+            [
+              56,
+              440
+            ],
+            [
+              73,
+              310
+            ],
+            [
+              74,
+              1128
+            ],
+            [
+              75,
+              948
+            ],
+            [
+              76,
+              616
+            ],
+            [
+              77,
+              616
+            ],
+            [
+              78,
+              956
+            ],
+            [
+              79,
+              1038
+            ],
+            [
+              91,
+              310
+            ],
+            [
+              92,
+              976
+            ],
+            [
+              93,
+              1204
+            ],
+            [
+              94,
+              190
+            ],
+            [
+              111,
+              738
+            ],
+            [
+              112,
+              1018
+            ],
+            [
+              113,
+              906
+            ],
+            [
+              114,
+              616
+            ],
+            [
+              115,
+              616
+            ],
+            [
+              116,
+              616
+            ],
+            [
+              117,
+              616
+            ],
+            [
+              118,
+              616
+            ],
+            [
+              119,
+              616
+            ],
+            [
+              120,
+              616
+            ],
+            [
+              121,
+              604
+            ],
+            [
+              122,
+              602
+            ],
+            [
+              123,
+              482
+            ],
+            [
+              124,
+              398
+            ],
+            [
+              125,
+              306
+            ],
+            [
+              126,
+              180
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "White Rabbit": {
+    "pairs": [
+      [
+        "Paw.R",
+        "Cotton tail"
+      ],
+      [
+        "Paw.R",
+        "Tailcoat"
+      ],
+      [
+        "Paw.L",
+        "Tailcoat"
+      ],
+      [
+        "Foot.L",
+        "Foot.R"
+      ],
+      [
+        "Pocket watch",
+        "Tailcoat"
+      ],
+      [
+        "Pocket watch",
+        "Waistcoat"
+      ],
+      [
+        "Paw.L",
+        "Pocket watch"
+      ],
+      [
+        "Paw.R",
+        "Paw.L"
+      ],
+      [
+        "Paw.R",
+        "Face"
+      ],
+      [
+        "Paw.L",
+        "Face"
+      ],
+      [
+        "Paw.L",
+        "Cotton tail"
+      ],
+      [
+        "Paw.R",
+        "Waistcoat"
+      ],
+      [
+        "Paw.L",
+        "Waistcoat"
+      ]
+    ],
+    "clips": {
+      "turn": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "watch": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "reach": {
+        "frames": 121,
+        "collisions": {}
+      },
+      "bow": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "balance": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "guard": {
+        "frames": 121,
+        "collisions": {}
+      },
+      "greeting": {
+        "frames": 121,
+        "collisions": {}
+      },
+      "curiosity": {
+        "frames": 145,
+        "collisions": {}
+      },
+      "portrait": {
+        "frames": 193,
+        "collisions": {}
+      },
+      "steps": {
+        "frames": 193,
+        "collisions": {}
+      },
+      "drill": {
+        "frames": 145,
+        "collisions": {}
+      }
+    }
+  }
+}
