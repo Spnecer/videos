@@ -72,11 +72,16 @@
       <div class="heading"><h1>Joint controls</h1><button id="reset">Reset pose</button></div>
       <div id="editions" class="row" hidden>
         <div class="sides" role="group" aria-label="Fitting">
-          <button data-version="v1">01 Base</button><button data-version="v2">02 Fit</button><button data-version="v3">03 Cut</button><button data-version="v4">04 Cast</button><button data-version="v5">05 Face</button>
+          <button data-version="v1">01 Base</button><button data-version="v2">02 Fit</button><button data-version="v3">03 Cut</button><button data-version="v4">04 Cast</button><button data-version="v5">05 Face</button><button data-version="v6">06 Step</button>
         </div>
         <button id="anatomy" aria-pressed="false" hidden>See inside</button>
       </div>
       <div id="layers" aria-label="Visible layers"></div>
+      <section id="feed" hidden aria-label="Pocket watch chain">
+        <div class="row"><span>In the lining <strong id="reserve">0 mm</strong></span><button id="reveal" aria-pressed="false">See chain only</button></div>
+        <div class="run" aria-hidden="true"><div id="extension"></div></div>
+        <div class="row"><small id="free-chain"></small><small id="spacing"></small></div>
+      </section>
       <section id="channels">
         <div class="row"><select id="joint" aria-label="Joint"></select>
           <div class="sides" role="group" aria-label="Edit side">

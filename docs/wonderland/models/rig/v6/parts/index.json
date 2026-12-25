@@ -1,0 +1,2064 @@
+[
+  {
+    "actor": "alice",
+    "key": "alice-hair",
+    "label": "Hair",
+    "names": [
+      "Hair"
+    ],
+    "rank": 3,
+    "layer": "Hair",
+    "size": 4861212,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-hair-clip",
+    "label": "Hair clip",
+    "names": [
+      "Hair clip"
+    ],
+    "rank": 4,
+    "layer": "Props",
+    "size": 142212,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-spectacles",
+    "label": "Spectacles",
+    "names": [
+      "Spectacle frame",
+      "Lens.L",
+      "Lens.R"
+    ],
+    "rank": 5,
+    "layer": "Outfit",
+    "size": 383780,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-blouse-set",
+    "label": "Blouse",
+    "names": [
+      "Shirt",
+      "High collar",
+      "Shirt stud 01",
+      "Shirt stud 02",
+      "Shirt stud 03",
+      "Shirt stud 04",
+      "Shirt stud 05",
+      "Gathered sleeve.R",
+      "Cuff.R",
+      "Cufflinks.R",
+      "Gathered sleeve.L",
+      "Cuff.L",
+      "Cufflinks.L"
+    ],
+    "rank": 6,
+    "layer": "Outfit",
+    "size": 3064888,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-skirt-set",
+    "label": "Skirt & lining",
+    "names": [
+      "Waistband",
+      "Skirt",
+      "Skirt hem",
+      "Petticoat",
+      "Lace edging"
+    ],
+    "rank": 7,
+    "layer": "Outfit",
+    "size": 3258848,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-coat-set",
+    "label": "Tailcoat",
+    "names": [
+      "Tailcoat",
+      "Coat buttons.R",
+      "Lapel.R",
+      "Sleeve.R",
+      "Cuff.R",
+      "Coat buttons.L",
+      "Lapel.L",
+      "Sleeve.L",
+      "Cuff.L"
+    ],
+    "rank": 8,
+    "layer": "Outfit",
+    "size": 2057000,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-timepiece",
+    "label": "Pocket watch",
+    "names": [
+      "Pocket watch",
+      "Watch crystal",
+      "Winding bow",
+      "Winding crown",
+      "Enamel dial",
+      "Roman chapter ring",
+      "Hour hand",
+      "Minute hand",
+      "Second hand",
+      "Jump ring"
+    ],
+    "rank": 9,
+    "layer": "Outfit",
+    "size": 987840,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-boots-set",
+    "label": "Boots",
+    "names": [
+      "Boot.R",
+      "Sole.R",
+      "Leather panels.R",
+      "Boot eyelets.R",
+      "Bootlaces.R",
+      "Boot.L",
+      "Sole.L",
+      "Leather panels.L",
+      "Boot eyelets.L",
+      "Bootlaces.L"
+    ],
+    "rank": 10,
+    "layer": "Outfit",
+    "size": 1248700,
+    "clips": 3
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-vest-set",
+    "label": "Waistcoat",
+    "names": [
+      "Shirt",
+      "Collar",
+      "Waistcoat",
+      "Waistcoat buttons",
+      "Neck ribbon",
+      "Cravat",
+      "Shirt cuff.R",
+      "Shirt cuff.L"
+    ],
+    "rank": 11,
+    "layer": "Outfit",
+    "size": 1729580,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-set",
+    "label": "Watch chain",
+    "names": [
+      "Pocket watch",
+      "Watch crystal",
+      "Winding bow",
+      "Winding crown",
+      "Enamel dial",
+      "Roman chapter ring",
+      "Hour hand",
+      "Minute hand",
+      "Second hand",
+      "Jump ring",
+      "Waistcoat clasp",
+      "Chain stop",
+      "Chain link 01",
+      "Chain link 02",
+      "Chain link 03",
+      "Chain link 04",
+      "Chain link 05",
+      "Chain link 06",
+      "Chain link 07",
+      "Chain link 08",
+      "Chain link 09",
+      "Chain link 10",
+      "Chain link 11",
+      "Chain link 12",
+      "Chain link 13",
+      "Chain link 14",
+      "Chain link 15",
+      "Chain link 16",
+      "Chain link 17",
+      "Chain link 18",
+      "Chain link 19",
+      "Chain link 20",
+      "Chain link 21",
+      "Chain link 22",
+      "Chain link 23",
+      "Chain link 24",
+      "Chain link 25",
+      "Chain link 26",
+      "Chain link 27",
+      "Chain link 28",
+      "Chain link 29",
+      "Chain link 30",
+      "Chain link 31",
+      "Chain link 32",
+      "Chain link 33",
+      "Chain link 34",
+      "Chain link 35",
+      "Chain link 36",
+      "Chain link 37",
+      "Chain link 38",
+      "Chain link 39"
+    ],
+    "rank": 12,
+    "layer": "Outfit",
+    "size": 2511604,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-ears-set",
+    "label": "Ears",
+    "names": [
+      "Ear.L",
+      "Ear.R"
+    ],
+    "rank": 13,
+    "layer": "Outfit",
+    "size": 311504,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-paws-set",
+    "label": "Paws",
+    "names": [
+      "Paw.L",
+      "Paw.R"
+    ],
+    "rank": 14,
+    "layer": "Outfit",
+    "size": 909232,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-stockings-set",
+    "label": "Stockings",
+    "names": [
+      "Bloomers.R",
+      "Stocking.R",
+      "Bloomers.L",
+      "Stocking.L"
+    ],
+    "rank": 15,
+    "layer": "Outfit",
+    "size": 597900,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-body",
+    "label": "Body",
+    "names": [
+      "Body"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 3007380,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-hand-r",
+    "label": "Hand · R",
+    "names": [
+      "Hand.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 935504,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-foot-r",
+    "label": "Foot · R",
+    "names": [
+      "Foot.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 317108,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-hand-l",
+    "label": "Hand · L",
+    "names": [
+      "Hand.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 926372,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-foot-l",
+    "label": "Foot · L",
+    "names": [
+      "Foot.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 319336,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-face",
+    "label": "Face",
+    "names": [
+      "Face"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 1597164,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-freckles",
+    "label": "Freckles",
+    "names": [
+      "Freckles"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 236112,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-eye-r",
+    "label": "Eye · R",
+    "names": [
+      "Eye.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 171676,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-upper-eyelid-r",
+    "label": "Upper eyelid · R",
+    "names": [
+      "Upper eyelid.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 141344,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-lower-eyelid-r",
+    "label": "Lower eyelid · R",
+    "names": [
+      "Lower eyelid.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 114812,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-eye-crease-r",
+    "label": "Eye crease · R",
+    "names": [
+      "Eye crease.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 64992,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-brow-r",
+    "label": "Brow · R",
+    "names": [
+      "Brow.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 84200,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-ear-r",
+    "label": "Ear · R",
+    "names": [
+      "Ear.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 202756,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-eye-l",
+    "label": "Eye · L",
+    "names": [
+      "Eye.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 171672,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-upper-eyelid-l",
+    "label": "Upper eyelid · L",
+    "names": [
+      "Upper eyelid.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 141340,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-lower-eyelid-l",
+    "label": "Lower eyelid · L",
+    "names": [
+      "Lower eyelid.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 114812,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-eye-crease-l",
+    "label": "Eye crease · L",
+    "names": [
+      "Eye crease.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 64988,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-brow-l",
+    "label": "Brow · L",
+    "names": [
+      "Brow.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 84196,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-ear-l",
+    "label": "Ear · L",
+    "names": [
+      "Ear.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 202752,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-mouth",
+    "label": "Mouth",
+    "names": [
+      "Mouth"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 233152,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-front-teeth",
+    "label": "Front teeth",
+    "names": [
+      "Front teeth"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 56824,
+    "clips": 7
+  },
+  {
+    "actor": "alice",
+    "key": "alice-shirt",
+    "label": "Shirt",
+    "names": [
+      "Shirt"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 1150936,
+    "clips": 6
+  },
+  {
+    "actor": "alice",
+    "key": "alice-high-collar",
+    "label": "High collar",
+    "names": [
+      "High collar"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 614988,
+    "clips": 6
+  },
+  {
+    "actor": "alice",
+    "key": "alice-shirt-stud-01",
+    "label": "Shirt stud 01",
+    "names": [
+      "Shirt stud 01"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 87772,
+    "clips": 6
+  },
+  {
+    "actor": "alice",
+    "key": "alice-shirt-stud-02",
+    "label": "Shirt stud 02",
+    "names": [
+      "Shirt stud 02"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 87852,
+    "clips": 6
+  },
+  {
+    "actor": "alice",
+    "key": "alice-shirt-stud-03",
+    "label": "Shirt stud 03",
+    "names": [
+      "Shirt stud 03"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 80668,
+    "clips": 6
+  },
+  {
+    "actor": "alice",
+    "key": "alice-shirt-stud-04",
+    "label": "Shirt stud 04",
+    "names": [
+      "Shirt stud 04"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 80664,
+    "clips": 6
+  },
+  {
+    "actor": "alice",
+    "key": "alice-shirt-stud-05",
+    "label": "Shirt stud 05",
+    "names": [
+      "Shirt stud 05"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 80668,
+    "clips": 6
+  },
+  {
+    "actor": "alice",
+    "key": "alice-gathered-sleeve-r",
+    "label": "Gathered sleeve · R",
+    "names": [
+      "Gathered sleeve.R"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 351164,
+    "clips": 8
+  },
+  {
+    "actor": "alice",
+    "key": "alice-undersleeve-r",
+    "label": "Undersleeve · R",
+    "names": [
+      "Undersleeve.R"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 292644,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-cuff-r",
+    "label": "Cuff · R",
+    "names": [
+      "Cuff.R"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 298676,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-cufflinks-r",
+    "label": "Cufflinks · R",
+    "names": [
+      "Cufflinks.R"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 163088,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-gathered-sleeve-l",
+    "label": "Gathered sleeve · L",
+    "names": [
+      "Gathered sleeve.L"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 346576,
+    "clips": 8
+  },
+  {
+    "actor": "alice",
+    "key": "alice-undersleeve-l",
+    "label": "Undersleeve · L",
+    "names": [
+      "Undersleeve.L"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 283464,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-cuff-l",
+    "label": "Cuff · L",
+    "names": [
+      "Cuff.L"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 291812,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-cufflinks-l",
+    "label": "Cufflinks · L",
+    "names": [
+      "Cufflinks.L"
+    ],
+    "rank": 0,
+    "layer": "Blouse",
+    "size": 156224,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-waistband",
+    "label": "Waistband",
+    "names": [
+      "Waistband"
+    ],
+    "rank": 0,
+    "layer": "Skirt",
+    "size": 335712,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-skirt",
+    "label": "Skirt",
+    "names": [
+      "Skirt"
+    ],
+    "rank": 0,
+    "layer": "Skirt",
+    "size": 691644,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-skirt-hem",
+    "label": "Skirt hem",
+    "names": [
+      "Skirt hem"
+    ],
+    "rank": 0,
+    "layer": "Skirt",
+    "size": 587892,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-petticoat",
+    "label": "Petticoat",
+    "names": [
+      "Petticoat"
+    ],
+    "rank": 0,
+    "layer": "Skirt",
+    "size": 608400,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-lace-edging",
+    "label": "Lace edging",
+    "names": [
+      "Lace edging"
+    ],
+    "rank": 0,
+    "layer": "Skirt",
+    "size": 1288692,
+    "clips": 9
+  },
+  {
+    "actor": "alice",
+    "key": "alice-bloomers-r",
+    "label": "Bloomers · R",
+    "names": [
+      "Bloomers.R"
+    ],
+    "rank": 0,
+    "layer": "Foundations",
+    "size": 145032,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-stocking-r",
+    "label": "Stocking · R",
+    "names": [
+      "Stocking.R"
+    ],
+    "rank": 0,
+    "layer": "Foundations",
+    "size": 200224,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-bloomers-l",
+    "label": "Bloomers · L",
+    "names": [
+      "Bloomers.L"
+    ],
+    "rank": 0,
+    "layer": "Foundations",
+    "size": 147228,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-stocking-l",
+    "label": "Stocking · L",
+    "names": [
+      "Stocking.L"
+    ],
+    "rank": 0,
+    "layer": "Foundations",
+    "size": 202448,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-boot-r",
+    "label": "Boot · R",
+    "names": [
+      "Boot.R"
+    ],
+    "rank": 0,
+    "layer": "Boots",
+    "size": 236596,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-sole-r",
+    "label": "Sole · R",
+    "names": [
+      "Sole.R"
+    ],
+    "rank": 0,
+    "layer": "Boots",
+    "size": 155596,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-leather-panels-r",
+    "label": "Leather panels · R",
+    "names": [
+      "Leather panels.R"
+    ],
+    "rank": 0,
+    "layer": "Boots",
+    "size": 161184,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-boot-eyelets-r",
+    "label": "Boot eyelets · R",
+    "names": [
+      "Boot eyelets.R"
+    ],
+    "rank": 0,
+    "layer": "Boots",
+    "size": 124188,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-bootlaces-r",
+    "label": "Bootlaces · R",
+    "names": [
+      "Bootlaces.R"
+    ],
+    "rank": 0,
+    "layer": "Boots",
+    "size": 113824,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-boot-l",
+    "label": "Boot · L",
+    "names": [
+      "Boot.L"
+    ],
+    "rank": 0,
+    "layer": "Boots",
+    "size": 238816,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-sole-l",
+    "label": "Sole · L",
+    "names": [
+      "Sole.L"
+    ],
+    "rank": 0,
+    "layer": "Boots",
+    "size": 157816,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-leather-panels-l",
+    "label": "Leather panels · L",
+    "names": [
+      "Leather panels.L"
+    ],
+    "rank": 0,
+    "layer": "Boots",
+    "size": 163408,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-boot-eyelets-l",
+    "label": "Boot eyelets · L",
+    "names": [
+      "Boot eyelets.L"
+    ],
+    "rank": 0,
+    "layer": "Boots",
+    "size": 126412,
+    "clips": 3
+  },
+  {
+    "actor": "alice",
+    "key": "alice-bootlaces-l",
+    "label": "Bootlaces · L",
+    "names": [
+      "Bootlaces.L"
+    ],
+    "rank": 0,
+    "layer": "Boots",
+    "size": 116048,
+    "clips": 3
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-body",
+    "label": "Body",
+    "names": [
+      "Body"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 2467560,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-paw-r",
+    "label": "Paw · R",
+    "names": [
+      "Paw.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 473584,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-foot-r",
+    "label": "Foot · R",
+    "names": [
+      "Foot.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 620172,
+    "clips": 3
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-paw-l",
+    "label": "Paw · L",
+    "names": [
+      "Paw.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 477584,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-foot-l",
+    "label": "Foot · L",
+    "names": [
+      "Foot.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 622356,
+    "clips": 3
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-cotton-tail",
+    "label": "Cotton tail",
+    "names": [
+      "Cotton tail"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 59172,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-face",
+    "label": "Face",
+    "names": [
+      "Face"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 1351928,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-nose",
+    "label": "Nose",
+    "names": [
+      "Nose"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 97820,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-mouth",
+    "label": "Mouth",
+    "names": [
+      "Mouth"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 65228,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-lens-r",
+    "label": "Lens · R",
+    "names": [
+      "Lens.R"
+    ],
+    "rank": 0,
+    "layer": "Accessories",
+    "size": 130940,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-lens-l",
+    "label": "Lens · L",
+    "names": [
+      "Lens.L"
+    ],
+    "rank": 0,
+    "layer": "Accessories",
+    "size": 130940,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-spectacle-frame",
+    "label": "Spectacle frame",
+    "names": [
+      "Spectacle frame"
+    ],
+    "rank": 0,
+    "layer": "Accessories",
+    "size": 226304,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-eye-r",
+    "label": "Eye · R",
+    "names": [
+      "Eye.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 171616,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-whiskers-r",
+    "label": "Whiskers · R",
+    "names": [
+      "Whiskers.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 72060,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-upper-eyelid-r",
+    "label": "Upper eyelid · R",
+    "names": [
+      "Upper eyelid.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 148596,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-lower-eyelid-r",
+    "label": "Lower eyelid · R",
+    "names": [
+      "Lower eyelid.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 122064,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-ear-r",
+    "label": "Ear · R",
+    "names": [
+      "Ear.R"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 182376,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-eye-l",
+    "label": "Eye · L",
+    "names": [
+      "Eye.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 171612,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-whiskers-l",
+    "label": "Whiskers · L",
+    "names": [
+      "Whiskers.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 72060,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-upper-eyelid-l",
+    "label": "Upper eyelid · L",
+    "names": [
+      "Upper eyelid.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 148596,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-lower-eyelid-l",
+    "label": "Lower eyelid · L",
+    "names": [
+      "Lower eyelid.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 122064,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-ear-l",
+    "label": "Ear · L",
+    "names": [
+      "Ear.L"
+    ],
+    "rank": 0,
+    "layer": "Body",
+    "size": 182496,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-shirt",
+    "label": "Shirt",
+    "names": [
+      "Shirt"
+    ],
+    "rank": 0,
+    "layer": "Shirt",
+    "size": 236316,
+    "clips": 6
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-collar",
+    "label": "Collar",
+    "names": [
+      "Collar"
+    ],
+    "rank": 0,
+    "layer": "Shirt",
+    "size": 225388,
+    "clips": 7
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-waistcoat",
+    "label": "Waistcoat",
+    "names": [
+      "Waistcoat"
+    ],
+    "rank": 0,
+    "layer": "Waistcoat",
+    "size": 782564,
+    "clips": 6
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-waistcoat-buttons",
+    "label": "Waistcoat buttons",
+    "names": [
+      "Waistcoat buttons"
+    ],
+    "rank": 0,
+    "layer": "Waistcoat",
+    "size": 205736,
+    "clips": 6
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-neck-ribbon",
+    "label": "Neck ribbon",
+    "names": [
+      "Neck ribbon"
+    ],
+    "rank": 0,
+    "layer": "Shirt",
+    "size": 117880,
+    "clips": 6
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-cravat",
+    "label": "Cravat",
+    "names": [
+      "Cravat"
+    ],
+    "rank": 0,
+    "layer": "Shirt",
+    "size": 165868,
+    "clips": 6
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-tailcoat",
+    "label": "Tailcoat",
+    "names": [
+      "Tailcoat"
+    ],
+    "rank": 0,
+    "layer": "Coat",
+    "size": 840256,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-coat-buttons-r",
+    "label": "Coat buttons · R",
+    "names": [
+      "Coat buttons.R"
+    ],
+    "rank": 0,
+    "layer": "Coat",
+    "size": 163572,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-lapel-r",
+    "label": "Lapel · R",
+    "names": [
+      "Lapel.R"
+    ],
+    "rank": 0,
+    "layer": "Coat",
+    "size": 115336,
+    "clips": 6
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-sleeve-r",
+    "label": "Sleeve · R",
+    "names": [
+      "Sleeve.R"
+    ],
+    "rank": 0,
+    "layer": "Coat",
+    "size": 287716,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-cuff-r",
+    "label": "Cuff · R",
+    "names": [
+      "Cuff.R"
+    ],
+    "rank": 0,
+    "layer": "Coat",
+    "size": 298520,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-shirt-cuff-r",
+    "label": "Shirt cuff · R",
+    "names": [
+      "Shirt cuff.R"
+    ],
+    "rank": 0,
+    "layer": "Shirt",
+    "size": 159704,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-coat-buttons-l",
+    "label": "Coat buttons · L",
+    "names": [
+      "Coat buttons.L"
+    ],
+    "rank": 0,
+    "layer": "Coat",
+    "size": 164680,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-lapel-l",
+    "label": "Lapel · L",
+    "names": [
+      "Lapel.L"
+    ],
+    "rank": 0,
+    "layer": "Coat",
+    "size": 115332,
+    "clips": 6
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-sleeve-l",
+    "label": "Sleeve · L",
+    "names": [
+      "Sleeve.L"
+    ],
+    "rank": 0,
+    "layer": "Coat",
+    "size": 278600,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-cuff-l",
+    "label": "Cuff · L",
+    "names": [
+      "Cuff.L"
+    ],
+    "rank": 0,
+    "layer": "Coat",
+    "size": 289400,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-shirt-cuff-l",
+    "label": "Shirt cuff · L",
+    "names": [
+      "Shirt cuff.L"
+    ],
+    "rank": 0,
+    "layer": "Shirt",
+    "size": 150592,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-pocket-watch",
+    "label": "Pocket watch",
+    "names": [
+      "Pocket watch"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 705692,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-watch-crystal",
+    "label": "Watch crystal",
+    "names": [
+      "Watch crystal"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 149076,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-winding-bow",
+    "label": "Winding bow",
+    "names": [
+      "Winding bow"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 121344,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-winding-crown",
+    "label": "Winding crown",
+    "names": [
+      "Winding crown"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 115496,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-enamel-dial",
+    "label": "Enamel dial",
+    "names": [
+      "Enamel dial"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 169344,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-roman-chapter-ring",
+    "label": "Roman chapter ring",
+    "names": [
+      "Roman chapter ring"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 162056,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-hour-hand",
+    "label": "Hour hand",
+    "names": [
+      "Hour hand"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 103044,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-minute-hand",
+    "label": "Minute hand",
+    "names": [
+      "Minute hand"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 103044,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-second-hand",
+    "label": "Second hand",
+    "names": [
+      "Second hand"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 117948,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-jump-ring",
+    "label": "Jump ring",
+    "names": [
+      "Jump ring"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 107428,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-waistcoat-clasp",
+    "label": "Waistcoat clasp",
+    "names": [
+      "Waistcoat clasp"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 22328,
+    "clips": 3
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-stop",
+    "label": "Chain stop",
+    "names": [
+      "Chain stop"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 52140,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-01",
+    "label": "Chain link 01",
+    "names": [
+      "Chain link 01"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50028,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-02",
+    "label": "Chain link 02",
+    "names": [
+      "Chain link 02"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50028,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-03",
+    "label": "Chain link 03",
+    "names": [
+      "Chain link 03"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50016,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-04",
+    "label": "Chain link 04",
+    "names": [
+      "Chain link 04"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50016,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-05",
+    "label": "Chain link 05",
+    "names": [
+      "Chain link 05"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50024,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-06",
+    "label": "Chain link 06",
+    "names": [
+      "Chain link 06"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50016,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-07",
+    "label": "Chain link 07",
+    "names": [
+      "Chain link 07"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50012,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-08",
+    "label": "Chain link 08",
+    "names": [
+      "Chain link 08"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50024,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-09",
+    "label": "Chain link 09",
+    "names": [
+      "Chain link 09"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50024,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-10",
+    "label": "Chain link 10",
+    "names": [
+      "Chain link 10"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50016,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-11",
+    "label": "Chain link 11",
+    "names": [
+      "Chain link 11"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50024,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-12",
+    "label": "Chain link 12",
+    "names": [
+      "Chain link 12"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50004,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-13",
+    "label": "Chain link 13",
+    "names": [
+      "Chain link 13"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50024,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-14",
+    "label": "Chain link 14",
+    "names": [
+      "Chain link 14"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50000,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-15",
+    "label": "Chain link 15",
+    "names": [
+      "Chain link 15"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50012,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-16",
+    "label": "Chain link 16",
+    "names": [
+      "Chain link 16"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50020,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-17",
+    "label": "Chain link 17",
+    "names": [
+      "Chain link 17"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50016,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-18",
+    "label": "Chain link 18",
+    "names": [
+      "Chain link 18"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50008,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-19",
+    "label": "Chain link 19",
+    "names": [
+      "Chain link 19"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50016,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-20",
+    "label": "Chain link 20",
+    "names": [
+      "Chain link 20"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50016,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-21",
+    "label": "Chain link 21",
+    "names": [
+      "Chain link 21"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50020,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-22",
+    "label": "Chain link 22",
+    "names": [
+      "Chain link 22"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50020,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-23",
+    "label": "Chain link 23",
+    "names": [
+      "Chain link 23"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50024,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-24",
+    "label": "Chain link 24",
+    "names": [
+      "Chain link 24"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50008,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-25",
+    "label": "Chain link 25",
+    "names": [
+      "Chain link 25"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50032,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-26",
+    "label": "Chain link 26",
+    "names": [
+      "Chain link 26"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50020,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-27",
+    "label": "Chain link 27",
+    "names": [
+      "Chain link 27"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50016,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-28",
+    "label": "Chain link 28",
+    "names": [
+      "Chain link 28"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50012,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-29",
+    "label": "Chain link 29",
+    "names": [
+      "Chain link 29"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50016,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-30",
+    "label": "Chain link 30",
+    "names": [
+      "Chain link 30"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50032,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-31",
+    "label": "Chain link 31",
+    "names": [
+      "Chain link 31"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50008,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-32",
+    "label": "Chain link 32",
+    "names": [
+      "Chain link 32"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50020,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-33",
+    "label": "Chain link 33",
+    "names": [
+      "Chain link 33"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50008,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-34",
+    "label": "Chain link 34",
+    "names": [
+      "Chain link 34"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50024,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-35",
+    "label": "Chain link 35",
+    "names": [
+      "Chain link 35"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50020,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-36",
+    "label": "Chain link 36",
+    "names": [
+      "Chain link 36"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50016,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-37",
+    "label": "Chain link 37",
+    "names": [
+      "Chain link 37"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50016,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-38",
+    "label": "Chain link 38",
+    "names": [
+      "Chain link 38"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50024,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-chain-link-39",
+    "label": "Chain link 39",
+    "names": [
+      "Chain link 39"
+    ],
+    "rank": 0,
+    "layer": "Props",
+    "size": 50032,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-down-body",
+    "label": "Down · Body",
+    "names": [
+      "Down · Body"
+    ],
+    "rank": 0,
+    "layer": "Fur",
+    "size": 1043104,
+    "clips": 3
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-down-foot-l",
+    "label": "Down · Foot · L",
+    "names": [
+      "Down · Foot.L"
+    ],
+    "rank": 0,
+    "layer": "Fur",
+    "size": 216540,
+    "clips": 3
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-down-foot-r",
+    "label": "Down · Foot · R",
+    "names": [
+      "Down · Foot.R"
+    ],
+    "rank": 0,
+    "layer": "Fur",
+    "size": 214356,
+    "clips": 3
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-down-paw-l",
+    "label": "Down · Paw · L",
+    "names": [
+      "Down · Paw.L"
+    ],
+    "rank": 0,
+    "layer": "Fur",
+    "size": 185672,
+    "clips": 9
+  },
+  {
+    "actor": "rabbit",
+    "key": "rabbit-down-paw-r",
+    "label": "Down · Paw · R",
+    "names": [
+      "Down · Paw.R"
+    ],
+    "rank": 0,
+    "layer": "Fur",
+    "size": 181676,
+    "clips": 9
+  }
+]

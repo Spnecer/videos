@@ -151,3 +151,12 @@ details p{color:#5c5246;font-size:.94em;line-height:1.4;margin-bottom:.8em}
 #targets button[hidden],#targets[hidden],#reach-help[hidden]{display:none}
 #reach-help{margin:.48em 0;max-width:37em;color:var(--muted);font-size:.79em;line-height:1.28}
 @media (pointer:coarse){#targets button{width:37px;height:37px}}
+
+#feed{margin:.65em 0 1.15em;padding:.7em .83em .57em;background:var(--soft);border-radius:8px;font-size:clamp(15px,1.17vw,18px)}
+#feed .row{flex-wrap:wrap;gap:.45em}
+#feed strong{font-weight:500;white-space:nowrap;margin-left:.23em;font-variant-numeric:tabular-nums}
+#feed .run{height:5px;margin:.63em 0 .45em;background:#b9914e;border-radius:4px;overflow:hidden}
+#extension{height:100%;width:0;background:var(--accent)}
+#reveal{text-decoration:underline;text-underline-offset:.18em;color:var(--accent)}
+#feed small{font-size:.865em;font-variant-numeric:tabular-nums}
+@media(max-width:455px){#editions .sides{font-size:clamp(11px,3.55vw,14px)}#editions .sides button{padding:.49em .07em}}

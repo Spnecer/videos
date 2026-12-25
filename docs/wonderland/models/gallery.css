@@ -113,3 +113,24 @@ details summary{padding:14px 0;cursor:pointer}
   .library-nav{gap:4px}
   .library-nav button,.library-nav a{padding:4px 2px 7px;font-size:clamp(14px,4.2vw,21px)}
 }
+
+.history-tools{display:flex;align-items:stretch;gap:8px;margin:16px 0 10px;font:16px/1.3 system-ui,sans-serif}
+.history-tools label,.history-tools select{background:#fffcf5;border:1px solid #6d624e8c;border-radius:8px;min-width:0;padding:8px}
+.history-tools label{flex:1;display:flex;align-items:center;gap:7px}
+.history-tools input{background:none;min-width:0;width:100%;border:0;outline:0}
+.history-tools label:focus-within{outline:2px solid #254026;outline-offset:1px}
+.history-tools svg{flex:none}
+.history-tools select{width:37%;max-width:151px}
+.history-note{display:block;color:var(--dim);font:14px/1.45 system-ui,sans-serif;margin:0 0 3px}
+.history-item{display:flex;align-items:center;gap:10px;border-bottom:1px solid #64573833}
+.history-item .choice{border:0;flex:1}
+.history-item .choice span{min-width:0}
+.pair-against{flex:none;display:grid;place-items:center;width:39px;height:39px;border:1px solid #64573840;background:#fff9ed;border-radius:50%}
+.pair-against:hover,.pair-against:focus-visible{background:var(--ink);color:var(--paper)}
+@media(max-width:470px){
+ .history-item .choice{gap:9px}
+ .history-item .choice img{width:47px;height:58px}
+ .history-tools select{font-size:14px;padding-inline:5px}
+ .history-item{gap:5px}
+ .history-item small{font-size:13px}
+}
