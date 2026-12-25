@@ -33,6 +33,10 @@
     <section class="frame" aria-label="Interactive model">
       <div class="stage">
         <div class="layer" id="view"></div>
+        <div id="targets" aria-label="Limb targets" hidden>
+          <button data-target="L" aria-label="Move left hand">L</button>
+          <button data-target="R" aria-label="Move right hand">R</button>
+        </div>
         <div class="top-tools">
           <select class="chip" aria-label="Focus" id="focus">
             <option value="full">Full figure</option>
@@ -79,6 +83,15 @@
             <button data-side="L">Left</button><button data-side="R">Right</button><button data-side="both">Both</button>
           </div>
         </div>
+        <div class="row reach-mode">
+          <span>Drag to pose</span>
+          <div class="sides" role="group" aria-label="Drag to pose">
+            <button data-reach="off" aria-pressed="true">Off</button>
+            <button data-reach="hands" aria-pressed="false">Hands</button>
+            <button data-reach="feet" aria-pressed="false">Feet</button>
+          </div>
+        </div>
+        <p id="reach-help" hidden>Drag a ring on the figure. Orbit first to change the direction of movement.</p>
         <div id="ranges"></div>
         <div id="legend"><span><i></i>Radius</span><span><i></i>Ulna</span><span><i></i>Rotation axis</span></div>
       </section>

@@ -1,11 +1,14 @@
 import * as T from '../vendor/rig-three.js'
 import {finishSurface} from '../fabrics.js'
+import {reach} from './targets.js'
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)]
 const args=new URLSearchParams(location.hash.slice(1))
 const actor=['machine','alice','rabbit'].includes(args.get('actor')) ? args.get('actor') : 'machine'
 const mechanism=actor==='machine', rabbit=actor==='rabbit'
 const file=mechanism?'Mechanism':rabbit?'Rabbit':'Alice'
-const edition=mechanism?'v1':['v1','v2','v3'].includes(args.get('edition'))?args.get('edition'):'v4'
+const editions=$$('[data-version]').map(el=>el.dataset.version)
+const edition=mechanism?'v1':editions.includes(args.get('edition'))?args.get('edition'):editions.at(-1)
+const expressive=edition==='v5', motionFolder=expressive?'motion05/':'motion/'
 const independent=new Map()
 const base=edition+'/'+file
 const pick=(id,value)=>{const s=$(id);if([...s.options].some(o=>o.value===value))s.value=value}
@@ -107,11 +110,125 @@ function resize(){
   camera.updateProjectionMatrix();schedule()
 }
 function locationOf(name){return byKey.get(name)?.getWorldPosition(V())||V()}
+let reachMode='off',drag=null
+const buttons=$$('[data-target]')
+const targetKey=l=>reachMode==='feet'?'Foot.'+l:l==='L'&&data.suspension&&layers.get('Props')?'Watch':'Hand.'+l
+function setReach(kind,fit=true){
+  reachMode=kind
+  for(const b of $$('[data-reach]'))b.setAttribute('aria-pressed',String(kind===b.dataset.reach))
+  $('#targets').hidden=$('#reach-help').hidden=kind==='off'
+  if(kind!=='off'&&fit){
+    if(playing)play(false)
+    if(!['arm','full','legs','chain','watch'].includes($('#focus').value)||kind==='feet'&&$('#focus').value!=='legs'){
+      pick('#focus','full')
+    }
+    if($('#camera').value==='orbit')pick('#camera','quarter')
+    aim()
+  }
+  schedule()
+}
+function placeTargets(){
+  if(reachMode==='off')return
+  // Project against the current frame, including a just-reframed shot.
+  camera.updateMatrixWorld(true)
+  const w=view.clientWidth,h=view.clientHeight
+  const top=$('.top-tools').offsetTop+$('.top-tools').offsetHeight+7
+  const bottom=$('.command').offsetTop-7
+  for(const b of buttons){
+    const l=b.dataset.target,k=targetKey(l)
+    const v=locationOf(k).project(camera)
+    const x=(1+v.x)*w/2,y=(1-v.y)*h/2
+    const name=reachMode==='feet'?'foot':k==='Watch'?'paw and watch':'hand'
+    const label='Move '+(l==='L'?'left ':'right ')+name
+    if(b.getAttribute('aria-label')!==label){b.setAttribute('aria-label',label);b.title=label}
+    b.hidden=b!==drag?.button&&(x<5||x>w-5||y<top||y>bottom||isolated)
+    b.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)'
+  }
+}
+function beginDrag(button){
+  play(false);autoRotate=false;freeView=true
+  const l=button.dataset.target,suffix='.'+l,feet=reachMode==='feet'
+  side=l
+  const tip=targetKey(l)
+  const keys=feet?['Thigh'+suffix,'Shin'+suffix,'Foot'+suffix]:
+    ['UpperArm'+suffix,'Forearm'+suffix,'Radius'+suffix,'Hand'+suffix]
+  if(tip==='Watch')keys.push('Watch')
+  const chain=keys.slice(0,-1).map((key,i)=>({
+    key,channels:axes.get(key),offset:point(data.joints[keys[i+1]][1]).sub(point(data.joints[key][1]))
+  }))
+  const pos=locationOf(tip)
+  const parent=byKey.get(keys[0]).parent
+  const bound=tip==='Watch'?(()=>{
+    const {start,end,pitch,intervals}=data.suspension
+    const from=byKey.get(start[0]).localToWorld(point(start[1]).sub(point(data.joints[start[0]][1])))
+    const to=byKey.get(tip).localToWorld(point(end[1]).sub(point(data.joints[tip][1])))
+    return {centre:from.sub(to).add(pos),span:pitch*intervals*U*.9995}
+  })():null
+  const step=(camera.top-camera.bottom)/camera.zoom/view.clientHeight
+  drag={chain,button,keys,tip,feet,bound,pos,start:locationOf(keys[0]),
+    orientation:parent.getWorldQuaternion(new T.Quaternion()),
+    right:V(1,0,0).applyQuaternion(camera.quaternion).multiplyScalar(step),
+    up:V(0,1,0).applyQuaternion(camera.quaternion).multiplyScalar(step),
+    last:{...pose}}
+  button.classList.add('moving')
+  pick('#joint',feet?'Thigh':'Arm study')
+  controls();apply()
+}
+function dragBy(dx,dy){
+  if(!drag)return
+  const {chain,button,feet,tip,pos,start,bound,right,up,orientation}=drag
+  const goal=pos.clone().addScaledVector(right,dx).addScaledVector(up,-dy)
+  const clipped=bound&&goal.distanceTo(bound.centre)>bound.span
+  if(clipped)goal.sub(bound.centre).setLength(bound.span).add(bound.centre)
+  const ankle=feet?[...chain,{key:tip,channels:axes.get(tip),offset:V()}]:chain
+  const step=reach(ankle,start,orientation,goal,pose,feet)
+  if(!bound||step.point.distanceTo(bound.centre)<=bound.span+.00001){
+    Object.assign(pose,step.angles)
+    apply()
+  }
+  const short=locationOf(tip).distanceTo(goal)
+  button.classList.toggle('limited',!!clipped||short>.008)
+  $('#reach-help').textContent=clipped?'The watch has reached the end of its chain.':
+    short>.008?'Joint limit reached. Try moving closer, or orbit to change the angle.':
+    'Release to keep this pose. Add it to a sequence in Motion studio.'
+}
+function endDrag(cancel=false){
+  if(!drag)return
+  if(cancel)pose=drag.last
+  drag.button.classList.remove('moving','limited')
+  drag=null
+  apply();save()
+}
+function initTargets(){
+  for(const b of $$('[data-reach]'))b.onclick=()=>{setReach(b.dataset.reach);save()}
+  for(const button of buttons){
+    button.onpointerdown=e=>{
+      if(drag||e.button!==0)return
+      e.preventDefault();button.setPointerCapture(e.pointerId)
+      beginDrag(button)
+      Object.assign(drag,{x:e.clientX,y:e.clientY,id:e.pointerId})
+    }
+    button.onpointermove=e=>{if(drag?.id===e.pointerId)dragBy(e.clientX-drag.x,e.clientY-drag.y)}
+    button.onpointerup=e=>{if(drag?.id===e.pointerId)endDrag()}
+    button.onpointercancel=e=>{if(drag?.id===e.pointerId)endDrag(true)}
+    button.onlostpointercapture=e=>{if(drag?.id===e.pointerId)endDrag()}
+    button.onkeydown=e=>{
+      if(e.key==='Escape'){endDrag(true);return}
+      const step=({ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]})[e.key]
+      if(!step||drag)return
+      e.preventDefault()
+      beginDrag(button)
+      dragBy(...step.map(v=>v*(e.shiftKey?12:3)))
+      endDrag()
+    }
+  }
+  if(['hands','feet'].includes(args.get('drag')))setReach(args.get('drag'),false)
+}
 function focusPoint(){
   const l='.'+chosenSide(),key=$('#focus').value
   if(key==='full'){
     const [x,f]=localClip()&&pose.shift?pose.shift:[0,0]
-    return V(x*U,(rabbit?335:swing()?478:410)*U,f*U)
+    return V(x*U,(rabbit?(expressive?358:335):swing()?478:410)*U,f*U)
   }
   if(key==='watch')return locationOf('Minute')
   if(key==='chain')return locationOf('Minute').lerp(locationOf('Pelvis'),.42)
@@ -130,12 +247,12 @@ function aim(reset=true){
   const key=$('#focus').value
   detailView=false
   focus=focusPoint()
-  const size=({full:rabbit?[409,707]:[454,857],arm:rabbit?[211,214]:[278,303],
+  const size=({full:rabbit?[419,expressive?763:707]:[454,857],arm:rabbit?[211,214]:[278,303],
     watch:[115,151],chain:[256,286],
     forearm:rabbit?[119,125]:[155,174],hand:rabbit?[64,64]:[76,76],head:rabbit?[284,296]:[216,195],
-    torso:rabbit?[212,254]:[213,262],legs:rabbit?[219,304]:[219,543]})[key]
+    torso:rabbit?[212,254]:[213,262],legs:rabbit?[219,expressive?358:304]:[219,543]})[key]
   if(key==='full'&&(localClip()||['steps','suspension','drill'].includes($('#clip').value))){
-    size[0]=rabbit?503:700;size[1]=rabbit?736:swing()?998:899
+    size[0]=rabbit?503:700;size[1]=rabbit?(expressive?801:736):swing()?998:899
   }
   boxWidth=size[0]*U;boxHeight=size[1]*U
   if(reset){
@@ -333,6 +450,7 @@ function draw(now){
     schedule()
   }
   readPath()
+  placeTargets()
   renderer.render(scene,camera)
 }
 function sample(){
@@ -564,11 +682,12 @@ function show(){
   drawAxes()
   schedule()
 }
-const studio=mechanism||edition==='v4'
+const studio=mechanism||edition==='v4'||expressive
 const localClip=()=>['private','custom','response'].includes($('#clip').value)
 const swing=()=>$('#clip').value==='suspension'
 const studioLabels={steps:'Side steps',drill:'Boxing footwork',suspension:'Suspension test'}
 const notes={
+  curiosity:'The eyes lead the turn. Select Upper lid, Lower lid or Eye to change one side independently.',
   steps:'Each planted ankle stays in place while the hips shift sideways.',
   drill:'The stepping foot, guard, punches and cloth controls use one timeline.',
   suspension:'Gravity moves 16 linked segments around a driven pelvis. This plays a recorded Blender simulation.',
@@ -582,7 +701,7 @@ function describeClip(){
 async function extraClips(){
   if(!studio)return
   try{
-    const response=await fetch('motion/'+(rabbit?'Rabbit':'Alice')+'.json')
+    const response=await fetch(motionFolder+(rabbit?'Rabbit':'Alice')+'.json')
     if(!response.ok)throw Error('Missing motion library')
     const library=await response.json()
     for(const [k,{seconds,poses}] of Object.entries(library)){
@@ -696,8 +815,8 @@ function initUI(){
   const groups=new Set([...axes.keys()].map(k=>k.replace(/\.[LR]$/,'')))
   for(const k of groups){
     if(mechanism&&['Skirt','Eye'].includes(k))continue
-    if(!mechanism&&(k==='Jaw'||(edition==='v1'&&['Coattail','Skirt'].includes(k))))continue
-    joint.add(new Option(clean(k),k))
+    if(!mechanism&&((k==='Jaw'&&(!expressive||rabbit))||(edition==='v1'&&['Coattail','Skirt'].includes(k))))continue
+    joint.add(new Option(({UpperLid:'Upper lid',LowerLid:'Lower lid',UpperArm:'Upper arm'})[k]||clean(k),k))
   }
   pick('#joint',args.get('joint'))
   const layersUI=$('#layers')
@@ -791,6 +910,7 @@ function save(share=false){
   const params=new URLSearchParams({actor,edition,focus:$('#focus').value,camera:$('#camera').value,side,
     joint:$('#joint').value,motion:localClip()?'turn':$('#clip').value,show:[...layers].filter(([k,on])=>on).map(([k])=>k).join(',')})
   if(playing&&!localClip())params.set('play','1')
+  if(reachMode!=='off')params.set('drag',reachMode)
   if($('#motion-lab').open)params.set('studio','1')
   if(age>0&&!localClip())params.set('time',age.toFixed(5))
   if(!playing&&Object.keys(pose).length&&(!localClip()||share===true))params.set('pose',JSON.stringify(pose,(_,v)=>typeof v==='number'?Math.round(v*100)/100:v))
@@ -805,7 +925,7 @@ async function init(){
   const [asset,config]=await Promise.all([new T.GLTFLoader().loadAsync(base+'.glb'),fetch(base+'.json').then(r=>r.json())])
   model=asset.scene;data=config
   await extraClips()
-  if(edition==='v4'){
+  if(edition==='v4'||expressive){
     const index=await fetch(edition+'/parts/index.json').then(r=>r.json())
     for(const entry of index)if(entry.actor===actor&&entry.names.length===1)
       independent.set(entry.names[0],edition+'/parts/'+entry.key+'.glb')
@@ -831,7 +951,7 @@ async function init(){
     $('#focus').add(new Option('Watch & chain','chain'))
   }
   pick('#focus',args.get('focus'));pick('#camera',args.get('camera'))
-  initUI();initStudio()
+  initUI();initStudio();initTargets()
   if(actor==='alice'&&args.get('inside')==='1')await setInside(true,true)
   age=limit(Number(args.get('time'))||0,0,1)
   if(age||swing())sample()
