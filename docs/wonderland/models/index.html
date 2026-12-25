@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf6">
+  <title>Wonderland · Model library</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='32' fill='%23243c28'%3E♠%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.8 20 12 6 20.2Z"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a9 9 0 1 1 1.5 7M4 4v6h6"/></symbol>
+    <symbol id="split" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 2v20M8 9v6M16 12h2"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-7-7 7 7 7-7M3 21h18"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.4 7M3 5v6h6M12 7v5l3 2"/></symbol>
+    <symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" height="16" width="18" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-4 3 2 4-6 5 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-2-3 2-2a4.25 4.25 0 0 1 6 6l-4 4a4 4 0 0 1-4 .8M11 18l-2 2a4.25 4.25 0 0 1-6-6l4-4a4 4 0 0 1 4-.8"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="#v=studio"><span aria-hidden="true">♠</span>Wonderland</a>
+    <nav aria-label="Choose model">
+      <button data-actor="cast">Cast</button><button data-actor="alice">Alice</button>
+      <button data-actor="rabbit">White Rabbit</button><button data-actor="chain">Chain</button>
+    </nav>
+    <div class="utility">
+      <button id="copy" aria-label="Copy view link" title="Copy view link"><svg><use href="#link"/></svg></button>
+      <button id="files" aria-haspopup="dialog">Files<svg><use href="#download"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="frame" aria-label="Model preview">
+      <div class="stage" id="stage">
+        <div id="still" class="layer">
+          <canvas id="right" role="img"></canvas>
+          <div id="before" class="layer" hidden><canvas id="left" role="img"></canvas></div>
+          <div id="divider" hidden><b>‹ ›</b></div>
+          <input type="range" min="0" max="100" step=".1" value="50" id="wipe" aria-label="Reveal left render" hidden>
+        </div>
+        <div class="layer" id="webgl" hidden></div>
+        <div class="top-tools">
+          <button class="chip" id="version" aria-haspopup="dialog"><svg><use href="#history"/></svg><span></span><svg><use href="#down"/></svg></button>
+          <button class="chip" id="compare"><svg><use href="#split"/></svg>Compare</button>
+        </div>
+        <div class="compare-tools" hidden>
+          <select id="a" aria-label="Left render"></select>
+          <button class="chip" id="finish" aria-label="Exit comparison"><svg><use href="#close"/></svg></button>
+          <select id="b" aria-label="Right render"></select>
+        </div>
+        <div class="command" id="actions">
+          <button id="mode"></button>
+          <button id="playback"><svg><use href="#play"/></svg><span>Play motion</span></button>
+          <button id="motions" title="Choose animation" aria-label="Choose animation" aria-haspopup="dialog"><svg><use href="#down"/></svg></button>
+          <button id="reset-view" title="Reset view" aria-label="Reset view"><svg><use href="#reset"/></svg></button>
+        </div>
+        <div class="caption" id="caption" hidden></div>
+        <div id="status" role="status" hidden></div>
+      </div>
+    </section>
+    <aside aria-label="Browse models and progress">
+      <div class="side-head">
+        <div class="title-row"><h1>Model library</h1><button id="archive"><svg><use href="#history"/></svg>History</button></div>
+        <label id="find"><svg><use href="#search"/></svg><input type="search" aria-label="Find a piece" placeholder="Find a piece" autocomplete="off"></label>
+      </div>
+      <div id="library"></div>
+    </aside>
+  </main>
+  <dialog id="panel" aria-labelledby="modal-title">
+    <div class="panel-top"><h2 id="modal-title"></h2><button class="dismiss" aria-label="Close dialog"><svg><use href="#close"/></svg></button></div>
+    <div id="options"></div>
+  </dialog>
+  <noscript>Enable JavaScript for the interactive gallery. <a href="versions/studio/cast.webp">View the portrait</a>.</noscript>
+  <script type="module" src="gallery.js"></script>
+</body>
+</html>

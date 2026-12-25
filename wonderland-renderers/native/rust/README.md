@@ -1,0 +1,28 @@
+# Wonderland in ink and gouache
+
+This single-threaded Rust program renders the gallery’s two portable models offline. It reads geometry, transforms, normals, vertex colours and material factors directly from `Alice.glb` and `White-Rabbit.glb`. Three.js can display the resulting PNGs. The renderer does not require Blender, a browser or a GPU.
+
+## Rebuild
+
+From this directory, using stable Rust and Cargo, run the following commands.
+
+```sh
+cargo test --locked --release
+cargo run --locked --release
+```
+
+By default the renderer reads `../../public/models/studio/` and writes `cast.png`, `alice.png` and `rabbit.png` to a new timestamped folder under `versions/`. Existing renders are preserved. Each image is 1280 × 1460 pixels. For a smaller 853 × 973 cast proof in an alternate directory, run
+
+```sh
+cargo run --locked --release -- --models ../../public/models/studio --out target/proof --proof
+```
+
+Once Cargo has downloaded the locked dependencies, you can add `--offline` before the argument separator. The supplied renders used Rust 1.100.1 on Linux under WSL.
+
+## Rendering details
+
+1. `model.rs` traverses the glTF scene hierarchy in its rest pose and reads indexed triangles from the embedded binary chunk. It supports the included models, which use opaque, vertex-coloured geometry. Textures, skeletal animation, morph targets and Blender hair curves are outside this renderer’s scope.
+2. `raster.rs` projects the meshes through an orthographic camera with a two-degree downward tilt, interpolates normals and colours and resolves occlusion with a depth buffer. A second projection toward the light supplies the shadow map. Foot contact shadows are estimated from the lowest vertices.
+3. `ink.rs` uses normal and depth changes to draw outlines, then adds stepped light, colour washes, hatching, metallic highlights and deterministic grain. The image background is generated procedurally. Each output pixel combines four geometric samples.
+
+The style choices are specific to this production. The renders illustrate one possible art direction for the shared geometry.

@@ -1,0 +1,304 @@
+// Deep links contain a revision and a view, so adding a new render never moves an old link.
+const $=s=>document.querySelector(s)
+const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-')
+const json=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error(path);return r.json()}
+const [archive,parts]=await Promise.all([json('./versions.json'),json('./models/studio/parts.json')])
+const revisions=[...archive.renders,...archive.studies]
+const get=id=>revisions.find(row=>row[0]===id)
+const latest=archive.featured
+const person={alice:'Alice',rabbit:'White Rabbit'}
+const pieces=[]
+function add(actor,label,names,key){
+  pieces.push({actor,label,names,key:key||slug(person[actor]+' '+label)})
+}
+add('alice','Alice',null,'alice-complete')
+add('rabbit','White Rabbit',null,'white-rabbit-complete')
+add('alice','Hair',['Hair'])
+add('alice','Hair clip',['Hair clip'])
+add('rabbit','Spectacles',['Spectacles'])
+add('alice','Shirt',['Shirt','Right cuff','Left cuff','High collar','Right puff sleeve','Left puff sleeve',...parts.Alice.filter(n=>n.startsWith('Shirt stud'))],'alice-blouse-set')
+add('alice','Skirt',['Skirt','Waistband','Skirt hem','Petticoat','Lace edging'],'alice-skirt-set')
+add('rabbit','Tailcoat',['Tailcoat','Near lapel','Far lapel','Gilt buttons','Sleeve R','Cuff R','Sleeve L','Cuff L'],'white-rabbit-tailcoat-set')
+add('rabbit','Pocket watch',['Pocket watch','Watch chain'],'white-rabbit-watch-set')
+add('alice','Boots',parts.Alice.filter(n=>/boot|eyelet|sole/.test(n)),'alice-boots-set')
+add('rabbit','Waistcoat',['Waistcoat','Waistcoat buttons','Shirt','Collar','Cravat'],'white-rabbit-waistcoat-set')
+add('chain','Chain',null,'chain')
+for(const [actor,name] of Object.entries(person)){
+  for(const part of parts[name]){
+    const key=slug(name+' '+part)
+    if(!pieces.some(p=>p.key===key))add(actor,part,[part],key)
+  }
+}
+const modes={turntable:'Turntable',curious:'Curious glance',watch:'Check the time',greeting:'Greeting',clip:'Chain pull'}
+let viewer,viewerReady,playing=false,seq=0,state,notice,query='',activeKey=''
+const stage=$('#stage'),modal=$('#panel'),webgl=$('#webgl'),still=$('#still')
+function message(txt,delay=0){
+  clearTimeout(notice)
+  $('#status').textContent=txt
+  $('#status').hidden=!txt
+  if(delay)notice=setTimeout(()=>message(''),delay)
+}
+function parse(){
+  const p=new URLSearchParams(location.hash.slice(1))
+  const v=get(p.get('v'))?p.get('v'):latest
+  const view=['3d','compare'].includes(p.get('view'))?p.get('view'):'render'
+  const piece=pieces.find(o=>o.key===p.get('piece'))
+  const actor=piece?.actor||(['alice','rabbit','chain'].includes(p.get('actor'))?p.get('actor'):'cast')
+  const from=get(p.get('from'))?p.get('from'):(v==='first-cast'?latest:'first-cast')
+  const choices=actor==='chain'?['clip','turntable']:piece?.names?['turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
+  const motion=choices.includes(p.get('motion'))?p.get('motion'):choices[0]
+  return {v,view,from,piece,actor,choices,motion,run:p.get('play')==='1'}
+}
+function go(data,replace=false){
+  const q=new URLSearchParams()
+  for(const key of ['v','view','from','actor','piece','motion','play'])if(data[key])q.set(key,data[key])
+  history[replace?'replaceState':'pushState']({},'','#'+q)
+  show()
+}
+function selection(){
+  return {v:state.v,actor:state.actor,piece:state.piece?.key}
+}
+function live(run=false,motion=state.motion){
+  const sel=selection()
+  if(!get(sel.v)[3])sel.v=latest
+  go({...sel,view:'3d',motion,play:run?'1':''})
+}
+function setMotion(mode){
+  state.motion=mode
+  playing=viewer.setMotion(mode)
+  updateMotion()
+}
+function updateMotion(){
+  $('#playback').innerHTML=icon(playing?'stop':'play')+'<span>'+(playing?'Pause':'Play motion')+'</span>'
+  $('#motions').title='Animation · '+modes[state.motion]
+  if(state.view==='3d'){
+    const q=new URLSearchParams(location.hash.slice(1))
+    q.set('motion',state.motion)
+    if(playing)q.set('play','1');else q.delete('play')
+    history.replaceState({},'','#'+q)
+  }
+}
+function dialog(title){
+  $('#modal-title').textContent=title
+  const body=$('#options')
+  body.replaceChildren()
+  if(!modal.open)modal.showModal()
+  modal.scrollTop=0
+  return body
+}
+function row(title,subtitle,action,selected=false,pic=''){
+  const link=typeof action==='string'
+  const b=document.createElement(link?'a':'button')
+  b.className='choice'
+  if(pic){
+    const img=new Image()
+    img.src=pic;img.alt='';img.loading='lazy'
+    b.append(img)
+  }
+  const text=document.createElement('span')
+  text.textContent=title
+  if(subtitle){const sub=document.createElement('small');sub.textContent=subtitle;text.append(sub)}
+  b.append(text)
+  if(selected)b.setAttribute('aria-current','true')
+  if(link){b.href=action;b.download='';b.insertAdjacentHTML('beforeend',icon('download'))}
+  else b.onclick=()=>{modal.close();action()}
+  return b
+}
+function timeline(){
+  const box=dialog('Render history')
+  const make=([id,label,note])=>row(label,note,()=>go({v:id}),state.v===id,'versions/'+id+'/thumb.webp')
+  box.append(...archive.renders.slice().reverse().map(make))
+  const group=document.createElement('details')
+  group.innerHTML='<summary>Detail studies ('+archive.studies.length+')</summary>'
+  group.append(...archive.studies.map(make))
+  if(archive.studies.some(r=>r[0]===state.v))group.open=true
+  box.append(group)
+}
+$('#version').onclick=$('#archive').onclick=timeline
+$('#motions').onclick=()=>{
+  const box=dialog('Choose animation')
+  for(const mode of state.choices)box.append(row(modes[mode],'',()=>state.view==='3d'&&viewerReady?setMotion(mode):live(true,mode),state.motion===mode))
+}
+$('#files').onclick=()=>{
+  const box=dialog('Download files')
+  const folder=family()
+  box.append(row(get(state.v)[1],'Rendered image · WebP',source(state.v)))
+  if(state.view==='compare')box.append(row(get(state.from)[1],'Left image · WebP',source(state.from)))
+  if(['cpp-01','rust-01'].includes(state.v))for(const actor of ['alice','rabbit'])box.append(row(person[actor],'Individual render · WebP','versions/'+state.v+'/'+actor+'.webp'))
+  for(const actor of ['alice','rabbit','chain'])box.append(row(actor==='chain'?'Chain rig':person[actor],'3D model · GLB',model(actor,folder).url))
+}
+$('#copy').onclick=async()=>{
+  const href=location.origin+location.pathname+(location.hash||'#v='+latest)
+  try{await navigator.clipboard.writeText(href);message('View link copied',1750)}
+  catch{const box=dialog('Copy view link');const el=document.createElement('input');el.value=href;el.readOnly=true;el.style.width='100%';box.append(el);el.select()}
+}
+$('.dismiss').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
+function selectActor(actor,piece){
+  const folder=actor==='chain'?'first-cast':piece?.names?latest:get(state.v)[3]?state.v:latest
+  const v=state.actor==='chain'&&actor!=='chain'?latest:folder
+  if(actor==='cast')go({v:state.actor==='chain'?latest:state.v})
+  else go({v,view:'3d',actor,piece:piece?.names?piece.key:''})
+  if(matchMedia('(max-width:790px), (max-aspect-ratio:4/5)').matches)window.scrollTo(0,0)
+}
+for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>selectActor(btn.dataset.actor)
+function refreshLibrary(){
+  const library=$('#library')
+  library.replaceChildren()
+  const visible=pieces.filter(p=>(p.label+' '+(person[p.actor]||'chain')+' '+p.key.replaceAll('-',' ')+' '+(p.names||[]).join(' ')).toLowerCase().includes(query))
+  for(const [label,items] of [['',pieces.slice(0,12)],['Alice',pieces.slice(12).filter(p=>p.actor==='alice')],['White Rabbit',pieces.slice(12).filter(p=>p.actor==='rabbit')]]){
+    const found=items.filter(p=>visible.includes(p))
+    if(!found.length)continue
+    if(label){const h=document.createElement('h2');h.className='group-title';h.textContent=label;library.append(h)}
+    const grid=document.createElement('div')
+    grid.className='grid'
+    for(const piece of found){
+      const el=document.createElement('button')
+      el.className='tile'+(pieces.indexOf(piece)<3?' full':'')
+      const title=piece.label
+      el.title=(person[piece.actor]||'Chain')+' · '+title
+      el.dataset.key=piece.key
+      el.innerHTML='<span class="photo"><img alt="" loading="lazy" src="pieces/'+piece.key+'.webp"></span><span>'+title+'</span>'
+      el.onclick=()=>selectActor(piece.actor,piece)
+      grid.append(el)
+    }
+    library.append(grid)
+  }
+  if(!visible.length)library.innerHTML='<p class="empty">No pieces found. Try “hair” or “watch”.</p>'
+  highlight()
+}
+function highlight(){
+  for(const b of document.querySelectorAll('nav button'))b.toggleAttribute('aria-current',state.actor===b.dataset.actor)
+  const key=state.piece?.key||pieces.find(p=>p.actor===state.actor)?.key
+  for(const b of document.querySelectorAll('.tile'))b.toggleAttribute('aria-current',b.dataset.key===key)
+}
+$('#find input').oninput=e=>{query=e.target.value.trim().toLowerCase();$('aside').scrollTop=0;refreshLibrary()}
+const source=id=>'versions/'+id+'/cast.webp'
+const imagery=new Map()
+async function paint(canvas,id){
+  const file=source(id)
+  canvas.dataset.rev=id
+  canvas.setAttribute('aria-label',get(id)[1])
+  if(!imagery.has(file)){
+    const im=new Image()
+    im.src=file
+    imagery.set(file,im)
+    if(imagery.size>4)imagery.delete(imagery.keys().next().value)
+  }
+  const img=imagery.get(file)
+  try{await img.decode()}catch{if(canvas.dataset.rev===id)message('Could not load this render. Try another version.');return}
+  if(canvas.dataset.rev!==id||still.hidden)return
+  const scale=Math.min(1.7,devicePixelRatio||1)
+  const w=canvas.width=Math.round(canvas.clientWidth*scale),h=canvas.height=Math.round(canvas.clientHeight*scale)
+  if(!w||!h)return
+  const ctx=canvas.getContext('2d',{alpha:false})
+  const separated=state.view==='compare'||archive.studies.some(r=>r[0]===id)||id==='first-cast'
+  const top=separated?Math.round(58*scale):w/scale<635?Math.round(36*scale):0
+  const bottom=separated?Math.round(65*scale):Math.round(Math.max(0,73*scale-h*.102))
+  const f=Math.min(w/img.width,(h-top-bottom)/img.height)
+  const dw=Math.round(img.width*f),dh=Math.round(img.height*f),x=Math.floor((w-dw)/2),y=top+Math.floor((h-top-bottom-dh)/2)
+  ctx.imageSmoothingEnabled=true
+  const edge=Math.max(2,Math.round(Math.min(img.width,img.height)*.028))
+  ctx.drawImage(img,0,0,img.width,edge,0,0,w,h)
+  ctx.imageSmoothingQuality='high'
+  // Extend only the studio's outermost edge into the letterbox on wide displays.
+  ctx.save()
+  ctx.translate(x,y)
+  ctx.scale(-1,1)
+  ctx.drawImage(img,0,0,edge,img.height,-1,0,x+1,dh)
+  ctx.drawImage(img,img.width-edge,0,edge,img.height,x-w,0,w-x-dw+1,dh)
+  ctx.restore()
+  ctx.drawImage(img,x,y,dw,dh)
+  const lip=Math.max(1,Math.floor(dh*.022))
+  ctx.save()
+  ctx.scale(1,-1)
+  if(y>0)ctx.drawImage(canvas,0,y,w,lip,0,-y,w,y)
+  if(y+dh<h)ctx.drawImage(canvas,0,y+dh-lip,w,lip,0,-h,w,h-y-dh)
+  ctx.restore()
+  canvas.dataset.painted=id
+}
+function redraw(){
+  if(!state||still.hidden)return
+  paint($('#right'),state.v)
+  if(state.view==='compare')paint($('#left'),state.from)
+}
+new ResizeObserver(redraw).observe(stage)
+function family(){return get(state.v)[3]||'studio'}
+function model(actor,folder){
+  if(actor==='chain')return {url:'models/original/chain-studio.glb',actor:'part'}
+  const title=person[actor]
+  const file=folder==='original'?slug(title):title.replace(' ','-')
+  return {url:'models/'+folder+'/'+file+'.glb',actor:title}
+}
+async function load3D(ticket){
+  const folder=family()
+  const specs=state.actor==='cast'?[model('alice',folder),model('rabbit',folder)]:[model(state.actor,folder)]
+  if(state.piece?.names)specs[0].parts=state.piece.names
+  const key=JSON.stringify(specs)
+  viewerReady=false
+  message('Loading 3D…')
+  try{
+    const {createViewer}=await import('./viewer.js')
+    if(ticket!==seq)return
+    if(!viewer)viewer=await createViewer(webgl,{onError:()=>message('3D is unavailable. Use Render to see the still.')})
+    if(ticket!==seq)return
+    if(activeKey!==key)activeKey=''
+    const ok=activeKey===key||await viewer.load(specs)
+    if(ticket!==seq||!ok)return
+    if(activeKey===key)viewer.reset()
+    activeKey=key
+    viewerReady=true
+    message('')
+    if(state.run)setMotion(state.motion)
+  }catch{if(ticket===seq)message('3D is unavailable. Use Render to see the still.')}
+}
+$('#mode').onclick=()=>state.view==='3d'?go({v:state.actor==='chain'?latest:state.v}):live()
+$('#playback').onclick=()=>{
+  if(state.view!=='3d')return live(true)
+  if(!viewerReady)return
+  playing=viewer.toggleMotion(state.motion);updateMotion()
+}
+$('#reset-view').onclick=()=>{
+  if(state.view!=='3d'){go({v:latest});return}
+  viewer?.reset();playing=false;updateMotion()
+}
+for(const s of [$('#a'),$('#b')]){
+  for(const [label,rows] of [['Cast',archive.renders],['Details',archive.studies]]){
+    const group=document.createElement('optgroup');group.label=label
+    for(const [key,title] of rows)group.append(new Option(title,key))
+    s.append(group)
+  }
+  s.onchange=()=>go({v:$('#b').value,from:$('#a').value,view:'compare'})
+}
+$('#compare').onclick=()=>go({v:state.v,view:'compare',from:state.v===latest?'first-cast':latest})
+$('#finish').onclick=()=>go({v:state.v})
+$('#wipe').oninput=e=>stage.style.setProperty('--split',e.target.value+'%')
+function show(){
+  const ticket=++seq
+  state=parse()
+  const is3d=state.view==='3d',compare=state.view==='compare'
+  message('')
+  viewer?.stopMotion();playing=false;viewerReady=false
+  if(modal.open)modal.close()
+  still.hidden=is3d
+  webgl.hidden=!is3d
+  for(const id of ['#before','#divider','#wipe','.compare-tools','#caption'])$(id).hidden=!compare
+  for(const id of ['.top-tools','#actions'])$(id).hidden=compare
+  $('#motions').hidden=state.choices.length<2
+  $('#playback').style.paddingRight=state.choices.length<2?'.6em':''
+  $('#version span').textContent=is3d?state.piece?.label||person[state.actor]||(state.actor==='chain'?'Chain rig':'Three.js · Cast'):get(state.v)[1]
+  $('#mode').innerHTML=is3d?icon('image')+'Render':icon('cube')+'View in 3D'
+  $('#playback').innerHTML=icon('play')+'<span>Play motion</span>'
+  $('#motions').title='Animation · '+modes[state.motion]
+  $('#reset-view').hidden=!is3d
+  $('#a').value=state.from;$('#b').value=state.v
+  $('#caption').textContent='Drag to compare'
+  document.title=(compare?'Compare renders':$('#version span').textContent)+' · Wonderland'
+  highlight()
+  if(is3d)load3D(ticket)
+  else redraw()
+}
+addEventListener('hashchange',show)
+show()
+refreshLibrary()
