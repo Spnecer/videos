@@ -515,6 +515,31 @@
       "watch-a-07",
       "Watch · First grip",
       "The watch reaches the right height. The fur still obscures the fingertips."
+    ],
+    [
+      "watch-b-07",
+      "Watch · Knuckles",
+      "Three hinges per finger and two for each thumb. The four fingertips are now distinct."
+    ],
+    [
+      "watch-c-07",
+      "Watch · Winding ring",
+      "New shoulder, elbow and wrist marks with a rounder bow and a longer hanging curve"
+    ],
+    [
+      "stance-a-07",
+      "First look · 07",
+      "Two clothed figures under the same lens. The far paw still looks like a mitten."
+    ],
+    [
+      "stance-b-07",
+      "Second look · 07",
+      "Finger detail at the front. Behind the figures, the hands still cross and the free paw meets the tail."
+    ],
+    [
+      "fitting-07",
+      "Moving fitting · 07",
+      "Knuckles and hair strands · Watch can cross the coat outside the invitation"
     ]
   ],
   "studies": [
@@ -936,6 +961,16 @@
       "camera": "front",
       "motion": "portrait",
       "pair": true
+    },
+    "fitting-07": {
+      "edition": "fitting7",
+      "actor": "rabbit",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "pair": true,
+      "preview": true
     }
   },
   "catalogue": "v6",
@@ -1125,6 +1160,18 @@
     },
     "watch-a-07": {
       "from": "watch-start-07"
+    },
+    "watch-b-07": {
+      "from": "watch-a-07"
+    },
+    "watch-c-07": {
+      "from": "watch-b-07"
+    },
+    "stance-a-07": {
+      "from": "tailored-06"
+    },
+    "stance-b-07": {
+      "from": "stance-a-07"
     }
   }
 }

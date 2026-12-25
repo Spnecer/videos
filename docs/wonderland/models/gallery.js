@@ -55,13 +55,13 @@ function parse(){
   const v=get(p.get('v'))?p.get('v'):latest
   const proof=archive.proofs?.[v]
   const view=p.get('view')==='compare'?'compare':!proof&&p.get('view')==='3d'?'3d':'render'
-  collection=libraries.get(proof?archive.catalogue:archive.rigs?.[v]?.edition)||pieces
+  collection=libraries.get((proof||archive.rigs?.[v]?.preview)?archive.catalogue:archive.rigs?.[v]?.edition)||pieces
   const piece=collection.find(o=>o.key===p.get('piece'))
   const actor=piece?.actor||(['alice','rabbit','chain'].includes(p.get('actor'))?p.get('actor'):'cast')
   const from=get(p.get('from'))?p.get('from'):previous(v)
   const rig=archive.rigs?.[v]
   const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
-  if(!piece?.names&&['v5','v6'].includes(rig?.edition))choices.push('curiosity')
+  if(!piece?.names&&['v5','v6','fitting7'].includes(rig?.edition))choices.push('curiosity')
   if(!piece?.names&&(['v4','v5','v6'].includes(rig?.edition)||rig?.actor==='machine')){
     choices.push('steps','drill')
     if(!rig.pair&&rig.actor!=='rabbit')choices.push('suspension')
@@ -264,8 +264,14 @@ function selectActor(actor,piece){
     location.href='rig/#actor=rabbit&edition=v6&focus=chain&motion=portrait&time=.5&drag=hands'
     return
   }
+  const preview=archive.rigs?.[state.v]?.preview
+  if(preview&&!piece?.names&&['alice','rabbit'].includes(actor)){
+    go({v:state.v,view:'3d',actor,motion:state.motion})
+    if(matchMedia('(max-width:790px), (max-aspect-ratio:4/5)').matches)window.scrollTo(0,0)
+    return
+  }
   if(piece?.kit&&piece.names){
-    go({v:state.proof?latest:state.v,view:'3d',actor,piece:piece.key})
+    go({v:(state.proof||preview)?latest:state.v,view:'3d',actor,piece:piece.key})
     if(matchMedia('(max-width:790px), (max-aspect-ratio:4/5)').matches)window.scrollTo(0,0)
     return
   }
