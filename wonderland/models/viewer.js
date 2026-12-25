@@ -7,7 +7,8 @@ const vec = (x=0, y=0, z=0) => new T.Vector3(x, y, z)
 const key = name => String(name || '').split('|').pop().trim().toLowerCase()
   .replace(/[-_ ]+/g,' ').replace(/^(alice|white rabbit) /,'')
 const tau = Math.PI * 2
-const modes = new Set(['turntable','curious','greeting','watch','clip','portrait','turn','reach','bow','guard','balance'])
+const modes = new Set(['turntable','curious','greeting','watch','clip','portrait','turn','reach','bow','guard','balance','steps','drill'])
+const pairedWidth=mode=>({balance:1.328,guard:1.19,portrait:.954,steps:1.43,drill:1.24})[mode]||1.074
 
 // A tiny equirectangular studio. Pale panels and dark flags give reflective
 // gold distinct edges even on devices without the budget for a full HDR dome.
@@ -108,7 +109,8 @@ function assembleTailored(asset,spec,pair){
       if(name==='portrait'){
         const s=Math.min(1,Math.min(position,1-position)/.36)
         gap-=.14*(s*s*(3-2*s))
-      }else if(['balance','guard'].includes(name))gap=.655
+      }else if(['balance','guard','drill'].includes(name))gap=.655
+      else if(name==='steps')gap=.684
       stand.position.x=(rabbit?.5:-.5)*gap+.011
     }
   }
@@ -121,7 +123,7 @@ function assembleTailored(asset,spec,pair){
     if(active)active.reset().play()
     pose(0)
   }
-  return {stand,pivot,size,contacts,begin,animate:(mode,t)=>pose(t),tailored:true,
+  return {stand,pivot,size,contacts,begin,animate:(mode,t)=>pose(t),tailored:true,defaultMotion:spec.motion,
     dispose(){
       mixer.stopAllAction();mixer.uncacheRoot(node)
       node.traverse(m=>{if(m.isSkinnedMesh)m.skeleton.dispose()})
@@ -372,7 +374,7 @@ export async function createViewer(container,{onError=()=>{}}={}) {
       mode=next
       age=0
       if(loaded.length===2&&loaded[0].tailored){
-        widthHint=next==='balance'?1.328:next==='guard'?1.19:next==='portrait'?.954:1.074
+          widthHint=pairedWidth(next)
         resize()
       }
     }
@@ -391,7 +393,7 @@ export async function createViewer(container,{onError=()=>{}}={}) {
     age=0
     loaded.forEach(model=>model.begin(null))
     camera.zoom=1
-    if(loaded.length===2&&loaded[0].tailored)widthHint=.918
+    if(loaded.length===2&&loaded[0].tailored)widthHint=loaded[0].defaultMotion==='portrait'?.918:pairedWidth(loaded[0].defaultMotion)
     camera.position.copy(focus).add(vec(0,.39,5))
     controls.target.copy(focus)
     controls.update()
@@ -438,7 +440,12 @@ export async function createViewer(container,{onError=()=>{}}={}) {
     const serial=++generation
     try {
       if (!Array.isArray(specs)||!specs.length||specs.length>2) throw Error('Expected one or two model entries.')
-      const assets=await Promise.all(specs.map(s=>acquire(s.url)))
+      const assets=await Promise.all(specs.map(async s=>{
+        if(s.edition!=='v4'||s.isolated)return acquire(s.url)
+        const actor=s.actor==='White Rabbit'?'Rabbit':'Alice'
+        const [base,extra]=await Promise.all([acquire(s.url),acquire('rig/motion/'+actor+'-motion.glb')])
+        return {...base,animations:[...base.animations,...extra.animations]}
+      }))
       if (dead||serial!==generation) return false
       const prepared=assets.map((a,i)=>assemble(a,specs[i],specs.length===2))
       display(prepared)

@@ -101,3 +101,23 @@ details p{color:#5c5246;font-size:.94em;line-height:1.4;margin-bottom:.8em}
 #chosen .tools{flex-wrap:wrap}
 #chosen .tools a{margin-left:auto;text-decoration:underline;text-underline-offset:.2em;color:var(--accent)}
 @media(max-width:415px){#editions .sides button{padding:.49em .52em}#chosen .tools a{margin-left:0}}
+
+#motion-lab{font-size:clamp(16px,1.22vw,21px)}
+#motion-lab p{margin:.65em 0;line-height:1.35;font-size:1em}
+#motion-lab summary{display:list-item}
+#motion-lab summary::marker{font-size:.77em}
+#motion-lab .operations,#keys{display:flex;align-items:center;gap:.45em .58em;flex-wrap:wrap}
+#motion-lab .operations label{white-space:nowrap;display:flex;align-items:center;gap:.35em;color:var(--muted)}
+#motion-lab .operations button,#interval,#keys button{padding:.37em .78em;border:1px solid #a79e92;border-radius:20px}
+#interval{background-color:transparent;padding:.34em .5em}
+#motion-lab .operations button:hover,#keys button:hover,#motion-lab #capture{background:var(--accent);color:var(--paper)}
+#motion-lab button[disabled]{opacity:.54;pointer-events:none}
+#motion-lab .row{margin-top:.7em}
+#motion-lab .row button,#motion-lab .operations a{text-decoration:underline;text-underline-offset:.2em;color:var(--accent)}
+#keys:not(:empty){margin:.85em 0}
+#keys button{min-width:2.08em}
+#motion-lab .import{padding-top:.95em;margin-top:.85em;border-top:1px solid var(--line)}
+#motion-lab #motion-note{color:var(--muted);margin:0}
+#motion-result{overflow-wrap:anywhere}
+#motion-result[data-error=true]{color:#8e3822}
+#motion-lab[hidden]{display:none}

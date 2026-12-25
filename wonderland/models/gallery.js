@@ -36,7 +36,8 @@ const complete=['alice','rabbit'].map(actor=>({key:actor+'-complete',actor,label
 const tiles=[...complete,...fitted].map(p=>({...p,kit:true}))
 const pieceFile=p=>'rig/'+archive.catalogue+'/parts/'+p.key+'.glb'
 const modes={turntable:'Turntable',curious:'Curious glance',watch:'Check the time',greeting:'Greeting',clip:'Chain pull',
-  turn:'Palm turn',reach:'Bend & grasp',bow:'Court bow',guard:'Guard & reach',balance:'Ballet balance',portrait:'The invitation'}
+  turn:'Palm turn',reach:'Bend & grasp',bow:'Court bow',guard:'Guard & reach',balance:'Ballet balance',portrait:'The invitation',
+  steps:'Side steps',drill:'Boxing footwork',suspension:'Suspension test'}
 let viewer,viewerReady,playing=false,seq=0,state,notice,query='',activeKey=''
 const stage=$('#stage'),modal=$('#panel'),webgl=$('#webgl'),still=$('#still')
 function message(txt,delay=0){
@@ -56,6 +57,10 @@ function parse(){
   const from=get(p.get('from'))?p.get('from'):(v==='first-cast'?latest:'first-cast')
   const rig=archive.rigs?.[v]
   const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
+  if(!piece?.names&&(rig?.edition==='v4'||rig?.actor==='machine')){
+    choices.push('steps','drill')
+    if(!rig.pair&&rig.actor!=='rabbit')choices.push('suspension')
+  }
   const motion=choices.includes(p.get('motion'))?p.get('motion'):(!piece?.names&&rig?.motion)||choices[0]
   return {v,view,from,piece,actor,choices,motion,run:p.get('play')==='1'}
 }
@@ -139,6 +144,13 @@ $('#version').onclick=$('#archive').onclick=timeline
 $('#motions').onclick=()=>{
   const box=dialog('Choose animation')
   for(const mode of state.choices)box.append(row(modes[mode],'',()=>state.view==='3d'&&viewerReady?setMotion(mode):live(true,mode),state.motion===mode))
+  if(archive.rigs?.[state.v]?.edition==='v4'||archive.rigs?.[state.v]?.actor==='machine')
+    box.append(row('Motion studio','Pose, sequence and import a BVH file',()=>{
+      const rig=archive.rigs[state.v]
+      const actor=rig.actor==='machine'?'machine':state.actor==='rabbit'||state.actor==='alice'?state.actor:'alice'
+      const q=new URLSearchParams({actor,edition:rig.edition,studio:'1',motion:state.motion==='turntable'?'steps':state.motion,time:rig.time||0})
+      location.href='rig/#'+q
+    }))
 }
 $('#files').onclick=()=>{
   const box=dialog('Download files')
@@ -159,6 +171,9 @@ $('#files').onclick=()=>{
       guide.querySelector('svg')?.remove()
       guide.target='_blank';guide.rel='noopener'
       box.append(guide)
+      box.append(row('Side steps','Motion capture format · BVH','rig/motion/Side-steps.bvh'))
+      for(const actor of ['Alice','Rabbit'])
+        box.append(row(actor+' motion layer','Additional animation tracks · GLB','rig/motion/'+actor+'-motion.glb'))
     }
   }else for(const actor of ['alice','rabbit','chain'])box.append(row(actor==='chain'?'Chain rig':person[actor],'3D model · GLB',model(actor,folder).url))
 }

@@ -109,7 +109,10 @@ function resize(){
 function locationOf(name){return byKey.get(name)?.getWorldPosition(V())||V()}
 function focusPoint(){
   const l='.'+chosenSide(),key=$('#focus').value
-  if(key==='full')return V(0,(rabbit?335:410)*U,0)
+  if(key==='full'){
+    const [x,f]=localClip()&&pose.shift?pose.shift:[0,0]
+    return V(x*U,(rabbit?335:swing()?478:410)*U,f*U)
+  }
   if(key==='watch')return locationOf('Minute')
   if(key==='chain')return locationOf('Minute').lerp(locationOf('Pelvis'),.42)
   if(key==='head')return locationOf('Head').add(V(0,(rabbit?101:59)*U,0))
@@ -131,6 +134,9 @@ function aim(reset=true){
     watch:[115,151],chain:[256,286],
     forearm:rabbit?[119,125]:[155,174],hand:rabbit?[64,64]:[76,76],head:rabbit?[284,296]:[216,195],
     torso:rabbit?[212,254]:[213,262],legs:rabbit?[219,304]:[219,543]})[key]
+  if(key==='full'&&(localClip()||['steps','suspension','drill'].includes($('#clip').value))){
+    size[0]=rabbit?503:700;size[1]=rabbit?736:swing()?998:899
+  }
   boxWidth=size[0]*U;boxHeight=size[1]*U
   if(reset){
     const kind=$('#camera').value
@@ -231,7 +237,10 @@ function apply(){
     const values=pose[name]||[]
     channels.forEach(({axis,min,max},i)=>ob.quaternion.multiply(q.setFromAxisAngle(axis,limit(+values[i]||0,min,max)*Math.PI/180)))
   }
-  byKey.get('Root').position.copy(point(pose.shift||[0,0,0]))
+  const offset=point(pose.shift||[0,0,0])
+  byKey.get('Root').position.copy(offset)
+  grounding.position.x=offset.x;grounding.position.z=offset.z
+  grounding.material.opacity=swing()?.29:.60
   model.updateMatrixWorld(true)
   if(data.suspension)suspend()
   for(const {o,end,target,inv,rest,bulge} of paths){
@@ -262,8 +271,12 @@ function draw(now){
   prev=now
   if(playing){
     const length=data.motions[$('#clip').value][1]
-    age=(age+dt/length)%1
+    age+=dt/length
+    const end=age>=1&&(swing()||localClip())
+    if(end)age=1
+    else age%=1
     sample()
+    if(end){play(false);save()}
   }
   if(autoRotate){
     const rel=camera.position.clone().sub(orbit.target).applyAxisAngle(dir,dt*Math.PI/8)
@@ -280,11 +293,19 @@ function sample(){
   for(const [k,v] of Object.entries(bank[a])){
     if(!layers.get('secondary')&&/^(Skirt|Ear|Tail|Coattail|Watch|Hair)/.test(k))continue
     const to=bank[b][k]||v
-    pose[k]=v.map((x,j)=>x+(to[j]-x)*(t-a))
+    pose[k]=v.map((x,j)=>{
+      const delta=to[j]-x
+      if(k==='Root'&&j===2&&Math.abs(delta)>180){
+        const blend=x+(delta-360*Math.sign(delta))*(t-a)
+        return (blend+540)%360-180
+      }
+      return x+delta*(t-a)
+    })
   }
   apply()
 }
 function play(go){
+  if(go&&age>=1){age=0;sample()}
   playing=go;prev=0
   $('#toggle use').setAttribute('href',go?'#pause':'#play')
   $('#toggle').setAttribute('aria-label',go?'Pause clip':'Play clip')
@@ -488,6 +509,110 @@ function show(){
   drawAxes()
   schedule()
 }
+const studio=mechanism||edition==='v4'
+const localClip=()=>['private','custom'].includes($('#clip').value)
+const swing=()=>$('#clip').value==='suspension'
+const studioLabels={steps:'Side steps',drill:'Boxing footwork',suspension:'Suspension test'}
+const notes={
+  steps:'Each planted ankle stays in place while the hips shift sideways.',
+  drill:'The stepping foot, guard, punches and cloth controls use one timeline.',
+  suspension:'Gravity moves 16 linked segments around a driven pelvis. This plays a recorded Blender simulation.',
+  private:'This clip stays in your tab. A copied link shares only the current pose.',
+  custom:'Use Save motion to keep this sequence. A pose link captures one frame.'
+}
+function describeClip(){
+  $('#motion-note').textContent=notes[$('#clip').value]||''
+}
+async function extraClips(){
+  if(!studio)return
+  try{
+    const response=await fetch('motion/'+(rabbit?'Rabbit':'Alice')+'.json')
+    if(!response.ok)throw Error('Missing motion library')
+    const library=await response.json()
+    for(const [k,{seconds,poses}] of Object.entries(library)){
+      if(k==='suspension')for(const p of poses)p.shift[2]+=66
+      data.motions[k]=[studioLabels[k],seconds]
+      data.motionsData[k]=poses
+    }
+  }catch{
+    $('#motion-result').textContent='The extra clips are unavailable. Open a file or create a sequence below.'
+  }
+}
+function initStudio(){
+  if(!studio)return
+  const panel=$('#motion-lab'),q=$('#clip'),keys=[],result=$('#motion-result')
+  panel.hidden=false
+  panel.open=args.get('studio')==='1'
+  describeClip()
+  const report=(msg,err=false)=>{result.textContent=msg;result.dataset.error=String(err)}
+  function add(id,label,clip){
+    if(!data.motions[id])q.add(new Option(label,id))
+    data.motions[id]=[label,clip.seconds]
+    data.motionsData[id]=clip.poses
+    q.value=id;q.onchange()
+    const limits=clip.constrained||[]
+    const matches=clip.matched+' controls · '+clip.poses.length+' frames · '+clip.seconds.toFixed(2)+' s.'
+    report(matches+(limits.length?' Joint limits applied to '+limits.slice(0,5).map(clean).join(', ')+(limits.length>5?' and '+(limits.length-5)+' more':'')+'.':''))
+  }
+  function refreshKeys(){
+    $('#keys').replaceChildren()
+    keys.forEach((v,i)=>{
+      const b=document.createElement('button')
+      b.textContent=i+1;b.title='Recall pose '+(i+1)
+      b.onclick=()=>{play(false);pose=structuredClone(v);apply();save()}
+      $('#keys').append(b)
+    })
+    $('#capture').disabled=keys.length>=60
+    $('#undo-key').disabled=keys.length<1
+    $('#sequence').disabled=keys.length<2
+  }
+  $('#capture').onclick=()=>{
+    play(false)
+    keys.push({shift:[0,0,0],Root:[0,0,0],...structuredClone(pose)})
+    refreshKeys()
+    report(keys.length===1?'Pose 1 saved. Adjust the joints and add another pose.':keys.length+' poses saved in this tab. Choose Play sequence to join them.')
+  }
+  $('#undo-key').onclick=()=>{
+    keys.pop();refreshKeys()
+    report(keys.length?keys.length+' poses saved.':'No saved poses.')
+  }
+  $('#sequence').onclick=async()=>{
+    try{
+      const {compose}=await import('./retarget.js')
+      add('custom','My sequence',compose(keys,+$('#interval').value,axes))
+    }catch(error){report(error.message,true)}
+  }
+  async function loadFile(file){
+    play(false);report('Reading the motion…')
+    $('#demo-motion').disabled=$('#open-motion').disabled=true
+    try{
+      if(file&&file.size>24*1024*1024)throw Error('Choose a file under 24 MB.')
+      const {decodeBVH,normalizeJSON}=await import('./retarget.js')
+      const body=await (file?file.text():fetch('motion/Side-steps.bvh').then(r=>r.text()))
+      const isBVH=!file||/\.bvh$/i.test(file.name)
+      const clip=isBVH?decodeBVH(body,data,axes):normalizeJSON(JSON.parse(body),axes)
+      add('private',isBVH?'Imported BVH':'Imported JSON',clip)
+      q.selectedOptions[0].textContent=isBVH?'Imported BVH':'Imported JSON'
+    }catch(e){report(e instanceof SyntaxError?'Could not read the file. Try a saved Wonderland motion or BVH.':e.message,true)}
+    finally{$('#demo-motion').disabled=$('#open-motion').disabled=false}
+  }
+  $('#demo-motion').onclick=()=>loadFile()
+  $('#open-motion').onclick=()=>$('#motion-file').click()
+  $('#motion-file').onchange=e=>{
+    const f=e.target.files[0];e.target.value=''
+    if(f)loadFile(f)
+  }
+  $('#save-clip').onclick=()=>{
+    const k=q.value,[name,seconds]=data.motions[k]
+    const json=JSON.stringify({name,actor,seconds,poses:data.motionsData[k]})
+    const link=document.createElement('a')
+    link.href=URL.createObjectURL(new Blob([json],{type:'application/json'}))
+    link.download='wonderland-'+actor+'-'+k+'.json'
+    link.click()
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+    report('Saving “'+name+'”. Open the JSON on another figure to try its matching joints.')
+  }
+}
 function initUI(){
   const q=$('#clip')
   for(const [k,[name]] of Object.entries(data.motions)){
@@ -578,22 +703,26 @@ function initUI(){
       if(!on&&['chain','watch'].includes($('#focus').value)){pick('#focus','full');aim()}
       show()
     }
-    age=0;sample();play(true);save()
+    age=0;sample()
+    if($('#focus').value==='full'&&!detailView)aim()
+    describeClip();play(true);save()
   }
   $('#copy').onclick=async()=>{
-    save()
+    if(localClip())play(false)
+    save(true)
     try{await navigator.clipboard.writeText(location.href);status('Pose link copied')}
     catch{status('Copy the link in your address bar')}
     setTimeout(()=>status(),2400)
   }
 }
-function save(){
+function save(share=false){
   if(!model||!$('#joint').value)return
   const params=new URLSearchParams({actor,edition,focus:$('#focus').value,camera:$('#camera').value,side,
-    joint:$('#joint').value,motion:$('#clip').value,show:[...layers].filter(([k,on])=>on).map(([k])=>k).join(',')})
-  if(playing)params.set('play','1')
-  if(age>0)params.set('time',age.toFixed(5))
-  if(!playing&&Object.keys(pose).length)params.set('pose',JSON.stringify(pose,(_,v)=>typeof v==='number'?Math.round(v*100)/100:v))
+    joint:$('#joint').value,motion:localClip()?'turn':$('#clip').value,show:[...layers].filter(([k,on])=>on).map(([k])=>k).join(',')})
+  if(playing&&!localClip())params.set('play','1')
+  if($('#motion-lab').open)params.set('studio','1')
+  if(age>0&&!localClip())params.set('time',age.toFixed(5))
+  if(!playing&&Object.keys(pose).length&&(!localClip()||share===true))params.set('pose',JSON.stringify(pose,(_,v)=>typeof v==='number'?Math.round(v*100)/100:v))
   if(selection)params.set('part',selection)
   if(isolated&&selection)params.set('solo','1')
   if(hiddenPieces.size)params.set('hidden',[...hiddenPieces].join(','))
@@ -604,6 +733,7 @@ async function init(){
   setup()
   const [asset,config]=await Promise.all([new T.GLTFLoader().loadAsync(base+'.glb'),fetch(base+'.json').then(r=>r.json())])
   model=asset.scene;data=config
+  await extraClips()
   if(edition==='v4'){
     const index=await fetch(edition+'/parts/index.json').then(r=>r.json())
     for(const entry of index)if(entry.actor===actor&&entry.names.length===1)
@@ -630,10 +760,10 @@ async function init(){
     $('#focus').add(new Option('Watch & chain','chain'))
   }
   pick('#focus',args.get('focus'));pick('#camera',args.get('camera'))
-  initUI()
+  initUI();initStudio()
   if(actor==='alice'&&args.get('inside')==='1')await setInside(true,true)
   age=limit(Number(args.get('time'))||0,0,1)
-  if(age)sample()
+  if(age||swing())sample()
   if(args.get('pose')){
     try{
       const raw=JSON.parse(args.get('pose'))

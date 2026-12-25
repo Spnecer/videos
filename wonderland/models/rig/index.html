@@ -82,6 +82,27 @@
         <div id="ranges"></div>
         <div id="legend"><span><i></i>Radius</span><span><i></i>Ulna</span><span><i></i>Rotation axis</span></div>
       </section>
+      <details id="motion-lab" hidden>
+        <summary>Motion studio</summary>
+        <p>Move the joints or pause a clip. Save two or more poses to build a new movement.</p>
+        <div class="operations">
+          <button id="capture">Add pose</button>
+          <button id="sequence" disabled>Play sequence</button>
+          <label>Per step <select id="interval" aria-label="Seconds per step">
+            <option value=".25">¼ s</option><option value=".5">½ s</option><option value="1" selected>1 s</option><option value="2">2 s</option><option value="3">3 s</option>
+          </select></label>
+        </div>
+        <div id="keys" aria-label="Saved poses"></div>
+        <div class="row"><button id="undo-key" disabled>Remove last</button><button id="save-clip">Save motion</button></div>
+        <div class="operations import">
+          <input type="file" id="motion-file" accept=".json,.bvh" hidden>
+          <button id="open-motion">Open BVH or JSON</button>
+          <button id="demo-motion">Try sample</button>
+          <a download href="motion/Side-steps.bvh">Sample BVH</a>
+        </div>
+        <p id="motion-result" role="status">Files stay on this device. Save your work before leaving this figure.</p>
+        <p id="motion-note"></p>
+      </details>
       <section id="parts">
         <div class="heading"><h2>Parts</h2><span id="count"></span></div>
         <input type="search" id="filter" aria-label="Search parts" placeholder="Find a bone, muscle or tendon" autocomplete="off">

@@ -160,6 +160,21 @@
       "rust-04",
       "Ink on paper",
       "Rust · Illustrated contours · Fitting 04"
+    ],
+    [
+      "swing-03",
+      "Suspension test",
+      "Blender physics · 17 bodies, 16 joint constraints"
+    ],
+    [
+      "steps-04",
+      "Side steps",
+      "Blender · Foot placement through inverse kinematics"
+    ],
+    [
+      "drill-04",
+      "Boxing footwork",
+      "Blender · A shared guard, step and punch sequence"
     ]
   ],
   "studies": [
@@ -461,6 +476,32 @@
       "time": 0.5,
       "camera": "front",
       "motion": "portrait",
+      "pair": true
+    },
+    "swing-03": {
+      "edition": "v1",
+      "actor": "machine",
+      "focus": "full",
+      "time": 0.30952380952380953,
+      "camera": "quarter",
+      "motion": "suspension"
+    },
+    "steps-04": {
+      "edition": "v4",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.40625,
+      "camera": "front",
+      "motion": "steps",
+      "pair": true
+    },
+    "drill-04": {
+      "edition": "v4",
+      "actor": "rabbit",
+      "focus": "full",
+      "time": 0.3055555555555556,
+      "camera": "quarter",
+      "motion": "drill",
       "pair": true
     }
   },
