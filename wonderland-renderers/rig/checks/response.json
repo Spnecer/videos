@@ -1,0 +1,41 @@
+{
+  "v4/Alice": {
+    "frames": 193,
+    "matched": 53,
+    "constrained": [],
+    "zUpMaxNumericDifference": 1.0150610510858575e-13,
+    "compared": 15826,
+    "maxAngularErrorDeg": 0,
+    "maxTranslationErrorMM": 0.000005000000099175672,
+    "followThrough": {
+      "Hair": 0.5227,
+      "Skirt.L": 1.2168,
+      "Skirt.R": 1.1156
+    }
+  },
+  "v4/Rabbit": {
+    "frames": 193,
+    "matched": 35,
+    "constrained": [
+      "Shin.L",
+      "Shin.R"
+    ],
+    "zUpMaxNumericDifference": 4.7118511718836375e-14,
+    "followThrough": {
+      "Coattail.L": 5.0215,
+      "Coattail.R": 5.0283,
+      "Ear.L": 0.8225,
+      "Ear.R": 0.8225,
+      "Tail": 0.0896
+    }
+  },
+  "v1/Mechanism": {
+    "frames": 193,
+    "matched": 53,
+    "constrained": [],
+    "zUpMaxNumericDifference": 1.0150610510858575e-13,
+    "compared": 15826,
+    "maxAngularErrorDeg": 0,
+    "maxTranslationErrorMM": 0.000005000000099175672
+  }
+}

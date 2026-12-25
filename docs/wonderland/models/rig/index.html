@@ -94,6 +94,12 @@
         </div>
         <div id="keys" aria-label="Saved poses"></div>
         <div class="row"><button id="undo-key" disabled>Remove last</button><button id="save-clip">Save motion</button></div>
+        <div class="operations response" id="wardrobe-motion">
+          <button id="swing-cloth">Add follow-through</button>
+          <select id="energy" aria-label="Follow-through strength">
+            <option value=".48">Subtle</option><option value="1" selected>Natural</option><option value="1.6">Lively</option>
+          </select>
+        </div>
         <div class="operations import">
           <input type="file" id="motion-file" accept=".json,.bvh" hidden>
           <button id="open-motion">Open BVH or JSON</button>

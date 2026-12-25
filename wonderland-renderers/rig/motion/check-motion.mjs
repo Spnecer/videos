@@ -6,7 +6,7 @@ const web=resolve(process.argv[2]||'wonderland-gallery/public')
 const read=path=>fs.readFileSync(resolve(web,'rig',path),'utf8')
 const json=path=>JSON.parse(read(path))
 const {Vector3}=await import(pathToFileURL(resolve(web,'vendor/rig-three.js')))
-const {decodeBVH,compose,normalizeJSON}=await import(pathToFileURL(resolve(web,'rig/retarget.js')))
+const {decodeBVH,compose,normalizeJSON,followThrough}=await import(pathToFileURL(resolve(web,'rig/retarget.js')))
 const bvh=read('motion/Side-steps.bvh')
 const reference=json('motion/Alice.json').steps
 // An independent encoding of the same take, with Z up, XZY channels,
@@ -60,6 +60,26 @@ for(const actor of ['v4/Alice','v4/Rabbit','v1/Mechanism']){
     assert(worst<.0001&&shift<.0001)
   }else console.log(actor,JSON.stringify(metrics))
   checks[actor]=metrics
+  if(!actor.includes('Mechanism')){
+    const saved=JSON.stringify(clip)
+    const result=followThrough(clip.poses,clip.seconds,axes)
+    assert.equal(JSON.stringify(clip),saved)
+    const extra=actor.includes('Rabbit')?['Coattail.L','Coattail.R','Ear.L','Ear.R','Tail']:['Hair','Skirt.L','Skirt.R']
+    metrics.followThrough={}
+    for(const k of extra){
+      let peak=0
+      for(const [i,p] of result.poses.entries()){
+        assert.deepEqual(p['Thigh.L'],clip.poses[i]['Thigh.L'])
+        for(const [j,v] of p[k].entries()){
+          const {min,max}=axes.get(k)[j];assert(v>=min&&v<=max)
+          peak=Math.max(peak,Math.abs(v))
+        }
+      }
+      assert(peak>.03)
+      metrics.followThrough[k]=peak
+    }
+    console.log('Response',actor,metrics.followThrough)
+  }
   const test=compose([{},{'Forearm.L':[80]},{}],1,axes)
   assert.equal(test.poses.length,49)
   assert.equal(test.poses[12]['Forearm.L'][0],40)

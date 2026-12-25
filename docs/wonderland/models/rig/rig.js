@@ -565,7 +565,7 @@ function show(){
   schedule()
 }
 const studio=mechanism||edition==='v4'
-const localClip=()=>['private','custom'].includes($('#clip').value)
+const localClip=()=>['private','custom','response'].includes($('#clip').value)
 const swing=()=>$('#clip').value==='suspension'
 const studioLabels={steps:'Side steps',drill:'Boxing footwork',suspension:'Suspension test'}
 const notes={
@@ -573,6 +573,7 @@ const notes={
   drill:'The stepping foot, guard, punches and cloth controls use one timeline.',
   suspension:'Gravity moves 16 linked segments around a driven pelvis. This plays a recorded Blender simulation.',
   private:'This clip stays in your tab. A copied link shares only the current pose.',
+  response:'A damped spring moves each accessory with the body. Toggle Secondary motion to see the underlying pose.',
   custom:'Use Save motion to keep this sequence. A pose link captures one frame.'
 }
 function describeClip(){
@@ -650,6 +651,21 @@ function initStudio(){
       q.selectedOptions[0].textContent=isBVH?'Imported BVH':'Imported JSON'
     }catch(e){report(e instanceof SyntaxError?'Could not read the file. Try a saved Wonderland motion or BVH.':e.message,true)}
     finally{$('#demo-motion').disabled=$('#open-motion').disabled=false}
+  }
+  $('#wardrobe-motion').hidden=mechanism
+  let sourceClip
+  $('#swing-cloth').onclick=async()=>{
+    try{
+      const {followThrough}=await import('./retarget.js')
+      const key=q.value==='response'?sourceClip:q.value
+      const [,seconds]=data.motions[key]
+      const take=followThrough(data.motionsData[key],seconds,axes,+$('#energy').value)
+      sourceClip=key
+      setLayer('secondary',true)
+      const watch=data.suspension&&layers.get('Props')
+      add('response','Follow-through',take)
+      if(watch){setLayer('Props',true);show()}
+    }catch(e){report(e.message,true)}
   }
   $('#demo-motion').onclick=()=>loadFile()
   $('#open-motion').onclick=()=>$('#motion-file').click()
