@@ -315,6 +315,21 @@
       "side-r-06",
       "White Rabbit · Profile",
       "Depth check of the first 06 chain and the bent knees"
+    ],
+    [
+      "blouse-b-06",
+      "Alice · Shoulder fitting",
+      "Seamless caps and pleats seen through a longer lens"
+    ],
+    [
+      "watch-b-06",
+      "White Rabbit · Sliding guide",
+      "Links travel inside the lining when the paw rises"
+    ],
+    [
+      "steps-b-06",
+      "Two steps · Perspective",
+      "Softer sleeve caps, an adjusted ear axis and the new waistcoat guide"
     ]
   ],
   "studies": [
@@ -787,6 +802,15 @@
     },
     "side-r-06": {
       "from": "rabbit-a-06"
+    },
+    "blouse-b-06": {
+      "from": "face-a-06"
+    },
+    "watch-b-06": {
+      "from": "rabbit-a-06"
+    },
+    "steps-b-06": {
+      "from": "steps-a-06"
     }
   }
 }
