@@ -67,12 +67,12 @@ function parse(){
   const rig=archive.rigs?.[v]
   const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
   if(rig?.actor==='machine'&&choices.includes('watch'))choices.splice(choices.indexOf('watch'),1)
-  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','v7'].includes(rig?.edition))choices.push('curiosity')
+  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','v7'].includes(rig?.edition))choices.push('curiosity')
   if(!piece?.names&&(['v4','v5','v6','v7'].includes(rig?.edition)||rig?.actor==='machine')){
     choices.push('steps','drill')
     if(!rig.pair&&rig.actor!=='rabbit')choices.push('suspension')
   }
-  if(!piece?.names&&['fitting7d','fitting7k','fitting7u','v7'].includes(rig?.edition))choices.splice(2,0,'count')
+  if(!piece?.names&&['fitting7d','fitting7k','fitting7u','fitting7x','v7'].includes(rig?.edition))choices.splice(2,0,'count')
   const assetPlay=piece?.kit==='v7'&&!!piece.names
   if(assetPlay){
     const clips=piece.motions||[]
@@ -87,7 +87,7 @@ function parse(){
   const switchable=tracked&&!assetPlay&&rig.edition==='v7'
   const smaller=matchMedia('(max-width:790px)').matches||navigator.hardwareConcurrency<=8||navigator.connection?.saveData
   const detail=switchable?(['lite','full'].includes(p.get('detail'))?p.get('detail'):smaller?'lite':'full'):null
-  const orbit=switchable||assetPlay||rig?.edition==='fitting7u'?p.get('orbit')||'':''
+  const orbit=tracked?p.get('orbit')||'':''
   return {v,view,from,piece,actor,choices,motion,proof,tracked,facing,frame,detail,orbit,assetPlay,run:p.get('play')==='1'}
 }
 function go(data,replace=false){
@@ -130,7 +130,7 @@ function remember(){
   if(!progress)return
   const q=new URLSearchParams(location.hash.slice(1))
   q.set('frame',progress[0])
-  if(state.detail||state.assetPlay){
+  if(state.tracked){
     if(state.detail)q.set('detail',state.detail)
     if(state.orbit)q.set('orbit',state.orbit);else q.delete('orbit')
   }
@@ -201,6 +201,7 @@ function row(title,subtitle,action,selected=false,pic=''){
   return b
 }
 function previous(id){
+  if(id==='balance-x-07')return 'ear-motion-07'
   const before=archive.proofs?.[id]?.from
   if(get(before))return before
   const alternate=id.startsWith('rust-')?id.replace('rust-','cpp-'):id.replace('cpp-','rust-')
@@ -491,10 +492,10 @@ async function load3D(ticket,retrying=false){
   webgl.style.visibility='hidden'
   message(retrying?'Trying the other detail level…':'Loading 3D…')
   try{
-    const {createViewer}=await import('./viewer.js?edition=7')
+    const {createViewer}=await import('./viewer.js?edition=7x')
     if(ticket!==seq)return
     if(!viewer)viewer=await createViewer(webgl,{onFrame:progress,onOrbit:key=>{
-      if(!viewerReady||(!state.detail&&!state.assetPlay))return
+      if(!viewerReady||!state.tracked)return
       state.orbit=key;remember()
     },onError:()=>message('3D is unavailable. Use Render to see the still.')})
     if(ticket!==seq)return
@@ -567,7 +568,47 @@ for(const s of [$('#a'),$('#b')]){
   }
   s.onchange=()=>go({v:$('#b').value,from:$('#a').value,view:'compare'})
 }
-$('#compare').onclick=()=>go({v:state.v,view:'compare',from:previous(state.v)})
+// Match an archived take using its own GLBs. Only the displayed revision is
+// kept in GPU memory. Older devices can compare the same point without
+// having to run two complete scenes at once.
+const takes=[
+  ['tailored-07','07','Complete wardrobe'],
+  ['balance-x-07','07X','Planted feet and swivel'],
+  ['ear-motion-07','07U','Moving ears and curls'],
+  ['articulation-07','07K','Jointed hands and hair'],
+  ['gesture-07','07D','First finger controls'],
+  ['tailored-06','06','Earlier performance']
+]
+const take=id=>takes.find(row=>row[0]===id&&archive.rigs?.[id]?.pair)
+function canMatch(){
+  return state.tracked&&!state.assetPlay&&take(state.v)&&!['steps','drill'].includes(state.motion)
+}
+function comparePose(){
+  const stills=()=>go({v:state.v,view:'compare',from:previous(state.v)})
+  if(!viewerReady||!canMatch()){stills();return}
+  const frame=viewer.progress()?.[0]||1
+  if(playing){
+    viewer.seek(state.motion,frame)
+    playing=false
+    updateMotion()
+  }
+  const box=dialog('Compare this pose')
+  const note=document.createElement('small')
+  note.className='history-note'
+  note.textContent=modes[state.motion]+' · Frame '+frame+' · Choose a model to keep this angle and timing.'
+  box.append(note)
+  for(const [id,number,title] of takes){
+    if(!take(id)||(state.motion==='count'&&number==='06'))continue
+    const pick=row(number+' · '+title,'',()=>{
+      if(id===state.v)return
+      go({v:id,actor:state.actor,view:'3d',motion:state.motion,facing:state.facing,orbit:state.orbit,frame})
+    },id===state.v,'versions/'+id+'/thumb.webp')
+    pick.dataset.pose=id
+    box.append(pick)
+  }
+  box.append(row('Compare Blender renders','Drag the divider between two stills.',stills))
+}
+$('#compare').onclick=comparePose
 $('#finish').onclick=()=>go({v:state.v})
 $('#wipe').oninput=e=>stage.style.setProperty('--split',e.target.value+'%')
 function show(){
@@ -591,6 +632,11 @@ function show(){
   $('#playback').hidden=!!state.proof
   $('#playback').style.paddingRight=state.choices.length<2?'.6em':''
   $('#version span').textContent=is3d?state.piece?.label||person[state.actor]||(state.actor==='chain'?'Chain rig':'Three.js · Cast'):get(state.v)[1]
+  if(canMatch()){
+    const name=state.actor==='cast'?'Cast':person[state.actor]
+    $('#version span').textContent=take(state.v)[1]+' · '+name
+  }
+  $('#compare').title=canMatch()?'Compare this pose or still renders':'Compare renders'
   $('#mode').innerHTML=state.proof?icon('split')+'Compare with previous':is3d?icon('image')+'Render':icon('cube')+'View in 3D'
   $('#playback').innerHTML=icon('play')+'<span>Play motion</span>'
   $('#motions').title='Animation · '+modes[state.motion]
