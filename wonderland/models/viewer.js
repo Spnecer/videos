@@ -3,9 +3,12 @@
 import * as T from './vendor/rig-three.js?v=6'
 import {finishSurface} from './fabrics.js'
 import {finish07} from './finish07.js'
+import {textile07} from './textile07.js'
 import {trackFootShadows} from './footShadows.js'
-import {readModel} from './load07.js'
-const articulated = spec => ['fitting7k','v7'].includes(spec.edition) && !spec.isolated
+import {readModel} from './load07.js?edition=7'
+import {watchChain} from './live-chain.js'
+import {showPiece} from './piece07.js'
+const articulated = spec => ['fitting7k','fitting7u','v7'].includes(spec.edition) && !spec.isolated
 
 const vec = (x=0, y=0, z=0) => new T.Vector3(x, y, z)
 const key = name => String(name || '').split('|').pop().trim().toLowerCase()
@@ -82,10 +85,15 @@ function assembleTailored(asset,spec,pair){
     }
     if(rabbit&&o.userData.layer==='Props')props.push(o)
     finishSurface(o)
-    if(articulated(spec))finish07(o)
+    if(['v7','fitting7u'].includes(spec.edition))textile07(T,o)
+    if(articulated(spec)||spec.edition==='v7')finish07(o)
   }
   const stand=new T.Group(),pivot=new T.Group()
   stand.add(pivot);pivot.add(node)
+  if(spec.isolated&&spec.edition==='v7'){
+    const suspend=rabbit?watchChain(T,node):null
+    return showPiece(T,asset,spec,node,stand,pivot,disposeSkins,suspend)
+  }
   if(spec.isolated){
     const oblique=/hair-clip/.test(spec.item)?.85:/spectacles|timepiece|chain/.test(spec.item)?.23:-.28
     node.rotation.y=oblique
@@ -105,11 +113,12 @@ function assembleTailored(asset,spec,pair){
   const scale=1/(.00175*836)
   pivot.scale.setScalar(scale)
   node.position.y=-(rabbit?.78:spec.edition==='v1'?5.38:0)*.00175
-  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(['v5','v6','fitting7','fitting7d','fitting7k','v7'].includes(spec.edition)?.865:.804):1,.45)
+  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','v7'].includes(spec.edition)?.865:.804):1,.45)
   const contacts=[{x:-.044,z:.012,w:.067},{x:.044,z:0,w:.067}]
   const mixer=new T.AnimationMixer(node),actions=new Map(asset.animations.map(clip=>[clip.name,mixer.clipAction(clip)]))
-  const staged=pair&&['v6','fitting7','fitting7d','fitting7k','v7'].includes(spec.edition)
+  const staged=pair&&['v6','fitting7','fitting7d','fitting7k','fitting7u','v7'].includes(spec.edition)
   const shot=staged?{height:1095}:null
+  const suspend=rabbit&&['v7','fitting7u'].includes(spec.edition)?watchChain(T,node):null
   let active,phase=0,frame=1
   function pose(t){
     if(!active)return
@@ -117,6 +126,7 @@ function assembleTailored(asset,spec,pair){
     const name=active.getClip().name
     const position=(t/duration+phase)%1
     mixer.setTime(position*duration)
+    if(suspend&&['watch','portrait','count'].includes(name))suspend()
     frame=1+Math.round(position*duration*24)
     if(staged){
       // These are the same marks, keyed on frames 48, 76, 118 and 146 in Blender.
@@ -297,7 +307,7 @@ function assemble(asset, spec, pair) {
   return {stand,pivot,size,contacts,begin,animate,dispose(){mixer.stopAllAction();mixer.uncacheRoot(node)}}
 }
 
-export async function createViewer(container,{onError=()=>{},onFrame=()=>{}}={}) {
+export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOrbit=()=>{}}={}) {
   const scene=new T.Scene()
   const flat=new T.OrthographicCamera(-1,1,1,-1,.01,50)
   const lens=new T.PerspectiveCamera(18,1,.005,50)
@@ -467,6 +477,22 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{}}={})
     controls.update()
     resize()
   }
+  // Orbit and pan are independent of each model's turntable orientation.
+  function orbitKey(){
+    return [...camera.position.toArray(),...controls.target.toArray(),camera.zoom].map(x=>+x.toFixed(5)).join(',')
+  }
+  function restoreOrbit(key){
+    const v=String(key).split(',').map(Number)
+    if(v.length!==7||v.some(x=>!Number.isFinite(x)||Math.abs(x)>19)||v[6]<.41||v[6]>9.01)return
+    const origin=vec(...v.slice(0,3)),t=vec(...v.slice(3,6))
+    if(origin.distanceTo(t)<.34||origin.distanceTo(t)>10.41)return
+    camera.position.copy(origin)
+    controls.target.copy(t)
+    camera.zoom=v[6]
+    controls.update()
+    camera.updateProjectionMatrix()
+    schedule()
+  }
   function clear() {
     for (const model of loaded) {
       scene.remove(model.stand)
@@ -504,6 +530,7 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{}}={})
     return promise
   }
   function release(promise) {promise.then(disposeAsset,()=>{})}
+  let missingMotion=false
   async function load(specs) {
     if (dead) return false
     stopMotion()
@@ -513,10 +540,12 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{}}={})
       const assets=await Promise.all(specs.map(async s=>{
         if(!['v4','v5','v6','v7'].includes(s.edition)||s.isolated)return acquire(s.url)
         const actor=s.actor==='White Rabbit'?'Rabbit':'Alice'
-        const [base,extra]=await Promise.all([acquire(s.url),acquire((s.edition==='v4'?'rig/motion/':'rig/motion0'+s.edition.slice(1)+'/')+actor+'-motion.glb')])
-        return {...base,animations:[...base.animations,...extra.animations]}
+        const [base,extra]=await Promise.all([acquire(s.url),acquire((s.edition==='v4'?'rig/motion/':'rig/motion0'+s.edition.slice(1)+'/')+actor+'-motion.glb').catch(()=>null)])
+        return extra?{...base,animations:[...base.animations,...extra.animations]}:{...base,incomplete:true}
       }))
       if (dead||serial!==generation) return false
+      missingMotion=assets.some(a=>a.incomplete)
+      if(missingMotion)specs=specs.map(s=>['steps','drill','suspension'].includes(s.motion)?{...s,motion:'portrait',time:0}:s)
       const prepared=assets.map((a,i)=>assemble(a,specs[i],specs.length===2))
       if(specs.length===2&&specs.every(articulated))
         prepared.forEach((m,i)=>trackFootShadows(T,m,specs[i].actor==='White Rabbit',plane,shadowMat[1]))
@@ -528,7 +557,7 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{}}={})
       }
       return true
     } catch (error) {
-      if (!dead && serial===generation) onError(error)
+      if (!dead && serial===generation){clear();schedule();onError(error)}
       return false
     }
   }
@@ -536,7 +565,7 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{}}={})
   function visibility() {last=0;if(!document.hidden)schedule()}
   controls.addEventListener('change',schedule)
   controls.addEventListener('start',()=>{canvas.style.cursor='grabbing'})
-  controls.addEventListener('end',()=>{canvas.style.cursor='grab'})
+  controls.addEventListener('end',()=>{canvas.style.cursor='grab';onOrbit(orbitKey())})
   const observer=new ResizeObserver(resize)
   observer.observe(container)
   document.addEventListener('visibilitychange',visibility)
@@ -563,5 +592,5 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{}}={})
     renderer.dispose()
     canvas.remove()
   }
-  return {load,reset,toggleMotion,setMotion,stopMotion,dispose,seek,facing,progress:()=>loaded[0]?.progress?.()}
+  return {load,missingMotion:()=>missingMotion,reset,toggleMotion,setMotion,stopMotion,dispose,seek,facing,restoreOrbit,initial:()=>loaded[0]?.defaultMotion,progress:()=>loaded[0]?.progress?.()}
 }

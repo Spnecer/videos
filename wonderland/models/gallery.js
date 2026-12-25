@@ -34,10 +34,15 @@ for(const [actor,name] of Object.entries(person)){
 let collection=pieces,libraryVersion=''
 const complete=['alice','rabbit'].map(actor=>({key:actor+'-complete',actor,label:person[actor],names:null}))
 const libraries=new Map()
-for(const number of new Set(['v4','v5',archive.catalogue].filter(Boolean))){
-  const fitted=await json('./rig/'+number+'/parts/index.json')
-  libraries.set(number,[...complete,...fitted].map(p=>({...p,kit:number})))
-}
+await Promise.all([...new Set(['v4','v5','v6',archive.catalogue].filter(Boolean))].map(async number=>{
+  try{
+    const fitted=await json('./rig/'+number+'/parts/index.json')
+    libraries.set(number,[...complete,...fitted].map(p=>({...p,kit:number})))
+  }catch{
+    // One missing historical index must not disable later editions or the cast.
+    libraries.set(number,complete.map(p=>({...p,kit:number})))
+  }
+}))
 const pieceFile=p=>'rig/'+p.kit+'/parts/'+p.key+'.glb'
 const modes={turntable:'Turntable',curious:'Curious glance',watch:'Check the time',greeting:'Greeting',clip:'Chain pull',
   turn:'Palm turn',reach:'Bend & grasp',bow:'Court bow',guard:'Guard & reach',balance:'Ballet balance',curiosity:'A second glance',portrait:'The invitation',
@@ -62,21 +67,32 @@ function parse(){
   const rig=archive.rigs?.[v]
   const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
   if(rig?.actor==='machine'&&choices.includes('watch'))choices.splice(choices.indexOf('watch'),1)
-  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','v7'].includes(rig?.edition))choices.push('curiosity')
-  if(!piece?.names&&(['v4','v5','v6'].includes(rig?.edition)||rig?.actor==='machine')){
+  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','v7'].includes(rig?.edition))choices.push('curiosity')
+  if(!piece?.names&&(['v4','v5','v6','v7'].includes(rig?.edition)||rig?.actor==='machine')){
     choices.push('steps','drill')
     if(!rig.pair&&rig.actor!=='rabbit')choices.push('suspension')
   }
-  if(!piece?.names&&['fitting7d','fitting7k','v7'].includes(rig?.edition))choices.splice(2,0,'count')
-  const tracked=!!rig?.pair&&!piece?.names&&actor!=='chain'&&p.get('view')==='3d'
+  if(!piece?.names&&['fitting7d','fitting7k','fitting7u','v7'].includes(rig?.edition))choices.splice(2,0,'count')
+  const assetPlay=piece?.kit==='v7'&&!!piece.names
+  if(assetPlay){
+    const clips=piece.motions||[]
+    const prop=piece.layer==='Props'&&piece.actor==='rabbit'||/rabbit-(timepiece|chain-set|links-set)/.test(piece.key)
+    const ordered=prop?['watch','portrait','count','bow','balance']:['portrait','greeting','bow','count','reach','curiosity','watch','guard','balance','turn']
+    choices.push(...ordered.filter(k=>clips.includes(k)))
+  }
+  const tracked=(assetPlay||!!rig?.pair&&!piece?.names)&&actor!=='chain'&&p.get('view')==='3d'
   const facing=Array.from($('#facing').options).find(o=>o.value===p.get('facing'))?.value||'front'
   const frame=tracked?Math.max(0,Math.min(500,Math.round(Number(p.get('frame'))||0))):0
   const motion=choices.includes(p.get('motion'))?p.get('motion'):(!piece?.names&&rig?.motion)||choices[0]
-  return {v,view,from,piece,actor,choices,motion,proof,tracked,facing,frame,run:p.get('play')==='1'}
+  const switchable=tracked&&!assetPlay&&rig.edition==='v7'
+  const smaller=matchMedia('(max-width:790px)').matches||navigator.hardwareConcurrency<=8||navigator.connection?.saveData
+  const detail=switchable?(['lite','full'].includes(p.get('detail'))?p.get('detail'):smaller?'lite':'full'):null
+  const orbit=switchable||assetPlay||rig?.edition==='fitting7u'?p.get('orbit')||'':''
+  return {v,view,from,piece,actor,choices,motion,proof,tracked,facing,frame,detail,orbit,assetPlay,run:p.get('play')==='1'}
 }
 function go(data,replace=false){
   const q=new URLSearchParams()
-  for(const key of ['v','view','from','actor','piece','motion','play','facing','frame'])if(data[key])q.set(key,data[key])
+  for(const key of ['v','view','from','actor','piece','motion','play','facing','frame','detail','orbit'])if(data[key])q.set(key,data[key])
   history[replace?'replaceState':'pushState']({},'','#'+q)
   show()
 }
@@ -85,6 +101,7 @@ function selection(){
 }
 function live(run=false,motion=state.motion){
   const target=archive.rigs?.[state.v]
+  if(state.assetPlay){go({...selection(),view:'3d',motion,play:run?'1':''});return}
   if(target?.pair){
     go({v:state.v,view:'3d',actor:'cast',motion,play:run?'1':''})
     return
@@ -113,9 +130,19 @@ function remember(){
   if(!progress)return
   const q=new URLSearchParams(location.hash.slice(1))
   q.set('frame',progress[0])
+  if(state.detail||state.assetPlay){
+    if(state.detail)q.set('detail',state.detail)
+    if(state.orbit)q.set('orbit',state.orbit);else q.delete('orbit')
+  }
   q.set('motion',state.motion)
   if(state.facing==='front')q.delete('facing');else q.set('facing',state.facing)
   history.replaceState({},'','#'+q)
+}
+$('#detail').onchange=e=>{
+  if(!state.detail)return
+  const frame=viewerReady?viewer.progress()?.[0]:state.frame
+  const run=viewerReady?playing:state.run
+  go({...selection(),view:'3d',detail:e.target.value,motion:state.motion,facing:state.facing,orbit:state.orbit,frame,play:run?'1':''},true)
 }
 $('#frame').oninput=e=>{
   if(!viewerReady||!state.tracked)return
@@ -126,6 +153,7 @@ $('#frame').oninput=e=>{
 $('#facing').onchange=e=>{
   state.facing=e.target.value
   if(!viewerReady||!state.tracked)return
+  state.orbit=''
   viewer.facing(state.facing)
   remember()
 }
@@ -243,11 +271,12 @@ $('#version').onclick=$('#archive').onclick=timeline
 $('#motions').onclick=()=>{
   const box=dialog('Choose animation')
   for(const mode of state.choices)box.append(row(modes[mode],'',()=>state.view==='3d'&&viewerReady?setMotion(mode):live(true,mode),state.motion===mode))
-  if(['v4','v5','v6'].includes(archive.rigs?.[state.v]?.edition)||archive.rigs?.[state.v]?.actor==='machine')
+  if(['v4','v5','v6','v7'].includes(archive.rigs?.[state.v]?.edition)||archive.rigs?.[state.v]?.actor==='machine')
     box.append(row('Motion studio','Pose, sequence and import a BVH file',()=>{
       const rig=archive.rigs[state.v]
       const actor=rig.actor==='machine'?'machine':state.actor==='rabbit'||state.actor==='alice'?state.actor:'alice'
       const q=new URLSearchParams({actor,edition:rig.edition,studio:'1',motion:state.motion==='turntable'?'steps':state.motion,time:rig.time||0})
+      if(state.assetPlay){q.set('kit','1');q.set('set',state.piece.key);q.set('take','clip')}
       location.href='rig/#'+q
     }))
 }
@@ -255,6 +284,10 @@ $('#files').onclick=()=>{
   const box=dialog('Download files')
   const folder=family()
   if(state.piece?.kit&&state.piece.names)box.append(row(state.piece.label,'Separate 3D asset · GLB',pieceFile(state.piece)))
+  if(state.piece?.kit==='v7'&&state.piece.names)box.append(row('Animate this asset','Open on its rig, add pieces or save a pose',()=>{
+    const q=new URLSearchParams({actor:state.piece.actor,edition:'v7',kit:'1',set:state.piece.key,motion:'portrait',time:'.5',take:'clip'})
+    location.href='rig/#'+q
+  }))
   box.append(row(get(state.v)[1],'Rendered image · WebP',source(state.v)))
   if(state.view==='compare')box.append(row(get(state.from)[1],'Left image · WebP',source(state.from)))
   if(state.proof)return
@@ -263,23 +296,34 @@ $('#files').onclick=()=>{
   if(rig){
     for(const actor of rig.actor==='machine'?['Mechanism']:['Alice','Rabbit'])
       box.append(row(actor,'Joint study · GLB','rig/'+rig.edition+'/'+actor+'.glb'))
+    if(rig.pair&&rig.edition==='v7'){
+      const chosen=state.actor==='rabbit'?'rabbit':'alice'
+      for(const actor of [chosen,chosen==='rabbit'?'alice':'rabbit']){
+        const file=actor==='alice'?'Alice':'Rabbit'
+        box.append(row(person[actor]+' · Lite','Lower triangle count · GLB','rig/lite7/'+file+'.glb'))
+        box.append(row('Build a set · '+person[actor],'Pick pieces to save on one skeleton',()=>{
+          const q=new URLSearchParams({actor,edition:'v7',kit:'1',motion:'portrait',time:'.5'})
+          location.href='rig/#'+q
+        }))
+      }
+    }
     if(rig.actor==='machine'&&rig.edition==='v7'){
       const src='https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Mechanism/study-03/'
       box.append(row('FreeCAD assembly','206 solids and 97 angle controls · FCStd',src+'Mechanism-03.FCStd'))
       box.append(row('Blender study','Ten actions with 104 muscle, tendon and band paths · BLEND',src+'Mechanism-03.blend'))
     }
-    if(['v4','v5','v6'].includes(rig.edition)){
+    if(rig.actor!=='machine'&&['v4','v5','v6','v7'].includes(rig.edition)){
       const expressive=rig.edition!=='v4'
       const code='0'+rig.edition.slice(1)
       const library=expressive?'rig/motion'+code+'/':'rig/motion/'
-      if(expressive)box.append(row('Complete library','Characters, motion clips, mechanism and '+(rig.edition==='v6'?163:162)+' assets · ZIP',
+      if(expressive)box.append(row('Complete library','Characters, motion clips, mechanism and '+(rig.edition==='v7'?200:rig.edition==='v6'?163:162)+' assets · ZIP',
         'https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wonderland-portable-'+code+'.zip'))
       else box.append(row('Complete library','Two characters, mechanism and 151 assets · ZIP · 45 MB',
         'https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wonderland-portable-04.zip'))
-      if(rig.edition==='v6'){
+      if(['v6','v7'].includes(rig.edition)){
         const src='https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/'
-        box.append(row('Blender master','Editable characters, actions and mechanical layers · BLEND',src+'Performance-06.blend'))
-        box.append(row('FreeCAD assembly','206 solids and joint controls · FCStd',src+'Mechanism/Mechanism-02.FCStd'))
+        box.append(row('Blender master','Editable characters, actions and mechanical layers · BLEND',src+'Performance-'+code+'.blend'))
+        box.append(row('FreeCAD assembly','206 solids and joint controls · FCStd',src+'Mechanism/'+(rig.edition==='v7'?'study-03/Mechanism-03.FCStd':'Mechanism-02.FCStd')))
       }
       const guide=row('Build files & guide','Blender, FreeCAD and GLB sources ↗','https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig')
       guide.removeAttribute('download')
@@ -288,7 +332,7 @@ $('#files').onclick=()=>{
       box.append(guide)
       if(!expressive)box.append(row('Motion studio kit','Both characters with expanded actions, BVH and JSON · ZIP · 17 MB',
         'https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wonderland-motion-01.zip'))
-      box.append(row('Side steps','Motion capture format · BVH','rig/motion/Side-steps.bvh'))
+      box.append(row('Side steps','Motion capture format · BVH',(rig.edition==='v7'?library:'rig/motion/')+'Side-steps.bvh'))
       for(const actor of ['Alice','Rabbit'])
         box.append(row(actor+' motion layer','Additional animation tracks · GLB',library+actor+'-motion.glb'))
     }
@@ -303,8 +347,8 @@ $('#copy').onclick=async()=>{
 $('.dismiss').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
 function selectActor(actor,piece){
-  if(actor==='chain'&&!piece&&collection[0]?.kit==='v6'){
-    location.href='rig/#actor=rabbit&edition=v6&focus=chain&motion=portrait&time=.5&drag=hands'
+  if(actor==='chain'&&!piece&&['v6','v7'].includes(collection[0]?.kit)){
+    location.href='rig/#actor=rabbit&edition='+collection[0].kit+'&focus=chain&motion=portrait&time=.5&drag=hands'
     return
   }
   const preview=archive.rigs?.[state.v]?.preview
@@ -427,41 +471,72 @@ function family(){return get(state.v)[3]||'studio'}
 function model(actor,folder){
   if(actor==='chain')return {url:'models/original/chain-studio.glb',actor:'part'}
   const rig=archive.rigs?.[state.v]
-  if(state.piece?.kit&&state.piece.names)return {url:pieceFile(state.piece),actor:person[actor],edition:rig.edition,isolated:true,item:state.piece.key}
+  if(state.piece?.kit&&state.piece.names)return {url:pieceFile(state.piece),actor:person[actor],edition:rig.edition,isolated:true,item:state.piece.key,motion:state.motion}
   if(rig?.pair&&!state.piece?.names){
-    return {url:'rig/'+rig.edition+'/'+(actor==='rabbit'?'Rabbit':'Alice')+'.glb',actor:person[actor],
+    const assets=state.detail==='lite'?'lite7':rig.edition
+    return {url:'rig/'+assets+'/'+(actor==='rabbit'?'Rabbit':'Alice')+'.glb',actor:person[actor],
       motion:state.motion,time:rig.time||0,edition:rig.edition}
   }
   const title=person[actor]
   const file=folder==='original'?slug(title):title.replace(' ','-')
   return {url:'models/'+folder+'/'+file+'.glb',actor:title}
 }
-async function load3D(ticket){
+async function load3D(ticket,retrying=false){
   const folder=family()
   const specs=state.actor==='cast'?[model('alice',folder),model('rabbit',folder)]:[model(state.actor,folder)]
   if(state.piece?.names)specs[0].parts=state.piece.names
   const key=JSON.stringify(specs)
   viewerReady=false
-  message('Loading 3D…')
+  webgl.style.visibility='hidden'
+  message(retrying?'Trying the other detail level…':'Loading 3D…')
   try{
-    const {createViewer}=await import('./viewer.js?hands=1')
+    const {createViewer}=await import('./viewer.js?edition=7')
     if(ticket!==seq)return
-    if(!viewer)viewer=await createViewer(webgl,{onFrame:progress,onError:()=>message('3D is unavailable. Use Render to see the still.')})
+    if(!viewer)viewer=await createViewer(webgl,{onFrame:progress,onOrbit:key=>{
+      if(!viewerReady||(!state.detail&&!state.assetPlay))return
+      state.orbit=key;remember()
+    },onError:()=>message('3D is unavailable. Use Render to see the still.')})
     if(ticket!==seq)return
     if(activeKey!==key)activeKey=''
     const ok=activeKey===key||await viewer.load(specs)
-    if(ticket!==seq||!ok)return
+    if(ticket!==seq)return
+    if(!ok){
+      if(state.detail&&!retrying){
+        state.detail=state.detail==='full'?'lite':'full'
+        return load3D(ticket,true)
+      }
+      if(state.detail&&retrying)state.detail=$('#detail').value
+      message('3D is unavailable. Use Render to see the still.')
+      return
+    }
+    const notes=[]
+    if(retrying){
+      $('#detail').value=state.detail
+      notes.push('Opened the '+(state.detail==='full'?'full':'lighter')+' model because the other file was unavailable.')
+    }
+    if(viewer.missingMotion()){
+      const available=state.choices.filter(k=>!['steps','drill','suspension'].includes(k))
+      if(available.length)state.choices=available
+      if(!state.choices.includes(state.motion)){
+        state.motion=state.choices[0];state.frame=1
+        $('#motions').title='Animation · '+modes[state.motion]
+      }
+      notes.push('Extra motion files are unavailable. The built-in clips still work.')
+    }
     if(activeKey===key)viewer.reset()
     activeKey=key
     viewerReady=true
     if(state.tracked){
       if(state.facing!=='front')viewer.facing(state.facing)
       if(state.frame)viewer.seek(state.motion,state.frame)
+      if(state.orbit)viewer.restoreOrbit(state.orbit)
       const now=viewer.progress()
       if(now)progress(...now)
     }
+    webgl.style.visibility=''
     webgl.dataset.loaded=state.v
-    message('')
+    message(notes.join(' '),notes.length?5500:0)
+    if(notes.length)remember()
     if(state.run)setMotion(state.motion)
   }catch{if(ticket===seq)message('3D is unavailable. Use Render to see the still.')}
 }
@@ -475,10 +550,11 @@ $('#reset-view').onclick=()=>{
   if(state.view!=='3d'){go({v:latest});return}
   viewer?.reset()
   if(state.tracked){
+    state.orbit=''
     $('#facing').value=state.facing='front'
     const now=viewer?.progress()
     if(now)progress(...now)
-    if(state.motion!==model(state.actor,family()).motion)viewer?.seek(state.motion,1)
+    if(state.motion!==viewer?.initial())viewer?.seek(state.motion,1)
   }
   playing=false;updateMotion()
 }
@@ -504,6 +580,8 @@ function show(){
   webgl.hidden=!is3d
   delete webgl.dataset.loaded
   $('#strip').hidden=!state.tracked
+  $('#detail').hidden=!state.detail
+  if(state.detail)$('#detail').value=state.detail
   $('#actions').classList.toggle('tracked',state.tracked)
   $('#facing').value=state.facing
   for(const id of ['#before','#divider','#wipe','.compare-tools','#caption'])$(id).hidden=!compare

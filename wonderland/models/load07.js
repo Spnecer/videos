@@ -14,7 +14,7 @@ function unpack(url){
 }
 export async function readModel(loader,file){
   const url=new URL(file,document.baseURI)
-  if(/\/(v7|fitting7k)\/(Alice|Rabbit)\.glb$/.test(url.pathname)
+  if(/\/(v7|lite7|fitting7k|fitting7u)\/(Alice|Rabbit)\.glb$/.test(url.pathname)
      &&url.origin===location.origin&&globalThis.DecompressionStream&&globalThis.Worker){
     url.pathname=url.pathname.replace(/\.glb$/,'.w7')
     try{
