@@ -395,6 +395,71 @@
       "rust-06",
       "Ink on paper",
       "Rust · Illustrated contours · Fitting 06"
+    ],
+    [
+      "face-start-07",
+      "Alice · Portrait baseline",
+      "Detail of the 06 portrait at the same camera setting"
+    ],
+    [
+      "face-a-07",
+      "Alice · Line of sight",
+      "First 07 head and eye angles in the invitation"
+    ],
+    [
+      "face-b-07",
+      "Alice · Turn toward the light",
+      "Raised chin and gaze with a deeper turn of the head"
+    ],
+    [
+      "face-c-07",
+      "Alice · Soft jaw",
+      "Relaxed the turn and adjusted the nose and cheek profiles"
+    ],
+    [
+      "face-d-07",
+      "Alice · Catchlights",
+      "Narrower eyelids, revised gaze and lower jaw"
+    ],
+    [
+      "rabbit-start-07",
+      "White Rabbit · Portrait baseline",
+      "Detail of the 06 portrait at the same camera setting"
+    ],
+    [
+      "rabbit-a-07",
+      "White Rabbit · Tilting the ears",
+      "Retuned both ear joints and the angle of the head"
+    ],
+    [
+      "rabbit-b-07",
+      "White Rabbit · Ear lining",
+      "Rotated the upright ear and reshaped the muzzle"
+    ],
+    [
+      "rabbit-c-07",
+      "White Rabbit · Gaze",
+      "Both eyes track upward through the glass"
+    ],
+    [
+      "coat-start-07",
+      "Tailcoat · First cut",
+      "Detail of the 06 coat and hocks"
+    ],
+    [
+      "coat-a-07",
+      "Tailcoat · Rigid buttons",
+      "Pinned each fastener separately. The lowest button pulls at its seam."
+    ],
+    [
+      "coat-b-07",
+      "Tailcoat · Second fitting",
+      "Broader backing for the buttons and a change to the hock angle. Fur still meets the hem in two ballet poses."
+    ],
+    [
+      "coat-c-07",
+      "Tailcoat · Opening the curved seam",
+      "Bias trim and a graded lining ease the curve into the vent"
     ]
   ],
   "studies": [
@@ -933,6 +998,45 @@
     },
     "step-opposite-06": {
       "from": "step-side-06"
+    },
+    "face-start-07": {
+      "from": "tailored-06"
+    },
+    "face-a-07": {
+      "from": "face-start-07"
+    },
+    "face-b-07": {
+      "from": "face-a-07"
+    },
+    "face-c-07": {
+      "from": "face-b-07"
+    },
+    "face-d-07": {
+      "from": "face-c-07"
+    },
+    "rabbit-start-07": {
+      "from": "tailored-06"
+    },
+    "rabbit-a-07": {
+      "from": "rabbit-start-07"
+    },
+    "rabbit-b-07": {
+      "from": "rabbit-a-07"
+    },
+    "rabbit-c-07": {
+      "from": "rabbit-b-07"
+    },
+    "coat-start-07": {
+      "from": "tailored-06"
+    },
+    "coat-a-07": {
+      "from": "coat-start-07"
+    },
+    "coat-b-07": {
+      "from": "coat-a-07"
+    },
+    "coat-c-07": {
+      "from": "coat-b-07"
     }
   }
 }
