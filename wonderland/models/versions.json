@@ -75,6 +75,66 @@
       "dolls-01",
       "Neutral fitting",
       "Blender · Mirrored bodies in an A-pose"
+    ],
+    [
+      "first-tailoring",
+      "First costume fitting",
+      "Blender · The invitation, first cut"
+    ],
+    [
+      "fitting-rear",
+      "Pinning the back",
+      "Blender · Cuffs, closures and the tail vent"
+    ],
+    [
+      "pose-test",
+      "First balance test",
+      "Blender · The knee and wrist clipping before correction"
+    ],
+    [
+      "knee-02",
+      "Knee clearance · before",
+      "Alice · Lift the knee through the original skirt"
+    ],
+    [
+      "wrist-02",
+      "Cuff · before",
+      "Rabbit · The wrist stretched toward the pelvis"
+    ],
+    [
+      "dressed-03",
+      "Dressed, at rest",
+      "Blender · Matched left and right fittings"
+    ],
+    [
+      "turn-side",
+      "The invitation · side",
+      "Blender · Check the layers in profile"
+    ],
+    [
+      "turn-back",
+      "The invitation · back",
+      "Blender · Rear view of the same pose"
+    ],
+    [
+      "knee-03",
+      "Knee clearance · after",
+      "Alice · Front gores lift with the thigh"
+    ],
+    [
+      "wrist-03",
+      "Cuff · after",
+      "Rabbit · Wrist weights corrected and short fur fitted"
+    ],
+    [
+      "balance-03",
+      "Balance, revised",
+      "Blender · The same movement after refitting"
+    ],
+    [
+      "tailored-03",
+      "The invitation",
+      "Blender · Complete costumes, expressive ears and articulated watch"
     ]
   ],
   "studies": [
@@ -230,6 +290,102 @@
       "time": 0,
       "camera": "quarter",
       "show": "Body,Hair,Props"
+    },
+    "first-tailoring": {
+      "edition": "v2",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait"
+    },
+    "fitting-rear": {
+      "edition": "v2",
+      "actor": "rabbit",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "back",
+      "motion": "portrait"
+    },
+    "pose-test": {
+      "edition": "v2",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "balance"
+    },
+    "knee-02": {
+      "edition": "v2",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "balance"
+    },
+    "wrist-02": {
+      "edition": "v2",
+      "actor": "rabbit",
+      "focus": "arm",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "balance"
+    },
+    "dressed-03": {
+      "edition": "v3",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0,
+      "camera": "front",
+      "motion": "turn"
+    },
+    "turn-side": {
+      "edition": "v3",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "left",
+      "motion": "portrait"
+    },
+    "turn-back": {
+      "edition": "v3",
+      "actor": "rabbit",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "back",
+      "motion": "portrait"
+    },
+    "knee-03": {
+      "edition": "v3",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "balance"
+    },
+    "wrist-03": {
+      "edition": "v3",
+      "actor": "rabbit",
+      "focus": "arm",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "balance"
+    },
+    "balance-03": {
+      "edition": "v3",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "balance"
+    },
+    "tailored-03": {
+      "edition": "v3",
+      "actor": "rabbit",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait"
     }
   }
 }
