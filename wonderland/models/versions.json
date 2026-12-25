@@ -860,6 +860,51 @@
       "face-o-07",
       "Alice · Copper strands",
       "Blender · Individual flyaways, a scalloped collar and a new brow shape."
+    ],
+    [
+      "face-p-07",
+      "Alice · Light and fabric",
+      "Blender · New cheek and lip profile, sleeve pleats and collar"
+    ],
+    [
+      "rabbit-p-07",
+      "Rabbit · The coat",
+      "Blender · Folding collar, tucked sleeve and recessed spectacles"
+    ],
+    [
+      "tuck-n-07",
+      "Passing the tail · N",
+      "Blender · Tucked paw and tail at frame 129"
+    ],
+    [
+      "tuck-p-07",
+      "Passing the tail · P",
+      "Blender · Changed forearm roll at the same frame"
+    ],
+    [
+      "tuck-close-p-07",
+      "Leaving the pose · P",
+      "Blender · Sleeve, paw, lining and tail at frame 123"
+    ],
+    [
+      "back-p-07",
+      "Rabbit · Reverse view",
+      "Blender · Checking the coat split and the hidden paw"
+    ],
+    [
+      "alice-side-p-07",
+      "Alice · In profile",
+      "Blender · Inspect the hairline, temple curl and collar from the side"
+    ],
+    [
+      "alice-back-p-07",
+      "Alice · Silhouette",
+      "Blender · Both hands, the sweep of the skirt and shoe contact"
+    ],
+    [
+      "alice-neutral-p-07",
+      "Alice · Rest pose",
+      "Blender · Matched shoulders and facial features before posing"
     ]
   ],
   "studies": [
@@ -1737,6 +1782,33 @@
     },
     "face-o-07": {
       "from": "face-m-07"
+    },
+    "face-p-07": {
+      "from": "face-o-07"
+    },
+    "rabbit-p-07": {
+      "from": "rabbit-o-07"
+    },
+    "tuck-n-07": {
+      "from": "rabbit-p-07"
+    },
+    "tuck-p-07": {
+      "from": "tuck-n-07"
+    },
+    "tuck-close-p-07": {
+      "from": "tuck-p-07"
+    },
+    "back-p-07": {
+      "from": "rabbit-p-07"
+    },
+    "alice-side-p-07": {
+      "from": "face-p-07"
+    },
+    "alice-back-p-07": {
+      "from": "alice-side-p-07"
+    },
+    "alice-neutral-p-07": {
+      "from": "face-p-07"
     }
   }
 }
