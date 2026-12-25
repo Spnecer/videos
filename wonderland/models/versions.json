@@ -350,6 +350,26 @@
       "weight-06",
       "Profile · Weight and balance",
       "Foot placement, sleeves and ear roll in profile"
+    ],
+    [
+      "step-gap-06",
+      "Fitting · Bent knees",
+      "Separate shin rotation brought the knees inward. The coat still caught on the left thigh."
+    ],
+    [
+      "step-side-06",
+      "Fitting · Hock profile",
+      "Both feet planted while the thighs rotate"
+    ],
+    [
+      "step-back-06",
+      "Fitting · Vent and tail",
+      "The split coat has two joints. The tail has its own pivot."
+    ],
+    [
+      "steps-d-06",
+      "Two steps · Hocks",
+      "The first recut of the tailcoat parts over the raised thigh"
     ]
   ],
   "studies": [
@@ -843,6 +863,18 @@
     },
     "weight-06": {
       "from": "profile-05"
+    },
+    "step-gap-06": {
+      "from": "steps-c-06"
+    },
+    "step-side-06": {
+      "from": "step-gap-06"
+    },
+    "step-back-06": {
+      "from": "step-side-06"
+    },
+    "steps-d-06": {
+      "from": "steps-c-06"
     }
   }
 }

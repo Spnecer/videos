@@ -94,7 +94,7 @@ function assembleTailored(asset,spec,pair){
   const scale=1/(.00175*836)
   pivot.scale.setScalar(scale)
   node.position.y=-(rabbit?.78:spec.edition==='v1'?5.38:0)*.00175
-  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(spec.edition==='v5'?.865:.804):1,.45)
+  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(['v5','v6'].includes(spec.edition)?.865:.804):1,.45)
   const contacts=[{x:-.044,z:.012,w:.067},{x:.044,z:0,w:.067}]
   const mixer=new T.AnimationMixer(node),actions=new Map(asset.animations.map(clip=>[clip.name,mixer.clipAction(clip)]))
   let active,phase=0
@@ -441,9 +441,9 @@ export async function createViewer(container,{onError=()=>{}}={}) {
     try {
       if (!Array.isArray(specs)||!specs.length||specs.length>2) throw Error('Expected one or two model entries.')
       const assets=await Promise.all(specs.map(async s=>{
-        if(!['v4','v5'].includes(s.edition)||s.isolated)return acquire(s.url)
+        if(!['v4','v5','v6'].includes(s.edition)||s.isolated)return acquire(s.url)
         const actor=s.actor==='White Rabbit'?'Rabbit':'Alice'
-        const [base,extra]=await Promise.all([acquire(s.url),acquire((s.edition==='v5'?'rig/motion05/':'rig/motion/')+actor+'-motion.glb')])
+        const [base,extra]=await Promise.all([acquire(s.url),acquire((s.edition==='v4'?'rig/motion/':'rig/motion0'+s.edition.slice(1)+'/')+actor+'-motion.glb')])
         return {...base,animations:[...base.animations,...extra.animations]}
       }))
       if (dead||serial!==generation) return false

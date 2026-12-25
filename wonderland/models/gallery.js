@@ -7,6 +7,7 @@ const [archive,parts]=await Promise.all([json('./versions.json'),json('./models/
 const revisions=[...archive.renders,...archive.studies]
 const get=id=>revisions.find(row=>row[0]===id)
 const latest=archive.featured
+$('.brand').href='#v='+latest
 const person={alice:'Alice',rabbit:'White Rabbit'}
 const pieces=[]
 function add(actor,label,names,key){
@@ -33,7 +34,7 @@ for(const [actor,name] of Object.entries(person)){
 let collection=pieces,libraryVersion=''
 const complete=['alice','rabbit'].map(actor=>({key:actor+'-complete',actor,label:person[actor],names:null}))
 const libraries=new Map()
-for(const number of new Set(['v4',archive.catalogue].filter(Boolean))){
+for(const number of new Set(['v4','v5',archive.catalogue].filter(Boolean))){
   const fitted=await json('./rig/'+number+'/parts/index.json')
   libraries.set(number,[...complete,...fitted].map(p=>({...p,kit:number})))
 }
@@ -57,11 +58,11 @@ function parse(){
   collection=libraries.get(proof?archive.catalogue:archive.rigs?.[v]?.edition)||pieces
   const piece=collection.find(o=>o.key===p.get('piece'))
   const actor=piece?.actor||(['alice','rabbit','chain'].includes(p.get('actor'))?p.get('actor'):'cast')
-  const from=get(p.get('from'))?p.get('from'):(v==='first-cast'?latest:'first-cast')
+  const from=get(p.get('from'))?p.get('from'):previous(v)
   const rig=archive.rigs?.[v]
   const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
-  if(!piece?.names&&rig?.edition==='v5')choices.push('curiosity')
-  if(!piece?.names&&(['v4','v5'].includes(rig?.edition)||rig?.actor==='machine')){
+  if(!piece?.names&&['v5','v6'].includes(rig?.edition))choices.push('curiosity')
+  if(!piece?.names&&(['v4','v5','v6'].includes(rig?.edition)||rig?.actor==='machine')){
     choices.push('steps','drill')
     if(!rig.pair&&rig.actor!=='rabbit')choices.push('suspension')
   }
@@ -134,21 +135,78 @@ function row(title,subtitle,action,selected=false,pic=''){
   else b.onclick=()=>{modal.close();action()}
   return b
 }
+function previous(id){
+  const before=archive.proofs?.[id]?.from
+  if(get(before))return before
+  const alternate=id.startsWith('rust-')?id.replace('rust-','cpp-'):id.replace('cpp-','rust-')
+  if(id!==alternate&&get(alternate))return alternate
+  const prior=archive.renders.slice(0,archive.renders.findIndex(r=>r[0]===id)).reverse()
+  if(/^tailored-/.test(id))return prior.find(([v])=>/^tailored-/.test(v))?.[0]||'studio'
+  if(id==='palm-in'||id==='palm-out')return id==='palm-in'?'palm-out':'palm-in'
+  return id===latest?'first-cast':latest
+}
 function timeline(){
   const box=dialog('Render history')
-  const make=([id,label,note])=>row(label,note,()=>go({v:id}),state.v===id,'versions/'+id+'/thumb.webp')
-  box.append(...archive.renders.slice().reverse().map(make))
+  const bar=document.createElement('div')
+  bar.className='history-tools'
+  bar.innerHTML='<label>'+icon('search')+'<input type="search" placeholder="Find a render" aria-label="Find a render" autocomplete="off"></label>'+
+    '<select aria-label="Filter history"><option value="all">All renders</option><option value="pairs">Editions</option>'+
+    '<option value="fit">Fittings</option><option value="move">Movement</option><option value="close">Details</option>'+
+    '<option value="native">C++ &amp; Rust</option></select>'
+  const help=document.createElement('small')
+  help.className='history-note'
+  help.setAttribute('role','status')
+  const current=get(state.v)[1]
+  function make([id,label,note]){
+    const item=document.createElement('div')
+    item.className='history-item'
+    const main=row(label,note,()=>go({v:id}),state.v===id,'versions/'+id+'/thumb.webp')
+    item.append(main)
+    if(id!==state.v){
+      const swap=document.createElement('button')
+      swap.className='pair-against'
+      swap.title='Compare '+label+' with '+current
+      swap.setAttribute('aria-label',swap.title)
+      swap.innerHTML=icon('split')
+      swap.onclick=()=>go({from:id,v:state.v,view:'compare'})
+      item.append(swap)
+    }
+    const rig=archive.rigs?.[id]
+    const tag=archive.studies.some(r=>r[0]===id)?'close':/^(cpp|rust)-/.test(id)?'native':
+      rig?.pair||['first-cast','studio','portrait','linen'].includes(id)?'pairs':
+      rig?.motion||/^(steps-04|swing|drill|palm|balance|knee|wrist|grip|reaching|weight)/.test(id)?'move':'fit'
+    const text=[label,note,id,id.replaceAll('-',' '),rig?.motion,modes[rig?.motion],rig?.actor].join(' ').toLowerCase()
+    return {item,tag,text}
+  }
+  const main=archive.renders.slice().reverse().map(make)
+  const detail=archive.studies.slice().reverse().map(make)
   const group=document.createElement('details')
-  group.innerHTML='<summary>Detail studies ('+archive.studies.length+')</summary>'
-  group.append(...archive.studies.map(make))
-  if(archive.studies.some(r=>r[0]===state.v))group.open=true
-  box.append(group)
+  const summary=document.createElement('summary')
+  group.append(summary,...detail.map(r=>r.item))
+  const barInput=bar.querySelector('input'),filter=bar.querySelector('select')
+  function refresh(){
+    const tokens=barInput.value.toLowerCase().trim().split(/\s+/)
+    const category=filter.value
+    const count=rows=>rows.filter(({item,text,tag})=>{
+      item.hidden=(category!=='all'&&category!==tag)||!tokens.every(word=>text.includes(word))
+      return !item.hidden
+    }).length
+    const regular=count(main),details=count(detail)
+    group.hidden=!details
+    group.open=!!details&&(!!barInput.value.trim()||category==='close'||archive.studies.some(r=>r[0]===state.v))
+    summary.textContent='Detail studies ('+details+')'
+    help.textContent=regular+details?(regular+details)+' found · Use the split icon to compare with '+current:'No matching renders. Try a different name or category.'
+    modal.scrollTop=0
+  }
+  barInput.oninput=filter.onchange=refresh
+  box.append(bar,help,...main.map(r=>r.item),group)
+  refresh()
 }
 $('#version').onclick=$('#archive').onclick=timeline
 $('#motions').onclick=()=>{
   const box=dialog('Choose animation')
   for(const mode of state.choices)box.append(row(modes[mode],'',()=>state.view==='3d'&&viewerReady?setMotion(mode):live(true,mode),state.motion===mode))
-  if(['v4','v5'].includes(archive.rigs?.[state.v]?.edition)||archive.rigs?.[state.v]?.actor==='machine')
+  if(['v4','v5','v6'].includes(archive.rigs?.[state.v]?.edition)||archive.rigs?.[state.v]?.actor==='machine')
     box.append(row('Motion studio','Pose, sequence and import a BVH file',()=>{
       const rig=archive.rigs[state.v]
       const actor=rig.actor==='machine'?'machine':state.actor==='rabbit'||state.actor==='alice'?state.actor:'alice'
@@ -168,13 +226,19 @@ $('#files').onclick=()=>{
   if(rig){
     for(const actor of rig.actor==='machine'?['Mechanism']:['Alice','Rabbit'])
       box.append(row(actor,'Joint study · GLB','rig/'+rig.edition+'/'+actor+'.glb'))
-    if(['v4','v5'].includes(rig.edition)){
-      const expressive=rig.edition==='v5'
-      const library=expressive?'rig/motion05/':'rig/motion/'
-      if(expressive)box.append(row('Complete library','Characters, motion clips, mechanism and 162 assets · ZIP',
-        'https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wonderland-portable-05.zip'))
+    if(['v4','v5','v6'].includes(rig.edition)){
+      const expressive=rig.edition!=='v4'
+      const code='0'+rig.edition.slice(1)
+      const library=expressive?'rig/motion'+code+'/':'rig/motion/'
+      if(expressive)box.append(row('Complete library','Characters, motion clips, mechanism and '+(rig.edition==='v6'?163:162)+' assets · ZIP',
+        'https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wonderland-portable-'+code+'.zip'))
       else box.append(row('Complete library','Two characters, mechanism and 151 assets · ZIP · 45 MB',
         'https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wonderland-portable-04.zip'))
+      if(rig.edition==='v6'){
+        const src='https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/'
+        box.append(row('Blender master','Editable characters, actions and mechanical layers · BLEND',src+'Performance-06.blend'))
+        box.append(row('FreeCAD assembly','206 solids and joint controls · FCStd',src+'Mechanism/Mechanism-02.FCStd'))
+      }
       const guide=row('Build files & guide','Blender, FreeCAD and GLB sources ↗','https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig')
       guide.removeAttribute('download')
       guide.querySelector('svg')?.remove()
@@ -196,6 +260,10 @@ $('#copy').onclick=async()=>{
 $('.dismiss').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
 function selectActor(actor,piece){
+  if(actor==='chain'&&!piece&&collection[0]?.kit==='v6'){
+    location.href='rig/#actor=rabbit&edition=v6&focus=chain&motion=portrait&time=.5&drag=hands'
+    return
+  }
   if(piece?.kit&&piece.names){
     go({v:state.proof?latest:state.v,view:'3d',actor,piece:piece.key})
     if(matchMedia('(max-width:790px), (max-aspect-ratio:4/5)').matches)window.scrollTo(0,0)
@@ -360,7 +428,7 @@ for(const s of [$('#a'),$('#b')]){
   }
   s.onchange=()=>go({v:$('#b').value,from:$('#a').value,view:'compare'})
 }
-$('#compare').onclick=()=>go({v:state.v,view:'compare',from:state.v===latest?'first-cast':latest})
+$('#compare').onclick=()=>go({v:state.v,view:'compare',from:previous(state.v)})
 $('#finish').onclick=()=>go({v:state.v})
 $('#wipe').oninput=e=>stage.style.setProperty('--split',e.target.value+'%')
 function show(){

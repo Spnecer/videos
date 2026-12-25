@@ -1,6 +1,7 @@
 import * as T from '../vendor/rig-three.js'
 import {finishSurface} from '../fabrics.js'
 import {reach} from './targets.js'
+import {chainPath} from './chain.js'
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)]
 const args=new URLSearchParams(location.hash.slice(1))
 const actor=['machine','alice','rabbit'].includes(args.get('actor')) ? args.get('actor') : 'machine'
@@ -8,7 +9,7 @@ const mechanism=actor==='machine', rabbit=actor==='rabbit'
 const file=mechanism?'Mechanism':rabbit?'Rabbit':'Alice'
 const editions=$$('[data-version]').map(el=>el.dataset.version)
 const edition=mechanism?'v1':editions.includes(args.get('edition'))?args.get('edition'):editions.at(-1)
-const expressive=edition==='v5', motionFolder=expressive?'motion05/':'motion/'
+const expressive=['v5','v6'].includes(edition), motionFolder=expressive?'motion0'+edition.slice(1)+'/':'motion/'
 const independent=new Map()
 const base=edition+'/'+file
 const pick=(id,value)=>{const s=$(id);if([...s.options].some(o=>o.value===value))s.value=value}
@@ -248,7 +249,7 @@ function aim(reset=true){
   detailView=false
   focus=focusPoint()
   const size=({full:rabbit?[419,expressive?763:707]:[454,857],arm:rabbit?[211,214]:[278,303],
-    watch:[115,151],chain:[256,286],
+    watch:[115,151],chain:reveal?[282,349]:[256,286],
     forearm:rabbit?[119,125]:[155,174],hand:rabbit?[64,64]:[76,76],head:rabbit?[284,296]:[216,195],
     torso:rabbit?[212,254]:[213,262],legs:rabbit?[219,expressive?358:304]:[219,543]})[key]
   if(key==='full'&&(localClip()||['steps','suspension','drill'].includes($('#clip').value))){
@@ -330,14 +331,19 @@ function suspend(){
   if(across.lengthSq()<1e-14)across.crossVectors(V(1,0,0),dir)
   across.normalize()
   const up=across.clone().cross(dir)
-  const d=Math.min(.99999,dist/(U*n*pitch))
-  let alpha=Math.sqrt(1-d)*(Math.PI+(Math.sqrt(6)-Math.PI)*d)
-  for(let i=0;i<4;i++)alpha-=(Math.sin(alpha)-n*d*Math.sin(alpha/n))/(Math.cos(alpha)-d*Math.cos(alpha/n))
-  const r=dist>1e-8?.5*dist/Math.sin(alpha):U*pitch*.5/Math.sin(alpha/n)
+  const path=chainPath(data.suspension,dist,dir.dot(point(fall).normalize()),U)
+  if(data.suspension.takeup){
+    const mm=pitch*U*1000
+    const put=(key,s)=>{if($(key).textContent!==s)$(key).textContent=s}
+    put('#reserve',(path.stored*mm).toFixed(1)+' mm')
+    put('#free-chain',(path.free*mm).toFixed(1)+' mm out')
+    put('#spacing',(n-1)+' links · '+mm.toFixed(2)+' mm pitch')
+    $('#extension').style.width=(100*path.stored/n).toFixed(3)+'%'
+  }
   for(const ob of links){
-    const phi=(2*ob.userData.link/n-1)*alpha
+    const [x,z,phi]=path.link(ob.userData.link)
     const s=Math.sin(phi),c=Math.cos(phi)
-    ob.position.copy(a).addScaledVector(dir,dist*.5+r*s).addScaledVector(up,-r*(c-Math.cos(alpha)))
+    ob.position.copy(a).addScaledVector(dir,x).addScaledVector(up,z)
     const tangent=dir.clone().multiplyScalar(c).addScaledVector(up,s)
     const normal=up.clone().multiplyScalar(c).addScaledVector(dir,-s)
     ob.quaternion.setFromRotationMatrix(temp.makeBasis(tangent,normal,across))
@@ -345,6 +351,22 @@ function suspend(){
   $('#tension').hidden=dist<=U*pitch*n+.00001||!layers.get('Props')
 }
 const links=[],temp=new T.Group().matrix
+let reveal=args.get('feed')==='1'
+function feedPanel(){
+  const visible=!!data.suspension?.takeup&&layers.get('Props')
+  $('#feed').hidden=!visible
+  if(!visible)reveal=false
+  $('#reveal').textContent=reveal?'Show outfit':'See chain only'
+  $('#reveal').setAttribute('aria-pressed',String(reveal))
+}
+$('#reveal').onclick=()=>{
+  reveal=!reveal;isolated=false
+  if(reveal){
+    pick('#focus','chain')
+    if(selection&&!parts.some(o=>o.userData.piece===selection&&o.userData.layer==='Props')){selection=null;$('#chosen').hidden=true}
+  }else if($('#focus').value==='chain')pick('#focus','full')
+  show();aim();save()
+}
 let measured=[],markers=[],lastReading=''
 function selectPath(){
   // Three.js visits objects by joint, which can differ from tendon order.
@@ -583,6 +605,7 @@ function choose(name){
       $('#take').hidden=!independent.has(piece)
       if(independent.has(piece))$('#take').href=independent.get(piece)
     if(!hit.visible){
+      if(hit.userData.layer!=='Props')reveal=false
       layers.set(hit.userData.layer,true)
       const check=$('#layers input[data-key="'+hit.userData.layer+'"]')
       if(check)check.checked=true
@@ -654,6 +677,7 @@ function setLayer(k,on){
   if(cb)cb.checked=on
 }
 function show(){
+  feedPanel()
   for(const o of parts){
     const d=o.userData
     const guide=inside&&['Body','Face','Foot.L','Foot.R','Hand.L','Hand.R'].includes(d.piece)
@@ -669,7 +693,7 @@ function show(){
       }
     }
     const available=internal(o)===(mechanism||inside)
-    o.visible=isolated?d.piece===selection:!!o._guide||available&&!hiddenPieces.has(d.piece)&&!!layers.get(d.layer)
+    o.visible=isolated?d.piece===selection:!!o._guide||available&&!hiddenPieces.has(d.piece)&&!!layers.get(d.layer)&&(!reveal||d.layer==='Props')
   }
   $('#restore').hidden=!hiddenPieces.size
   $('#only').setAttribute('aria-pressed',String(isolated))
@@ -832,7 +856,7 @@ function initUI(){
   if(!mechanism){
     $('#filter').placeholder='Find a part'
     $('#reference').hidden=true
-    $('#note').textContent=(edition==='v1'?'Neutral fitting. ':edition==='v2'?'First fitting. The balance clip shows the original skirt and wrist issues. ':'Revised fitting. ')+'Body and clothing share joint weights. The browser uses lighter materials than the Blender file.'+(data.suspension?' The chain follows two moving anchors along a fixed-pitch arc within its reach.':'')+(actor==='alice'?' See inside attaches the mechanical skeleton and illustrative tissue paths to Alice’s joints.':'')
+    $('#note').textContent=(edition==='v1'?'Neutral fitting. ':edition==='v2'?'First fitting. The balance clip shows the original skirt and wrist issues. ':'Revised fitting. ')+'Body and clothing share joint weights. The browser uses lighter materials than the Blender file.'+(data.suspension?data.suspension.takeup?' The chain slides through a guide in the lining. Choose See chain only to follow the return run.':' The chain follows two moving anchors along a fixed-pitch arc within its reach.':'')+(actor==='alice'?' See inside attaches the mechanical skeleton and illustrative tissue paths to Alice’s joints.':'')
   }
   opts.push(['axis','Show axis',isArm&&mechanism])
   const active=args.get('show')&&args.get('show')!=='null'?args.get('show').split(','):null
@@ -884,7 +908,7 @@ function initUI(){
   $('#joint').onchange=()=>{controls();apply();save()}
   $('#fit').onclick=()=>{pick('#camera','front');aim();save()}
   $('#camera').onchange=()=>{aim();save()}
-  $('#focus').onchange=()=>{aim();save()}
+  $('#focus').onchange=()=>{if(reveal&&!['chain','watch'].includes($('#focus').value)){reveal=false;show()}aim();save()}
   q.onchange=()=>{
     if(data.suspension){
       const on=['watch','portrait'].includes(q.value)
@@ -918,6 +942,7 @@ function save(share=false){
   if(isolated&&selection)params.set('solo','1')
   if(hiddenPieces.size)params.set('hidden',[...hiddenPieces].join(','))
   if(inside)params.set('inside','1')
+  if(reveal)params.set('feed','1')
   history.replaceState(null,'','#'+params)
 }
 async function init(){
