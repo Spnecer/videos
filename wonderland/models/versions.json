@@ -815,6 +815,36 @@
       "silhouette-m-07",
       "The invitation · Fitting M",
       "Blender · A new chain guide, a narrower front paw and a softer expression."
+    ],
+    [
+      "rigid-03",
+      "Mechanism · Full figure",
+      "FreeCAD and Blender · 206 solids move on 57 frames."
+    ],
+    [
+      "forearm-a-03",
+      "Mechanism · Parallel",
+      "Blender · The radius is shown in brass. The ulna is green."
+    ],
+    [
+      "forearm-b-03",
+      "Mechanism · Crossed",
+      "Blender · The radius turns around an oblique axis through the forearm."
+    ],
+    [
+      "count-a-03",
+      "Mechanism · Two fingers",
+      "Blender · The tendons travel through guides on the finger joints."
+    ],
+    [
+      "count-b-03",
+      "Mechanism · Open hand",
+      "Blender · Watch the thumb turn on its own base."
+    ],
+    [
+      "hinge-03j",
+      "Mechanism · Wrist clearance",
+      "Blender · Frame 51 of the wave has the smallest wrist clearance."
     ]
   ],
   "studies": [
@@ -1266,6 +1296,63 @@
       "motion": "portrait",
       "preview": true,
       "pair": true
+    },
+    "rigid-03": {
+      "edition": "v7",
+      "actor": "machine",
+      "focus": "full",
+      "time": 0,
+      "camera": "quarter",
+      "show": "Skeleton,Tissue",
+      "motion": "turn"
+    },
+    "forearm-a-03": {
+      "edition": "v7",
+      "actor": "machine",
+      "focus": "forearm",
+      "time": 0.3125,
+      "camera": "front",
+      "show": "Skeleton,Tissue",
+      "motion": "turn"
+    },
+    "forearm-b-03": {
+      "edition": "v7",
+      "actor": "machine",
+      "focus": "forearm",
+      "time": 0.61111,
+      "camera": "front",
+      "show": "Skeleton,Tissue",
+      "motion": "turn"
+    },
+    "count-a-03": {
+      "edition": "v7",
+      "actor": "machine",
+      "focus": "hand",
+      "time": 0.380952,
+      "camera": "front",
+      "show": "Skeleton,Tissue",
+      "motion": "count",
+      "side": "R"
+    },
+    "count-b-03": {
+      "edition": "v7",
+      "actor": "machine",
+      "focus": "hand",
+      "time": 0.72619,
+      "camera": "front",
+      "show": "Skeleton,Tissue",
+      "motion": "count",
+      "side": "R"
+    },
+    "hinge-03j": {
+      "edition": "v7",
+      "actor": "machine",
+      "focus": "forearm",
+      "time": 0.41667,
+      "camera": "front",
+      "show": "Skeleton,Tissue",
+      "motion": "greeting",
+      "side": "R"
     }
   },
   "catalogue": "v6",

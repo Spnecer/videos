@@ -1,5 +1,7 @@
 import * as T from '../vendor/rig-three.js'
 import {finishSurface} from '../fabrics.js'
+import {finish07} from '../finish07.js'
+import {readModel} from '../load07.js'
 import {reach} from './targets.js'
 import {chainPath} from './chain.js'
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)]
@@ -7,9 +9,10 @@ const args=new URLSearchParams(location.hash.slice(1))
 const actor=['machine','alice','rabbit'].includes(args.get('actor')) ? args.get('actor') : 'machine'
 const mechanism=actor==='machine', rabbit=actor==='rabbit'
 const file=mechanism?'Mechanism':rabbit?'Rabbit':'Alice'
-const editions=$$('[data-version]').map(el=>el.dataset.version)
-const edition=mechanism?'v1':editions.includes(args.get('edition'))?args.get('edition'):editions.at(-1)
-const expressive=['v5','v6'].includes(edition), motionFolder=expressive?'motion0'+edition.slice(1)+'/':'motion/'
+const editions=$$('[data-version]').map(el=>el.dataset.version).filter(k=>mechanism||k!=='v7')
+const edition=mechanism?(args.get('edition')==='v7'?'v7':'v1'):editions.includes(args.get('edition'))?args.get('edition'):editions.at(-1)
+const articulated=edition==='v7'
+const expressive=['v5','v6','v7'].includes(edition), motionFolder=expressive&&!mechanism?'motion0'+edition.slice(1)+'/':'motion/'
 const independent=new Map()
 const base=edition+'/'+file
 const pick=(id,value)=>{const s=$(id);if([...s.options].some(o=>o.value===value))s.value=value}
@@ -22,7 +25,7 @@ const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.005,25)
 const view=$('#view')
 let model, data, renderer, orbit, focus, selection, list=[], anim=0, frameId=0, age=0, prev=0
 let playing=false, autoRotate=false, pose={}, overlay, grounding, boxWidth, boxHeight,freeView=false
-let side=['L','R','both'].includes(args.get('side'))?args.get('side'):'L'
+let side=['L','R','both'].includes(args.get('side'))?args.get('side'):articulated&&args.get('motion')==='count'?'R':'L'
 let chosenSide=()=>side==='R'?'R':'L'
 const byKey=new Map(),parts=[], paths=[], axes=new Map(),layers=new Map(), handles=[]
 const clean=key=>key.replace(/\.L$/,' · L').replace(/\.R$/,' · R').replace(/([a-z])([A-Z])/g,'$1 $2')
@@ -38,6 +41,7 @@ for(const b of $$('[data-actor]')){
     save()
     const to=new URLSearchParams(location.hash.slice(1))
     to.set('actor',b.dataset.actor)
+    if(b.dataset.actor==='machine'&&to.get('motion')==='watch')to.set('motion','turn')
     for(const k of ['show','part','hidden','solo','inside'])to.delete(k)
     if(mechanism)to.delete('edition')
     location.href=location.pathname+'?figure='+b.dataset.actor+'#'+to
@@ -120,7 +124,7 @@ function setReach(kind,fit=true){
   $('#targets').hidden=$('#reach-help').hidden=kind==='off'
   if(kind!=='off'&&fit){
     if(playing)play(false)
-    if(!['arm','full','legs','chain','watch'].includes($('#focus').value)||kind==='feet'&&$('#focus').value!=='legs'){
+    if(!['arm','forearm','hand','full','legs','chain','watch'].includes($('#focus').value)||kind==='feet'&&$('#focus').value!=='legs'){
       pick('#focus','full')
     }
     if($('#camera').value==='orbit')pick('#camera','quarter')
@@ -237,10 +241,10 @@ function focusPoint(){
   if(key==='torso')return locationOf('Spine').add(V(0,.028,0))
   if(key==='legs')return locationOf('Pelvis').multiplyScalar(.5)
   const a=locationOf('Forearm'+l),w=locationOf('Hand'+l)
-  let tip=byKey.get((rabbit?'Middle':'MiddleTip')+l)
+  let tip=byKey.get('MiddleTip'+l)||byKey.get('Middle'+l)
   let end=tip?tip.localToWorld(V(...tip.userData.tip)):w
   if(key==='forearm')return a.lerp(end,.48)
-  if(key==='hand')return w.lerp(end,.5)
+  if(key==='hand')return w.lerp(end,articulated?.42:.5)
   return locationOf('UpperArm'+l).lerp(end,.5)
 }
 function aim(reset=true){
@@ -250,7 +254,7 @@ function aim(reset=true){
   focus=focusPoint()
   const size=({full:rabbit?[419,expressive?763:707]:[454,857],arm:rabbit?[211,214]:[278,303],
     watch:[115,151],chain:reveal?[282,349]:[256,286],
-    forearm:rabbit?[119,125]:[155,174],hand:rabbit?[64,64]:[76,76],head:rabbit?[284,296]:[216,195],
+    forearm:rabbit?[119,125]:[155,174],hand:rabbit?[64,64]:articulated?[82,86]:[76,76],head:rabbit?[284,296]:[216,195],
     torso:rabbit?[212,254]:[213,262],legs:rabbit?[219,expressive?358:304]:[219,543]})[key]
   if(key==='full'&&(localClip()||['steps','suspension','drill'].includes($('#clip').value))){
     size[0]=rabbit?503:700;size[1]=rabbit?(expressive?801:736):swing()?998:899
@@ -367,7 +371,8 @@ $('#reveal').onclick=()=>{
   }else if($('#focus').value==='chain')pick('#focus','full')
   show();aim();save()
 }
-let measured=[],markers=[],lastReading=''
+let measured=[],markers=[],lastReading='',trace=false
+const related=new Set()
 function selectPath(){
   // Three.js visits objects by joint, which can differ from tendon order.
   // Match consecutive attachment points in the unposed model.
@@ -381,13 +386,42 @@ function selectPath(){
     next=byOrigin.get(next.o.userData.insertion.join(','))
   }
   if(measured.length!==pieces.length)measured=pieces
+  related.clear()
+  $('#trace').hidden=$('#gauge').hidden=!measured.length||!articulated
   $('#path-reading').hidden=!measured.length
+  if(!measured.length)trace=false
   for(const marker of markers)marker.visible=false
   if(!measured.length)return
   const rest=measured.reduce((sum,p)=>sum+p.rest,0)
   $('#path-rest').textContent='Neutral length '+(1000*rest).toFixed(1)+' mm · puppet scale'
   const anchors=[measured[0].o.userData.start,...measured.map(({o})=>o.userData.end)]
-  $('#path-anchors').textContent=anchors.filter((k,i)=>!i||k!==anchors[i-1]).map(clean).join(' → ')
+  const host=$('#path-anchors')
+  host.replaceChildren()
+  // Resolve the ends of the same actuator and tendon across the wrist.
+  const twin=selection.replace(/(flexor|extensor)( tendon)?(\.[LR])$/,(_,action,tendon,side)=>action+(tendon?'':' tendon')+side)
+  const frames=new Set(anchors)
+  if(twin!==selection)for(const {o} of paths)if(o.userData.piece===twin){
+    related.add(twin)
+    frames.add(o.userData.start);frames.add(o.userData.end)
+  }
+  for(const o of parts)if(o.userData.layer==='Skeleton'&&frames.has(o.userData.attachment))related.add(o.userData.piece)
+  related.add(selection)
+  for(const [i,key] of anchors.filter((k,i)=>!i||k!==anchors[i-1]).entries()){
+    if(i)host.append(' → ')
+    if(!articulated||!axes.has(key)){host.append(clean(key));continue}
+    const button=document.createElement('button')
+    button.type='button';button.textContent=clean(key)
+    button.title='Edit '+clean(key)
+    button.onclick=()=>{
+      play(false)
+      if(/\.[LR]$/.test(key))side=key.slice(-1)
+      pick('#joint',key.replace(/\.[LR]$/,''))
+      setLayer('axis',true)
+      controls();apply();aim();save()
+      $('#joint').scrollIntoView({block:'nearest',behavior:'smooth'})
+    }
+    host.append(button)
+  }
   for(let i=markers.length;i<anchors.length;i++){
     const dot=new T.Mesh(new T.SphereGeometry(1,16,10),new T.MeshBasicMaterial({color:0x772d20,toneMapped:false,depthTest:false,depthWrite:false}))
     dot.renderOrder=12;dot.visible=false;markers.push(dot);scene.add(dot)
@@ -412,6 +446,8 @@ function readPath(){
   const pct=(difference>=.05?'+':'')+(Math.abs(difference)<.05?0:difference).toFixed(1)+'%'
   if(lastReading!==value+pct){
     $('#path-value').textContent=value+' mm'
+    $('#gauge').textContent=value+' mm'
+    $('#gauge').title=clean(selection)+' · '+pct+' from neutral. Click to clear.'
     $('#path-change').textContent=pct+' from neutral'
     lastReading=value+pct
   }
@@ -481,7 +517,7 @@ function sample(){
   const t=age*(bank.length-1)
   const a=Math.floor(t),b=Math.min(bank.length-1,a+1)
   for(const [k,v] of Object.entries(bank[a])){
-    if(!layers.get('secondary')&&/^(Skirt|Ear|Tail|Coattail|Watch|Hair)/.test(k))continue
+    if(!layers.get('secondary')&&/^(Skirt|Ear|Tail|Coattail|Watch|Hair|Curl|Panel)/.test(k))continue
     const to=bank[b][k]||v
     pose[k]=v.map((x,j)=>{
       const delta=to[j]-x
@@ -600,7 +636,7 @@ function choose(name){
   $('#chosen').hidden=!hit
   if(hit){
     const {piece,start,end,attachment}=hit.userData
-      const desc=start?clean(start)+' → '+clean(end):hit.userData.link?'Watch chain':typeof attachment==='string'?clean(attachment):'Weighted mesh'
+      const desc=start?(articulated?hit.userData.kind:clean(start)+' → '+clean(end)):hit.userData.link?'Watch chain':typeof attachment==='string'?clean(attachment):'Weighted mesh'
       $('#chosen span').textContent=clean(piece)+' · '+desc
       $('#take').hidden=!independent.has(piece)
       if(independent.has(piece))$('#take').href=independent.get(piece)
@@ -633,7 +669,7 @@ function filter(){
 const internal=o=>['Tissue','Skeleton'].includes(o.userData.layer)
 async function loadStructure(){
   if(loadedInside)return
-  const gltf=await new T.GLTFLoader().loadAsync('v1/Mechanism.glb')
+  const gltf=await new T.GLTFLoader().loadAsync((articulated?'v7':'v1')+'/Mechanism.glb')
   const elements=[]
   gltf.scene.traverse(o=>{if(o.userData.piece)elements.push(o)})
   // Same rest coordinates and joint identifiers. Use the character's own
@@ -682,7 +718,7 @@ function show(){
     const d=o.userData
     const guide=inside&&['Body','Face','Foot.L','Foot.R','Hand.L','Hand.R'].includes(d.piece)
     if(guide||o._guide){
-      const on=!!(guide&&layers.get('Guide')&&!isolated)
+      const on=!!(guide&&layers.get('Guide')&&!isolated&&!trace)
       if(on!==!!o._guide){
         o.traverse(m=>{
           if(!m.isMesh)return
@@ -693,9 +729,11 @@ function show(){
       }
     }
     const available=internal(o)===(mechanism||inside)
-    o.visible=isolated?d.piece===selection:!!o._guide||available&&!hiddenPieces.has(d.piece)&&!!layers.get(d.layer)&&(!reveal||d.layer==='Props')
+    o.visible=trace?related.has(d.piece)&&available:isolated?d.piece===selection:!!o._guide||available&&!hiddenPieces.has(d.piece)&&!!layers.get(d.layer)&&(!reveal||d.layer==='Props')
   }
   $('#restore').hidden=!hiddenPieces.size
+  $('#trace').setAttribute('aria-pressed',String(trace))
+  $('#trace').textContent=trace?'Show all':'With bones'
   $('#only').setAttribute('aria-pressed',String(isolated))
   $('#only').textContent=isolated?'Show rest':'Isolate'
   $('#remove').disabled=isolated||!parts.some(o=>o.visible&&o.userData.piece!==selection)
@@ -711,6 +749,7 @@ const localClip=()=>['private','custom','response'].includes($('#clip').value)
 const swing=()=>$('#clip').value==='suspension'
 const studioLabels={steps:'Side steps',drill:'Boxing footwork',suspension:'Suspension test'}
 const notes={
+  count:'Watch the right hand count. Select Hand and Right for a close view, or pause and adjust each knuckle.',
   curiosity:'The eyes lead the turn. Select Upper lid, Lower lid or Eye to change one side independently.',
   steps:'Each planted ankle stays in place while the hips shift sideways.',
   drill:'The stepping foot, guard, punches and cloth controls use one timeline.',
@@ -839,14 +878,14 @@ function initUI(){
   const groups=new Set([...axes.keys()].map(k=>k.replace(/\.[LR]$/,'')))
   for(const k of groups){
     if(mechanism&&['Skirt','Eye'].includes(k))continue
-    if(!mechanism&&((k==='Jaw'&&(!expressive||rabbit))||(edition==='v1'&&['Coattail','Skirt'].includes(k))))continue
+    if(!mechanism&&((k==='Jaw'&&!articulated&&(!expressive||rabbit))||(edition==='v1'&&['Coattail','Skirt'].includes(k))))continue
     joint.add(new Option(({UpperLid:'Upper lid',LowerLid:'Lower lid',UpperArm:'Upper arm'})[k]||clean(k),k))
   }
-  pick('#joint',args.get('joint'))
+  pick('#joint',args.get('joint')||(articulated&&q.value==='count'?'Index':'Arm study'))
   const layersUI=$('#layers')
-  const isArm=['forearm','arm','hand'].includes($('#focus').value)
+  const isArm=['forearm','arm','hand'].includes($('#focus').value)&&!(articulated&&args.get('part'))
   const opts=mechanism?[['Skeleton','Bones',true],['Tissue','Soft tissue',!isArm]]:
-      [...new Set(parts.map(o=>o.userData.layer))].map(k=>[k,k,!rabbit||k!=='Props'||['portrait','watch'].includes(q.value)])
+      [...new Set(parts.map(o=>o.userData.layer))].map(k=>[k,k,!rabbit||k!=='Props'||['portrait','watch'].includes(q.value)||articulated&&q.value==='count'])
   if(!mechanism&&(rabbit||edition!=='v1'))opts.push(['secondary','Secondary motion',true])
   if(actor==='alice'){
     opts.push(['Skeleton','Bones',true],['Tissue','Soft tissue',!isArm],['Guide','Body outline',false])
@@ -871,6 +910,7 @@ function initUI(){
       layers.set(k,cb.checked)
       if(!parts.some(o=>internal(o)===(mechanism||inside)&&layers.get(o.userData.layer))){cb.checked=true;layers.set(k,true);return}
       if(k==='secondary'&&age)sample()
+      if(k==='Tissue'||k==='Skeleton')trace=false
       controls();show();save()
     }
   }
@@ -882,7 +922,14 @@ function initUI(){
   $('#filter').oninput=filter
   $('#clear').onclick=()=>choose('')
   $('#zoom').onclick=()=>{detailView?aim():zoomToPart();show()}
+  $('#gauge').onclick=()=>choose('')
+  $('#trace').onclick=()=>{
+    trace=!trace;isolated=false
+    if(detailView)aim()
+    show();save()
+  }
   $('#only').onclick=()=>{
+    trace=false
     isolated=!isolated
     if(isolated)zoomToPart()
     else aim()
@@ -890,14 +937,29 @@ function initUI(){
   }
   $('#remove').onclick=()=>{hiddenPieces.add(selection);choose('')}
   $('#restore').onclick=()=>{hiddenPieces.clear();show();save()}
-  $('#editions').hidden=mechanism
+  $('#editions').hidden=false
+  $('#cad').hidden=!articulated||rabbit
+  if(mechanism){
+    $('#editions').classList.add('study')
+    $('#editions .sides').setAttribute('aria-label','Mechanical study')
+  }
   for(const el of $$('[data-version]')){
+    if(!mechanism&&el.dataset.version==='v7'){el.hidden=true;continue}
+    if(mechanism){
+      const name={v1:'02 Forearm',v7:'03 Hands'}[el.dataset.version]
+      if(!name){el.hidden=true;continue}
+      el.textContent=name
+    }
     el.setAttribute('aria-pressed',String(el.dataset.version===edition))
     el.onclick=()=>{
       if(el.dataset.version===edition)return
       save()
       const args=new URLSearchParams(location.hash.slice(1))
       args.set('edition',el.dataset.version)
+      if(el.dataset.version!=='v7'&&args.get('motion')==='count'){
+        args.set('motion','turn')
+        for(const k of ['pose','time','joint'])args.delete(k)
+      }
       for(const k of ['show','part','hidden','solo','inside'])args.delete(k)
       location.href=location.pathname+'?figure='+actor+'&cut='+el.dataset.version+'#'+args
     }
@@ -911,11 +973,16 @@ function initUI(){
   $('#focus').onchange=()=>{if(reveal&&!['chain','watch'].includes($('#focus').value)){reveal=false;show()}aim();save()}
   q.onchange=()=>{
     if(data.suspension){
-      const on=['watch','portrait'].includes(q.value)
+      const on=['watch','portrait'].includes(q.value)||articulated&&q.value==='count'
       layers.set('Props',on)
       $('#layers input[data-key="Props"]').checked=on
       if(!on&&['chain','watch'].includes($('#focus').value)){pick('#focus','full');aim()}
       show()
+    }
+    if(articulated&&q.value==='count'){
+      side='R'
+      if($('#joint').value==='Arm study')pick('#joint','Index')
+      controls();aim()
     }
     age=0;sample()
     if($('#focus').value==='full'&&!detailView)aim()
@@ -940,6 +1007,7 @@ function save(share=false){
   if(!playing&&Object.keys(pose).length&&(!localClip()||share===true))params.set('pose',JSON.stringify(pose,(_,v)=>typeof v==='number'?Math.round(v*100)/100:v))
   if(selection)params.set('part',selection)
   if(isolated&&selection)params.set('solo','1')
+  if(trace&&selection)params.set('trace','1')
   if(hiddenPieces.size)params.set('hidden',[...hiddenPieces].join(','))
   if(inside)params.set('inside','1')
   if(reveal)params.set('feed','1')
@@ -947,10 +1015,10 @@ function save(share=false){
 }
 async function init(){
   setup()
-  const [asset,config]=await Promise.all([new T.GLTFLoader().loadAsync(base+'.glb'),fetch(base+'.json').then(r=>r.json())])
+  const [asset,config]=await Promise.all([readModel(new T.GLTFLoader(),base+'.glb'),fetch(base+'.json').then(r=>r.json())])
   model=asset.scene;data=config
   await extraClips()
-  if(edition==='v4'||expressive){
+  if(!mechanism&&(edition==='v4'||expressive)){
     const index=await fetch(edition+'/parts/index.json').then(r=>r.json())
     for(const entry of index)if(entry.actor===actor&&entry.names.length===1)
       independent.set(entry.names[0],edition+'/parts/'+entry.key+'.glb')
@@ -962,6 +1030,7 @@ async function init(){
     if(d.piece)parts.push(o)
     if(d.link)links.push(o)
     finishSurface(o)
+    if(articulated&&!mechanism)finish07(o)
   })
   for(const o of parts)if(o.userData.start){
     const {end,insertion,rest,bulge}=o.userData
@@ -992,6 +1061,7 @@ async function init(){
   for(const k of (args.get('hidden')||'').split(','))if(list.some(v=>v.piece===k))hiddenPieces.add(k)
   if(list.some(v=>v.piece===args.get('part'))){
     isolated=args.get('solo')==='1'
+    trace=articulated&&!isolated&&args.get('trace')==='1'
     choose(args.get('part'))
   }
   show()

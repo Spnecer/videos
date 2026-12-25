@@ -47,6 +47,7 @@
             <option value="torso">Torso</option>
             <option value="legs">Legs &amp; feet</option>
           </select>
+          <button id="gauge" class="chip" hidden aria-label="Clear selected path" title="Clear selected path"></button>
           <div class="perspective">
             <select class="chip" aria-label="View" id="camera">
               <option value="front">Front</option><option value="quarter">¾ view</option>
@@ -72,7 +73,7 @@
       <div class="heading"><h1>Joint controls</h1><button id="reset">Reset pose</button></div>
       <div id="editions" class="row" hidden>
         <div class="sides" role="group" aria-label="Fitting">
-          <button data-version="v1">01 Base</button><button data-version="v2">02 Fit</button><button data-version="v3">03 Cut</button><button data-version="v4">04 Cast</button><button data-version="v5">05 Face</button><button data-version="v6">06 Step</button>
+          <button data-version="v1">01 Base</button><button data-version="v2">02 Fit</button><button data-version="v3">03 Cut</button><button data-version="v4">04 Cast</button><button data-version="v5">05 Face</button><button data-version="v6">06 Step</button><button data-version="v7">07 Hands</button>
         </div>
         <button id="anatomy" aria-pressed="false" hidden>See inside</button>
       </div>
@@ -138,7 +139,7 @@
             <p id="path-anchors"></p>
           </div>
           <div class="tools">
-            <button id="zoom">Zoom</button><button id="only">Isolate</button><button id="remove">Hide</button>
+            <button id="zoom">Zoom</button><button id="only">Isolate</button><button id="trace" aria-pressed="false" hidden>With bones</button><button id="remove">Hide</button>
             <a id="take" download hidden>Save GLB</a>
           </div>
         </div>
@@ -149,7 +150,7 @@
         <summary>About this model</summary>
         <p id="note">A mechanical study with 206 stylized rigid pieces and selected muscle, tendon and band paths. Each path follows attachment points. Its shape illustrates movement without simulating forces. Joint ranges are animation controls.</p>
         <p>Drag to orbit. Pinch or scroll to zoom. Pick a part to highlight it. The link button saves the current pose in a URL.</p>
-        <div class="downloads"><a id="download" href="v1/Mechanism.glb" download>Download GLB</a><a href="https://pubmed.ncbi.nlm.nih.gov/8118987/" id="reference">Forearm study ↗</a></div>
+        <div class="downloads"><a id="download" href="v1/Mechanism.glb" download>Download GLB</a><a id="cad" href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Mechanism/study-03/Mechanism-03.FCStd" hidden>FreeCAD file</a><a href="https://pubmed.ncbi.nlm.nih.gov/8118987/" id="reference">Forearm study ↗</a></div>
       </details>
     </aside>
   </main>

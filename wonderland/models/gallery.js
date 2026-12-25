@@ -61,6 +61,7 @@ function parse(){
   const from=get(p.get('from'))?p.get('from'):previous(v)
   const rig=archive.rigs?.[v]
   const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
+  if(rig?.actor==='machine'&&choices.includes('watch'))choices.splice(choices.indexOf('watch'),1)
   if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','v7'].includes(rig?.edition))choices.push('curiosity')
   if(!piece?.names&&(['v4','v5','v6'].includes(rig?.edition)||rig?.actor==='machine')){
     choices.push('steps','drill')
@@ -262,6 +263,11 @@ $('#files').onclick=()=>{
   if(rig){
     for(const actor of rig.actor==='machine'?['Mechanism']:['Alice','Rabbit'])
       box.append(row(actor,'Joint study · GLB','rig/'+rig.edition+'/'+actor+'.glb'))
+    if(rig.actor==='machine'&&rig.edition==='v7'){
+      const src='https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Mechanism/study-03/'
+      box.append(row('FreeCAD assembly','206 solids and 97 angle controls · FCStd',src+'Mechanism-03.FCStd'))
+      box.append(row('Blender study','Ten actions with 104 muscle, tendon and band paths · BLEND',src+'Mechanism-03.blend'))
+    }
     if(['v4','v5','v6'].includes(rig.edition)){
       const expressive=rig.edition!=='v4'
       const code='0'+rig.edition.slice(1)
