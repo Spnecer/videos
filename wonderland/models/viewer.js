@@ -1,6 +1,6 @@
-// Three.js r188, GLTFLoader and OrbitControls are bundled in vendor/three.js.
+// Three.js r188, GLTFLoader and OrbitControls are bundled in vendor/rig-three.js.
 // No external texture, font, CDN or frame loop is needed for a still model.
-import * as T from './vendor/rig-three.js'
+import * as T from './vendor/rig-three.js?v=6'
 import {finishSurface} from './fabrics.js'
 
 const vec = (x=0, y=0, z=0) => new T.Vector3(x, y, z)
@@ -97,6 +97,8 @@ function assembleTailored(asset,spec,pair){
   const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(['v5','v6'].includes(spec.edition)?.865:.804):1,.45)
   const contacts=[{x:-.044,z:.012,w:.067},{x:.044,z:0,w:.067}]
   const mixer=new T.AnimationMixer(node),actions=new Map(asset.animations.map(clip=>[clip.name,mixer.clipAction(clip)]))
+  const staged=pair&&spec.edition==='v6'
+  const shot=staged?{height:1095}:null
   let active,phase=0
   function pose(t){
     if(!active)return
@@ -104,6 +106,16 @@ function assembleTailored(asset,spec,pair){
     const name=active.getClip().name
     const position=(t/duration+phase)%1
     mixer.setTime(position*duration)
+    if(staged){
+      // These are the same marks, keyed on frames 48, 76, 118 and 146 in Blender.
+      const f=1+position*duration*24
+      const u=name==='portrait'?Math.max(0,Math.min(1,(f-48)/28,(146-f)/28)):0
+      const mix=u*u*(3-2*u),wide=name==='balance'||name==='steps'
+      const gap=wide?513:423-103*mix
+      stand.position.x=(rabbit?.5:-.5)*gap/836
+      shot.height=wide?1300:1095-122*mix
+      return
+    }
     if(pair){
       let gap=.535
       if(name==='portrait'){
@@ -123,7 +135,7 @@ function assembleTailored(asset,spec,pair){
     if(active)active.reset().play()
     pose(0)
   }
-  return {stand,pivot,size,contacts,begin,animate:(mode,t)=>pose(t),tailored:true,defaultMotion:spec.motion,
+  return {stand,pivot,size,contacts,begin,animate:(mode,t)=>pose(t),tailored:true,shot,defaultMotion:spec.motion,
     dispose(){
       mixer.stopAllAction();mixer.uncacheRoot(node)
       node.traverse(m=>{if(m.isSkinnedMesh)m.skeleton.dispose()})
@@ -274,7 +286,9 @@ function assemble(asset, spec, pair) {
 
 export async function createViewer(container,{onError=()=>{}}={}) {
   const scene=new T.Scene()
-  const camera=new T.OrthographicCamera(-1,1,1,-1,.01,50)
+  const flat=new T.OrthographicCamera(-1,1,1,-1,.01,50)
+  const lens=new T.PerspectiveCamera(18,1,.005,50)
+  let camera=flat,priorHeight=0
   let renderer
   try {
     renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'})
@@ -295,6 +309,8 @@ export async function createViewer(container,{onError=()=>{}}={}) {
   const controls=new T.OrbitControls(camera,canvas)
   controls.minZoom=.42
   controls.maxZoom=9
+  controls.minDistance=.36
+  controls.maxDistance=10.4
   controls.rotateSpeed=.75
   controls.enableDamping=false
   const map=studioMap()
@@ -335,9 +351,18 @@ export async function createViewer(container,{onError=()=>{}}={}) {
       last=now
       for (const m of loaded) m.animate(mode,age)
     }
+    if(camera===lens&&priorHeight!==loaded[0]?.shot?.height)project()
     try { renderer.render(scene,camera) }
     catch(error) {stopMotion();onError(error);return}
     if (running) schedule()
+  }
+  function project(){
+    priorHeight=loaded[0]?.shot?.height||973
+    const top=width<635?36:0,bottom=Math.max(0,73-height*.102)
+    const span=priorHeight*Math.max(height/Math.max(1,height-top-bottom),853/973/aspect)
+    lens.fov=360*Math.atan(span/(2*3200))/Math.PI
+    lens.setViewOffset(width,height,0,(bottom-top)*.5,width,height)
+    lens.updateProjectionMatrix()
   }
   function resize() {
     if (dead) return
@@ -347,6 +372,7 @@ export async function createViewer(container,{onError=()=>{}}={}) {
     const ratio=Math.min(Math.max(1.15,window.devicePixelRatio || 1),1.7,Math.sqrt(1760000/(width*height)))
     if (renderer.getPixelRatio()!==ratio) renderer.setPixelRatio(ratio)
     renderer.setSize(width,height,false)
+    if(camera===lens){project();schedule();return}
     // Measure the studio overlays only when fitting, keeping controls away
     // from feet and ears on smaller screens. Standalone embeds need none.
     const bounds=container.getBoundingClientRect()
@@ -394,7 +420,11 @@ export async function createViewer(container,{onError=()=>{}}={}) {
     loaded.forEach(model=>model.begin(null))
     camera.zoom=1
     if(loaded.length===2&&loaded[0].tailored)widthHint=loaded[0].defaultMotion==='portrait'?.918:pairedWidth(loaded[0].defaultMotion)
-    camera.position.copy(focus).add(vec(0,.39,5))
+    if(camera===lens){
+      focus.set(-33.5/836,372.5/836,0)
+      const tilt=2.28*Math.PI/180
+      camera.position.copy(focus).add(vec(0,Math.sin(tilt),Math.cos(tilt)).multiplyScalar(3200/836))
+    }else camera.position.copy(focus).add(vec(0,.39,5))
     controls.target.copy(focus)
     controls.update()
     resize()
@@ -409,6 +439,8 @@ export async function createViewer(container,{onError=()=>{}}={}) {
   function display(models) {
     clear()
     loaded=models
+    camera=models[0]?.shot?lens:flat
+    controls.object=camera
     const gap=.07
     widthHint=loaded.reduce((sum,m)=>sum+m.size.x,0)+gap*(models.length-1)
     heightHint=Math.max(...loaded.map(m=>m.size.y+.08*m.size.z))

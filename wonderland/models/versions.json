@@ -1,5 +1,5 @@
 {
-  "featured": "tailored-05",
+  "featured": "tailored-06",
   "renders": [
     [
       "first-cast",
@@ -380,6 +380,21 @@
       "step-opposite-06",
       "Fitting · Opposite side",
       "Look across both feet toward the planted heel and the coat hem"
+    ],
+    [
+      "tailored-06",
+      "Wonderland · 06",
+      "Blender · Jointed figures with detachable outfits"
+    ],
+    [
+      "cpp-06",
+      "Copper and wool",
+      "C++ · Shaded triangles · Fitting 06"
+    ],
+    [
+      "rust-06",
+      "Ink on paper",
+      "Rust · Illustrated contours · Fitting 06"
     ]
   ],
   "studies": [
@@ -774,9 +789,36 @@
       "time": 0.6388888888888888,
       "camera": "front",
       "motion": "curiosity"
+    },
+    "tailored-06": {
+      "edition": "v6",
+      "actor": "rabbit",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "pair": true
+    },
+    "cpp-06": {
+      "edition": "v6",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "pair": true
+    },
+    "rust-06": {
+      "edition": "v6",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "pair": true
     }
   },
-  "catalogue": "v5",
+  "catalogue": "v6",
   "proofs": {
     "stance-05": {
       "from": "tailored-04"
