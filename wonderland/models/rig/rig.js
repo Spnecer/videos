@@ -228,6 +228,55 @@ function suspend(){
   $('#tension').hidden=dist<=U*pitch*n+.00001||!layers.get('Props')
 }
 const links=[],temp=new T.Group().matrix
+let measured=[],markers=[],lastReading=''
+function selectPath(){
+  // Three.js visits objects by joint, which can differ from tendon order.
+  // Match consecutive attachment points in the unposed model.
+  const pieces=paths.filter(({o})=>o.userData.piece===selection)
+  const to=new Set(pieces.map(p=>p.o.userData.insertion.join(',')))
+  const byOrigin=new Map(pieces.map(p=>[p.o.userData.origin.join(','),p]))
+  measured=[]
+  let next=pieces.find(p=>!to.has(p.o.userData.origin.join(',')))
+  while(next&&measured.length<pieces.length){
+    measured.push(next)
+    next=byOrigin.get(next.o.userData.insertion.join(','))
+  }
+  if(measured.length!==pieces.length)measured=pieces
+  $('#path-reading').hidden=!measured.length
+  for(const marker of markers)marker.visible=false
+  if(!measured.length)return
+  const rest=measured.reduce((sum,p)=>sum+p.rest,0)
+  $('#path-rest').textContent='Neutral length '+(1000*rest).toFixed(1)+' mm · puppet scale'
+  const anchors=[measured[0].o.userData.start,...measured.map(({o})=>o.userData.end)]
+  $('#path-anchors').textContent=anchors.filter((k,i)=>!i||k!==anchors[i-1]).map(clean).join(' → ')
+  for(let i=markers.length;i<anchors.length;i++){
+    const dot=new T.Mesh(new T.SphereGeometry(1,16,10),new T.MeshBasicMaterial({color:0x772d20,toneMapped:false,depthTest:false,depthWrite:false}))
+    dot.renderOrder=12;dot.visible=false;markers.push(dot);scene.add(dot)
+  }
+  lastReading=''
+}
+function readPath(){
+  if(!measured.length)return
+  let length=0,restLength=0
+  for(const [i,p] of measured.entries()){
+    const {o,rest}=p
+    length+=o.scale.y*rest;restLength+=rest
+    const radius=limit((camera.top-camera.bottom)*.0048/Math.max(.5,camera.zoom),.0008,.008)
+    const m=markers[i];m.visible=o.visible
+    if(o.visible){o.getWorldPosition(m.position);m.scale.setScalar(radius)}
+    if(i===measured.length-1){
+      const last=markers[i+1];last.visible=o.visible
+      if(o.visible){last.position.copy(p.end.localToWorld(p.target.clone()));last.scale.setScalar(radius)}
+    }
+  }
+  const value=(length*1000).toFixed(1),difference=100*(length/restLength-1)
+  const pct=(difference>=.05?'+':'')+(Math.abs(difference)<.05?0:difference).toFixed(1)+'%'
+  if(lastReading!==value+pct){
+    $('#path-value').textContent=value+' mm'
+    $('#path-change').textContent=pct+' from neutral'
+    lastReading=value+pct
+  }
+}
 function apply(){
   if(!model)return
   const q=new T.Quaternion()
@@ -283,6 +332,7 @@ function draw(now){
     camera.position.copy(orbit.target).add(rel);orbit.update()
     schedule()
   }
+  readPath()
   renderer.render(scene,camera)
 }
 function sample(){
@@ -324,8 +374,10 @@ function updateControls(){
   $('#sec').value=(age*data.motions[$('#clip').value][1]).toFixed(1)+' s'
   for(const row of handles){
     const val=pose[row.key]?.[row.num]||0
-    row.output.value=Math.round(val)+'°'
-    row.input.value=val
+    const mm=row.key==='shift'
+    const shown=mm?val*U*1000:val
+    row.output.value=Math.round(shown)+(mm?' mm':'°')
+    row.input.value=shown
     bars(row.input)
   }
 }
@@ -340,7 +392,8 @@ function controls(){
   const suffix=common?'':'.'+chosenSide()
   function slider(node,num,title){
     const key=node+suffix
-    const c=axes.get(key)[num]
+    const mm=node==='shift'
+    const c=mm?{min:-700,max:700,title}:axes.get(key)[num]
     const label=document.createElement('label')
     label.className='tune'
     label.innerHTML='<span class="row"><span></span><output></output></span><input type="range" step="1">'
@@ -350,8 +403,8 @@ function controls(){
     input.oninput=()=>{
       play(false)
       for(const k of !common&&side==='both'?[node+'.L',node+'.R']:[key]){
-        const v=pose[k]||Array(axes.get(k).length).fill(0)
-        v[num]=+input.value
+        const v=pose[k]||Array(mm?3:axes.get(k).length).fill(0)
+        v[num]=+input.value/(mm?U*1000:1)
         pose[k]=v
       }
       apply()
@@ -364,6 +417,7 @@ function controls(){
   if(joint==='Arm study'){
     slider('Forearm',0,'Elbow bend');slider('Radius',0,'Palm turn');slider('Hand',0,'Wrist curl')
   }else axes.get(joint+suffix).forEach((_,i)=>slider(joint,i))
+  if(joint==='Root')for(const [i,title] of ['Sideways','Forward','Height'].entries())slider('shift',i,title)
   $('#legend').hidden=!(mechanism||inside)||!['Radius','Arm study'].includes(joint)
   $('#legend span:last-child').hidden=!layers.get('axis')
   if(data.motions[$('#clip').value])updateControls()
@@ -383,6 +437,7 @@ function zoomToPart(){
 }
 function choose(name){
   selection=selection===name?'':name
+  selectPath()
   if(!selection){
     isolated=false
     if(detailView)aim()

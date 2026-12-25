@@ -121,3 +121,9 @@ details p{color:#5c5246;font-size:.94em;line-height:1.4;margin-bottom:.8em}
 #motion-result{overflow-wrap:anywhere}
 #motion-result[data-error=true]{color:#8e3822}
 #motion-lab[hidden]{display:none}
+
+#path-reading{padding:.45em 0 .81em;font-variant-numeric:tabular-nums}
+#path-reading strong{font-size:1.28em;font-weight:500;letter-spacing:-.02em}
+#path-change{color:var(--accent);padding-left:.6em}
+#path-rest,#path-anchors{font-size:.92em;line-height:1.35;color:var(--muted)}
+#path-anchors{padding:.29em 0 0}
