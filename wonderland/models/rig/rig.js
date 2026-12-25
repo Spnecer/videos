@@ -835,7 +835,7 @@ function initUI(){
     $('#note').textContent=(edition==='v1'?'Neutral fitting. ':edition==='v2'?'First fitting. The balance clip shows the original skirt and wrist issues. ':'Revised fitting. ')+'Body and clothing share joint weights. The browser uses lighter materials than the Blender file.'+(data.suspension?' The chain follows two moving anchors along a fixed-pitch arc within its reach.':'')+(actor==='alice'?' See inside attaches the mechanical skeleton and illustrative tissue paths to Alice’s joints.':'')
   }
   opts.push(['axis','Show axis',isArm&&mechanism])
-  const active=args.has('show')?args.get('show').split(','):null
+  const active=args.get('show')&&args.get('show')!=='null'?args.get('show').split(','):null
   for(const [k,name,start] of opts){
     const el=document.createElement('label')
     const cb=document.createElement('input');cb.type='checkbox';cb.dataset.key=k

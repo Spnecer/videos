@@ -295,6 +295,26 @@
       "rear-a-06",
       "Arms from behind",
       "The Rabbit’s paw passes into the tail in this early pose"
+    ],
+    [
+      "face-a-06",
+      "Alice · Softened features",
+      "New ear cups, lips, eye sockets and brow shape"
+    ],
+    [
+      "rabbit-a-06",
+      "White Rabbit · Axial ear roll",
+      "Raised ears, new muzzle, collar and lapels · Loose chain forms a loop"
+    ],
+    [
+      "rear-r-06",
+      "White Rabbit · Back seam",
+      "New elbow and paw clear the tail in the held pose"
+    ],
+    [
+      "side-r-06",
+      "White Rabbit · Profile",
+      "Depth check of the first 06 chain and the bent knees"
     ]
   ],
   "studies": [
@@ -672,7 +692,6 @@
       "focus": "head",
       "time": 0.14583333333333334,
       "camera": "front",
-      "show": null,
       "motion": "curiosity"
     },
     "gaze-05": {
@@ -681,7 +700,6 @@
       "focus": "head",
       "time": 0.6666666666666666,
       "camera": "front",
-      "show": null,
       "motion": "curiosity"
     },
     "ears-05": {
@@ -690,7 +708,6 @@
       "focus": "head",
       "time": 0.6388888888888888,
       "camera": "front",
-      "show": null,
       "motion": "curiosity"
     }
   },
@@ -758,6 +775,18 @@
     },
     "rear-a-06": {
       "from": "hands-back-05"
+    },
+    "face-a-06": {
+      "from": "gaze-05"
+    },
+    "rabbit-a-06": {
+      "from": "tailored-05"
+    },
+    "rear-r-06": {
+      "from": "rear-a-06"
+    },
+    "side-r-06": {
+      "from": "rabbit-a-06"
     }
   }
 }
