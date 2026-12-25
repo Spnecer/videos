@@ -1,10 +1,12 @@
 import * as T from '../vendor/rig-three.js'
+import {finishSurface} from '../fabrics.js'
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)]
 const args=new URLSearchParams(location.hash.slice(1))
 const actor=['machine','alice','rabbit'].includes(args.get('actor')) ? args.get('actor') : 'machine'
 const mechanism=actor==='machine', rabbit=actor==='rabbit'
 const file=mechanism?'Mechanism':rabbit?'Rabbit':'Alice'
-const edition=mechanism?'v1':['v1','v2'].includes(args.get('edition'))?args.get('edition'):'v3'
+const edition=mechanism?'v1':['v1','v2','v3'].includes(args.get('edition'))?args.get('edition'):'v4'
+const independent=new Map()
 const base=edition+'/'+file
 const pick=(id,value)=>{const s=$(id);if([...s.options].some(o=>o.value===value))s.value=value}
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), U=.00175
@@ -205,7 +207,7 @@ function suspend(){
   if(across.lengthSq()<1e-14)across.crossVectors(V(1,0,0),dir)
   across.normalize()
   const up=across.clone().cross(dir)
-  const d=Math.min(.99999999,dist/(U*n*pitch))
+  const d=Math.min(.99999,dist/(U*n*pitch))
   let alpha=Math.sqrt(1-d)*(Math.PI+(Math.sqrt(6)-Math.PI)*d)
   for(let i=0;i<4;i++)alpha-=(Math.sin(alpha)-n*d*Math.sin(alpha/n))/(Math.cos(alpha)-d*Math.cos(alpha/n))
   const r=dist>1e-8?.5*dist/Math.sin(alpha):U*pitch*.5/Math.sin(alpha/n)
@@ -383,7 +385,9 @@ function choose(name){
   if(hit){
     const {piece,start,end,attachment}=hit.userData
       const desc=start?clean(start)+' → '+clean(end):hit.userData.link?'Watch chain':typeof attachment==='string'?clean(attachment):'Weighted mesh'
-    $('#chosen span').textContent=clean(piece)+' · '+desc
+      $('#chosen span').textContent=clean(piece)+' · '+desc
+      $('#take').hidden=!independent.has(piece)
+      if(independent.has(piece))$('#take').href=independent.get(piece)
     if(!hit.visible){
       layers.set(hit.userData.layer,true)
       const check=$('#layers input[data-key="'+hit.userData.layer+'"]')
@@ -538,7 +542,7 @@ function initUI(){
   $('#neutral').onclick=$('#reset').onclick=reset
   $('#filter').oninput=filter
   $('#clear').onclick=()=>choose('')
-  $('#zoom').onclick=()=>detailView?aim():zoomToPart()
+  $('#zoom').onclick=()=>{detailView?aim():zoomToPart();show()}
   $('#only').onclick=()=>{
     isolated=!isolated
     if(isolated)zoomToPart()
@@ -600,14 +604,18 @@ async function init(){
   setup()
   const [asset,config]=await Promise.all([new T.GLTFLoader().loadAsync(base+'.glb'),fetch(base+'.json').then(r=>r.json())])
   model=asset.scene;data=config
+  if(edition==='v4'){
+    const index=await fetch(edition+'/parts/index.json').then(r=>r.json())
+    for(const entry of index)if(entry.actor===actor&&entry.names.length===1)
+      independent.set(entry.names[0],edition+'/parts/'+entry.key+'.glb')
+  }
   scene.add(model)
   model.traverse(o=>{
     const d=o.userData
     if(d.joint)byKey.set(d.joint,o)
     if(d.piece)parts.push(o)
     if(d.link)links.push(o)
-    if(o.isSkinnedMesh)o.frustumCulled=false
-    if(o.isMesh&&o.material.name.includes('Oat rib knit'))o.material.color.setRGB(.247,.34,.336)
+    finishSurface(o)
   })
   for(const o of parts)if(o.userData.start){
     const {end,insertion,rest,bulge}=o.userData
