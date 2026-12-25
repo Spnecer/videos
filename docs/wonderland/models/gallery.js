@@ -30,7 +30,8 @@ for(const [actor,name] of Object.entries(person)){
     if(!pieces.some(p=>p.key===key))add(actor,part,[part],key)
   }
 }
-const modes={turntable:'Turntable',curious:'Curious glance',watch:'Check the time',greeting:'Greeting',clip:'Chain pull'}
+const modes={turntable:'Turntable',curious:'Curious glance',watch:'Check the time',greeting:'Greeting',clip:'Chain pull',
+  turn:'Palm turn',reach:'Bend & grasp',bow:'Court bow',guard:'Guard & reach',balance:'Ballet balance'}
 let viewer,viewerReady,playing=false,seq=0,state,notice,query='',activeKey=''
 const stage=$('#stage'),modal=$('#panel'),webgl=$('#webgl'),still=$('#still')
 function message(txt,delay=0){
@@ -46,7 +47,7 @@ function parse(){
   const piece=pieces.find(o=>o.key===p.get('piece'))
   const actor=piece?.actor||(['alice','rabbit','chain'].includes(p.get('actor'))?p.get('actor'):'cast')
   const from=get(p.get('from'))?p.get('from'):(v==='first-cast'?latest:'first-cast')
-  const choices=actor==='chain'?['clip','turntable']:piece?.names?['turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
+  const choices=archive.rigs?.[v]?['turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:piece?.names?['turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
   const motion=choices.includes(p.get('motion'))?p.get('motion'):choices[0]
   return {v,view,from,piece,actor,choices,motion,run:p.get('play')==='1'}
 }
@@ -60,6 +61,13 @@ function selection(){
   return {v:state.v,actor:state.actor,piece:state.piece?.key}
 }
 function live(run=false,motion=state.motion){
+  const target=archive.rigs?.[state.v]
+  if(target){
+    const params=new URLSearchParams(target)
+    if(run){params.set('play','1');params.set('motion',motion)}
+    location.href='rig/#'+params
+    return
+  }
   const sel=selection()
   if(!get(sel.v)[3])sel.v=latest
   go({...sel,view:'3d',motion,play:run?'1':''})
@@ -126,7 +134,11 @@ $('#files').onclick=()=>{
   box.append(row(get(state.v)[1],'Rendered image · WebP',source(state.v)))
   if(state.view==='compare')box.append(row(get(state.from)[1],'Left image · WebP',source(state.from)))
   if(['cpp-01','rust-01'].includes(state.v))for(const actor of ['alice','rabbit'])box.append(row(person[actor],'Individual render · WebP','versions/'+state.v+'/'+actor+'.webp'))
-  for(const actor of ['alice','rabbit','chain'])box.append(row(actor==='chain'?'Chain rig':person[actor],'3D model · GLB',model(actor,folder).url))
+  const rig=archive.rigs?.[state.v]
+  if(rig){
+    for(const actor of rig.actor==='machine'?['Mechanism']:['Alice','Rabbit'])
+      box.append(row(actor,'Joint study · GLB','rig/'+rig.edition+'/'+actor+'.glb'))
+  }else for(const actor of ['alice','rabbit','chain'])box.append(row(actor==='chain'?'Chain rig':person[actor],'3D model · GLB',model(actor,folder).url))
 }
 $('#copy').onclick=async()=>{
   const href=location.origin+location.pathname+(location.hash||'#v='+latest)
@@ -136,6 +148,10 @@ $('#copy').onclick=async()=>{
 $('.dismiss').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
 function selectActor(actor,piece){
+  if(archive.rigs?.[state.v]&&!piece?.names&&['alice','rabbit'].includes(actor)){
+    location.href='rig/#actor='+actor+'&edition='+archive.rigs[state.v].edition
+    return
+  }
   const folder=actor==='chain'?'first-cast':piece?.names?latest:get(state.v)[3]?state.v:latest
   const v=state.actor==='chain'&&actor!=='chain'?latest:folder
   if(actor==='cast')go({v:state.actor==='chain'?latest:state.v})

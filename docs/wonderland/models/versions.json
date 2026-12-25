@@ -1,35 +1,235 @@
 {
-  "featured":"studio",
-  "renders":[
-    ["first-cast","Original cast","Blender · First stylized figures","original"],
-    ["blocking","Blockout","Blender · New proportions, unfinished legs"],
-    ["fitting","Costume fitting","Blender · First complete costume and paw pose"],
-    ["raw","Before denoising","Blender · Raw seven-sample lighting test"],
-    ["lighting","Studio lighting","Blender · Rim light and soft contact shadows"],
-    ["portrait","First portrait","Blender · Sculpted curls and guided watch chain","portrait"],
-    ["linen","Linen study","Blender · Experimental cloth weave and fill light"],
-    ["studio","Studio portrait","Blender · Refined weave, ear lining and lighting","studio"],
-    ["cpp-01","C++ · Soft light","C++ · Software rasterizer with soft shadows and fibres","studio"],
-    ["rust-01","Rust · Storybook","Rust · Ink outlines, painted tones and paper grain","studio"]
+  "featured": "studio",
+  "renders": [
+    [
+      "first-cast",
+      "Original cast",
+      "Blender · First stylized figures",
+      "original"
+    ],
+    [
+      "blocking",
+      "Blockout",
+      "Blender · New proportions, unfinished legs"
+    ],
+    [
+      "fitting",
+      "Costume fitting",
+      "Blender · First complete costume and paw pose"
+    ],
+    [
+      "raw",
+      "Before denoising",
+      "Blender · Raw seven-sample lighting test"
+    ],
+    [
+      "lighting",
+      "Studio lighting",
+      "Blender · Rim light and soft contact shadows"
+    ],
+    [
+      "portrait",
+      "First portrait",
+      "Blender · Sculpted curls and guided watch chain",
+      "portrait"
+    ],
+    [
+      "linen",
+      "Linen study",
+      "Blender · Experimental cloth weave and fill light"
+    ],
+    [
+      "studio",
+      "Studio portrait",
+      "Blender · Refined weave, ear lining and lighting",
+      "studio"
+    ],
+    [
+      "cpp-01",
+      "C++ · Soft light",
+      "C++ · Software rasterizer with soft shadows and fibres",
+      "studio"
+    ],
+    [
+      "rust-01",
+      "Rust · Storybook",
+      "Rust · Ink outlines, painted tones and paper grain",
+      "studio"
+    ],
+    [
+      "bone-frame",
+      "Mechanical skeleton",
+      "FreeCAD · Rigid solids and tissue paths"
+    ],
+    [
+      "palm-out",
+      "Palm turned out",
+      "Blender · Radius and ulna in supination"
+    ],
+    [
+      "palm-in",
+      "Palm turned in",
+      "Blender · Radius and ulna in pronation"
+    ],
+    [
+      "dolls-01",
+      "Neutral fitting",
+      "Blender · Mirrored bodies in an A-pose"
+    ]
   ],
-  "studies":[
-    ["head1","Face study","Alice · Initial sculpt"],
-    ["alice-curls","Curls I","Alice · Hair volumes"],
-    ["alice-curls2","Curls II","Alice · Loose locks"],
-    ["alice-fine","Freckles & clip","Alice · Face and hair details"],
-    ["dress1","Wardrobe I","Alice · Fitting"],
-    ["dress2","Wardrobe II","Alice · Fitting"],
-    ["dress3","Wardrobe III","Alice · Fitting"],
-    ["dress4","Wardrobe IV","Alice · Fitting"],
-    ["trial","Suit study","White Rabbit · Tailoring"],
-    ["hare1","Rabbit I","White Rabbit · Sculpt"],
-    ["hare2","Rabbit II","White Rabbit · Sculpt"],
-    ["hare3","Rabbit III","White Rabbit · Fitting"],
-    ["hare4","Rabbit IV","White Rabbit · Fitting"],
-    ["hare5","Rabbit V","White Rabbit · Fitting"],
-    ["hare6","Rabbit VI","White Rabbit · Eye and ear detail"],
-    ["hare7","Rabbit VII","White Rabbit · Leg and paw detail"],
-    ["earfinal","Inner ear","White Rabbit · Ear lining and guard hairs"],
-    ["turn","Alternate angle","Blender · Pose at frame 53","portrait"]
-  ]
+  "studies": [
+    [
+      "head1",
+      "Face study",
+      "Alice · Initial sculpt"
+    ],
+    [
+      "alice-curls",
+      "Curls I",
+      "Alice · Hair volumes"
+    ],
+    [
+      "alice-curls2",
+      "Curls II",
+      "Alice · Loose locks"
+    ],
+    [
+      "alice-fine",
+      "Freckles & clip",
+      "Alice · Face and hair details"
+    ],
+    [
+      "dress1",
+      "Wardrobe I",
+      "Alice · Fitting"
+    ],
+    [
+      "dress2",
+      "Wardrobe II",
+      "Alice · Fitting"
+    ],
+    [
+      "dress3",
+      "Wardrobe III",
+      "Alice · Fitting"
+    ],
+    [
+      "dress4",
+      "Wardrobe IV",
+      "Alice · Fitting"
+    ],
+    [
+      "trial",
+      "Suit study",
+      "White Rabbit · Tailoring"
+    ],
+    [
+      "hare1",
+      "Rabbit I",
+      "White Rabbit · Sculpt"
+    ],
+    [
+      "hare2",
+      "Rabbit II",
+      "White Rabbit · Sculpt"
+    ],
+    [
+      "hare3",
+      "Rabbit III",
+      "White Rabbit · Fitting"
+    ],
+    [
+      "hare4",
+      "Rabbit IV",
+      "White Rabbit · Fitting"
+    ],
+    [
+      "hare5",
+      "Rabbit V",
+      "White Rabbit · Fitting"
+    ],
+    [
+      "hare6",
+      "Rabbit VI",
+      "White Rabbit · Eye and ear detail"
+    ],
+    [
+      "hare7",
+      "Rabbit VII",
+      "White Rabbit · Leg and paw detail"
+    ],
+    [
+      "earfinal",
+      "Inner ear",
+      "White Rabbit · Ear lining and guard hairs"
+    ],
+    [
+      "turn",
+      "Alternate angle",
+      "Blender · Pose at frame 53",
+      "portrait"
+    ],
+    [
+      "alice-face",
+      "Eye sockets",
+      "Alice · Paired eyes in the neutral skull"
+    ],
+    [
+      "rabbit-face",
+      "Paired ears",
+      "Rabbit · Matched ear profiles and spectacles"
+    ],
+    [
+      "alice-hair",
+      "Symmetric curls",
+      "Alice · Mirrored locks and detachable clip"
+    ]
+  ],
+  "rigs": {
+    "bone-frame": {
+      "edition": "v1",
+      "actor": "machine",
+      "focus": "full"
+    },
+    "palm-out": {
+      "edition": "v1",
+      "actor": "machine",
+      "focus": "forearm",
+      "time": 0.25
+    },
+    "palm-in": {
+      "edition": "v1",
+      "actor": "machine",
+      "focus": "forearm",
+      "time": 0.75
+    },
+    "dolls-01": {
+      "edition": "v1",
+      "actor": "alice",
+      "focus": "full"
+    },
+    "alice-face": {
+      "edition": "v1",
+      "actor": "alice",
+      "focus": "head",
+      "time": 0,
+      "camera": "quarter",
+      "show": "Body"
+    },
+    "rabbit-face": {
+      "edition": "v1",
+      "actor": "rabbit",
+      "focus": "head",
+      "time": 0,
+      "camera": "quarter"
+    },
+    "alice-hair": {
+      "edition": "v1",
+      "actor": "alice",
+      "focus": "head",
+      "time": 0,
+      "camera": "quarter",
+      "show": "Body,Hair,Props"
+    }
+  }
 }

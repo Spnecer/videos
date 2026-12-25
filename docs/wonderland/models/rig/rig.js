@@ -4,7 +4,8 @@ const args=new URLSearchParams(location.hash.slice(1))
 const actor=['machine','alice','rabbit'].includes(args.get('actor')) ? args.get('actor') : 'machine'
 const mechanism=actor==='machine', rabbit=actor==='rabbit'
 const file=mechanism?'Mechanism':rabbit?'Rabbit':'Alice'
-const base='v1/'+file
+const edition='v1'
+const base=edition+'/'+file
 const pick=(id,value)=>{const s=$(id);if([...s.options].some(o=>o.value===value))s.value=value}
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), U=.00175
 const point=([x,f,z])=>V(x,z,f).multiplyScalar(U)
@@ -24,7 +25,14 @@ const download=$('#download')
 download.href=base+'.glb'
 for(const b of $$('[data-actor]')){
   if(actor===b.dataset.actor)b.setAttribute('aria-current','page')
-  b.onclick=()=>{location.hash='actor='+b.dataset.actor;location.reload()}
+  b.onclick=()=>{
+    if(!model||b.dataset.actor===actor)return
+    save()
+    const to=new URLSearchParams(location.hash.slice(1))
+    to.set('actor',b.dataset.actor)
+    for(const k of ['show','part'])to.delete(k)
+    location.href=location.pathname+'?figure='+b.dataset.actor+'#'+to
+  }
 }
 function materialMap(){
   const W=192,H=96, d=new Uint8Array(W*H*4)
@@ -59,7 +67,7 @@ function setup(){
   ctx.fillStyle=g;ctx.fillRect(0,0,128,128)
   grounding=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:new T.CanvasTexture(canvas),transparent:true,opacity:.6,depthWrite:false,toneMapped:false}))
   grounding.rotation.x=-Math.PI/2;grounding.scale.set(.83,.52,1)
-  grounding.position.y=mechanism?.017:0
+  grounding.position.y=mechanism?.017:rabbit?.001:.0094
   scene.add(grounding)
   orbit=new T.OrbitControls(camera,renderer.domElement)
   orbit.minZoom=.42;orbit.maxZoom=26;orbit.rotateSpeed=.75
@@ -357,13 +365,22 @@ function initUI(){
   const joint=$('#joint')
   joint.add(new Option('Arm study','Arm study'))
   const groups=new Set([...axes.keys()].map(k=>k.replace(/\.[LR]$/,'')))
-  for(const k of groups)if(!(mechanism&&['Skirt','Eye'].includes(k)))joint.add(new Option(clean(k),k))
+  for(const k of groups){
+    if(mechanism&&['Skirt','Eye'].includes(k))continue
+    if(!mechanism&&(k==='Jaw'||(edition==='v1'&&['Coattail','Skirt'].includes(k))))continue
+    joint.add(new Option(clean(k),k))
+  }
   pick('#joint',args.get('joint'))
   const layersUI=$('#layers')
   const isArm=['forearm','arm','hand'].includes($('#focus').value)
   const opts=mechanism?[['Skeleton','Bones',true],['Tissue','Soft tissue',!isArm]]:
       [...new Set(parts.map(o=>o.userData.layer))].map(k=>[k,k,!['Props'].includes(k)])
-  if(!mechanism)opts.push(['secondary','Secondary motion',true])
+  if(!mechanism&&(rabbit||edition!=='v1'))opts.push(['secondary','Secondary motion',true])
+  if(!mechanism){
+    $('#filter').placeholder='Find a part'
+    $('#reference').hidden=true
+    $('#note').textContent=(edition==='v1'?'Neutral fitting. ':'Costume fitting. ')+'The body and each fitted layer share a skeleton. Rigid details follow their parent joint. The browser uses lighter surface materials than the original Blender file.'
+  }
   opts.push(['axis','Show axis',isArm&&mechanism])
   const active=args.has('show')?args.get('show').split(','):null
   for(const [k,name,start] of opts){
@@ -403,7 +420,7 @@ function initUI(){
 }
 function save(){
   if(!model||!$('#joint').value)return
-  const params=new URLSearchParams({actor,focus:$('#focus').value,camera:$('#camera').value,side,
+  const params=new URLSearchParams({actor,edition,focus:$('#focus').value,camera:$('#camera').value,side,
     joint:$('#joint').value,motion:$('#clip').value,show:[...layers].filter(([k,on])=>on).map(([k])=>k).join(',')})
   if(playing)params.set('play','1')
   if(age>0)params.set('time',age.toFixed(5))
@@ -421,6 +438,7 @@ async function init(){
     if(d.joint)byKey.set(d.joint,o)
     if(d.piece)parts.push(o)
     if(o.isSkinnedMesh)o.frustumCulled=false
+    if(o.isMesh&&o.material.name.includes('Oat rib knit'))o.material.color.setRGB(.247,.34,.336)
   })
   for(const o of parts)if(o.userData.start){
     const {end,insertion,rest,bulge}=o.userData
