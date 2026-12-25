@@ -1,0 +1,29 @@
+{
+  "v4/Alice": {
+    "frames": 193,
+    "matched": 53,
+    "constrained": [],
+    "zUpMaxNumericDifference": 1.0150610510858575e-13,
+    "compared": 15826,
+    "maxAngularErrorDeg": 0,
+    "maxTranslationErrorMM": 0.000005000000099175672
+  },
+  "v4/Rabbit": {
+    "frames": 193,
+    "matched": 35,
+    "constrained": [
+      "Shin.L",
+      "Shin.R"
+    ],
+    "zUpMaxNumericDifference": 4.7118511718836375e-14
+  },
+  "v1/Mechanism": {
+    "frames": 193,
+    "matched": 53,
+    "constrained": [],
+    "zUpMaxNumericDifference": 1.0150610510858575e-13,
+    "compared": 15826,
+    "maxAngularErrorDeg": 0,
+    "maxTranslationErrorMM": 0.000005000000099175672
+  }
+}

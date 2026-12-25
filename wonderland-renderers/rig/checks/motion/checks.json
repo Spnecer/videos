@@ -1,0 +1,243 @@
+{
+  "bodies": 17,
+  "connections": 16,
+  "frames": 169,
+  "checks": {
+    "Spine": {
+      "driftMM": 0.30584,
+      "clampDeg": 0.0,
+      "lossDeg": 0.02811,
+      "centerErrorMM": 0.30582,
+      "low": [
+        -6.003,
+        -6.0,
+        -6.005
+      ],
+      "high": [
+        6.001,
+        6.002,
+        6.001
+      ]
+    },
+    "Chest": {
+      "driftMM": 0.00026,
+      "clampDeg": 0.0,
+      "lossDeg": 0.03474,
+      "centerErrorMM": 0.30582,
+      "low": [
+        -6.001,
+        -6.0,
+        -6.006
+      ],
+      "high": [
+        6.001,
+        6.002,
+        6.002
+      ]
+    },
+    "Neck": {
+      "driftMM": 0.00171,
+      "clampDeg": 0.0,
+      "lossDeg": 0.03746,
+      "centerErrorMM": 0.30578,
+      "low": [
+        -6.005,
+        -6.001,
+        -6.02
+      ],
+      "high": [
+        6.004,
+        6.011,
+        6.018
+      ]
+    },
+    "Head": {
+      "driftMM": 0.00194,
+      "clampDeg": 0.0,
+      "lossDeg": 0.0266,
+      "centerErrorMM": 0.30576,
+      "low": [
+        -6.011,
+        -6.001,
+        -6.03
+      ],
+      "high": [
+        6.007,
+        6.007,
+        6.066
+      ]
+    },
+    "UpperArm.L": {
+      "driftMM": 0.00072,
+      "clampDeg": 0.0,
+      "lossDeg": 0.04074,
+      "centerErrorMM": 0.30577,
+      "low": [
+        -32.0,
+        -30.012,
+        -32.0
+      ],
+      "high": [
+        -0.0,
+        29.862,
+        31.838
+      ]
+    },
+    "Forearm.L": {
+      "driftMM": 0.00143,
+      "clampDeg": 0.06811,
+      "lossDeg": 0.06426,
+      "centerErrorMM": 0.30565,
+      "low": [
+        0.0
+      ],
+      "high": [
+        24.678
+      ]
+    },
+    "Hand.L": {
+      "driftMM": 0.00486,
+      "clampDeg": 0.0,
+      "lossDeg": 0.03619,
+      "centerErrorMM": 0.37922,
+      "low": [
+        -36.788,
+        -17.009
+      ],
+      "high": [
+        40.715,
+        13.32
+      ]
+    },
+    "Thigh.L": {
+      "driftMM": 0.30571,
+      "clampDeg": 0.0,
+      "lossDeg": 0.02284,
+      "centerErrorMM": 0.30568,
+      "low": [
+        -5.0,
+        -19.996,
+        -19.0
+      ],
+      "high": [
+        20.318,
+        27.258,
+        19.006
+      ]
+    },
+    "Shin.L": {
+      "driftMM": 0.00262,
+      "clampDeg": 0.002,
+      "lossDeg": 0.02019,
+      "centerErrorMM": 0.3056,
+      "low": [
+        0.0
+      ],
+      "high": [
+        33.339
+      ]
+    },
+    "Foot.L": {
+      "driftMM": 0.0093,
+      "clampDeg": 0.0,
+      "lossDeg": 0.03632,
+      "centerErrorMM": 0.30565,
+      "low": [
+        -27.393,
+        -11.84,
+        -17.773
+      ],
+      "high": [
+        18.374,
+        11.848,
+        22.942
+      ]
+    },
+    "UpperArm.R": {
+      "driftMM": 0.00095,
+      "clampDeg": 0.0,
+      "lossDeg": 0.03846,
+      "centerErrorMM": 0.30576,
+      "low": [
+        -32.01,
+        -30.008,
+        -32.012
+      ],
+      "high": [
+        -0.0,
+        47.264,
+        32.025
+      ]
+    },
+    "Forearm.R": {
+      "driftMM": 0.00309,
+      "clampDeg": 0.03015,
+      "lossDeg": 0.04623,
+      "centerErrorMM": 0.30565,
+      "low": [
+        0.0
+      ],
+      "high": [
+        33.813
+      ]
+    },
+    "Hand.R": {
+      "driftMM": 0.00666,
+      "clampDeg": 0.0,
+      "lossDeg": 0.04478,
+      "centerErrorMM": 0.3054,
+      "low": [
+        -37.148,
+        -17.02
+      ],
+      "high": [
+        40.625,
+        13.325
+      ]
+    },
+    "Thigh.R": {
+      "driftMM": 0.34224,
+      "clampDeg": 0.0,
+      "lossDeg": 0.02348,
+      "centerErrorMM": 0.34226,
+      "low": [
+        -5.001,
+        -19.753,
+        -19.0
+      ],
+      "high": [
+        14.279,
+        27.2,
+        18.839
+      ]
+    },
+    "Shin.R": {
+      "driftMM": 0.00266,
+      "clampDeg": 0.00187,
+      "lossDeg": 0.01505,
+      "centerErrorMM": 0.34222,
+      "low": [
+        0.0
+      ],
+      "high": [
+        34.574
+      ]
+    },
+    "Foot.R": {
+      "driftMM": 0.00735,
+      "clampDeg": 0.0,
+      "lossDeg": 0.02946,
+      "centerErrorMM": 0.34196,
+      "low": [
+        -27.401,
+        -11.845,
+        -17.76
+      ],
+      "high": [
+        11.611,
+        11.853,
+        22.958
+      ]
+    }
+  }
+}

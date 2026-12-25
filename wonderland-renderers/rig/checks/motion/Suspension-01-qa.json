@@ -1,0 +1,41 @@
+{
+  "scene": "Suspension-01.blend",
+  "clips": {
+    "Alice steps": {
+      "tests": 1003,
+      "maxMM": 0.000312304247412284,
+      "maxBasisError": 7.80584638593318e-07,
+      "worst": [
+        "Little.R",
+        168,
+        0.000312304247412284,
+        6.463808239209889e-07
+      ]
+    },
+    "Alice drill": {
+      "tests": 767,
+      "maxMM": 0.00035409004167129076,
+      "maxBasisError": 8.474508340627906e-07,
+      "worst": [
+        "MiddleTip.L",
+        24,
+        0.00035409004167129076,
+        3.703245217145934e-07
+      ]
+    },
+    "Alice suspension": {
+      "tests": 885,
+      "maxMM": 0.0003972805140540709,
+      "maxBasisError": 1.1719669016363454e-06,
+      "worst": [
+        "Toes.L",
+        72,
+        0.0003972805140540709,
+        6.956222335929851e-07
+      ]
+    }
+  },
+  "inside": {},
+  "props": {},
+  "extents": {}
+}

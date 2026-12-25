@@ -2,6 +2,12 @@
 
 [Cast and model library](https://spnecer.github.io/videos/wonderland/models/#v=tailored-04) · [Play the two armatures together](https://spnecer.github.io/videos/wonderland/models/#v=tailored-04&view=3d&actor=cast&motion=portrait&play=1) · [Joint editor](https://spnecer.github.io/videos/wonderland/models/rig/#actor=alice&edition=v4&motion=portrait&time=.5) · [C++ and Rust](https://spnecer.github.io/videos/wonderland/models/#v=rust-04&view=compare&from=cpp-04)
 
+## Motion studio
+
+[Try the studio](https://spnecer.github.io/videos/wonderland/models/rig/#actor=alice&edition=v4&motion=steps&time=.40625&studio=1) · [Instructions and tests](motion/README.md) · [Motion kit](https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wonderland-motion-01.zip)
+
+The supplemental edition 04 kit keeps the original eight actions, adds side steps and boxing footwork for both figures, and includes Alice’s suspension test. A BVH sample, JSON poses, motion-only GLBs, two full GLBs and verification reports are included. The separate mechanism shows the results of a Blender rigid body simulation. Only the pelvis is driven in that test. The browser plays the recorded results. The GitHub Pages gallery keeps earlier takes under **History**.
+
 ## View or reuse a piece
 
 1. Open a tile in **Model library**. Drag to orbit and scroll or pinch to zoom. **Files** provides the separate GLB for that tile. A set includes related pieces. Search for a component such as a sole, lapel, cuff or winding bow to get just that item.

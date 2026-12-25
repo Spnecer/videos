@@ -171,6 +171,8 @@ $('#files').onclick=()=>{
       guide.querySelector('svg')?.remove()
       guide.target='_blank';guide.rel='noopener'
       box.append(guide)
+      box.append(row('Motion studio kit','Both characters with expanded actions, BVH and JSON · ZIP · 17 MB',
+        'https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wonderland-motion-01.zip'))
       box.append(row('Side steps','Motion capture format · BVH','rig/motion/Side-steps.bvh'))
       for(const actor of ['Alice','Rabbit'])
         box.append(row(actor+' motion layer','Additional animation tracks · GLB','rig/motion/'+actor+'-motion.glb'))
