@@ -84,7 +84,7 @@ function live(run=false,motion=state.motion){
     return
   }
   if(target){
-    const params=new URLSearchParams(target)
+    const params=new URLSearchParams(Object.entries(target).filter(([,value])=>value!=null))
     if(run){params.set('play','1');params.set('motion',motion)}
     location.href='rig/#'+params
     return
