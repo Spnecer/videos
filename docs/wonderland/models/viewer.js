@@ -2,6 +2,9 @@
 // No external texture, font, CDN or frame loop is needed for a still model.
 import * as T from './vendor/rig-three.js?v=6'
 import {finishSurface} from './fabrics.js'
+import {finish07} from './finish07.js'
+import {trackFootShadows} from './footShadows.js'
+const articulated = spec => ['fitting7k','v7'].includes(spec.edition) && !spec.isolated
 
 const vec = (x=0, y=0, z=0) => new T.Vector3(x, y, z)
 const key = name => String(name || '').split('|').pop().trim().toLowerCase()
@@ -72,6 +75,7 @@ function assembleTailored(asset,spec,pair){
     }
     if(rabbit&&o.userData.layer==='Props')props.push(o)
     finishSurface(o)
+    if(articulated(spec))finish07(o)
   }
   const stand=new T.Group(),pivot=new T.Group()
   stand.add(pivot);pivot.add(node)
@@ -94,10 +98,10 @@ function assembleTailored(asset,spec,pair){
   const scale=1/(.00175*836)
   pivot.scale.setScalar(scale)
   node.position.y=-(rabbit?.78:spec.edition==='v1'?5.38:0)*.00175
-  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(['v5','v6','fitting7','fitting7d'].includes(spec.edition)?.865:.804):1,.45)
+  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(['v5','v6','fitting7','fitting7d','fitting7k','v7'].includes(spec.edition)?.865:.804):1,.45)
   const contacts=[{x:-.044,z:.012,w:.067},{x:.044,z:0,w:.067}]
   const mixer=new T.AnimationMixer(node),actions=new Map(asset.animations.map(clip=>[clip.name,mixer.clipAction(clip)]))
-  const staged=pair&&['v6','fitting7','fitting7d'].includes(spec.edition)
+  const staged=pair&&['v6','fitting7','fitting7d','fitting7k','v7'].includes(spec.edition)
   const shot=staged?{height:1095}:null
   let active,phase=0,frame=1
   function pose(t){
@@ -500,13 +504,15 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{}}={})
     try {
       if (!Array.isArray(specs)||!specs.length||specs.length>2) throw Error('Expected one or two model entries.')
       const assets=await Promise.all(specs.map(async s=>{
-        if(!['v4','v5','v6'].includes(s.edition)||s.isolated)return acquire(s.url)
+        if(!['v4','v5','v6','v7'].includes(s.edition)||s.isolated)return acquire(s.url)
         const actor=s.actor==='White Rabbit'?'Rabbit':'Alice'
         const [base,extra]=await Promise.all([acquire(s.url),acquire((s.edition==='v4'?'rig/motion/':'rig/motion0'+s.edition.slice(1)+'/')+actor+'-motion.glb')])
         return {...base,animations:[...base.animations,...extra.animations]}
       }))
       if (dead||serial!==generation) return false
       const prepared=assets.map((a,i)=>assemble(a,specs[i],specs.length===2))
+      if(specs.length===2&&specs.every(articulated))
+        prepared.forEach((m,i)=>trackFootShadows(T,m,specs[i].actor==='White Rabbit',plane,shadowMat[1]))
       display(prepared)
       while (cache.size>4) {
         const [url,promise]=cache.entries().next().value

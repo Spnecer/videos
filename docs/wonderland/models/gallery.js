@@ -61,12 +61,12 @@ function parse(){
   const from=get(p.get('from'))?p.get('from'):previous(v)
   const rig=archive.rigs?.[v]
   const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
-  if(!piece?.names&&['v5','v6','fitting7','fitting7d'].includes(rig?.edition))choices.push('curiosity')
+  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','v7'].includes(rig?.edition))choices.push('curiosity')
   if(!piece?.names&&(['v4','v5','v6'].includes(rig?.edition)||rig?.actor==='machine')){
     choices.push('steps','drill')
     if(!rig.pair&&rig.actor!=='rabbit')choices.push('suspension')
   }
-  if(!piece?.names&&['fitting7d','v7'].includes(rig?.edition))choices.splice(2,0,'count')
+  if(!piece?.names&&['fitting7d','fitting7k','v7'].includes(rig?.edition))choices.splice(2,0,'count')
   const tracked=!!rig?.pair&&!piece?.names&&actor!=='chain'&&p.get('view')==='3d'
   const facing=Array.from($('#facing').options).find(o=>o.value===p.get('facing'))?.value||'front'
   const frame=tracked?Math.max(0,Math.min(500,Math.round(Number(p.get('frame'))||0))):0
@@ -438,7 +438,7 @@ async function load3D(ticket){
   viewerReady=false
   message('Loading 3D…')
   try{
-    const {createViewer}=await import('./viewer.js?count=1')
+    const {createViewer}=await import('./viewer.js?hands=1')
     if(ticket!==seq)return
     if(!viewer)viewer=await createViewer(webgl,{onFrame:progress,onError:()=>message('3D is unavailable. Use Render to see the still.')})
     if(ticket!==seq)return
