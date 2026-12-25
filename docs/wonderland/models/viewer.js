@@ -7,7 +7,7 @@ const vec = (x=0, y=0, z=0) => new T.Vector3(x, y, z)
 const key = name => String(name || '').split('|').pop().trim().toLowerCase()
   .replace(/[-_ ]+/g,' ').replace(/^(alice|white rabbit) /,'')
 const tau = Math.PI * 2
-const modes = new Set(['turntable','curious','greeting','watch','clip','portrait','turn','reach','bow','guard','balance','steps','drill'])
+const modes = new Set(['turntable','curious','greeting','watch','curiosity','clip','portrait','turn','reach','bow','guard','balance','steps','drill'])
 const pairedWidth=mode=>({balance:1.328,guard:1.19,portrait:.954,steps:1.43,drill:1.24})[mode]||1.074
 
 // A tiny equirectangular studio. Pale panels and dark flags give reflective
@@ -94,7 +94,7 @@ function assembleTailored(asset,spec,pair){
   const scale=1/(.00175*836)
   pivot.scale.setScalar(scale)
   node.position.y=-(rabbit?.78:spec.edition==='v1'?5.38:0)*.00175
-  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?.804:1,.45)
+  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(spec.edition==='v5'?.865:.804):1,.45)
   const contacts=[{x:-.044,z:.012,w:.067},{x:.044,z:0,w:.067}]
   const mixer=new T.AnimationMixer(node),actions=new Map(asset.animations.map(clip=>[clip.name,mixer.clipAction(clip)]))
   let active,phase=0
@@ -441,9 +441,9 @@ export async function createViewer(container,{onError=()=>{}}={}) {
     try {
       if (!Array.isArray(specs)||!specs.length||specs.length>2) throw Error('Expected one or two model entries.')
       const assets=await Promise.all(specs.map(async s=>{
-        if(s.edition!=='v4'||s.isolated)return acquire(s.url)
+        if(!['v4','v5'].includes(s.edition)||s.isolated)return acquire(s.url)
         const actor=s.actor==='White Rabbit'?'Rabbit':'Alice'
-        const [base,extra]=await Promise.all([acquire(s.url),acquire('rig/motion/'+actor+'-motion.glb')])
+        const [base,extra]=await Promise.all([acquire(s.url),acquire((s.edition==='v5'?'rig/motion05/':'rig/motion/')+actor+'-motion.glb')])
         return {...base,animations:[...base.animations,...extra.animations]}
       }))
       if (dead||serial!==generation) return false

@@ -1,0 +1,298 @@
+{
+  "actor": "Alice",
+  "joints": {
+    "Clavicle.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Thigh.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Shin.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Foot.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Skirt.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Scapula.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Toes.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Eye.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "UpperLid.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "LowerLid.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Brow.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "UpperArm.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Forearm.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Radius.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Hand.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Little.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Ring.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Middle.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Index.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "Thumb.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "LittleMid.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "LittleTip.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "RingMid.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "RingTip.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "MiddleMid.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "MiddleTip.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "IndexMid.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "IndexTip.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    },
+    "ThumbTip.L": {
+      "errorMM": 0.0,
+      "axisError": 0.0
+    }
+  },
+  "meshes": {
+    "Body": {
+      "vertices": 49990,
+      "paired": false,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 2.220446049250313e-16
+    },
+    "Hand.L": {
+      "vertices": 13258,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Foot.L": {
+      "vertices": 4950,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Face": {
+      "vertices": 25440,
+      "paired": false,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Eye.L": {
+      "vertices": 3084,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Upper eyelid.L": {
+      "vertices": 2155,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Lower eyelid.L": {
+      "vertices": 1430,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Eye crease.L": {
+      "vertices": 328,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Brow.L": {
+      "vertices": 806,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Ear.L": {
+      "vertices": 1254,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Mouth": {
+      "vertices": 1830,
+      "paired": false,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Shirt": {
+      "vertices": 12098,
+      "paired": false,
+      "maxMM": 2.2518584315353613e-14,
+      "meanMM": 1.8075678789108767e-16,
+      "maxWeightError": 0.0
+    },
+    "Gathered sleeve.L": {
+      "vertices": 5418,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Undersleeve.L": {
+      "vertices": 3360,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Cuff.L": {
+      "vertices": 3576,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Cufflinks.L": {
+      "vertices": 1152,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Waistband": {
+      "vertices": 5480,
+      "paired": false,
+      "maxMM": 4.760732467302789e-14,
+      "meanMM": 2.6745524774988143e-16,
+      "maxWeightError": 0.0
+    },
+    "Skirt": {
+      "vertices": 9520,
+      "paired": false,
+      "maxMM": 8.26249802753334e-14,
+      "meanMM": 5.067275484297297e-16,
+      "maxWeightError": 8.881784197001252e-16
+    },
+    "Bloomers.L": {
+      "vertices": 1944,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Stocking.L": {
+      "vertices": 2856,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Boot.L": {
+      "vertices": 3480,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Sole.L": {
+      "vertices": 2052,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Leather panels.L": {
+      "vertices": 2156,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Boot eyelets.L": {
+      "vertices": 1488,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    },
+    "Bootlaces.L": {
+      "vertices": 1328,
+      "paired": true,
+      "maxMM": 0.0,
+      "meanMM": 0.0,
+      "maxWeightError": 0.0
+    }
+  }
+}

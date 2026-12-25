@@ -1,5 +1,5 @@
 {
-  "featured": "tailored-04",
+  "featured": "tailored-05",
   "renders": [
     [
       "first-cast",
@@ -265,6 +265,21 @@
       "lens-b-05",
       "Spectacles · Clear glass",
       "Shallower reflection on the same pair of lenses"
+    ],
+    [
+      "tailored-05",
+      "Wonderland · 05",
+      "Blender · Jointed figures with detachable outfits"
+    ],
+    [
+      "cpp-05",
+      "Copper and wool",
+      "C++ · Shaded triangles · Fitting 05"
+    ],
+    [
+      "rust-05",
+      "Ink on paper",
+      "Rust · Illustrated contours · Fitting 05"
     ]
   ],
   "studies": [
@@ -593,9 +608,36 @@
       "camera": "quarter",
       "motion": "drill",
       "pair": true
+    },
+    "tailored-05": {
+      "edition": "v5",
+      "actor": "rabbit",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "pair": true
+    },
+    "cpp-05": {
+      "edition": "v5",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "pair": true
+    },
+    "rust-05": {
+      "edition": "v5",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "pair": true
     }
   },
-  "catalogue": "v4",
+  "catalogue": "v5",
   "proofs": {
     "stance-05": {
       "from": "tailored-04"

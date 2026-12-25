@@ -1,0 +1,13 @@
+White Rabbit • A second glance 6.1e-05
+White Rabbit • Ballet balance 5.3e-05
+White Rabbit • Bend & grasp 5.2e-05
+White Rabbit • Check the time 5.7e-05
+White Rabbit • Court bow 6.3e-05
+White Rabbit • Guard & reach 7e-05
+White Rabbit • Palm turn 6.4e-05
+White Rabbit • The invitation 6.2e-05
+White Rabbit • Wave 6e-05
+Pose edit 0.03 2.862990338403648e-05
+Pose edit 0.45 4.2398987347702644e-05
+Pose edit 1.1 3.709373641402891e-05
+Worst link pitch delta in mm 0.00012180465087952008

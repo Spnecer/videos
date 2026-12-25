@@ -39,7 +39,7 @@ for(const number of new Set(['v4',archive.catalogue].filter(Boolean))){
 }
 const pieceFile=p=>'rig/'+p.kit+'/parts/'+p.key+'.glb'
 const modes={turntable:'Turntable',curious:'Curious glance',watch:'Check the time',greeting:'Greeting',clip:'Chain pull',
-  turn:'Palm turn',reach:'Bend & grasp',bow:'Court bow',guard:'Guard & reach',balance:'Ballet balance',portrait:'The invitation',
+  turn:'Palm turn',reach:'Bend & grasp',bow:'Court bow',guard:'Guard & reach',balance:'Ballet balance',curiosity:'A second glance',portrait:'The invitation',
   steps:'Side steps',drill:'Boxing footwork',suspension:'Suspension test'}
 let viewer,viewerReady,playing=false,seq=0,state,notice,query='',activeKey=''
 const stage=$('#stage'),modal=$('#panel'),webgl=$('#webgl'),still=$('#still')
@@ -60,7 +60,8 @@ function parse(){
   const from=get(p.get('from'))?p.get('from'):(v==='first-cast'?latest:'first-cast')
   const rig=archive.rigs?.[v]
   const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
-  if(!piece?.names&&(rig?.edition==='v4'||rig?.actor==='machine')){
+  if(!piece?.names&&rig?.edition==='v5')choices.push('curiosity')
+  if(!piece?.names&&(['v4','v5'].includes(rig?.edition)||rig?.actor==='machine')){
     choices.push('steps','drill')
     if(!rig.pair&&rig.actor!=='rabbit')choices.push('suspension')
   }
@@ -147,7 +148,7 @@ $('#version').onclick=$('#archive').onclick=timeline
 $('#motions').onclick=()=>{
   const box=dialog('Choose animation')
   for(const mode of state.choices)box.append(row(modes[mode],'',()=>state.view==='3d'&&viewerReady?setMotion(mode):live(true,mode),state.motion===mode))
-  if(archive.rigs?.[state.v]?.edition==='v4'||archive.rigs?.[state.v]?.actor==='machine')
+  if(['v4','v5'].includes(archive.rigs?.[state.v]?.edition)||archive.rigs?.[state.v]?.actor==='machine')
     box.append(row('Motion studio','Pose, sequence and import a BVH file',()=>{
       const rig=archive.rigs[state.v]
       const actor=rig.actor==='machine'?'machine':state.actor==='rabbit'||state.actor==='alice'?state.actor:'alice'
@@ -167,19 +168,23 @@ $('#files').onclick=()=>{
   if(rig){
     for(const actor of rig.actor==='machine'?['Mechanism']:['Alice','Rabbit'])
       box.append(row(actor,'Joint study · GLB','rig/'+rig.edition+'/'+actor+'.glb'))
-    if(rig.edition==='v4'){
-      box.append(row('Complete library','Two characters, mechanism and 151 assets · ZIP · 45 MB',
+    if(['v4','v5'].includes(rig.edition)){
+      const expressive=rig.edition==='v5'
+      const library=expressive?'rig/motion05/':'rig/motion/'
+      if(expressive)box.append(row('Complete library','Characters, motion clips, mechanism and 162 assets · ZIP',
+        'https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wonderland-portable-05.zip'))
+      else box.append(row('Complete library','Two characters, mechanism and 151 assets · ZIP · 45 MB',
         'https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wonderland-portable-04.zip'))
       const guide=row('Build files & guide','Blender, FreeCAD and GLB sources ↗','https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig')
       guide.removeAttribute('download')
       guide.querySelector('svg')?.remove()
       guide.target='_blank';guide.rel='noopener'
       box.append(guide)
-      box.append(row('Motion studio kit','Both characters with expanded actions, BVH and JSON · ZIP · 17 MB',
+      if(!expressive)box.append(row('Motion studio kit','Both characters with expanded actions, BVH and JSON · ZIP · 17 MB',
         'https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wonderland-motion-01.zip'))
       box.append(row('Side steps','Motion capture format · BVH','rig/motion/Side-steps.bvh'))
       for(const actor of ['Alice','Rabbit'])
-        box.append(row(actor+' motion layer','Additional animation tracks · GLB','rig/motion/'+actor+'-motion.glb'))
+        box.append(row(actor+' motion layer','Additional animation tracks · GLB',library+actor+'-motion.glb'))
     }
   }else for(const actor of ['alice','rabbit','chain'])box.append(row(actor==='chain'?'Chain rig':person[actor],'3D model · GLB',model(actor,folder).url))
 }

@@ -1,0 +1,482 @@
+{
+  "The invitation 1": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.22367,
+      "p99MM": 2.60436,
+      "maxMM": 4.20713
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03887,
+      "p99MM": 2.38177,
+      "maxMM": 3.63546
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03886,
+      "p99MM": 2.38176,
+      "maxMM": 3.63546
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.48834,
+      "p99MM": 1.15331,
+      "maxMM": 2.02294
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.48834,
+      "p99MM": 1.15331,
+      "maxMM": 2.02294
+    }
+  },
+  "The invitation 37": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.20276,
+      "p99MM": 2.52548,
+      "maxMM": 3.88827
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03885,
+      "p99MM": 2.38176,
+      "maxMM": 3.63548
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03886,
+      "p99MM": 2.38176,
+      "maxMM": 3.63546
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.48168,
+      "p99MM": 1.15145,
+      "maxMM": 2.02293
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.48475,
+      "p99MM": 1.15146,
+      "maxMM": 2.02294
+    }
+  },
+  "The invitation 69": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.16159,
+      "p99MM": 2.50481,
+      "maxMM": 3.43877
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03887,
+      "p99MM": 2.38176,
+      "maxMM": 3.63546
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03886,
+      "p99MM": 2.38177,
+      "maxMM": 3.63547
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.47215,
+      "p99MM": 1.13232,
+      "maxMM": 2.02296
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.47663,
+      "p99MM": 1.15143,
+      "maxMM": 2.02292
+    }
+  },
+  "The invitation 97": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.16058,
+      "p99MM": 2.50562,
+      "maxMM": 3.43879
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03887,
+      "p99MM": 2.38177,
+      "maxMM": 3.63546
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03887,
+      "p99MM": 2.38176,
+      "maxMM": 3.63546
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.4716,
+      "p99MM": 1.13206,
+      "maxMM": 2.02295
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.47549,
+      "p99MM": 1.15146,
+      "maxMM": 2.02296
+    }
+  },
+  "The invitation 145": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.18725,
+      "p99MM": 2.49481,
+      "maxMM": 3.65438
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03886,
+      "p99MM": 2.38177,
+      "maxMM": 3.63547
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03887,
+      "p99MM": 2.38177,
+      "maxMM": 3.63546
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.47744,
+      "p99MM": 1.1515,
+      "maxMM": 2.02285
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.47996,
+      "p99MM": 1.15145,
+      "maxMM": 2.02292
+    }
+  },
+  "The invitation 179": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.22182,
+      "p99MM": 2.58367,
+      "maxMM": 4.16632
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03887,
+      "p99MM": 2.38176,
+      "maxMM": 3.63546
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03887,
+      "p99MM": 2.38176,
+      "maxMM": 3.63546
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.48797,
+      "p99MM": 1.1525,
+      "maxMM": 2.02294
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.48802,
+      "p99MM": 1.15298,
+      "maxMM": 2.0229
+    }
+  },
+  "Check the time 49": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.22367,
+      "p99MM": 2.60436,
+      "maxMM": 4.20713
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03887,
+      "p99MM": 2.38177,
+      "maxMM": 3.63546
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03886,
+      "p99MM": 2.38176,
+      "maxMM": 3.63546
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.48097,
+      "p99MM": 1.15141,
+      "maxMM": 2.02294
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.48835,
+      "p99MM": 1.1533,
+      "maxMM": 2.02295
+    }
+  },
+  "Check the time 85": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.22367,
+      "p99MM": 2.60436,
+      "maxMM": 4.20713
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03887,
+      "p99MM": 2.38177,
+      "maxMM": 3.63546
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03886,
+      "p99MM": 2.38176,
+      "maxMM": 3.63546
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.48097,
+      "p99MM": 1.15141,
+      "maxMM": 2.02294
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.48835,
+      "p99MM": 1.1533,
+      "maxMM": 2.02295
+    }
+  },
+  "Check the time 121": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.22367,
+      "p99MM": 2.60436,
+      "maxMM": 4.20713
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03887,
+      "p99MM": 2.38177,
+      "maxMM": 3.63546
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03886,
+      "p99MM": 2.38176,
+      "maxMM": 3.63546
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.48495,
+      "p99MM": 1.15147,
+      "maxMM": 2.02295
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.48834,
+      "p99MM": 1.15331,
+      "maxMM": 2.02302
+    }
+  },
+  "Ballet balance 31": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.20808,
+      "p99MM": 2.80672,
+      "maxMM": 3.90978
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03888,
+      "p99MM": 2.38178,
+      "maxMM": 3.63548
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03886,
+      "p99MM": 2.38177,
+      "maxMM": 3.63545
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.48834,
+      "p99MM": 1.15328,
+      "maxMM": 2.02292
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.48835,
+      "p99MM": 1.15331,
+      "maxMM": 2.02297
+    }
+  },
+  "Ballet balance 67": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.19044,
+      "p99MM": 3.08132,
+      "maxMM": 5.03389
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03887,
+      "p99MM": 2.38179,
+      "maxMM": 3.63545
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03886,
+      "p99MM": 2.38177,
+      "maxMM": 3.63545
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.48834,
+      "p99MM": 1.15331,
+      "maxMM": 2.02288
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.48834,
+      "p99MM": 1.15331,
+      "maxMM": 2.0229
+    }
+  },
+  "Ballet balance 103": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.196,
+      "p99MM": 3.00072,
+      "maxMM": 4.77417
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03885,
+      "p99MM": 2.38179,
+      "maxMM": 3.63547
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03886,
+      "p99MM": 2.38177,
+      "maxMM": 3.63545
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.48833,
+      "p99MM": 1.15332,
+      "maxMM": 2.02297
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.48833,
+      "p99MM": 1.15327,
+      "maxMM": 2.02288
+    }
+  },
+  "Guard & reach 35": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.22367,
+      "p99MM": 2.60436,
+      "maxMM": 4.20713
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03887,
+      "p99MM": 2.38177,
+      "maxMM": 3.63546
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03886,
+      "p99MM": 2.38176,
+      "maxMM": 3.63546
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.47103,
+      "p99MM": 1.13221,
+      "maxMM": 2.02293
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.47103,
+      "p99MM": 1.13218,
+      "maxMM": 2.02295
+    }
+  },
+  "Guard & reach 58": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.22367,
+      "p99MM": 2.60436,
+      "maxMM": 4.20713
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03887,
+      "p99MM": 2.38177,
+      "maxMM": 3.63546
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03886,
+      "p99MM": 2.38176,
+      "maxMM": 3.63546
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.47104,
+      "p99MM": 1.1322,
+      "maxMM": 2.02293
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.471,
+      "p99MM": 1.13218,
+      "maxMM": 2.02296
+    }
+  },
+  "Guard & reach 80": {
+    "Body": {
+      "count": 2268,
+      "medianMM": 1.22367,
+      "p99MM": 2.60436,
+      "maxMM": 4.20713
+    },
+    "Foot.L": {
+      "count": 2531,
+      "medianMM": 1.03887,
+      "p99MM": 2.38177,
+      "maxMM": 3.63546
+    },
+    "Foot.R": {
+      "count": 2531,
+      "medianMM": 1.03886,
+      "p99MM": 2.38176,
+      "maxMM": 3.63546
+    },
+    "Paw.L": {
+      "count": 2379,
+      "medianMM": 0.47105,
+      "p99MM": 1.13218,
+      "maxMM": 2.02292
+    },
+    "Paw.R": {
+      "count": 2379,
+      "medianMM": 0.47104,
+      "p99MM": 1.13219,
+      "maxMM": 2.02292
+    }
+  }
+}

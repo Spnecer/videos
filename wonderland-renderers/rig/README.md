@@ -1,6 +1,12 @@
 # Wonderland character workshop
 
-[Cast and model library](https://spnecer.github.io/videos/wonderland/models/#v=tailored-04) · [Play the two armatures together](https://spnecer.github.io/videos/wonderland/models/#v=tailored-04&view=3d&actor=cast&motion=portrait&play=1) · [Joint editor](https://spnecer.github.io/videos/wonderland/models/rig/#actor=alice&edition=v4&motion=portrait&time=.5) · [C++ and Rust](https://spnecer.github.io/videos/wonderland/models/#v=rust-04&view=compare&from=cpp-04)
+[Cast and model library](https://spnecer.github.io/videos/wonderland/models/#v=tailored-05) · [Play the two armatures together](https://spnecer.github.io/videos/wonderland/models/#v=tailored-05&view=3d&actor=cast&motion=portrait&play=1) · [Joint editor](https://spnecer.github.io/videos/wonderland/models/rig/#actor=alice&edition=v5&motion=portrait&time=.5) · [C++ and Rust](https://spnecer.github.io/videos/wonderland/models/#v=rust-05&view=compare&from=cpp-05)
+
+## Edition 05
+
+[Open the new library](https://spnecer.github.io/videos/wonderland/models/#v=tailored-05) · [Pose either hand](https://spnecer.github.io/videos/wonderland/models/rig/#actor=rabbit&edition=v5&motion=portrait&time=.5&drag=hands) · [Look inside the arm](https://spnecer.github.io/videos/wonderland/models/rig/#actor=alice&edition=v5&inside=1&motion=turn&drag=hands) · [Guide and build instructions](motion05/README.md) · [Download all parts](https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wonderland-portable-05.zip)
+
+Start with a symmetric rest pose, rotate a joint, then pin a pose in **Motion studio**. Each end of the chain follows a different attachment. The gaze, eyelids, ears, costume and other secondary controls can be adjusted separately. The [pair of actors](https://spnecer.github.io/videos/wonderland/models/#v=tailored-05&view=3d&actor=cast&motion=portrait&play=1) and the [render comparison](https://spnecer.github.io/videos/wonderland/models/#v=rust-05&view=compare&from=cpp-05) use the same poses. The ZIP contains two complete actors, 151 separate parts, 11 grouped sets and a separate articulated mechanism. Checks and build sources for this version are in **checks/05**, **source05** and **motion05**.
 
 ## Motion studio
 
@@ -24,6 +30,7 @@ The supplemental edition 04 kit keeps the original eight actions, adds side step
 | 02 | First costumes, watch and two moving chain anchors. The balance clip preserves the original skirt and wrist faults. |
 | 03 | Thigh clearance, corrected wrist weights, rest symmetry tests and a short fur layer. Some extreme poses can pull its short chain taut. |
 | 04 | Revised stance, watch clearance, loose curls, collar, coat and loop geometry. Two actors share a clock in Three.js. This edition includes 141 individual parts plus ten outfit and accessory sets. |
+| 05 | Eye, brow and jaw controls, independent lenses, new hand poses, swinging chain, motion layers and hand and foot controls for direct manipulation. |
 
 Older portrait studies, GLBs and comparison URLs remain accessible through **History**. The first fitting and the corrections can be compared at the [skirt](https://spnecer.github.io/videos/wonderland/models/#v=knee-03&view=compare&from=knee-02) and [wrist](https://spnecer.github.io/videos/wonderland/models/#v=wrist-03&view=compare&from=wrist-02).
 

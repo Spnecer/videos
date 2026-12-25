@@ -1,0 +1,160 @@
+"""Rest landmarks and rotation channels for CAD, Blender and the web.
+The controls are authoring limits for the puppet, not clinical ranges.
+"""
+import numpy as np
+from math import sin,cos,radians
+
+def unit(v):
+    a=np.asarray(v,float)
+    return a/np.linalg.norm(a)
+
+def rotation(axis,deg):
+    x,y,z=unit(axis)
+    s,c=sin(radians(deg)),cos(radians(deg))
+    u=np.array([[0,-z,y],[z,0,-x],[-y,x,0]])
+    return np.eye(3)+u*s+(u@u)*(1-c)
+
+def add_articulation(p):
+    a=p.actor
+    r=p.rabbit
+    spec=a.spec
+    def add(name,parent,origin,tip):
+        spec[name]=(parent,np.asarray(origin,float),np.asarray(tip,float))
+    def parent(key,new):
+        spec[key]=(new,*spec[key][1:])
+    # Two distinct structures, one flexion hinge, one oblique radioulnar axis.
+    for s,suf in ((1,'.L'),(-1,'.R')):
+        reflect=np.array([s,1,1])
+        radial_head=(p.elbow+p.out*(5.6 if r else 4.65)+1.4*p.down)*reflect
+        ulnar_end=(p.wrist-[0,4.7 if r else 4.1,0])*reflect
+        add('Radius'+suf,'Forearm'+suf,radial_head,ulnar_end)
+        parent('Hand'+suf,'Radius'+suf)
+        add('Scapula'+suf,'Clavicle'+suf,p.shoulder*reflect-[s*12,17,1],p.shoulder*reflect)
+        parent('UpperArm'+suf,'Scapula'+suf)
+        if not r:
+            for i,key in enumerate(['Little','Ring','Middle','Index','Thumb']):
+                k=key+suf
+                _par,start,end=spec[k]
+                end=end-p.out*2.7*reflect
+                if i==4:
+                    add(k,_par,start,start*.5+end*.5)
+                    add('ThumbTip'+suf,k,start*.5+end*.5,end)
+                else:
+                    mid=start*.55+end*.45;tip=start*.225+end*.775
+                    add(k,_par,start,mid)
+                    add(key+'Mid'+suf,k,mid,tip)
+                    add(key+'Tip'+suf,key+'Mid'+suf,tip,end)
+        add('Toes'+suf,'Foot'+suf,(s*p.ankle[0],39,14),(s*p.ankle[0],66,13))
+        add('Eye'+suf,'Head',(s*(29 if r else 24),49 if r else 45,p.crown+(13 if r else 0)),
+            (s*(29 if r else 24),63,p.crown+(13 if r else 0)))
+        # The lids swing over the eyeball on the socket centre. Eye movement
+        # and eyelid movement are independent children of the skull.
+        _,centre,_=spec['Eye'+suf]
+        for name,offset in [('UpperLid',5.),('LowerLid',-5.)]:
+            add(name+suf,'Head',centre,centre+[0,11 if r else 14,offset])
+        if not r:add('Brow'+suf,'Head',(s*21,0,763),(s*21,54,777))
+    add('Jaw','Head',(0,0,p.crown-22),(0,46,p.crown-55))
+    # Topological order remains deterministic if the kinematics are extended.
+    a.spec={}
+    while len(a.spec)<len(spec):
+        last=len(a.spec)
+        for k,entry in spec.items():
+            if entry[0] is None or entry[0] in a.spec:a.spec[k]=entry
+        assert last<len(a.spec),'Loop in the joint tree'
+
+def axes(p):
+    a=p.actor
+    data={}
+    def channel(key,label,axis,minimum,maximum):
+        assert key in a.spec,key
+        data.setdefault(key,[]).append([label,unit(axis).round(9).tolist(),minimum,maximum])
+    x,y,z=np.eye(3)
+    for k,bend,tilt,turn in [('Root',15,15,180),('Pelvis',24,18,30),('Spine',27,18,22),
+                             ('Chest',24,18,26),('Neck',25,24,32),('Head',33,27,48)]:
+        channel(k,'Pitch',-x,-bend,bend)
+        channel(k,'Tilt',y,-tilt,tilt)
+        channel(k,'Turn',-z,-turn,turn)
+    channel('Jaw','Open',-x,0,22 if a.rabbit else 7)
+    if a.rabbit:channel('Tail','Lift',-x,-14,20)
+    for s,l in ((1,'.L'),(-1,'.R')):
+        mirror=np.array([s,1,1])
+        outer=p.out*mirror
+        down=p.down*mirror
+        def c(key,label,axis,low,high):channel(key+l,label,axis,low,high)
+        c('Clavicle','Elevate',-s*y,-10,24)
+        c('Clavicle','Reach',s*z,-14,24)
+        c('Scapula','Upward rotation',-s*y,-8,36)
+        c('UpperArm','Lift',-s*y,-43,86)
+        c('UpperArm','Reach',s*outer,-43,130)
+        c('UpperArm','Roll',s*down,-114 if a.rabbit else -83,82)
+        c('Forearm','Bend',s*outer,0,139)
+        start,end=a.spec['Radius'+l][1:]
+        c('Radius','Palm turn',s*(end-start),-78,78)
+        c('Hand','Curl',s*y,-52,55)
+        c('Hand','Deviation',s*outer,-23,18)
+        for key in ['Thumb','Index','Middle','Ring','Little']:
+            c(key,'Curl',s*y,0,76)
+            if not a.rabbit:
+                if key!='Thumb':c(key+'Mid','Bend',s*y,0,85)
+                c(key+'Tip','Bend',s*y,0,60)
+        c('Thigh','Open',-s*y,-14,45)
+        c('Thigh','Lift',x,-25,100)
+        c('Thigh','Roll',s*z,-32,41)
+        c('Shin','Bend',-x,0,129)
+        c('Foot','Pitch',x,-37,28)
+        c('Foot','Tilt',s*y,-16,16)
+        c('Foot','Turn',-s*z,-24,31)
+        c('Toes','Flex',x,-12,28)
+        c('Eye','Gaze',-s*z,-17,17)
+        c('Eye','Look up',x,-12,14)
+        c('UpperLid','Close',-x,0,62 if a.rabbit else 49)
+        c('LowerLid','Raise',x,0,42 if a.rabbit else 21)
+        if not a.rabbit:c('Brow','Raise',x,-3,4)
+        if a.rabbit:
+            c('Ear','Spread',s*y,-35,63)
+            c('Ear','Fold',x,-22,54)
+            c('Ear','Roll',s*z,-42,49)
+            c('Coattail','Sway',-x,-7,42)
+            c('Coattail','Flare',-s*y,-3,25)
+        else:
+            c('Skirt','Sway',x,-20,20)
+            c('Skirt','Flare',-s*y,-3,17)
+    if 'Hair' in a.spec:
+        channel('Hair','Sway',x,-17,17)
+        channel('Hair','Tilt',y,-12,12)
+        channel('Hair','Twist',z,-13,13)
+    if 'Watch' in a.spec:
+        channel('Watch','Swing',y,-35,35)
+        channel('Watch','Rock',x,-28,28)
+        channel('Watch','Turn',-z,-85,85)
+        for k in ('Hour','Minute','Sweep'):channel(k,'Clockwise',y,-360,360)
+    return data
+
+def evaluate(joints,controls,pose):
+    """Matrices map unposed model positions to their moving attachment frames."""
+    mats={};local={}
+    for name,(parent,head,tail) in joints.items():
+        R=np.eye(3)
+        values=pose.get(name,[])
+        for v,(label,axis,lo,hi) in zip(values,controls.get(name,[])):
+            R=R@rotation(axis,np.clip(v,lo,hi))
+        if name=='Watch':
+            R=mats[parent][:3,:3].T@mats['Root'][:3,:3]@R
+        mat=np.eye(4);mat[:3,:3]=R
+        mat[:3,3]=head-R@head
+        if name=='Root':mat[:3,3]+=pose.get('shift',[0,0,0])
+        local[name]=R
+        mats[name]=mats[parent]@mat if parent else mat
+    return mats,local
+
+def manifest(p):
+    names=('elbow','shoulder','wrist','hand','ankle','hip','knee','out','down')
+    a=p.actor
+    landmarks={key:getattr(p,key).tolist() for key in names}
+    if getattr(p,'recut',False):
+        for key,bone in [('elbow','Forearm'),('shoulder','UpperArm'),('wrist','Hand'),('ankle','Foot'),('hip','Thigh'),('knee','Shin')]:
+            landmarks[key]=a.spec[bone+'.L'][1].tolist()
+        landmarks['hand']=a.spec['Hand.L'][2].tolist()
+    return dict(name=a.name,unitMM=1.75,suspension=getattr(a,'suspension',None),
+        landmarks=landmarks,
+        joints={k:[pa,h.tolist(),t.tolist()] for k,(pa,h,t) in a.spec.items()},controls=axes(p))

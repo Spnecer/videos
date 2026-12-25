@@ -1,0 +1,34 @@
+[
+ {
+  "file": "Alice-motion.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Alice-performance.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Rabbit-motion.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ },
+ {
+  "file": "Rabbit-performance.glb",
+  "numErrors": 0,
+  "numWarnings": 0,
+  "numHints": 0,
+  "numInfos": 0,
+  "messages": []
+ }
+]
