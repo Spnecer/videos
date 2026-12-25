@@ -755,6 +755,11 @@
       "hand-side-k-07",
       "Alice · Side of the hand",
       "Blender · Four exposed hinges and a tucked thumb"
+    ],
+    [
+      "articulation-07",
+      "Moving together",
+      "A fitted watch grip, sliding coat panels, new thumb joints and swinging curls"
     ]
   ],
   "studies": [
@@ -1196,6 +1201,16 @@
       "motion": "portrait",
       "pair": true,
       "preview": true
+    },
+    "articulation-07": {
+      "edition": "fitting7k",
+      "actor": "rabbit",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
     }
   },
   "catalogue": "v6",
