@@ -45,7 +45,7 @@ material texture and light response are specific to this rendition.
 
 ## Paired perspective
 
-Use `bash native/cpp/render.sh INPUT OUTPUT all 1.5 --studio07` for the fitted Blender camera in `cast.png`. The two independent portraits retain their own framing. [Complete 07AK recipe](../../rig/Trial-07AK/README.md#render-the-same-frame-in-c-and-rust).
+Use `bash native/cpp/render.sh INPUT OUTPUT all 1.5 --studio07` for the fitted Blender camera in `cast.png`. The two independent portraits retain their own framing. Add `--view-rays` after `--studio07` to orient each two-sided surface toward the corresponding camera ray at grazing angles. The earlier editions keep the original shading when the flag is omitted. [Complete 07AK recipe](../../rig/Trial-07AK/README.md#render-the-same-frame-in-c-and-rust).
 
 ## Window and fibre study
 

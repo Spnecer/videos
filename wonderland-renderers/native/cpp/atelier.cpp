@@ -135,6 +135,7 @@ void groom(Geometry& model) {
 // The tailored portrait is in design units. The default retains the
 // original orthographic camera for archived recipes.
 static bool portrait=false;
+static bool viewRays=false;
 static float castSpacing(){return portrait?321.5f:320.f;}
 struct View {
     int width,height;
@@ -198,7 +199,7 @@ void raster(const Geometry& meshes,Buffer& buf,int actor) {
                         float k1=view.inverseDistance,denom=1+z*k1;
                         float j=u*(1+b.z*k1)/denom,t=v*(1+c.z*k1)/denom;
                         V n=unit(va.n*(1-j-t)+vb.n*j+vc.n*t);
-                        if(dot(n,view.forward)<0)n=n*(-1);
+                        if(!viewRays && dot(n,view.forward)<0)n=n*(-1);
                         uint32_t kind=m.coatKind.empty()?m.h.kind:m.coatKind[i/3];
                         buf.hit[k]={n,va.c*(1-j-t)+vb.c*j+vc.c*t,kind,m.h.rough,m.h.metal};
                     }
@@ -259,6 +260,8 @@ V shade(const Buffer& g,const Lighting& l,int x,int y,int k){
     V n=h.n,c=h.c,v=g.view.forward;
     V p=g.view.world(x+.5f,y+.5f,g.z[k]);
     if(g.view.inverseDistance>0)v=unit(v+(g.view.center-p)*g.view.inverseDistance);
+    // Orient two-sided cloth and fur against the ray through this sample.
+    if(viewRays && dot(n,v)<0)n=n*(-1);
     float ao=occlusion(g,x,y,g.z[k],n);
     float key=l.visibility(p,n);
     float grain=pixelHash(x+271,y+39)-.5f;
@@ -434,7 +437,8 @@ void render(const Geometry& model,int actor,const string& name,float size,int aa
     writePNG(name,width,height,bytes);
 }
 int main(int argc,char** argv){
-    if(argc==6&&string(argv[5])=="--studio07")portrait=true;
+    if(argc==7&&string(argv[5])=="--studio07"&&string(argv[6])=="--view-rays")portrait=viewRays=true;
+    else if(argc==6&&string(argv[5])=="--studio07")portrait=true;
     else if(argc!=5)return 2;
     Geometry meshes=load(argv[1]);
     string out=argv[2],selector=argv[3];

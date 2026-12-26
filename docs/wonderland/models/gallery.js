@@ -1,5 +1,6 @@
 // Deep links contain a revision and a view, so adding a new render never moves an old link.
-import {sourceURL} from './load07.js?edition=7aq'
+import {sourceURL} from './load07.js?edition=7ar'
+import {studyFile,cancelStudy} from './study-piece07.js?edition=7ar'
 const $=s=>document.querySelector(s)
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-')
@@ -77,9 +78,17 @@ for(const [actor,name] of Object.entries(person)){
 let collection=pieces,libraryVersion=''
 const complete=['alice','rabbit'].map(actor=>({key:actor+'-complete',actor,label:person[actor],names:null}))
 const libraries=new Map()
-await Promise.all([...new Set(['v4','v5','v6',archive.catalogue].filter(Boolean))].map(async number=>{
+const studyKit="fitting7ar"
+const canCut=rig=>rig?.pair&&rig.preview&&/^fitting7(?:z|[a-z]{2})$/.test(rig.edition)
+await Promise.all([...new Set(['v4','v5','v6',archive.catalogue,studyKit].filter(Boolean))].map(async number=>{
   try{
     const fitted=await json('./rig/'+number+'/parts/index.json')
+    if(number===studyKit||number==='v7'){
+      // Group the watch with its chain first. Both are also available on their own.
+      const watch=fitted.findIndex(p=>p.key==='rabbit-timepiece')
+      const set=fitted.findIndex(p=>p.key==='rabbit-chain-set')
+      if(watch>=0&&set>watch)[fitted[watch],fitted[set]]=[fitted[set],fitted[watch]]
+    }
     libraries.set(number,[...complete,...fitted].map(p=>({...p,kit:number})))
   }catch{
     // One missing historical index must not disable later editions or the cast.
@@ -103,27 +112,30 @@ function parse(){
   const v=get(p.get('v'))?p.get('v'):latest
   const proof=archive.proofs?.[v]
   const view=p.get('view')==='compare'?'compare':!proof&&p.get('view')==='3d'?'3d':'render'
-  collection=libraries.get((proof||archive.rigs?.[v]?.preview)?archive.catalogue:archive.rigs?.[v]?.edition)||pieces
+  const record=archive.rigs?.[v]
+  const current=canCut(record)?studyKit:(proof||record?.preview)?archive.catalogue:record?.edition
+  collection=libraries.get(current)||pieces
   const piece=collection.find(o=>o.key===p.get('piece'))
   const actor=piece?.actor||(['alice','rabbit','chain'].includes(p.get('actor'))?p.get('actor'):'cast')
   const from=get(p.get('from'))?p.get('from'):previous(v)
   const rig=archive.rigs?.[v]
   const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
   if(rig?.actor==='machine'&&choices.includes('watch'))choices.splice(choices.indexOf('watch'),1)
-  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','v7'].includes(rig?.edition))choices.push('curiosity')
+  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','v7'].includes(rig?.edition))choices.push('curiosity')
   if(!piece?.names&&(['v4','v5','v6','v7'].includes(rig?.edition)||rig?.actor==='machine'||rig?.practice&&actor!=='chain')){
     choices.push('steps','drill')
     if(actor==='alice'&&(rig.edition==='v7'||rig.practice)&&rig.pair)choices.push('rise')
     if(!rig.pair&&rig.actor!=='rabbit')choices.push('suspension')
   }
-  if(!piece?.names&&['fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','v7'].includes(rig?.edition))choices.splice(2,0,'count')
+  if(!piece?.names&&['fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','v7'].includes(rig?.edition))choices.splice(2,0,'count')
   if(rig?.pair&&!piece?.names&&actor!=='chain'&&/^(v7|fitting7(?:z|[a-z]{2}))$/.test(rig.edition))choices.push('rest')
-  const assetPlay=piece?.kit==='v7'&&!!piece.names
+  const assetPlay=(piece?.kit==='v7'||piece?.kit===studyKit)&&!!piece.names
   if(assetPlay){
     const clips=piece.motions||[]
     const prop=piece.layer==='Props'&&piece.actor==='rabbit'||/rabbit-(timepiece|chain-set|links-set)/.test(piece.key)
     const ordered=prop?['watch','portrait','count','bow','balance']:['portrait','greeting','bow','count','reach','curiosity','watch','guard','balance','turn']
-    choices.push(...ordered.filter(k=>clips.includes(k)))
+    const id=rig.edition.slice(8)
+    choices.push(...ordered.filter(k=>clips.includes(k)&&!piece.held?.[k]?.includes(id)))
   }
   const tracked=(assetPlay||!!rig?.pair&&!piece?.names)&&actor!=='chain'&&p.get('view')==='3d'
   const facing=Array.from($('#facing').options).find(o=>o.value===p.get('facing'))?.value||'front'
@@ -247,7 +259,7 @@ function row(title,subtitle,action,selected=false,pic=''){
 }
 function editablePair(){
   const rig=archive.rigs?.[state.v]
-  return ['fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq'].includes(rig?.edition)||rig?.edition==='v7'&&rig.pair
+  return ['fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar'].includes(rig?.edition)||rig?.edition==='v7'&&rig.pair
 }
 function editStudy(actor,mode){
   const rig=archive.rigs[state.v]
@@ -283,6 +295,7 @@ function editStudy(actor,mode){
   location.href=(preview?'rig/'+rig.edition.replace('fitting7','07')+'.html#':'rig/#')+q
 }
 function previous(id){
+  if(id==='fit-ar-07')return 'fit-aq-07'
   if(id==='fit-aq-07')return 'fit-ap-07'
   if(id==='fit-ap-07')return 'fit-ao-07'
   if(id==='fit-ao-07')return 'fit-an-07'
@@ -313,10 +326,11 @@ function previous(id){
   return id===latest?'first-cast':latest
 }
 function motionComparison(frame){
-  return row('Compare in 3D','Play both versions together and orbit the same pose.',()=>{
+  return row(state.assetPlay?'Compare this piece in 3D':'Compare in 3D','Play both versions together and orbit the same pose.',()=>{
     const actor=['rabbit','alice'].includes(state.actor)?state.actor:'cast'
     const id=takes.find(([v])=>archive.rigs[v]?.pair&&archive.rigs[v].edition===archive.rigs[state.v]?.edition)?.[0]
     const q=new URLSearchParams({v:id||latest,actor,motion:state.motion||'portrait',frame:frame||viewer?.progress()?.[0]||97,angle:state.facing||'front'})
+    if(state.assetPlay)q.set('piece',state.piece.key)
     if(id&&rehearsal(state.motion)&&!hasPractice(previous(id))){
       const other=takes.find(([v])=>v!==id&&hasPractice(v))
       if(other)q.set('from',other[0])
@@ -394,7 +408,7 @@ $('#motions').onclick=()=>{
   for(const mode of state.choices)box.append(row(modes[mode],'',()=>state.view==='3d'&&viewerReady?setMotion(mode):live(true,mode),state.motion===mode))
   if(editablePair()){
     const who=state.actor==='rabbit'?'rabbit':'alice'
-    if(who==='alice'&&['fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','v7'].includes(archive.rigs[state.v].edition)){
+    if(who==='alice'&&['fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','v7'].includes(archive.rigs[state.v].edition)){
       box.append(row('Inside the boot','See the toe hinges and the shoe rise together',()=>editStudy('alice','toes')))
     }
     box.append(row('Motion studio','Pose '+person[who]+' or record a sequence',()=>editStudy(who,'studio')))
@@ -411,7 +425,19 @@ $('#motions').onclick=()=>{
 $('#files').onclick=()=>{
   const box=dialog('Download files')
   const folder=family()
-  if(state.piece?.kit&&state.piece.names)box.append(row(state.piece.label,'Separate 3D asset · GLB',pieceFile(state.piece)))
+  if(state.piece?.kit===studyKit&&state.piece.names){
+    const piece=state.piece,source=archive.rigs[state.v].edition
+    const name=source.replace('fitting7','07').toUpperCase()
+    const download=row(piece.label,'Preparing '+name+' · GLB',()=>{})
+    download.disabled=true
+    box.append(download)
+    studyFile(piece,source).then(({url})=>{
+      const a=row(piece.label,name+' · Separate 3D asset · GLB',url)
+      a.download=name+'-'+piece.key+'.glb'
+      download.replaceWith(a)
+    }).catch(()=>download.replaceWith(row('Retry download',piece.label,()=>$('#files').click())))
+    box.append(row('Animate this asset','Open this fitting, add pieces or save a pose',()=>editStudy(piece.actor,'kit')))
+  }else if(state.piece?.kit&&state.piece.names)box.append(row(state.piece.label,'Separate 3D asset · GLB',pieceFile(state.piece)))
   if(state.piece?.kit==='v7'&&state.piece.names)box.append(row('Animate this asset','Open on its rig, add pieces or save a pose',()=>{
     const q=new URLSearchParams({actor:state.piece.actor,edition:'v7',kit:'1',set:state.piece.key,motion:'portrait',time:'.5',take:'clip'})
     location.href='rig/#'+q
@@ -442,7 +468,7 @@ $('#files').onclick=()=>{
 
       }
     }
-    if(rig.pair&&['fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq'].includes(rig.edition)){
+    if(rig.pair&&['fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar'].includes(rig.edition)){
       const kit='https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Mechanism/study-04/'
       box.append(row('FreeCAD skeleton','206 solids and 97 angle controls · FCStd',kit+'Mechanism-04.FCStd'))
       box.append(row('Blender skeleton','124 muscle, tendon and ligament paths · BLEND',kit+'Mechanism-04.blend'))
@@ -504,7 +530,7 @@ function selectActor(actor,piece){
     return
   }
   if(piece?.kit&&piece.names){
-    go({v:(state.proof||preview)?latest:state.v,view:'3d',actor,piece:piece.key})
+    go({v:(state.proof||preview&&piece.kit!==studyKit)?latest:state.v,view:'3d',actor,piece:piece.key})
     if(matchMedia('(max-width:790px), (max-aspect-ratio:4/5)').matches)window.scrollTo(0,0)
     return
   }
@@ -546,8 +572,9 @@ function refreshLibrary(){
       const title=piece.label
       el.title=(person[piece.actor]||'Chain')+' · '+title
       el.dataset.key=piece.key
-      const base=kit?'rig/'+kit+'/cards/':'pieces/'
       const art=piece.key.replace(/chain-link-\d+$/,'chain-link-01')
+      const photos=kit===studyKit?(archive.catalogue==='v7'?'v7':piece.photo||studyKit):kit
+      const base=photos?'rig/'+photos+'/cards/':'pieces/'
       el.innerHTML='<span class="photo"><img alt="" loading="lazy" src="'+base+art+'.webp"></span><span>'+title+'</span>'
       el.onclick=()=>selectActor(piece.actor,piece)
       grid.append(el)
@@ -617,6 +644,7 @@ function family(){return get(state.v)[3]||'studio'}
 function model(actor,folder){
   if(actor==='chain')return {url:'models/original/chain-studio.glb',actor:'part'}
   const rig=archive.rigs?.[state.v]
+  if(state.piece?.kit===studyKit&&state.piece.names)return {source:rig.edition,actor:person[actor],edition:rig.edition,isolated:true,item:state.piece.key,motion:state.motion}
   if(state.piece?.kit&&state.piece.names)return {url:pieceFile(state.piece),actor:person[actor],edition:rig.edition,isolated:true,item:state.piece.key,motion:state.motion}
   if(rig?.pair&&!state.piece?.names){
     const assets=state.detail==='lite'?'lite7':rig.edition
@@ -636,7 +664,19 @@ async function load3D(ticket,retrying=false){
   webgl.style.visibility='hidden'
   message(retrying?'Trying the other detail level…':'Loading 3D…')
   try{
-    const {createViewer}=await import('./viewer.js?edition=7aq')
+    if(specs[0].source){
+      const cut=await studyFile(state.piece,specs[0].source)
+      if(ticket!==seq)return
+      specs[0].url=cut.url
+      state.choices=state.choices.filter(name=>name==='turntable'||cut.clips.includes(name))
+      if(!state.choices.includes(state.motion)){
+        state.motion=specs[0].motion='turntable'
+        state.frame=1
+        $('#motions').title='Animation · '+modes.turntable
+      }
+      $('#motions').hidden=state.choices.length<2
+    }
+    const {createViewer}=await import('./viewer.js?edition=7ar')
     if(ticket!==seq)return
     if(!viewer)viewer=await createViewer(webgl,{onFrame:progress,onOrbit:key=>{
       if(!viewerReady||!state.tracked)return
@@ -717,6 +757,7 @@ for(const s of [$('#a'),$('#b')]){
 // having to run two complete scenes at once.
 const takes=[
   ['tailored-07','07','Complete wardrobe'],
+  ['fit-ar-07','07AR','Fitting the watch'],
   ['fit-aq-07','07AQ','A turn of the wrist'],
   ['fit-ap-07','07AP','A turn of the shoulder'],
   ['fit-ao-07','07AO','Moving coat lapels'],
@@ -753,6 +794,14 @@ function canMatch(){
 }
 function comparePose(){
   const stills=()=>go({v:state.v,view:'compare',from:previous(state.v)})
+  if(viewerReady&&state.assetPlay&&editablePair()){
+    const f=viewer.progress()?.[0]||1
+    if(playing){viewer.seek(state.motion,f);playing=false;updateMotion()}
+    const box=dialog('Compare '+state.piece.label)
+    box.append(motionComparison(f))
+    box.append(row('Compare cast renders','Drag the divider between two stills.',stills))
+    return
+  }
   if(!viewerReady||!canMatch()){stills();return}
   const frame=viewer.progress()?.[0]||1
   if(playing){
@@ -786,6 +835,7 @@ $('#wipe').oninput=e=>stage.style.setProperty('--split',e.target.value+'%')
 function show(){
   const ticket=++seq
   state=parse()
+  if(state.piece?.kit!==studyKit||!state.assetPlay)cancelStudy()
   const is3d=state.view==='3d',compare=state.view==='compare'
   message('')
   viewer?.stopMotion();playing=false;viewerReady=false
@@ -808,7 +858,7 @@ function show(){
     const name=state.actor==='cast'?'Cast':person[state.actor]
     $('#version span').textContent=take(state.v)[1]+' · '+name
   }
-  $('#compare').title=canMatch()?'Compare this pose or still renders':'Compare renders'
+  $('#compare').title=state.assetPlay?'Compare this piece in 3D or see cast renders':canMatch()?'Compare this pose or still renders':'Compare renders'
   $('#mode').innerHTML=state.proof?icon('split')+'Compare with previous':is3d?icon('image')+'Render':icon('cube')+'View in 3D'
   $('#playback').innerHTML=icon('play')+'<span>Play motion</span>'
   $('#motions').title='Animation · '+modes[state.motion]

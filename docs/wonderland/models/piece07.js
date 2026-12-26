@@ -11,11 +11,13 @@ export function showPiece(T,asset,spec,node,stand,pivot,disposeSkins,suspend){
   const bounds=new T.Box3(),inverse=cradle.matrix.clone(),m=inverse.clone()
   node.rotation.y=/hair-clip/.test(spec.item)?.85:/spectacles|timepiece|chain/.test(spec.item)?.23:-.28
   node.updateMatrixWorld(true)
-  bounds.expandByObject(node,true)
+  const meshes=[]
+  node.traverseVisible(o=>{if(o.isMesh)meshes.push(o)})
+  if(!meshes.length)throw Error('Nothing to display.')
+  // Exclude the hidden rest of the cast when framing a comparison.
+  for(const ob of meshes)bounds.expandByObject(ob,true)
   const rest=bounds.clone(),restCentre=rest.getCenter(new T.Vector3()),drift=new T.Vector3()
   const size=new T.Vector3(1,1,.28)
-  const meshes=[]
-  node.traverse(o=>{if(o.isMesh)meshes.push(o)})
   for(const ob of meshes){
     if(ob.isSkinnedMesh)ob.frustumCulled=false
     const n=ob.geometry.attributes.position.count
@@ -33,13 +35,14 @@ export function showPiece(T,asset,spec,node,stand,pivot,disposeSkins,suspend){
   }
   const span=b=>Math.max(.00002,...b.getSize(v).toArray())
   const scales=new Map()
-  let active,frame=1,duration=8,scale=1
+  let active,frame=1,duration=8,scale=1,preferred=1,tick=0
   function evaluate(t){
     mixer.setTime(t)
     if(suspend)suspend()
     return measure()
   }
   function pose(t){
+    tick=t
     const pos=t%duration
     frame=1+Math.round(pos*24)
     if(active) {
@@ -71,11 +74,18 @@ export function showPiece(T,asset,spec,node,stand,pivot,disposeSkins,suspend){
       }
       scales.set(k,(active ? .889 : 1.01)/d)
     }
-    scale=scales.get(k)
+    scale=preferred=scales.get(k)
     pivot.scale.setScalar(scale)
     pose(0)
   }
   return {stand,pivot,size,contacts:[],begin,animate:(mode,t)=>pose(t),defaultMotion:spec.motion,
+    partScale:()=>preferred,
+    matchScale(value){
+      if(!Number.isFinite(value)||value<=0||Math.abs(scale-value)<1e-8)return
+      scale=value
+      pivot.scale.setScalar(scale)
+      pose(tick)
+    },
     progress:()=>[frame,1+Math.round(duration*24)],
     dispose(){
       mixer.stopAllAction()

@@ -29,7 +29,7 @@ The style choices are specific to this production. The renders illustrate one po
 
 ## Paired perspective
 
-Pass `--studio07` after Cargo’s `--` to use the paired Blender camera for the cast. Screen-space barycentric weights are corrected for perspective before shading. [Complete 07AK recipe](../../rig/Trial-07AK/README.md#render-the-same-frame-in-c-and-rust).
+Pass `--studio07` after Cargo’s `--` to use the paired Blender camera for the cast. Screen-space barycentric weights are corrected for perspective before shading. Add `--view-rays` after `--studio07` to use the ray through each sample for normal orientation, rim light and the reflections on the watch, hair clip and glasses. Omit it for earlier editions. [Complete 07AK recipe](../../rig/Trial-07AK/README.md#render-the-same-frame-in-c-and-rust).
 
 ## Face and sample study
 

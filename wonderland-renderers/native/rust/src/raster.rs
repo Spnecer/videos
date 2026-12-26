@@ -9,6 +9,7 @@ pub struct Sample {
 pub struct View {
     pub samples:Vec<Sample>, pub width:usize, pub height:usize,
     inv_distance:f32,
+    pub eye_distance_inv:f32,
     pub px:f32, pub materials:Vec<Finish>, pub feet:Vec<(f32,f32,f32)>,
 }
 const AIM:V=V(426.5,486.5,0.);
@@ -18,6 +19,12 @@ fn project(p:V,inv:f32)->V {
 }
 fn unproject(p:V,inv:f32)->V {
     AIM+(p-AIM)*(1./(1.+p.2*inv))
+}
+// The depth factor cancels when a projected point is turned into a ray.
+// x and y are on the top-left sensor grid. Positions in the studio are y-up.
+pub fn towards_eye(x:f32,y:f32,inv:f32)->V {
+    if inv==0. {return Z}
+    (Z+V(AIM.0-x,AIM.1-973.+y,0.)*inv).unit()
 }
 impl View {
     pub fn position(&self,x:f32,y:f32,z:f32)->V {
@@ -87,10 +94,11 @@ fn triangle(width:usize,height:usize,a:V,b:V,c:V,mut write:impl FnMut(usize,f32,
     }
 }
 
-pub fn scan(models:&[(&[Batch],f32,f32)],width:usize,height:usize,studio:bool)->(View,Shadow) {
+pub fn scan(models:&[(&[Batch],f32,f32)],width:usize,height:usize,studio:bool,rays:bool)->(View,Shadow) {
     let px=height as f32/973.;
     let inv_distance=if studio {1./(3500.*UNIT)} else {0.};
-    let mut view=View{inv_distance,px,width,height,feet:Vec::new(),samples:vec![Sample::default();width*height],materials:Vec::new()};
+    let eye_distance_inv=if rays {inv_distance} else {0.};
+    let mut view=View{inv_distance,eye_distance_inv,px,width,height,feet:Vec::new(),samples:vec![Sample::default();width*height],materials:Vec::new()};
     let mut shadow=Shadow::new();
     let pitch:f32=if studio {2.55} else {2.};
     let (s,c)=pitch.to_radians().sin_cos();
@@ -127,7 +135,8 @@ pub fn scan(models:&[(&[Batch],f32,f32)],width:usize,height:usize,studio:bool)->
                             w*r*(1./(1.+z*inv_distance))
                         } else {w};
                         let mut normal=rotate(a.norm*w.0+t.norm*w.1+u.norm*w.2).unit();
-                        if normal.2<0. {normal=normal*(-1.);}
+                        let eye=towards_eye(((idx%width) as f32+0.5)/px,((idx/width) as f32+0.5)/px,eye_distance_inv);
+                        if normal.dot(eye)<0. {normal=normal*(-1.);}
                         let albedo=a.color*w.0+t.color*w.1+u.color*w.2;
                         *target=Sample{z,normal,albedo,mat,id:id_offset+b.object};
                     }
@@ -175,7 +184,7 @@ mod tests {
         };
         let mut geometry=[surface(0.,1),surface(0.12,2)];
         for _ in 0..2 {
-            let(view,_)=scan(&[(&geometry,125.,1.)],250,973,false);
+            let(view,_)=scan(&[(&geometry,125.,1.)],250,973,false,false);
             assert_eq!(view.at(125,548).id,2);
             assert_eq!(view.at(125,20).id,0);
             geometry.reverse();
@@ -194,4 +203,21 @@ mod tests {
         });
         assert_eq!(covered,10);
     }
+}
+
+#[test]
+fn view_ray_follows_projected_geometry() {
+    let inv=1./(3500.*UNIT);
+    for dx in [-300.,0.,300.] {
+        for dy in [-370.,0.,370.] {
+            for z in [-150.,0.,150.] {
+                let p=AIM+V(dx,dy,z);
+                let pixel=project(p,inv);
+                let d=towards_eye(pixel.0,973.-pixel.1,inv)-(Z+(AIM-p)*inv).unit();
+                assert!(d.dot(d)<1e-12);
+                assert_eq!(towards_eye(pixel.0,973.-pixel.1,0.).2,1.);
+            }
+        }
+    }
+    assert!(V(1.,0.,0.04).dot(towards_eye(AIM.0+300.,AIM.1,inv))<0.);
 }

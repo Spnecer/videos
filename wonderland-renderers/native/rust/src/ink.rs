@@ -112,12 +112,13 @@ fn pigment(m:Finish,base:V)->V {
         _=>b*V(1.02,1.025,1.06)
     }
 }
-fn wash(m:Finish,base:V,normal:V,solar:V,visibility:f32,occ:f32,irregular:f32,x:f32,y:f32)->V {
+fn wash(m:Finish,base:V,normal:V,eye:V,solar:V,visibility:f32,occ:f32,irregular:f32,x:f32,y:f32)->V {
     use Kind::*;
     let pigment=pigment(m,base);
     let n=normal;
-    let half=(Z+solar).unit();
-    let reflect=n*(2.*n.2)-Z;
+    let half=(eye+solar).unit();
+    let facing=n.dot(eye);
+    let reflect=n*(2.*facing)-eye;
     let t=n.dot(solar)+0.063*irregular;
     let light=t*(0.6+0.4*visibility)-(1.-visibility)*0.22-occ*0.51;
     let blue=V(0.67,0.64,0.73);
@@ -136,7 +137,7 @@ fn wash(m:Finish,base:V,normal:V,solar:V,visibility:f32,occ:f32,irregular:f32,x:
         offset=V(0.106,0.036,0.038)*(1.-s);
     }
     let mut paint=(pigment*shade+offset)*(1.-0.51*occ);
-    let rim=band(1.-n.2,0.62,0.95)*band(n.dot(V(0.75,0.7,-0.11)),0.13,0.73);
+    let rim=band(1.-facing,0.62,0.95)*band(n.dot(V(0.75,0.7,-0.11)),0.13,0.73);
     let luster=band(n.dot(half)+irregular*0.023,0.935,0.963);
     if m.kind==Gold {
         let q=reflect.dot(V(0.51,0.82,0.25));
@@ -205,7 +206,8 @@ pub fn render(view:&View,sm:&Shadow,aa:usize)->Vec<u8> {
                     let sx=(ix as f32+0.5)/view.px;
                     let sy=(iy as f32+0.5)/view.px;
                     let visibility=sm.visibility(view.position(sx,sy,p.z),p.normal);
-                    let col=wash(m,p.albedo,p.normal,sm.light(),visibility,occ,irregular,sx,sy);
+                    let eye=crate::raster::towards_eye(sx,sy,view.eye_distance_inv);
+                    let col=wash(m,p.albedo,p.normal,eye,sm.light(),visibility,occ,irregular,sx,sy);
                     let mut density=edge.max(kink)*(0.922+0.17*irregular);
                     if matches!(m.kind,Kind::Gold | Kind::Eye) {density*=0.58;}
                     if m.kind==Kind::Hair {density*=0.69;}
