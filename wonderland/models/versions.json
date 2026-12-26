@@ -2220,6 +2220,56 @@
       "fit-aj-07",
       "Blouse and collar",
       "Light 3D · A wider arc through the ears, fine inner fur and a closer collar. Alice’s hair turns in at the waist and her blouse has room to gather above the waistband."
+    ],
+    [
+      "blouse-ai-07",
+      "The front pleats",
+      "07AI · The invitation, frame 97. The button row follows the original narrow folds."
+    ],
+    [
+      "blouse-aj-07",
+      "The front pleats",
+      "07AJ · The invitation, frame 97. The front pleats bow out gently above the waistband."
+    ],
+    [
+      "angle-ai-07",
+      "The turned shoulder",
+      "07AI · The invitation, frame 97. A second angle on the original blouse and cuff."
+    ],
+    [
+      "angle-aj-07",
+      "The turned shoulder",
+      "07AJ · The invitation, frame 97. Each brass button now sits square to the fabric beneath it."
+    ],
+    [
+      "profile-ai-07",
+      "The blouse in profile",
+      "07AI · The invitation, frame 97. Follow the line from the standing collar to the waistband."
+    ],
+    [
+      "profile-aj-07",
+      "The blouse in profile",
+      "07AJ · The invitation, frame 97. Extra fabric between the collar and waistband gives the blouse a rounder profile."
+    ],
+    [
+      "incline-ai-07",
+      "In the bow",
+      "07AI · Court bow, frame 65. The first cut folds over the waistband as Alice bows."
+    ],
+    [
+      "incline-aj-07",
+      "In the bow",
+      "07AJ · Court bow, frame 65. The placket sits closest to the linen here, with 0.077 mm between them."
+    ],
+    [
+      "recover-ai-07",
+      "Lifting the head",
+      "07AI · Court bow, frame 89. The first blouse as Alice rises from the bow."
+    ],
+    [
+      "recover-aj-07",
+      "Lifting the head",
+      "07AJ · Court bow, frame 89. Watch the pleats and button row move together as Alice rises."
     ]
   ],
   "studies": [
@@ -4011,6 +4061,36 @@
     },
     "curl-134-ai-07": {
       "from": "curl-80-ai-07"
+    },
+    "blouse-ai-07": {
+      "from": "blouse-aj-07"
+    },
+    "blouse-aj-07": {
+      "from": "blouse-ai-07"
+    },
+    "angle-ai-07": {
+      "from": "angle-aj-07"
+    },
+    "angle-aj-07": {
+      "from": "angle-ai-07"
+    },
+    "profile-ai-07": {
+      "from": "profile-aj-07"
+    },
+    "profile-aj-07": {
+      "from": "profile-ai-07"
+    },
+    "incline-ai-07": {
+      "from": "incline-aj-07"
+    },
+    "incline-aj-07": {
+      "from": "incline-ai-07"
+    },
+    "recover-ai-07": {
+      "from": "recover-aj-07"
+    },
+    "recover-aj-07": {
+      "from": "recover-ai-07"
     }
   }
 }
