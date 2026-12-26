@@ -17,16 +17,16 @@ function unpack(url){
 // previews always use the local .glb fallback, including offline use.
 export function sourceURL(file){
   const u=new URL(file,typeof document==='undefined'?self.location.href:document.baseURI)
-  const match=u.pathname.match(/\/rig\/(fitting7x|v7|lite7)\/(Alice|Rabbit)\.glb$/)
+  const match=u.pathname.match(/\/rig\/(fitting7x|fitting7y|v7|lite7)\/(Alice|Rabbit)\.glb$/)
   if(match&&u.hostname==='spnecer.github.io'&&u.pathname.startsWith('/videos/wonderland/models/')){
-    const dir={fitting7x:'Trial-07X',v7:'Tailored-07',lite7:'Lite-07'}[match[1]]
+    const dir={fitting7x:'Trial-07X',fitting7y:'Trial-07Y',v7:'Tailored-07',lite7:'Lite-07'}[match[1]]
     return 'https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/'+dir+'/'+match[2]+'.glb'
   }
   return u.href
 }
 export async function readModel(loader,file){
   const url=new URL(file,document.baseURI)
-  if(/\/(v7|lite7|fitting7k|fitting7u|fitting7x)\/(Alice|Rabbit)\.glb$/.test(url.pathname)
+  if(/\/(v7|lite7|fitting7k|fitting7u|fitting7x|fitting7y)\/(Alice|Rabbit)\.glb$/.test(url.pathname)
      &&url.origin===location.origin&&globalThis.DecompressionStream&&globalThis.Worker){
     url.pathname=url.pathname.replace(/\.glb$/,'.w7')
     try{

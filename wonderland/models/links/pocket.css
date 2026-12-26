@@ -1,0 +1,41 @@
+main{grid-template-columns:minmax(0,2.1fr) minmax(380px,1fr)}
+#bench{background:radial-gradient(ellipse at 42% 42%,#eadbcd,#d2bca9) left/50% 100% repeat-x}
+#bench::after{top:0;bottom:0;left:50%;right:auto;width:4px;height:auto;transform:translateX(-50%)}
+.label{right:50%;bottom:0;flex-direction:column;align-items:flex-start}
+#b{left:50%;right:0;top:0}
+.label strong[data-state="open"]{color:#882c21}
+.label strong[data-state="open"]::before{background:#be3026}
+.layers{display:flex;border:1px solid var(--rule);border-radius:.5em;overflow:hidden;font-size:.95em}
+.layers button{flex:1;padding:.58em .14em;white-space:nowrap}
+.layers button:not(:last-child){border-right:1px solid var(--rule)}
+.layers button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.layers button:focus-visible{outline-offset:-3px}
+.measures{padding:1.04em 0;display:grid;grid-template-columns:auto auto;align-items:center;gap:.45em;border-bottom:1px solid var(--line);margin-top:.34em}
+#reserve{font-size:1.28em;justify-self:end;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bar,.ruler{grid-column:span 2}
+.bar{border-radius:1em;height:7px;overflow:hidden;background:#e7dfd2}
+.bar div{height:100%;background:#a0692d;transform-origin:left}
+.ruler{display:flex;justify-content:space-between;font:normal .69em Arial,sans-serif;color:var(--dim)}
+#note{padding-bottom:.56em}
+#score{font-size:.83em;margin-bottom:1em;color:var(--ink)}
+#strongest{font-size:.91em;padding:.35em 0;text-decoration:underline;text-underline-offset:.2em;justify-self:start}
+.controls,.controls select{min-width:0}
+.controls{grid-template-columns:auto minmax(0,1fr)}
+@media(max-width:850px){
+aside{padding-top:.91em}
+.lead{margin:.5em 0 .76em}
+.measures{padding:.68em 0}
+#bench{height:clamp(345px,51svh,586px)}
+.label{padding:9px}
+}
+@media(max-width:540px){
+.label span{padding:.43em .65em}
+.label strong{font-size:.72em}
+#bench{height:clamp(328px,48svh,505px)}
+#b{padding-left:10px}
+}
+@media(max-width:365px){
+.label{padding:7px}
+.label strong{font-size:.68em}
+#b{padding-left:9px}
+}

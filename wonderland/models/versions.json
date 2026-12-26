@@ -1075,6 +1075,56 @@
       "balance-x-07",
       "The balance study",
       "Light 3D · Fitted sleeves, planted feet in Ballet and a swivel. The hidden return still needs a second bend."
+    ],
+    [
+      "inside-y-07",
+      "The hidden chain",
+      "Light 3D · A pocket that guides the chain behind the waistcoat. Alice’s inner curls still brush her sleeve."
+    ],
+    [
+      "cuff-x-07",
+      "Cuff · Check the time",
+      "Blender · Fitted sleeve at frame 38"
+    ],
+    [
+      "reach-x-07",
+      "Cuff · Bend and grasp",
+      "Blender · Wrist and sleeve at frame 52"
+    ],
+    [
+      "guard-x-07",
+      "Cuff · Guard and reach",
+      "Blender · Right sleeve at frame 64"
+    ],
+    [
+      "elbow-x-07",
+      "Guard · Early elbow path",
+      "Blender · A small crossing between frames 52 and 53"
+    ],
+    [
+      "elbow-y-07",
+      "Guard · Sleeve clearance",
+      "Blender · Revised elbow at frame 52.3125"
+    ],
+    [
+      "turn-y-07",
+      "Invitation · Lowering the watch",
+      "Blender · The other sleeve at frame 187"
+    ],
+    [
+      "lining-x-07",
+      "Inside the pocket · 07X",
+      "Blender · The chain disappears through the shirt at frame 121"
+    ],
+    [
+      "lining-y-07",
+      "Inside the pocket · 07Y",
+      "Blender · A folded return keeps the links above the shirt at frame 121"
+    ],
+    [
+      "aperture-y-07",
+      "Pocket · The outer layer",
+      "Blender · The guide, binding and chain at frame 137"
     ]
   ],
   "studies": [
@@ -1603,6 +1653,16 @@
       "motion": "portrait",
       "preview": true,
       "pair": true
+    },
+    "inside-y-07": {
+      "edition": "fitting7y",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
     }
   },
   "catalogue": "v6",
@@ -2095,6 +2155,33 @@
     },
     "pocket-x-07": {
       "from": "swivel-v-07"
+    },
+    "cuff-x-07": {
+      "from": "cuff-u-07"
+    },
+    "reach-x-07": {
+      "from": "reach-u-07"
+    },
+    "guard-x-07": {
+      "from": "guard-u-07"
+    },
+    "elbow-x-07": {
+      "from": "guard-x-07"
+    },
+    "elbow-y-07": {
+      "from": "elbow-x-07"
+    },
+    "turn-y-07": {
+      "from": "elbow-y-07"
+    },
+    "lining-x-07": {
+      "from": "lining-y-07"
+    },
+    "lining-y-07": {
+      "from": "lining-x-07"
+    },
+    "aperture-y-07": {
+      "from": "pocket-x-07"
     }
   }
 }

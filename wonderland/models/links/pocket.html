@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf6">
+  <title>Inside the pocket · Wonderland</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='32' fill='%23243c28'%3E♠%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pocket.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="go" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.8 20 12 6 20.2Z"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a9 9 0 1 1 1.5 7M4 4v6h6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-7-7 7 7 7-7M3 21h18"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-2-3 2-2a4.25 4.25 0 0 1 6 6l-4 4a4 4 0 0 1-4 .8M11 18l-2 2a4.25 4.25 0 0 1-6-6l4-4a4 4 0 0 1 4-.8"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="turn" viewBox="0 0 24 24"><path d="M14 4C8.5 1 2 6 2 12s6.5 11 12 8m2-12 4 4-4 4m4-4H8"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="../"><span aria-hidden="true">♠</span>Wonderland</a>
+    <nav aria-label="Choose model">
+      <a href="../#v=inside-y-07&amp;view=3d&amp;actor=cast">Cast</a>
+      <a href="../#v=inside-y-07&amp;view=3d&amp;actor=alice">Alice</a>
+      <a href="../#v=inside-y-07&amp;view=3d&amp;actor=rabbit">White Rabbit</a>
+      <a href="./pocket.html" aria-current="page">Chain</a>
+      <a href="../rig/#actor=machine&amp;edition=v7&amp;motion=turn">Rig</a>
+    </nav>
+    <div class="utility">
+      <button id="copy" aria-label="Copy view link" title="Copy view link"><svg><use href="#link"/></svg></button>
+      <button id="files" aria-haspopup="dialog">Files<svg><use href="#download"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section aria-label="Synchronized 3D views">
+      <div id="bench">
+        <canvas id="pair" tabindex="0" aria-label="Two animated pocket linings. Drag to turn them together, scroll to zoom, or use the arrow and plus and minus keys."></canvas>
+        <div class="label" id="a"><span>07X · Straight</span><strong></strong></div>
+        <div class="label" id="b"><span>07Y · Folded</span><strong></strong></div>
+        <div id="notice" role="status">Loading both linings…</div>
+      </div>
+      <div id="transport">
+        <button id="play" aria-label="Play motion"><svg><use href="#go"/></svg></button>
+        <input type="range" min="1" max="193" step="1" value="121" id="frame" aria-label="Animation frame">
+        <output for="frame" id="counter">121 / 193</output>
+        <button id="home" aria-label="Reset camera" title="Reset camera"><svg><use href="#reset"/></svg></button>
+      </div>
+    </section>
+    <aside aria-label="Pocket controls">
+      <h1>Inside the pocket</h1>
+      <p class="lead">As the watch comes closer, the loose chain slips inside the waistcoat. Drag either view to turn both. Pinch or scroll to zoom.</p>
+      <div class="layers" role="group" aria-label="Show layers">
+        <button data-layer="closed">Waistcoat</button>
+        <button data-layer="shirt" aria-pressed="true">Shirt</button>
+        <button data-layer="chain">Gold only</button>
+      </div>
+      <div class="measures">
+        <span>Chain tucked away</span><output id="reserve">—</output>
+        <div class="bar" aria-hidden="true"><div></div></div>
+        <div class="ruler"><span>0</span><span>408.8 mm</span></div>
+      </div>
+      <div class="controls">
+        <label for="motion">Motion</label><select id="motion"></select>
+        <label for="angle">Angle</label>
+        <select id="angle">
+          <option value="oblique">Three-quarter</option>
+          <option value="front">Front</option>
+          <option value="side">Side</option>
+          <option value="top">From above</option>
+          <option value="custom" hidden disabled>Free orbit</option>
+        </select>
+        <button id="strongest">Most tucked</button>
+        <label class="slow"><input type="checkbox" id="slow" checked> Slow motion</label>
+      </div>
+      <p id="note">Red marks the links that cross the shirt. In 07Y the chain curves along the lining and the shirt fits closer to the body.</p>
+      <p id="score"></p>
+      <div class="links">
+        <a id="photo" href="../#v=lining-y-07&amp;view=compare&amp;from=lining-x-07">Blender close-up<svg><use href="#out"/></svg></a>
+        <a href="./">Inspect the swivel<svg><use href="#out"/></svg></a>
+      </div>
+    </aside>
+  </main>
+  <dialog id="downloads" aria-label="Download cutaways">
+    <div><h2>Pocket files</h2><button aria-label="Close dialog">×</button></div>
+    <p>Each model includes the shirt, waistcoat, five buttons and the complete pocket watch on the Rabbit’s animated rig. Ten motions are included.</p>
+    <a href="./pocket-07x.glb" download>07X · Straight <span>4.9 MB · GLB <svg><use href="#download"/></svg></span></a>
+    <a href="./pocket-07y.glb" download>07Y · Folded <span>4.9 MB · GLB <svg><use href="#download"/></svg></span></a>
+  </dialog>
+  <dialog id="share" aria-label="Copy link"><div><h2>Copy link</h2><button aria-label="Close dialog">×</button></div><input aria-label="View link" readonly></dialog>
+  <script type="module" src="pocket.js?r=1"></script>
+</body>
+</html>
