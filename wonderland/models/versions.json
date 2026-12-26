@@ -1195,6 +1195,61 @@
       "bow-aa-07",
       "A lower collar",
       "07AA · Court bow, frame 65. The recut linen follows the base of the neck as he bows."
+    ],
+    [
+      "iris-aa-07",
+      "The chestnut iris",
+      "07AA · The pigment turns with the eye beneath two hinged lids."
+    ],
+    [
+      "blink-aa-07",
+      "Mid-blink",
+      "07AA · The invitation, frame 48. A rigid outer corner still draws a fold across the closed lid."
+    ],
+    [
+      "angle-aa-07",
+      "The bridge of the nose",
+      "07AA · The invitation, frame 97. A closer look at the eyes, brow, freckles and nose."
+    ],
+    [
+      "ear-aa-07",
+      "Behind the curls",
+      "07AA · Frame 97. The lobe ends abruptly where it meets the cheek."
+    ],
+    [
+      "sleeve-aa-07",
+      "The turn of a sleeve",
+      "07AA · Court bow, frame 87. The back of the right sleeve passes under the hair."
+    ],
+    [
+      "skirt-aa-07",
+      "Gathered wool",
+      "07AA · The invitation, frame 97. The belt and skirt keep separate bindings at the waist."
+    ],
+    [
+      "boot-aa-07",
+      "Laced ankle boot",
+      "07AA · At frame 76 the upper, tongue, lacing and toe follow the planted right foot."
+    ],
+    [
+      "lace-aa-07",
+      "Boot under the lace",
+      "07AA · Ballet balance, frame 94. The moving edge clears the left boot by 2.49 mm."
+    ],
+    [
+      "knee-aa-07",
+      "Under the outer skirt",
+      "07AA · Ballet balance, frame 56. The outer panels are hidden to show the inner layers."
+    ],
+    [
+      "paws-aa-07",
+      "The Rabbit’s stance",
+      "07AA · The invitation, frame 97. A close view of the separate feet with the stage hidden."
+    ],
+    [
+      "balance-feet-aa-07",
+      "The pointed foot",
+      "07AA · Ballet balance, frame 33. The ankle turns with the heel raised."
     ]
   ],
   "studies": [
@@ -2308,6 +2363,39 @@
     },
     "bow-aa-07": {
       "from": "bow-z-07"
+    },
+    "iris-aa-07": {
+      "from": "lash-z-07"
+    },
+    "blink-aa-07": {
+      "from": "iris-aa-07"
+    },
+    "angle-aa-07": {
+      "from": "iris-aa-07"
+    },
+    "ear-aa-07": {
+      "from": "angle-aa-07"
+    },
+    "sleeve-aa-07": {
+      "from": "locks-z-07"
+    },
+    "skirt-aa-07": {
+      "from": "fit-aa-07"
+    },
+    "boot-aa-07": {
+      "from": "skirt-aa-07"
+    },
+    "lace-aa-07": {
+      "from": "boot-aa-07"
+    },
+    "knee-aa-07": {
+      "from": "lace-aa-07"
+    },
+    "paws-aa-07": {
+      "from": "fit-aa-07"
+    },
+    "balance-feet-aa-07": {
+      "from": "paws-aa-07"
     }
   }
 }

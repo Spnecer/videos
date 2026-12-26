@@ -85,7 +85,7 @@ function wireProbe(profile,at,mode){
   return ''
 }
 
-export function linkChecks(data,axes){
+export function linkChecks(data,axes,clothing=null){
   const spec=data.suspension,unit=data.unitMM
   if(spec?.intervals!==40||!spec.takeup?.lining||!spec.takeup.swivel||unit!==1.75)return null
   const point=([x,f,z])=>V(x,z,f).multiplyScalar(unit)
@@ -99,6 +99,7 @@ export function linkChecks(data,axes){
     route.unshift({k,channels:axes.get(k),offset:rest(k).sub(rest(parent))})
   }
   const touched=new Set(route.map(row=>row.k))
+  if(clothing)for(const k of clothing.keys)if(k!=='Root')touched.add(k)
   const d=V(),x=V(),y=V(),z=V(),p=V(),q=V(),u=V(),v=V(),w=V()
   const parent=Q(),hipInv=Q(),watchInv=Q(),axis=Q()
   const max=spec.pitch*unit*spec.intervals*.9995
@@ -156,6 +157,10 @@ export function linkChecks(data,axes){
         reason=wireProbe(profile,housing,'case')
         if(!i&&!reason)reason=wireProbe(bead,housing,'case')
       }
+    }
+    if(!reason&&clothing){
+      const hit=clothing.check(pose,path,d,x,y,z,watchInv)
+      if(hit)return {...hit,span}
     }
     return {span,reason}
   }

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-study="fitting7aa">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf6">
+  <title>07AA fittings · Wonderland</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../gallery.css">
+  <link rel="stylesheet" href="07aa.css?sets=2">
+</head>
+<body>
+  <svg class="defs" aria-hidden="true">
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 9V3h6M3 15v6h6M15 3h6v6m-6 12h6v-6"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="loop" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 10A9 9 0 1 1 5 18"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-2-3 2-2a4.25 4.25 0 0 1 6 6l-4 4a4.25 4.25 0 0 1-6 0m-1 6-2 2a4.25 4.25 0 0 1-6-6l4-4a4.25 4.25 0 0 1 6 0"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h3v16H6zM15 4h3v16h-3z"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="m3 12 18 0m-8-8 8 8-8 8"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="../#v=fit-aa-07"><span aria-hidden="true">♠</span>Wonderland</a>
+    <nav aria-label="Model" id="actors">
+      <button data-actor="machine">Mechanism</button>
+      <button data-actor="alice">Alice</button>
+      <button data-actor="rabbit">White Rabbit</button>
+    </nav>
+    <div class="utility">
+      <button id="copy" aria-label="Copy pose link" title="Copy pose link"><svg><use href="#link"/></svg></button>
+      <a href="../#v=fit-aa-07">Gallery <svg><use href="#arr"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <section class="frame" aria-label="Interactive model">
+      <div class="stage">
+        <div class="layer" id="view"></div>
+        <div id="layer-divider" hidden>
+          <div id="divide" role="slider" tabindex="0" aria-label="Dressed side" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal">
+            <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M9 5 4 10l5 5M19 5l5 5-5 5M14 2v16"/></svg>
+          </div>
+        </div>
+        <div id="targets" aria-label="Limb targets" hidden>
+          <button data-target="L" aria-label="Move left hand">L</button>
+          <button data-target="R" aria-label="Move right hand">R</button>
+        </div>
+        <div class="top-tools">
+          <select class="chip" aria-label="Focus" id="focus">
+            <option value="full">Full figure</option>
+            <option value="arm">Arm &amp; hand</option>
+            <option value="forearm">Forearm</option>
+            <option value="hand">Hand</option>
+            <option value="head">Head &amp; neck</option>
+            <option value="torso">Torso</option>
+            <option value="legs">Legs &amp; feet</option>
+          </select>
+          <button id="gauge" class="chip" hidden aria-label="Clear selected path" title="Clear selected path"></button>
+          <div class="perspective">
+            <select class="chip" aria-label="View" id="camera">
+              <option value="front">Front</option><option value="quarter">¾ view</option>
+              <option value="left">Left</option><option value="back">Back</option>
+              <option value="right">Right</option><option value="top">Top</option>
+              <option value="orbit">Orbit</option>
+            </select>
+            <button class="chip" id="fit" title="Fit model to view" aria-label="Fit model to view"><svg><use href="#home"/></svg></button>
+          </div>
+        </div>
+        <div class="command controls">
+          <button id="toggle" aria-label="Play clip"><svg><use href="#play"/></svg></button>
+          <select id="clip" aria-label="Motion"></select>
+          <input type="range" min="0" max="1000" value="0" id="time" aria-label="Scrub motion">
+          <output id="sec" for="time">0.0 s</output>
+          <button title="Reset to neutral" aria-label="Reset to neutral" id="neutral"><svg><use href="#loop"/></svg></button>
+        </div>
+        <p id="status" role="status">Loading the articulated model…</p>
+        <p id="tension" hidden>Beyond the chain’s reach. Bring the paw closer to the waistcoat.</p>
+      </div>
+    </section>
+    <aside aria-label="Pose editor">
+      <div class="heading"><h1>Joint controls</h1><button id="reset">Reset pose</button></div>
+      <div id="editions" class="row" hidden>
+        <div class="sides" role="group" aria-label="Fitting">
+          <button data-version="v1">01 Base</button><button data-version="v2">02 Fit</button><button data-version="v3">03 Cut</button><button data-version="v4">04 Cast</button><button data-version="v5">05 Face</button><button data-version="v6">06 Step</button><button data-version="v7">07AA Fit</button>
+        </div>
+        <button id="anatomy" aria-pressed="false" hidden>See inside</button>
+        <button id="split-view" aria-pressed="false" hidden>Split view</button>
+      </div>
+      <p id="split-hint" hidden>Drag the divider. The left shows the full outfit. The controls below change the layers on the right.</p>
+      <div id="layers" aria-label="Visible layers"></div>
+      <section id="feed" hidden aria-label="Pocket watch chain">
+        <div class="row"><span>In the lining <strong id="reserve">0 mm</strong></span><button id="reveal" aria-pressed="false">See chain only</button></div>
+        <div class="run" aria-hidden="true"><div id="extension"></div></div>
+        <div class="row"><small id="free-chain"></small><small id="spacing"></small></div>
+        <div id="fitting" hidden>
+          <div class="row"><small id="span"></small><button id="refit" hidden>Refit watch</button></div>
+          <p role="status" id="guard-note" hidden></p>
+        </div>
+        <div class="explore">
+          <a href="../links/pocket.html"><small>Inside the pocket ↗</small></a>
+          <a href="../links/"><small>Watch swivel ↗</small></a>
+        </div>
+      </section>
+      <details id="kit" hidden>
+        <summary>Save visible pieces <span id="kit-count"></span></summary>
+        <p>Choose an asset or combine several on one skeleton.</p>
+        <select id="kit-choice" aria-label="Piece or outfit to use"></select>
+        <div class="row kit-tools">
+          <button id="kit-replace">Use only</button>
+          <button id="kit-add">Add</button>
+          <button id="kit-frame">Frame set</button>
+          <button id="kit-all">Show all</button>
+        </div>
+        <div class="row">
+          <select id="kit-motion" aria-label="Motion in saved GLB">
+            <option value="pose">Current pose</option>
+            <option value="clip">Current clip</option>
+            <option value="all">10 original clips</option>
+            <option value="rest">Rest pose</option>
+          </select>
+          <button id="kit-go">Download GLB</button>
+        </div>
+        <p id="kit-result" role="status"></p>
+      </details>
+      <section id="channels">
+        <div class="row"><select id="joint" aria-label="Joint"></select>
+          <div class="sides" role="group" aria-label="Edit side">
+            <button data-side="L">Left</button><button data-side="R">Right</button><button data-side="both">Both</button>
+          </div>
+        </div>
+        <div class="row reach-mode">
+          <span>Drag to pose</span>
+          <div class="sides" role="group" aria-label="Drag to pose">
+            <button data-reach="off" aria-pressed="true">Off</button>
+            <button data-reach="hands" aria-pressed="false">Hands</button>
+            <button data-reach="feet" aria-pressed="false">Feet</button>
+          </div>
+        </div>
+        <p id="reach-help" hidden>Drag a ring on the figure. Orbit first to change the direction of movement.</p>
+        <div id="ranges"></div>
+        <div id="legend"><span><i></i>Radius</span><span><i></i>Ulna</span><span><i></i>Rotation axis</span></div>
+      </section>
+      <details id="motion-lab" hidden>
+        <summary>Motion studio</summary>
+        <p>Move the joints or pause a clip. Save two or more poses to build a new movement.</p>
+        <div class="operations">
+          <button id="capture">Add pose</button>
+          <button id="sequence" disabled>Play sequence</button>
+          <label>Per step <select id="interval" aria-label="Seconds per step">
+            <option value=".25">¼ s</option><option value=".5">½ s</option><option value="1" selected>1 s</option><option value="2">2 s</option><option value="3">3 s</option>
+          </select></label>
+        </div>
+        <div id="keys" aria-label="Saved poses"></div>
+        <div class="row"><button id="undo-key" disabled>Remove last</button><button id="save-clip">Save motion</button></div>
+        <div class="operations response" id="wardrobe-motion">
+          <button id="swing-cloth">Add follow-through</button>
+          <select id="energy" aria-label="Follow-through strength">
+            <option value=".48">Subtle</option><option value="1" selected>Natural</option><option value="1.6">Lively</option>
+          </select>
+        </div>
+        <div class="operations import">
+          <input type="file" id="motion-file" accept=".json,.bvh" hidden>
+          <button id="open-motion">Open BVH or JSON</button>
+          <button id="demo-motion">Try sample</button>
+          <a download href="motion/Side-steps.bvh">Sample BVH</a>
+        </div>
+        <p id="motion-result" role="status">Files stay on this device. Save your work before leaving this figure.</p>
+        <p id="motion-note"></p>
+      </details>
+      <section id="parts">
+        <div class="heading"><h2>Parts</h2><span id="count"></span></div>
+        <input type="search" id="filter" aria-label="Search parts" placeholder="Find a bone, muscle or tendon" autocomplete="off">
+        <div id="chosen" hidden>
+          <div class="row"><span></span><button id="clear" aria-label="Clear selection">Clear</button></div>
+          <div id="path-reading" hidden>
+            <p><strong id="path-value"></strong> <span id="path-change"></span></p>
+            <small id="path-rest"></small>
+            <p id="path-anchors"></p>
+          </div>
+          <div class="tools">
+            <button id="zoom">Zoom</button><button id="only">Isolate</button><button id="trace" aria-pressed="false" hidden>With bones</button><button id="remove">Hide</button>
+            <a id="take" download hidden>Save GLB</a>
+          </div>
+        </div>
+        <button id="restore" hidden>Restore hidden parts</button>
+        <div id="list"></div>
+      </section>
+      <details>
+        <summary>About this model</summary>
+        <p id="note">A mechanical study with 206 stylized rigid pieces and selected muscle, tendon and band paths. Each path follows attachment points. Its shape illustrates movement without simulating forces. Joint ranges are animation controls.</p>
+        <p>Drag to orbit. Pinch or scroll to zoom. Pick a part to highlight it. The link button saves the current pose in a URL.</p>
+        <div class="downloads"><a id="download" href="v1/Mechanism.glb" download>Download GLB</a><a id="cad" href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Mechanism/study-03/Mechanism-03.FCStd" hidden>FreeCAD file</a><a href="https://pubmed.ncbi.nlm.nih.gov/8118987/" id="reference">Forearm study ↗</a></div>
+      </details>
+    </aside>
+  </main>
+  <script type="module" src="07aa.js?sets=2"></script>
+</body>
+</html>

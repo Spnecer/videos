@@ -203,11 +203,11 @@ function row(title,subtitle,action,selected=false,pic=''){
 }
 function editablePair(){
   const rig=archive.rigs?.[state.v]
-  return rig?.edition==='fitting7z'||rig?.edition==='v7'&&rig.pair
+  return ['fitting7z','fitting7aa'].includes(rig?.edition)||rig?.edition==='v7'&&rig.pair
 }
 function editStudy(actor,mode){
   const rig=archive.rigs[state.v]
-  const preview=rig.edition==='fitting7z'
+  const preview=rig.edition.startsWith('fitting7')
   const [frame,last]=state.tracked&&viewerReady?viewer.progress()||[]:[]
   const time=last>1?((frame-1)/(last-1)).toFixed(6):rig.time??.5
   const motion=state.motion==='turntable'?'portrait':state.motion
@@ -226,7 +226,7 @@ function editStudy(actor,mode){
     if(state.assetPlay&&state.piece.actor===actor)q.set('set',state.piece.key)
   }
   if(mode==='studio')q.set('studio','1')
-  location.href=(preview?'rig/07z.html#':'rig/#')+q
+  location.href=(preview?'rig/'+rig.edition.replace('fitting7','07')+'.html#':'rig/#')+q
 }
 function previous(id){
   if(id==='fit-aa-07')return 'fit-z-07'
