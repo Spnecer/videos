@@ -2800,6 +2800,101 @@
       "soft-ink-ap-07",
       "Portrait ink · Rust",
       "07AO · Eye and freckle details have their own ink treatment. The cast and camera stay in place."
+    ],
+    [
+      "fit-aq-07",
+      "A turn of the wrist",
+      "Light 3D · Play Palm turn to see how the short cuff and the long sleeve follow the rotating forearm."
+    ],
+    [
+      "cpp-aq-07",
+      "Copper and wool",
+      "C++ · Shaded triangles · 07AQ · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "rust-aq-07",
+      "Ink on paper",
+      "Rust · Illustrated contours · 07AQ · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "cuff-edge-ap-07",
+      "A fold across the cuff",
+      "07AP · Palm turn, frame 37. The sleeve pushes through just above the three studs."
+    ],
+    [
+      "cuff-edge-aq-07",
+      "Room to turn",
+      "07AQ · Palm turn, frame 37. The short cuff and the long sleeve now share more of the forearm rotation."
+    ],
+    [
+      "palm-ap-07",
+      "Hidden side of the cuff",
+      "07AP · Palm turn, frame 109. The right cuff alone, without the coat panels that usually hide it."
+    ],
+    [
+      "palm-aq-07",
+      "The moving cuff",
+      "07AQ · Palm turn, frame 109. Inspect the piping as the radius turns across the ulna."
+    ],
+    [
+      "bib-ap-07",
+      "Shirt through the V",
+      "07AP · Court bow, frame 65. The outer coat and cravat are hidden so the shirt is visible."
+    ],
+    [
+      "bib-aq-07",
+      "A fitted neckline",
+      "07AQ · Court bow, frame 65. The woven V follows the depth of the shirt. The five button seats stay in place."
+    ],
+    [
+      "neckline-ap-07",
+      "The original V",
+      "07AP · The top of the waistcoat viewed from above, without the body."
+    ],
+    [
+      "neckline-aq-07",
+      "Where the braid meets",
+      "07AQ · The matching closeup shows the raised border over the centre seam."
+    ],
+    [
+      "rabbit-detail-aq-07",
+      "Shorter cheek fur",
+      "07AQ · The invitation, frame 97. Shorter pale guard hairs follow the round pads of the muzzle."
+    ],
+    [
+      "curl-detail-aq-07",
+      "The crown and brow",
+      "07AQ · The invitation, frame 97. The upper locks follow a revised arc on each side of Alice’s head."
+    ],
+    [
+      "face-base-ap-07",
+      "Alice in the portrait light",
+      "07AP · The invitation, frame 97. Original features with the same camera and light as the cast."
+    ],
+    [
+      "face-1-aq-07",
+      "An early nose study",
+      "A deeper fold under the nose cast a stronger shadow than intended. Kept for comparison."
+    ],
+    [
+      "face-2-aq-07",
+      "A softer shadow",
+      "The second sculpt changes the tip of the nose, the curvature of the lips and the way light catches the cheeks."
+    ],
+    [
+      "face-3-aq-07",
+      "A softer arch",
+      "This trial changes the brow arch and the pigmentation in the folds of both ears. The camera stays in place."
+    ],
+    [
+      "ear-aq-07",
+      "The fold beneath the hair",
+      "07AQ · The invitation, frame 97. Warm colour inside each fold softens the transition from skin to hair."
+    ],
+    [
+      "glance-jaw-aq-07",
+      "The curve of the jaw",
+      "07AQ · A second glance, frame 70. This view follows the lower cheek as the jaw opens."
     ]
   ],
   "studies": [
@@ -3577,7 +3672,11 @@
       "camera": "front",
       "motion": "portrait",
       "preview": true,
-      "pair": true
+      "pair": true,
+      "practice": {
+        "alice": "rig/practice07/04-Alice-motion.glb",
+        "rabbit": "rig/practice07/AO-Rabbit-motion.glb"
+      }
     },
     "cpp-ao-07": {
       "edition": "fitting7ao",
@@ -3607,7 +3706,11 @@
       "camera": "front",
       "motion": "portrait",
       "preview": true,
-      "pair": true
+      "pair": true,
+      "practice": {
+        "alice": "rig/practice07/04-Alice-motion.glb",
+        "rabbit": "rig/practice07/AP-Rabbit-motion.glb"
+      }
     },
     "cpp-ap-07": {
       "edition": "fitting7ap",
@@ -3621,6 +3724,40 @@
     },
     "rust-ap-07": {
       "edition": "fitting7ap",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-aq-07": {
+      "edition": "fitting7aq",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true,
+      "practice": {
+        "alice": "rig/practice07/04-Alice-motion.glb",
+        "rabbit": "rig/practice07/AQ-Rabbit-motion.glb"
+      }
+    },
+    "cpp-aq-07": {
+      "edition": "fitting7aq",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "rust-aq-07": {
+      "edition": "fitting7aq",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
@@ -5065,6 +5202,54 @@
     },
     "soft-ink-ap-07": {
       "from": "rust-ao-07"
+    },
+    "cuff-edge-ap-07": {
+      "from": "cuff-edge-aq-07"
+    },
+    "cuff-edge-aq-07": {
+      "from": "cuff-edge-ap-07"
+    },
+    "palm-ap-07": {
+      "from": "palm-aq-07"
+    },
+    "palm-aq-07": {
+      "from": "palm-ap-07"
+    },
+    "bib-ap-07": {
+      "from": "bib-aq-07"
+    },
+    "bib-aq-07": {
+      "from": "bib-ap-07"
+    },
+    "neckline-ap-07": {
+      "from": "neckline-aq-07"
+    },
+    "neckline-aq-07": {
+      "from": "neckline-ap-07"
+    },
+    "rabbit-detail-aq-07": {
+      "from": "rabbit-detail-ap-07"
+    },
+    "curl-detail-aq-07": {
+      "from": "curl-detail-ap-07"
+    },
+    "face-base-ap-07": {
+      "from": "face-1-aq-07"
+    },
+    "face-1-aq-07": {
+      "from": "face-base-ap-07"
+    },
+    "face-2-aq-07": {
+      "from": "face-1-aq-07"
+    },
+    "face-3-aq-07": {
+      "from": "face-2-aq-07"
+    },
+    "ear-aq-07": {
+      "from": "ear-ai-07"
+    },
+    "glance-jaw-aq-07": {
+      "from": "glance-jaw-ao-07"
     }
   }
 }
