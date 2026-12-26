@@ -1,12 +1,14 @@
 // Bake a pose or a user-authored timeline onto the shared glTF joint frames.
 // Only the hierarchy is instantiated here. No new copies of meshes or skins.
 import * as T from '../vendor/rig-three.js'
+import {rotations,validDrive} from './gear07.js'
 import {watchChain} from '../live-chain.js?edition=7y'
 const V=(...a)=>new T.Vector3(...a),Q=()=>new T.Quaternion(),rad=Math.PI/180
 const secondary=/^(Skirt|Ear|Tail|Coattail|Watch|Hair|Curl|Panel)/
 const clamp=(v,l,h)=>Math.max(l,Math.min(v,h))
 
-export function bakeTake({name,poses,seconds,controls,follow=true,unit=.00175}){
+export function bakeTake({name,poses,seconds,controls,follow=true,unit=.00175,drive=null}){
+  if(drive&&!validDrive(drive))throw Error('Choose a watch speed before saving.')
   if(!poses?.length||!(seconds>=0))throw Error('Choose a motion or pose.')
   return (g,append)=>{
     const joints={},tree=new T.Group(),q=Q(),rootQ=Q(),local=Q()
@@ -37,7 +39,10 @@ export function bakeTake({name,poses,seconds,controls,follow=true,unit=.00175}){
     const last=poses.length-1
     // Retain every source frame and interpolate sparse imports in joint space.
     // Extra link samples keep curved trajectories smooth on a linear GLB clock.
-    const extra=last?Math.max(1,Math.min(8,Math.ceil(seconds*(chain.length?132:24)/last),Math.floor(24000/last))):1
+    const base=last?Math.max(1,Math.min(8,Math.ceil(seconds*(chain.length?132:24)/last),Math.floor(24000/last))):1
+    // At 300×, a sweep travels 75° in 1/24 s. Never interpolate a
+    // wrapped angle through a whole turn, even on sparse imported clips.
+    const extra=drive&&last?Math.max(base,Math.ceil(24*seconds/last)):base
     const frames=last*extra+1
     if(frames>90000||frames*(bones.length*4+chain.length*7+3)>21000000)throw Error('Use a shorter motion or choose a single pose.')
     const attr=(id,path,v)=>{
@@ -54,9 +59,11 @@ export function bakeTake({name,poses,seconds,controls,follow=true,unit=.00175}){
     for(let i=0;i<frames;i++){
       const a=Math.floor(i/extra),f=i/extra-a
       const before=poses[a],after=poses[Math.min(a+1,last)]
-      timers[i]=last?i*seconds/(frames-1):0
+      const secondsIn=last?i*seconds/(frames-1):0
+      timers[i]=secondsIn
+      const clock=drive?rotations(drive,secondsIn):null
       for(const {o,key,basis} of bones){
-        const src=before[key]||[],to=after[key]||src
+        const src=clock?.[key]||before[key]||[],to=clock?.[key]||after[key]||src
         o.quaternion.identity()
         if(!follow&&secondary.test(key))continue
         for(let j=0;j<basis.length;j++){

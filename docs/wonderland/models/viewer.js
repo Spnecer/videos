@@ -3,12 +3,13 @@
 import * as T from './vendor/rig-three.js?v=6'
 import {finishSurface} from './fabrics.js'
 import {finish07} from './finish07.js'
+import {portraitStudio} from './portrait07.js'
 import {textile07} from './textile07.js'
 import {trackFootShadows} from './footShadows.js'
-import {readModel} from './load07.js?edition=7aa'
+import {readModel} from './load07.js?edition=7ab'
 import {watchChain} from './live-chain.js'
 import {showPiece} from './piece07.js'
-const articulated = spec => ['fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','v7'].includes(spec.edition) && !spec.isolated
+const articulated = spec => ['fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','v7'].includes(spec.edition) && !spec.isolated
 
 const vec = (x=0, y=0, z=0) => new T.Vector3(x, y, z)
 const key = name => String(name || '').split('|').pop().trim().toLowerCase()
@@ -85,7 +86,7 @@ function assembleTailored(asset,spec,pair){
     }
     if(rabbit&&o.userData.layer==='Props')props.push(o)
     finishSurface(o)
-    if(['v7','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa'].includes(spec.edition))textile07(T,o)
+    if(['v7','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab'].includes(spec.edition))textile07(T,o)
     if(articulated(spec)||spec.edition==='v7')finish07(o)
   }
   const stand=new T.Group(),pivot=new T.Group()
@@ -113,12 +114,12 @@ function assembleTailored(asset,spec,pair){
   const scale=1/(.00175*836)
   pivot.scale.setScalar(scale)
   node.position.y=-(rabbit?.78:spec.edition==='v1'?5.38:0)*.00175
-  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','v7'].includes(spec.edition)?.865:.804):1,.45)
+  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','v7'].includes(spec.edition)?.865:.804):1,.45)
   const contacts=[{x:-.044,z:.012,w:.067},{x:.044,z:0,w:.067}]
   const mixer=new T.AnimationMixer(node),actions=new Map(asset.animations.map(clip=>[clip.name,mixer.clipAction(clip)]))
-  const staged=pair&&['v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','v7'].includes(spec.edition)
+  const staged=pair&&['v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','v7'].includes(spec.edition)
   const shot=staged?{height:1095}:null
-  const suspend=rabbit&&['v7','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa'].includes(spec.edition)?watchChain(T,node):null
+  const suspend=rabbit&&['v7','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab'].includes(spec.edition)?watchChain(T,node):null
   let active,phase=0,frame=1
   function pose(t){
     if(!active)return
@@ -349,11 +350,18 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
   const shadowMat = [.36,.58].map(opacity => new T.MeshBasicMaterial({
     color:0x462e1b,transparent:true,opacity,map:footprint,depthWrite:false,toneMapped:false
   }))
+  const lighting=portraitStudio(scene,renderer)
+  let studio=false
   function shadow(parent,x,z,w,d,level) {
     const o = new T.Mesh(plane,shadowMat[level])
     o.rotation.x=-Math.PI*.5
     o.scale.set(w,d,1)
     o.position.set(x,-.001,z)
+    if(studio&&level===0){
+      o.scale.x=loaded.length===2?w*1.36:.73
+      o.position.x-=.045
+      o.scale.y*=1.18
+    }
     parent.add(o)
   }
   const cache=new Map()
@@ -373,6 +381,7 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
       age+=last?Math.min(.18,(now-last)/1000):0
       last=now
       for (const m of loaded) m.animate(mode,age)
+      if(studio)lighting.pose()
     }
     if(loaded[0]?.progress)onFrame(...loaded[0].progress())
     if(camera===lens&&priorHeight!==loaded[0]?.shot?.height)project()
@@ -383,8 +392,8 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
   function project(){
     priorHeight=loaded[0]?.shot?.height||973
     const bar=container.parentElement?.querySelector('#actions')
-    const margin=bar?.classList.contains('tracked')?bar.offsetHeight+height*.031+14:73
-    const top=width<635?42:0,bottom=Math.max(0,margin-height*.102)
+    const margin=bar?.classList.contains('tracked')?bar.offsetHeight+height*(studio?.024:.031)+(studio?16:14):73
+    const top=width<635?42:0,bottom=Math.max(0,margin-height*(studio?.108:.102))
     const span=priorHeight*Math.max(height/Math.max(1,height-top-bottom),853/973/aspect)
     lens.fov=360*Math.atan(span/(2*3200))/Math.PI
     lens.setViewOffset(width,height,0,(bottom-top)*.5,width,height)
@@ -460,6 +469,7 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
     const f=Math.min(Math.max(1,Math.round(value)),lastFrame)
     age=(f-1)/24-(f===lastFrame ? .00001 : 0)
     for(const m of loaded)m.animate(mode,age)
+    if(studio)lighting.pose()
     onFrame(f,lastFrame)
     resize()
   }
@@ -467,6 +477,7 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
     // Keep the figures side by side even when checking their profiles.
     const yaw=({front:0,left:-.5,back:1,right:.5,quarter:.25}[side]||0)*Math.PI
     for(const m of loaded)m.stand.rotation.y=yaw
+    if(studio)lighting.pose()
     camera.zoom=1
     if(camera===lens){
       focus.set(-33.5/836,372.5/836,0)
@@ -503,6 +514,8 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
   function display(models) {
     clear()
     loaded=models
+    studio=models.every(m=>m.portrait)
+    lighting.relight(models,studio)
     camera=models[0]?.shot?lens:flat
     controls.object=camera
     const gap=.07
@@ -547,7 +560,9 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
       missingMotion=assets.some(a=>a.incomplete)
       if(missingMotion)specs=specs.map(s=>['steps','drill','suspension'].includes(s.motion)?{...s,motion:'portrait',time:0}:s)
       const prepared=assets.map((a,i)=>assemble(a,specs[i],specs.length===2))
-      if(specs.length===2&&specs.every(articulated))
+      for(const [i,spec] of specs.entries())
+        prepared[i].portrait=articulated(spec)&&['fitting7ab','v7'].includes(spec.edition)
+      if((specs.length===2&&specs.every(articulated))||prepared[0].portrait)
         prepared.forEach((m,i)=>trackFootShadows(T,m,specs[i].actor==='White Rabbit',plane,shadowMat[1]))
       display(prepared)
       while (cache.size>4) {
@@ -589,6 +604,7 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
     footprint.dispose()
     plane.dispose()
     shadowMat.forEach(m=>m.dispose())
+    lighting.dispose()
     renderer.dispose()
     canvas.remove()
   }

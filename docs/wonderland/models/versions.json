@@ -1250,6 +1250,121 @@
       "balance-feet-aa-07",
       "The pointed foot",
       "07AA · Ballet balance, frame 33. The ankle turns with the heel raised."
+    ],
+    [
+      "lace-z-07",
+      "A tight step",
+      "07Z · Ballet balance, frame 94. Compare the room between the skirt and the raised boot."
+    ],
+    [
+      "boot-z-07",
+      "The high boot",
+      "07Z · The invitation, frame 76. The tongue, eyelets and bow travel with the upper."
+    ],
+    [
+      "skirt-z-07",
+      "First set of pleats",
+      "07Z · The invitation, frame 97. Front view of the waistband and first set of folds."
+    ],
+    [
+      "lights-aa-07",
+      "A softer light",
+      "07AA · Same pose and fabrics, with the studio lights adjusted from 18 separate contributions."
+    ],
+    [
+      "watch-aa-07",
+      "The Roman dial",
+      "07AA · The invitation, frame 97. The narrow serifs meet on several adjacent letters."
+    ],
+    [
+      "hands-aa-07",
+      "Inside the watch",
+      "07AA · Looking across the enamel with the case and crystal hidden. The hour and minute shafts are too thick to pass freely."
+    ],
+    [
+      "vest-aa-07",
+      "In the upper folds",
+      "07AA · Five studs sit along the front seam. The upper pair bunches together under the knot."
+    ],
+    [
+      "smile-aa-07",
+      "Parted lips",
+      "07AA · The two flat teeth leave a gap below the upper lip."
+    ],
+    [
+      "fit-ab-07",
+      "The dressmaker’s fitting",
+      "Light 3D · A finer weave, fitted eyelids and a recut coat. See the separate clock hands in Check the time or lift the hem in Ballet balance."
+    ],
+    [
+      "portrait-aa-07",
+      "Alice in profile",
+      "07AA · The invitation, frame 97. Inspect the parting, brows and the fit of the eyelids above the collar."
+    ],
+    [
+      "portrait-ab-07",
+      "Alice in warm light",
+      "07AB · The same pose under the new lights, with darker hair roots, a reshaped cheek and fitted teeth."
+    ],
+    [
+      "smile-ab-07",
+      "Fitted incisors",
+      "07AB · Rounded teeth sit beneath the lip through the full jaw movement. Compare the lower eyelid seams, too."
+    ],
+    [
+      "ear-ab-07",
+      "Under the curls",
+      "07AB · A recessed ear and a rounder lobe under the clip. This angle shows how closely it fits to the cheek."
+    ],
+    [
+      "blink-ab-07",
+      "At full blink",
+      "07AB · The invitation, frame 48. Both lids meet across the eye. Look at the outer corner and the line of the lashes."
+    ],
+    [
+      "watch-ab-07",
+      "Enamel and gold",
+      "07AB · The invitation, frame 97. A larger spindle, slimmer hands and separated Roman numerals."
+    ],
+    [
+      "hands-ab-07",
+      "Three hand heights",
+      "07AB · The hands now pass each other with at least 0.33 mm of clearance. The case and crystal are hidden for this view."
+    ],
+    [
+      "vest-ab-07",
+      "A longer front seam",
+      "07AB · The top stud sits higher, just below the cravat. The fourth stud still catches the braid in Court bow."
+    ],
+    [
+      "shirt-aa-07",
+      "Pintucks and studs",
+      "07AA · The invitation, frame 97. Follow the stitched channels down to the belt."
+    ],
+    [
+      "shirt-ab-07",
+      "The linen weave",
+      "07AB · Inspect the gathered shoulders, pearl studs and the line of the waist seam."
+    ],
+    [
+      "collar-ab-07",
+      "Collar and cheek",
+      "07AB · The invitation, frame 97. The bridge of the nose, mouth and whisker roots move with the rounded muzzle."
+    ],
+    [
+      "skirt-ab-07",
+      "Narrow gathers",
+      "07AB · The invitation, frame 97. New folds start at the waistband and taper into the longer pleats."
+    ],
+    [
+      "lace-ab-07",
+      "Under the hem",
+      "07AB · Ballet balance, frame 94. The moving lace clears the raised left boot by 2.49 mm."
+    ],
+    [
+      "boot-ab-07",
+      "In the new light",
+      "07AB · The invitation, frame 76. The laces and tongue are attached beneath the moving hem."
     ]
   ],
   "studies": [
@@ -1801,6 +1916,16 @@
     },
     "fit-aa-07": {
       "edition": "fitting7aa",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-ab-07": {
+      "edition": "fitting7ab",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
@@ -2396,6 +2521,72 @@
     },
     "balance-feet-aa-07": {
       "from": "paws-aa-07"
+    },
+    "lace-z-07": {
+      "from": "lace-aa-07"
+    },
+    "boot-z-07": {
+      "from": "boot-aa-07"
+    },
+    "skirt-z-07": {
+      "from": "skirt-aa-07"
+    },
+    "lights-aa-07": {
+      "from": "fit-aa-07"
+    },
+    "watch-aa-07": {
+      "from": "fit-aa-07"
+    },
+    "hands-aa-07": {
+      "from": "watch-aa-07"
+    },
+    "vest-aa-07": {
+      "from": "fit-aa-07"
+    },
+    "smile-aa-07": {
+      "from": "angle-aa-07"
+    },
+    "portrait-aa-07": {
+      "from": "angle-aa-07"
+    },
+    "portrait-ab-07": {
+      "from": "portrait-aa-07"
+    },
+    "smile-ab-07": {
+      "from": "smile-aa-07"
+    },
+    "ear-ab-07": {
+      "from": "ear-aa-07"
+    },
+    "blink-ab-07": {
+      "from": "blink-aa-07"
+    },
+    "watch-ab-07": {
+      "from": "watch-aa-07"
+    },
+    "hands-ab-07": {
+      "from": "hands-aa-07"
+    },
+    "vest-ab-07": {
+      "from": "vest-aa-07"
+    },
+    "shirt-aa-07": {
+      "from": "sleeve-aa-07"
+    },
+    "shirt-ab-07": {
+      "from": "shirt-aa-07"
+    },
+    "collar-ab-07": {
+      "from": "collar-aa-07"
+    },
+    "skirt-ab-07": {
+      "from": "skirt-aa-07"
+    },
+    "lace-ab-07": {
+      "from": "lace-aa-07"
+    },
+    "boot-ab-07": {
+      "from": "boot-aa-07"
     }
   }
 }
