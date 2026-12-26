@@ -52,16 +52,18 @@ const swatches={
   5:[48, 'diffuseColor.rgb *= max(.62,1.+.282*(textile.a-.516)+.348*(textile.g-.43));'],
   6:[49, 'diffuseColor.rgb *= max(.72,1.0+.45*(textile.r-.52)+.18*(textile.g-.43));']
 }
-export function textile07(T,o,filtered=false) {
+export function textile07(T,o,filtered=false,tuned=false) {
   const m=o.material
   if(!o.isMesh||!m?.isMeshStandardMaterial||fitted.has(m))return
   fitted.add(m)
   const k=/Merlot lining|Silk cravat|Bias piping/.test(m.name)?6:m.userData.weave
   if(!k||k===5&&!/Ivory undercoat/.test(m.name))return
   if(!tile)tile=yarn(T)
-  const [scale,finish]=swatches[k]
+  const [initial,finish]=swatches[k]
+  const scale=tuned?({1:76,2:57}[k]||initial):initial
+  const gain=tuned&&k<=2?'1.224':'.75'
   const twill=filtered&&k<=3
-  m.customProgramCacheKey=()=> 'woven07-'+k+(twill?'-twill':'')
+  m.customProgramCacheKey=()=> 'woven07-'+k+(twill?'-twill':'')+(tuned?'-tuned':'')
   m.onBeforeCompile=shader=>{
     shader.uniforms.yarnMap={value:tile}
     const decl='varying vec3 threadPos;\nvarying vec3 threadNormal;\n'
@@ -77,7 +79,7 @@ export function textile07(T,o,filtered=false) {
         // Taper at glancing angles and when a pixel spans a full thread.
         twill ? `
           float footprint=32.*max(length(dFdx(p)),length(dFdy(p)));
-          float gain=1.+.75*smoothstep(.20,.38,footprint)*(1.-smoothstep(.72,1.30,footprint));
+          float gain=1.+${gain}*smoothstep(.20,.38,footprint)*(1.-smoothstep(.72,1.30,footprint));
           vec2 dye=vec2(.52495,.43282);
           textile.rg=dye+gain*(textile.rg-dye);
         ` : '',

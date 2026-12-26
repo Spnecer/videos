@@ -150,3 +150,8 @@ details summary{padding:14px 0;cursor:pointer}
  .history-item{gap:5px}
  .history-item small{font-size:13px}
 }
+@media(min-width:1040px) and (min-height:780px){
+  .command.tracked.recent{bottom:2.1%;font-size:clamp(17px,1.34vw,21px)}
+  .command.tracked.recent button{min-height:1.75em}
+  .command.recent #strip{font-size:clamp(13px,.93vw,15px)}
+}

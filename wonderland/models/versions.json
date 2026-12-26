@@ -2895,6 +2895,91 @@
       "glance-jaw-aq-07",
       "The curve of the jaw",
       "07AQ · A second glance, frame 70. This view follows the lower cheek as the jaw opens."
+    ],
+    [
+      "fit-ar-07",
+      "Fitting the watch",
+      "Light 3D · In The invitation, follow the Rabbit’s fingers as the bow lifts the watch. Turn around Alice to see the paired curls."
+    ],
+    [
+      "cpp-ar-07",
+      "Copper and wool",
+      "C++ · Shaded triangles · 07AR · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "rust-ar-07",
+      "Ink on paper",
+      "Rust · Illustrated contours · 07AR · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "light-aq-07",
+      "Before the new gaze",
+      "07AQ · The invitation, frame 97. Look at the reflected light in each eye and the shadow under the nose."
+    ],
+    [
+      "gaze-1-ar-07",
+      "A deeper hazel",
+      "First eye study in the portrait light. The lashes follow the upper lids."
+    ],
+    [
+      "gaze-2-ar-07",
+      "The catchlight",
+      "A second study of the colour and highlights under the cornea."
+    ],
+    [
+      "gaze-3-ar-07",
+      "A softer profile",
+      "The sculpt softens the transition from the bridge of the nose to the cheek."
+    ],
+    [
+      "gaze-4-ar-07",
+      "Alice looks up",
+      "07AR · The invitation, frame 97. A warmer iris, a softer lip line and a smaller shadow beneath the nose."
+    ],
+    [
+      "glance-jaw-ar-07",
+      "Looking past the Rabbit",
+      "07AR · A second glance, frame 70. Compare the cheek, nose and lips while the jaw is moving."
+    ],
+    [
+      "nap-aq-07",
+      "The long guard hairs",
+      "07AQ · The invitation. Close view of the Rabbit’s nose and whisker roots under the glasses."
+    ],
+    [
+      "nap-1-ar-07",
+      "The whisker roots",
+      "An early study of the fur over the Rabbit’s muzzle. Compare where the whiskers leave the cheek."
+    ],
+    [
+      "nap-2-ar-07",
+      "A softer muzzle",
+      "An intermediate fit of the white fibres to the pads on each side of the nose."
+    ],
+    [
+      "nap-3-ar-07",
+      "A smaller pink nose",
+      "07AR · The invitation. Shorter pale fibres trace both cheeks and the whisker roots sit closer to the muzzle."
+    ],
+    [
+      "pigment-aq-07",
+      "Auburn curls",
+      "07AQ · The crown and shoulder in the portrait light."
+    ],
+    [
+      "pigment-ar-07",
+      "Copper and walnut",
+      "07AR · Warm colour at the top and deeper tones in the underlayer. The locks keep the same paths."
+    ],
+    [
+      "standing-aq-07",
+      "The standing collar",
+      "07AQ · The previous collar and bow, seen over the shoulder of the coat."
+    ],
+    [
+      "standing-ar-07",
+      "A garnet facing",
+      "07AR · The back of the standing collar now matches the coat. The front stays cream."
     ]
   ],
   "studies": [
@@ -3758,6 +3843,40 @@
     },
     "rust-aq-07": {
       "edition": "fitting7aq",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-ar-07": {
+      "edition": "fitting7ar",
+      "actor": "rabbit",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true,
+      "practice": {
+        "alice": "rig/practice07/04-Alice-motion.glb",
+        "rabbit": "rig/practice07/AR-Rabbit-motion.glb"
+      }
+    },
+    "cpp-ar-07": {
+      "edition": "fitting7ar",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "rust-ar-07": {
+      "edition": "fitting7ar",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
@@ -5250,6 +5369,48 @@
     },
     "glance-jaw-aq-07": {
       "from": "glance-jaw-ao-07"
+    },
+    "light-aq-07": {
+      "from": "gaze-4-ar-07"
+    },
+    "gaze-1-ar-07": {
+      "from": "light-aq-07"
+    },
+    "gaze-2-ar-07": {
+      "from": "gaze-1-ar-07"
+    },
+    "gaze-3-ar-07": {
+      "from": "gaze-2-ar-07"
+    },
+    "gaze-4-ar-07": {
+      "from": "light-aq-07"
+    },
+    "glance-jaw-ar-07": {
+      "from": "glance-jaw-aq-07"
+    },
+    "nap-aq-07": {
+      "from": "nap-3-ar-07"
+    },
+    "nap-1-ar-07": {
+      "from": "nap-aq-07"
+    },
+    "nap-2-ar-07": {
+      "from": "nap-1-ar-07"
+    },
+    "nap-3-ar-07": {
+      "from": "nap-aq-07"
+    },
+    "pigment-aq-07": {
+      "from": "pigment-ar-07"
+    },
+    "pigment-ar-07": {
+      "from": "pigment-aq-07"
+    },
+    "standing-aq-07": {
+      "from": "standing-ar-07"
+    },
+    "standing-ar-07": {
+      "from": "standing-aq-07"
     }
   }
 }
