@@ -27,13 +27,15 @@ const scaleByName=[
  [/^White silk/,'1.31,1.41,1.45','.137,.127,.114'],
  [/^Honey brocade/,'1.016,.972,.923','.006,.004,.003']
 ]
-function dye(m){
+function dye(m,donegal=false){
   if(corrected.has(m))return
   const name=m.name.split(' | ').at(-1).replace(/^W • /,'')
   const t=scaleByName.find(([re])=>re.test(name))
   if(!t)return
   corrected.add(m)
-  const [,gain,fill]=t
+  const [,gain,fill]=donegal&&/^Merlot hopsack|^Pressed merlot/.test(name)
+    ?[null,t[1],'.0078,.0043,.00282']
+    :donegal&&/^Honey brocade/.test(name)?[null,'.975,.958,.937','.005,.004,.003']:t
   const filter=/^Auburn curls|^Walnut curl|^Coffee undercoat|^Copper filament|^Auburn filaments/.test(name)?'locks':
     /^Ear folds/.test(name)?'ear':/^Peaches and cream|^Eyelids/.test(name)?'face':
     /^Warm bisque/.test(name)?'neck':/^Ivory undercoat • Face/.test(name)?'ruff':
@@ -69,6 +71,6 @@ export function studioColour(models,scene){
   fill.intensity=.528
   rim.intensity=3.58
   for(const model of models)model.stand.traverse(o=>{
-    if(o.isMesh&&o.material?.isMeshStandardMaterial&&!o.material.transparent)dye(o.material)
+    if(o.isMesh&&o.material?.isMeshStandardMaterial&&!o.material.transparent)dye(o.material,model.donegal)
   })
 }

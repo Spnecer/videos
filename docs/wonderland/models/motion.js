@@ -1,4 +1,4 @@
-import {createViewer} from './viewer.js?edition=7ar'
+import {createViewer} from './viewer.js?edition=7as'
 
 const $=id=>document.getElementById(id)
 const a=$('a'),b=$('b'),actor=$('actor'),layer=$('layer'),clip=$('clip'),frame=$('frame')
@@ -311,7 +311,7 @@ window.addEventListener('resize',shortLabels)
 new ResizeObserver(()=>{if(ready&&!orbit&&focus.value!=='full')camera()}).observe($('left'))
 
 async function init(){
-  const req=await fetch('versions.json?e=7ar')
+  const req=await fetch('versions.json?e=7as')
   if(!req.ok)throw Error('Missing versions')
   archive=await req.json()
   try{

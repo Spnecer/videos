@@ -2980,6 +2980,141 @@
       "standing-ar-07",
       "A garnet facing",
       "07AR · The back of the standing collar now matches the coat. The front stays cream."
+    ],
+    [
+      "fit-as-07",
+      "The bend of an elbow",
+      "Light 3D · Choose Bend & grasp to see the sleeves fold and the cuffs turn. In The invitation, look closely at the eyelids and the stitching on the boots."
+    ],
+    [
+      "cpp-as-07",
+      "Copper and wool",
+      "C++ · Shaded triangles · 07AS · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "rust-as-07",
+      "Ink on paper",
+      "Rust · Illustrated contours · 07AS · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "lids-ar-07",
+      "The first gaze",
+      "07AR · The invitation, frame 97. The upper and lower eyelids turn on their own hinges."
+    ],
+    [
+      "lids-1-as-07",
+      "Lowering the upper lids",
+      "Keeping the lower lids still gives a heavier upper line across Alice’s irises."
+    ],
+    [
+      "lids-2-as-07",
+      "A narrower opening",
+      "The upper lids have travelled farther. Compare the height of the reflection in each eye."
+    ],
+    [
+      "lids-3-as-07",
+      "Lifting the lower lids",
+      "The lower lids rise while the upper lids open a little. Each lash stays on the moving surface."
+    ],
+    [
+      "lids-4-as-07",
+      "The two lids together",
+      "07AS · The invitation, frame 97. A small rotation on each hinge brings both edges closer to the iris."
+    ],
+    [
+      "bridge-ar-07",
+      "Under the bridge",
+      "07AR · The metal bridge spans the nose. The two lenses sit in separate brass rims."
+    ],
+    [
+      "bridge-as-07",
+      "A closer fit",
+      "A pair of horn rests now supports the bridge on either side of the Rabbit’s nose."
+    ],
+    [
+      "whisker-ar-07",
+      "The Rabbit in profile",
+      "07AR · The invitation, frame 97. Use the divider to compare the pigmented crease below the nose."
+    ],
+    [
+      "whisker-1-as-07",
+      "A turn of the eyes",
+      "The two eyes turn together. Smaller highlights allow a clearer view of both pupils."
+    ],
+    [
+      "whisker-2-as-07",
+      "A softer crease",
+      "The slimmer line under the nose picks up more of the warm studio light."
+    ],
+    [
+      "whisker-3-as-07",
+      "Cheeks and whiskers",
+      "07AS · The invitation, frame 97. Both cheeks have more depth. Finer whiskers curve away from the muzzle."
+    ],
+    [
+      "crease-ar-07",
+      "The inside of the sleeve",
+      "07AR · Bend & grasp, frame 61. The camera looks straight into the bend of the Rabbit’s right arm."
+    ],
+    [
+      "crease-as-07",
+      "Room for an elbow",
+      "07AS · Bend & grasp, frame 61. The lining takes a wider path around the elbow than the arm inside it."
+    ],
+    [
+      "instep-ar-07",
+      "The boot, before",
+      "07AR · The invitation, frame 127. Look at the tongue between the crossing strands as Alice turns her foot."
+    ],
+    [
+      "instep-as-07",
+      "A turn at the ankle",
+      "07AS · The invitation, frame 127. More of the turn travels up the laced front. The heel keeps its shape."
+    ],
+    [
+      "arch-ar-07",
+      "Rising onto the toes",
+      "07AR · Rise, frame 48. A close look at the boot as its heel comes off the floor."
+    ],
+    [
+      "arch-as-07",
+      "The hinge in the boot",
+      "07AS · Rise, frame 48. The welt and leather bend at the same toe joint. Each eyelet set and lace set can be removed."
+    ],
+    [
+      "lace-short-as-07",
+      "A shorter crossing",
+      "07AS · The invitation, frame 65. The strands flex with the boot. Watch the space between the eyelets as the ankle moves."
+    ],
+    [
+      "lace-close-as-07",
+      "Between the strands",
+      "07AS · The invitation, frame 68. The crossing strands come within 0.37 mm of one another in the light model."
+    ],
+    [
+      "lace-long-as-07",
+      "A longer crossing",
+      "07AS · The invitation, frame 69. The laces stretch with the leather over the instep. Compare with frame 65."
+    ],
+    [
+      "lace-poise-as-07",
+      "Balancing on one leg",
+      "07AS · Ballet balance, frame 55. This pose stretches the left bootlaces by about 5.5 percent along their full length."
+    ],
+    [
+      "loop-as-07",
+      "How the watch hangs",
+      "07AS · The invitation, frame 97. The outside of the ring touches a fingertip. No finger passes through the ring in this pose."
+    ],
+    [
+      "flank-as-07",
+      "Under the tailcoat",
+      "07AS · The invitation, frame 97. The long panels swing from the waist. The coat of short fibres moves with the two hind legs."
+    ],
+    [
+      "puff-as-07",
+      "Folded into the cuff",
+      "07AS · Count to five, frame 35. A row of raised seams leads into the two buttons and the lace at Alice’s elbow."
     ]
   ],
   "studies": [
@@ -3877,6 +4012,40 @@
     },
     "rust-ar-07": {
       "edition": "fitting7ar",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-as-07": {
+      "edition": "fitting7as",
+      "actor": "rabbit",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true,
+      "practice": {
+        "alice": "rig/practice07/04-Alice-motion.glb",
+        "rabbit": "rig/practice07/AS-Rabbit-motion.glb"
+      }
+    },
+    "cpp-as-07": {
+      "edition": "fitting7as",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "rust-as-07": {
+      "edition": "fitting7as",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
@@ -5411,6 +5580,78 @@
     },
     "standing-ar-07": {
       "from": "standing-aq-07"
+    },
+    "lids-ar-07": {
+      "from": "lids-4-as-07"
+    },
+    "lids-1-as-07": {
+      "from": "lids-ar-07"
+    },
+    "lids-2-as-07": {
+      "from": "lids-1-as-07"
+    },
+    "lids-3-as-07": {
+      "from": "lids-2-as-07"
+    },
+    "lids-4-as-07": {
+      "from": "lids-ar-07"
+    },
+    "bridge-ar-07": {
+      "from": "bridge-as-07"
+    },
+    "bridge-as-07": {
+      "from": "bridge-ar-07"
+    },
+    "whisker-ar-07": {
+      "from": "whisker-3-as-07"
+    },
+    "whisker-1-as-07": {
+      "from": "whisker-ar-07"
+    },
+    "whisker-2-as-07": {
+      "from": "whisker-1-as-07"
+    },
+    "whisker-3-as-07": {
+      "from": "whisker-ar-07"
+    },
+    "crease-ar-07": {
+      "from": "crease-as-07"
+    },
+    "crease-as-07": {
+      "from": "crease-ar-07"
+    },
+    "instep-ar-07": {
+      "from": "instep-as-07"
+    },
+    "instep-as-07": {
+      "from": "instep-ar-07"
+    },
+    "arch-ar-07": {
+      "from": "arch-as-07"
+    },
+    "arch-as-07": {
+      "from": "arch-ar-07"
+    },
+    "lace-short-as-07": {
+      "from": "lace-long-as-07"
+    },
+    "lace-close-as-07": {
+      "from": "lace-short-as-07"
+    },
+    "lace-long-as-07": {
+      "from": "lace-short-as-07"
+    },
+    "lace-poise-as-07": {
+      "from": "arch-as-07"
+    },
+    "loop-as-07": {
+      "from": "watch-flat-ae-07"
+    },
+    "flank-as-07": {
+      "from": "fit-as-07"
+    },
+    "puff-as-07": {
+      "from": "cuff-edge-aq-07"
     }
   }
 }
