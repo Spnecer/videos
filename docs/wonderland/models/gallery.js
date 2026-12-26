@@ -303,6 +303,15 @@ function previous(id){
   if(id==='palm-in'||id==='palm-out')return id==='palm-in'?'palm-out':'palm-in'
   return id===latest?'first-cast':latest
 }
+function motionComparison(frame){
+  return row('Compare in 3D','Play both versions together and orbit the same pose.',()=>{
+    const actor=['rabbit','alice'].includes(state.actor)?state.actor:'cast'
+    const id=takes.find(([v])=>archive.rigs[v]?.pair&&archive.rigs[v].edition===archive.rigs[state.v]?.edition)?.[0]
+    const q=new URLSearchParams({v:id||latest,actor,motion:state.motion||'portrait',frame:frame||viewer?.progress()?.[0]||97,angle:state.facing||'front'})
+    if(state.orbit)q.set('orbit',state.orbit)
+    location.href='motion.html#'+q
+  })
+}
 function inspection(){
   const q=new URLSearchParams({v:state.v,from:state.view==='compare'?state.from:previous(state.v),mode:'split'})
   return row('Inspect details','Zoom both renders or load your own reference.',()=>{location.href='review.html#'+q})
@@ -368,6 +377,7 @@ function timeline(){
 $('#version').onclick=$('#archive').onclick=timeline
 $('#motions').onclick=()=>{
   const box=dialog('Choose animation')
+  if(editablePair())box.append(motionComparison())
   for(const mode of state.choices)box.append(row(modes[mode],'',()=>state.view==='3d'&&viewerReady?setMotion(mode):live(true,mode),state.motion===mode))
   if(editablePair()){
     const who=state.actor==='rabbit'?'rabbit':'alice'
@@ -613,7 +623,7 @@ async function load3D(ticket,retrying=false){
   webgl.style.visibility='hidden'
   message(retrying?'Trying the other detail level…':'Loading 3D…')
   try{
-    const {createViewer}=await import('./viewer.js?edition=7an')
+    const {createViewer}=await import('./viewer.js?edition=7an2')
     if(ticket!==seq)return
     if(!viewer)viewer=await createViewer(webgl,{onFrame:progress,onOrbit:key=>{
       if(!viewerReady||!state.tracked)return
@@ -734,6 +744,7 @@ function comparePose(){
   note.className='history-note'
   note.textContent=modes[state.motion]+' · Frame '+frame+' · Choose a model to keep this angle and timing.'
   box.append(note)
+  if(editablePair())box.append(motionComparison(frame))
   for(const [id,number,title] of takes){
     if(!take(id)||(state.motion==='count'&&number==='06'))continue
     const pick=row(number+' · '+title,'',()=>{
