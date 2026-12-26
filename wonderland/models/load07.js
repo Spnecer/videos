@@ -20,13 +20,15 @@ export function sourceURL(file){
   const root='https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/'
   const part=u.pathname.match(/\/rig\/v7\/parts\/([a-z0-9_-]+\.glb)$/)
   if(part)return root+'Tailored-07/Parts/'+part[1]
-  const actor=u.pathname.match(/\/rig\/(fitting7(?:x|y|z|[a-z]{2})|v7|lite7)\/(Alice|Rabbit)\.(glb|w7)$/)
+  const actor=u.pathname.match(/\/rig\/(fitting7(?:x|y|z|[a-z]{2})|v7|lite7)\/(Alice|Rabbit)\.(glb|w7|json)$/)
   if(!actor)return u.href
   const [,edition,name,ext]=actor
   const trial=edition.startsWith('fitting7')?edition.slice(8).toUpperCase():''
-  // Preserve the existing compact payloads on Pages. Subsequent
-  // fitting studies keep both binaries alongside one another in main.
-  if(ext==='w7'&&(!trial||trial.length<2||trial<='AC'))return u.href
+  // Keep the earlier archive paths, and serve the compact 07 cast
+  // directly on Pages. In later studies the joint tables live next to
+  // the binary meshes. These paths also work from the preview server.
+  if(ext==='json'&&(trial.length!==2||trial<'AK'))return u.href
+  if(ext==='w7'&&edition!=='v7'&&(trial.length<2||trial<='AC'))return u.href
   const dir=trial?'Trial-07'+trial:edition==='v7'?'Tailored-07':'Lite-07'
   return root+dir+'/'+name+'.'+ext
 }

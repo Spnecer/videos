@@ -2270,6 +2270,121 @@
       "recover-aj-07",
       "Lifting the head",
       "07AJ · Court bow, frame 89. Watch the pleats and button row move together as Alice rises."
+    ],
+    [
+      "fit-ak-07",
+      "Blinks and bootlaces",
+      "Light 3D · Both eyes move with their sockets and lids. The neckband fits higher at the sides and the bootlaces cross above the leather."
+    ],
+    [
+      "cpp-ak-07",
+      "Copper and wool",
+      "C++ · Shaded triangles · 07AK · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "rust-ak-07",
+      "Ink on paper",
+      "Rust · Illustrated contours · 07AK · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "rabbit-detail-aj-07",
+      "Under the spectacles",
+      "07AJ · The invitation, frame 97. The eyes sit close to the back of the rims."
+    ],
+    [
+      "rabbit-detail-ak-07",
+      "Under the spectacles",
+      "07AK · The invitation, frame 97. The sockets, pupils and lids have moved together. Look for the far pupil inside the right rim."
+    ],
+    [
+      "gaze-aj-07",
+      "Behind the near lens",
+      "07AJ · The invitation, frame 97. The pupil sits to the left of the lens centre."
+    ],
+    [
+      "gaze-ak-07",
+      "Behind the near lens",
+      "07AK · The invitation, frame 97. A slightly darker pupil sits closer to the middle of the near lens."
+    ],
+    [
+      "close-aj-07",
+      "Blink",
+      "07AJ · Count to five, frame 41. The two lids meet at the front of the eye."
+    ],
+    [
+      "close-ak-07",
+      "Blink",
+      "07AK · Count to five, frame 41. Curved corners close the lids at the sides as well."
+    ],
+    [
+      "wave-aj-07",
+      "Halfway through a blink",
+      "07AJ · Wave, frame 34. The lower lids frame the moving eyes."
+    ],
+    [
+      "wave-ak-07",
+      "Halfway through a blink",
+      "07AK · Wave, frame 34. Each upper lid now follows the edge of its own socket."
+    ],
+    [
+      "temple-aj-07",
+      "Blink in profile",
+      "07AJ · Count to five, frame 41. Follow the hinge back to the corner of the eye."
+    ],
+    [
+      "temple-ak-07",
+      "Blink in profile",
+      "07AK · Count to five, frame 41. The two returns meet behind the spectacle arm."
+    ],
+    [
+      "hinge-aj-07",
+      "The lens from the side",
+      "07AJ · Wave, frame 91. Look through the gap between the rim and the brow."
+    ],
+    [
+      "hinge-ak-07",
+      "The lens from the side",
+      "07AK · Wave, frame 91. The eyelids and lashes pass behind the rim as the eye moves."
+    ],
+    [
+      "glance-aj-07",
+      "At the brow",
+      "07AJ · A second glance, frame 96. Watch the raised eyebrow above the pupil."
+    ],
+    [
+      "glance-ak-07",
+      "At the brow",
+      "07AK · A second glance, frame 96. The temple rounds into the cheek beside the moving lids."
+    ],
+    [
+      "freckles-aj-07",
+      "The turn of the cheek",
+      "07AJ · A second glance, frame 75. The cheek falls away beside the nearer eye."
+    ],
+    [
+      "freckles-ak-07",
+      "The turn of the cheek",
+      "07AK · A second glance, frame 75. A fuller cheek follows the same gaze and eyebrow controls."
+    ],
+    [
+      "bite-aj-07",
+      "The Rabbit speaks",
+      "07AJ · Count to five, frame 41. The cheek meets the nose above the opening jaw."
+    ],
+    [
+      "bite-ak-07",
+      "The Rabbit speaks",
+      "07AK · Count to five, frame 41. The nostril edges follow the sides of the nose during the count."
+    ],
+    [
+      "muzzle-aj-07",
+      "The chin from below",
+      "07AJ · Check the time, frame 107. The jaw and neck turn toward the pocket watch."
+    ],
+    [
+      "muzzle-ak-07",
+      "The chin from below",
+      "07AK · Check the time, frame 107. Look below the whiskers at the jaw and the lifted collar seam."
     ]
   ],
   "studies": [
@@ -2911,6 +3026,36 @@
     },
     "fit-aj-07": {
       "edition": "fitting7aj",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-ak-07": {
+      "edition": "fitting7ak",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "cpp-ak-07": {
+      "edition": "fitting7ak",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "rust-ak-07": {
+      "edition": "fitting7ak",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
@@ -4091,6 +4236,66 @@
     },
     "recover-aj-07": {
       "from": "recover-ai-07"
+    },
+    "rabbit-detail-aj-07": {
+      "from": "rabbit-detail-ak-07"
+    },
+    "rabbit-detail-ak-07": {
+      "from": "rabbit-detail-aj-07"
+    },
+    "gaze-aj-07": {
+      "from": "gaze-ak-07"
+    },
+    "gaze-ak-07": {
+      "from": "gaze-aj-07"
+    },
+    "close-aj-07": {
+      "from": "close-ak-07"
+    },
+    "close-ak-07": {
+      "from": "close-aj-07"
+    },
+    "wave-aj-07": {
+      "from": "wave-ak-07"
+    },
+    "wave-ak-07": {
+      "from": "wave-aj-07"
+    },
+    "temple-aj-07": {
+      "from": "temple-ak-07"
+    },
+    "temple-ak-07": {
+      "from": "temple-aj-07"
+    },
+    "hinge-aj-07": {
+      "from": "hinge-ak-07"
+    },
+    "hinge-ak-07": {
+      "from": "hinge-aj-07"
+    },
+    "glance-aj-07": {
+      "from": "glance-ak-07"
+    },
+    "glance-ak-07": {
+      "from": "glance-aj-07"
+    },
+    "freckles-aj-07": {
+      "from": "freckles-ak-07"
+    },
+    "freckles-ak-07": {
+      "from": "freckles-aj-07"
+    },
+    "bite-aj-07": {
+      "from": "bite-ak-07"
+    },
+    "bite-ak-07": {
+      "from": "bite-aj-07"
+    },
+    "muzzle-aj-07": {
+      "from": "muzzle-ak-07"
+    },
+    "muzzle-ak-07": {
+      "from": "muzzle-aj-07"
     }
   }
 }

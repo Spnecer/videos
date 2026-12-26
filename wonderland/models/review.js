@@ -224,17 +224,20 @@ async function start(){
   const data=local?cfg.items:(await (await fetch('./versions.json')).json()).renders
   for(const [id,title,path] of [...data].reverse()){
     const m=/^fit-([a-z]{2}|z)-07$/.exec(id)
-    if(!m&&!/^tailored-07$|^(cpp|rust)-07$/.test(id))continue
-    const code=m?'07'+m[1].toUpperCase():id==='tailored-07'?'07':id==='cpp-07'?'C++':'Rust'
+    const native=/^(cpp|rust)(?:-([a-z]{2}))?-07$/.exec(id)
+    if(!m&&!native&&id!=='tailored-07')continue
+    const code=m?'07'+m[1].toUpperCase():native?(native[1]==='cpp'?'C++':'Rust')+' 07'+(native[2]||'').toUpperCase():'07'
     library.push([id,code+' · '+title])
     files.set(id,local?path:'versions/'+id+'/cast.webp')
   }
   if(library.length<2)throw Error('Two cast images are needed.')
   options()
   const args=new URLSearchParams(location.hash.slice(1))
-  const ids=library.map(t=>t[0]),latest=ids.includes('tailored-07')?'tailored-07':ids[0]
+  const ids=library.map(t=>t[0]),latest=ids.includes('tailored-07')?'tailored-07':ids.find(k=>k.startsWith('fit-'))||ids[0]
   const second=ids.includes(args.get('v'))?args.get('v'):latest
-  const first=reference?'ref':ids[ids.indexOf(second)+1]||ids[0]
+  const alternate=second.replace(/^cpp-/,'C-').replace(/^rust-/,'cpp-').replace(/^C-/,'rust-')
+  const prior=ids.slice(ids.indexOf(second)+1).find(k=>k.startsWith('fit-'))
+  const first=reference?'ref':alternate!==second&&ids.includes(alternate)?alternate:prior||ids.find(k=>k!==second)
   fields[0].value=ids.includes(args.get('from'))?args.get('from'):first
   fields[1].value=reference&&args.get('v')==='ref'?'ref':second
   if(!reference&&(args.get('from')==='ref'||args.get('v')==='ref'))say('Choose the reference image again to restore the comparison.')
