@@ -14,6 +14,7 @@ const bounds=(v,a,b)=>Math.max(a,Math.min(v,b))
 let box={x:426.5,y:438,w:853,h:877},factor=1,mode='pair',pos=.5,blend=.5
 let library=[],local,files=new Map(),home,reference='',url='',ready,turn=0
 let selected=[],drag,tipTimer
+const detailLinks=new Map()
 const label=id=>id==='ref'?'Reference':library.find(v=>v[0]===id)?.[1]||''
 function say(msg){
   $('#tip').textContent=msg;$('#tip').hidden=false
@@ -37,7 +38,10 @@ function save(){
   history.replaceState(null,'','#'+p)
   const target=fields[1].value==='ref'?fields[0].value:fields[1].value
   $('#home').href=home+'#v='+target
-  $('#model').href=home+'#v='+target+'&view=3d&actor=cast&motion=portrait&frame=97'
+  const actor=detailLinks.get(target)
+  const model=actor?actor.id:target
+  $('#model').hidden=!model
+  if(model)$('#model').href=home+'#v='+model+'&view=3d&actor=cast&motion=portrait&frame=97'
 }
 function crop(key){
   const [,x,y,w,h]=positions[key]
@@ -62,6 +66,14 @@ function imageOf(id){
   return new Promise((resolve,reject)=>{
     const image=new Image()
     image.onload=()=>{
+      if(detailLinks.has(id)){
+        // A detail already has its own camera. Fit the full image without
+        // applying the taller cast crop, and keep the original proportions.
+        const width=image.naturalWidth,height=image.naturalHeight
+        const k=Math.min(853/width,877/height)
+        resolve({image,top:0,width,height,w:k*width,h:k*height})
+        return
+      }
       // Locate the cast panel in a Wonderland catalogue screenshot.
       const ratio=image.naturalWidth/image.naturalHeight
       const panel=id==='ref'&&Math.abs(ratio-1487/1058)<.015
@@ -82,6 +94,11 @@ async function render(){
     const decoded=await Promise.all(values.map(imageOf))
     if(rev!==turn)return
     selected=decoded
+    const detail=values.some(id=>detailLinks.has(id))
+    const focus=$('#focus')
+    focus.options[0].textContent=detail?'Whole image':'Full cast'
+    for(const option of focus.options)option.disabled=detail&&option.value!=='cast'
+    if(detail&&focus.value!=='cast')crop('cast')
     $('#notice').hidden=true
     canvas.dataset.left=values[0];canvas.dataset.right=values[1]
     draw();save()
@@ -104,7 +121,7 @@ function draw(){
   ctx.fillStyle='#efe5d8';ctx.fillRect(0,0,w,h)
   const lim=(value,span,size)=>span>=size?size/2:bounds(value,span/2,size-span/2)
   const cx=lim(box.x,p/s,853),cy=lim(box.y,h/s,877)
-  for(const [i,{image,top,width,height}] of selected.entries()){
+  for(const [i,{image,top,width,height,w:fw=853,h:fh=877}] of selected.entries()){
     ctx.save()
     ctx.beginPath()
     if(mode==='pair')ctx.rect(i*p,0,p,h)
@@ -112,7 +129,7 @@ function draw(){
     ctx.clip()
     if(i&&mode==='blend')ctx.globalAlpha=blend
     const x=(mode==='pair'?i*p:0)+p/2-s*cx,y=h/2-s*cy
-    ctx.drawImage(image,0,top,width,height,x,y,853*s,877*s)
+    ctx.drawImage(image,0,top,width,height,x+s*(853-fw)/2,y+s*(877-fh)/2,fw*s,fh*s)
     ctx.restore()
   }
   if(mode==='pair'){
@@ -221,7 +238,9 @@ async function start(){
   local=cfg.items?.length
   home=cfg.home||'./'
   reference=cfg.ref||''
-  const data=local?cfg.items:(await (await fetch('./versions.json')).json()).renders
+  const args=new URLSearchParams(location.hash.slice(1))
+  const history=local?null:await (await fetch('./versions.json')).json()
+  const data=local?cfg.items:history.renders
   for(const [id,title,path] of [...data].reverse()){
     const m=/^fit-([a-z]{2}|z)-07$/.exec(id)
     const native=/^(cpp|rust)(?:-([a-z]{2}))?-07$/.exec(id)
@@ -230,15 +249,31 @@ async function start(){
     library.push([id,code+' · '+title])
     files.set(id,local?path:'versions/'+id+'/cast.webp')
   }
+  if(!local){
+    const rows=[...data,...history.studies]
+    const requested=[args.get('from')||history.proofs?.[args.get('v')]?.from,args.get('v')]
+    for(const key of requested){
+      if(!key||files.has(key))continue
+      const row=rows.find(([id])=>id===key)
+      if(!row)continue
+      const [,title,note]=row
+      const code=/\b07[A-Z]{1,2}\b/.exec(note||'')?.[0]
+      const fit=code?'fit-'+code.slice(2).toLowerCase()+'-07':''
+      const model=history.rigs?.[key]?.pair?key:files.has(fit)?fit:''
+      detailLinks.set(key,{id:model})
+      library.push([key,code?code+' · '+title:title])
+      files.set(key,'versions/'+key+'/cast.webp')
+    }
+  }
   if(library.length<2)throw Error('Two cast images are needed.')
   options()
-  const args=new URLSearchParams(location.hash.slice(1))
   const ids=library.map(t=>t[0]),latest=ids.includes('tailored-07')?'tailored-07':ids.find(k=>k.startsWith('fit-'))||ids[0]
   const second=ids.includes(args.get('v'))?args.get('v'):latest
   const alternate=second.replace(/^cpp-/,'C-').replace(/^rust-/,'cpp-').replace(/^C-/,'rust-')
   const prior=ids.slice(ids.indexOf(second)+1).find(k=>k.startsWith('fit-'))
   const first=reference?'ref':alternate!==second&&ids.includes(alternate)?alternate:prior||ids.find(k=>k!==second)
-  fields[0].value=ids.includes(args.get('from'))?args.get('from'):first
+  const from=args.get('from')||history?.proofs?.[second]?.from
+  fields[0].value=ids.includes(from)?from:first
   fields[1].value=reference&&args.get('v')==='ref'?'ref':second
   if(!reference&&(args.get('from')==='ref'||args.get('v')==='ref'))say('Choose the reference image again to restore the comparison.')
   for(const [key,[name]] of Object.entries(positions))$('#focus').add(new Option(name,key))

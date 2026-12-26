@@ -1,5 +1,5 @@
 // Deep links contain a revision and a view, so adding a new render never moves an old link.
-import {sourceURL} from './load07.js?edition=7ak'
+import {sourceURL} from './load07.js?edition=7al'
 const $=s=>document.querySelector(s)
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-')
@@ -36,7 +36,19 @@ const [archive,parts]=await Promise.all([json('./versions.json'),json('./models/
   throw error
 })
 const revisions=[...archive.renders,...archive.studies]
-const get=id=>revisions.find(row=>row[0]===id)
+const byRevision=new Map(revisions.map(row=>[row[0],row]))
+const get=id=>byRevision.get(id)
+const detailKeys=new Set([...archive.studies.map(r=>r[0]),...Object.keys(archive.proofs||{})])
+const portraits=archive.renders.filter(([id])=>!detailKeys.has(id))
+const closeups=revisions.filter(([id])=>detailKeys.has(id))
+function renderName(id){
+  const [,title,note]=get(id)
+  const fit=/^fit-([a-z]{1,2})-07$/.exec(id)
+  const code=fit?'07'+fit[1].toUpperCase():/\b07[A-Z]{1,2}\b/.exec(note||'')?.[0]
+  const native=/^(cpp|rust)-(?:([a-z]{2})-)?(\d{2})$/.exec(id)
+  if(native)return (native[1]==='cpp'?'C++':'Rust')+' '+native[3]+(native[2]||'').toUpperCase()+' · '+title
+  return code&&!title.includes(code)?code+' · '+title:title
+}
 const latest=archive.featured
 $('.brand').href='#v='+latest
 const person={alice:'Alice',rabbit:'White Rabbit'}
@@ -98,13 +110,13 @@ function parse(){
   const rig=archive.rigs?.[v]
   const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
   if(rig?.actor==='machine'&&choices.includes('watch'))choices.splice(choices.indexOf('watch'),1)
-  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','v7'].includes(rig?.edition))choices.push('curiosity')
+  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','v7'].includes(rig?.edition))choices.push('curiosity')
   if(!piece?.names&&(['v4','v5','v6','v7'].includes(rig?.edition)||rig?.actor==='machine')){
     choices.push('steps','drill')
     if(actor==='alice'&&rig.edition==='v7'&&rig.pair)choices.push('rise')
     if(!rig.pair&&rig.actor!=='rabbit')choices.push('suspension')
   }
-  if(!piece?.names&&['fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','v7'].includes(rig?.edition))choices.splice(2,0,'count')
+  if(!piece?.names&&['fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','v7'].includes(rig?.edition))choices.splice(2,0,'count')
   const assetPlay=piece?.kit==='v7'&&!!piece.names
   if(assetPlay){
     const clips=piece.motions||[]
@@ -234,7 +246,7 @@ function row(title,subtitle,action,selected=false,pic=''){
 }
 function editablePair(){
   const rig=archive.rigs?.[state.v]
-  return ['fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak'].includes(rig?.edition)||rig?.edition==='v7'&&rig.pair
+  return ['fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al'].includes(rig?.edition)||rig?.edition==='v7'&&rig.pair
 }
 function editStudy(actor,mode){
   const rig=archive.rigs[state.v]
@@ -265,6 +277,7 @@ function editStudy(actor,mode){
   location.href=(preview?'rig/'+rig.edition.replace('fitting7','07')+'.html#':'rig/#')+q
 }
 function previous(id){
+  if(id==='fit-al-07')return 'fit-ak-07'
   if(id==='fit-ak-07')return 'fit-aj-07'
   if(id==='fit-aj-07')return 'fit-ai-07'
   if(id==='fit-ai-07')return 'fit-ah-07'
@@ -303,36 +316,37 @@ function timeline(){
   const help=document.createElement('small')
   help.className='history-note'
   help.setAttribute('role','status')
-  const current=get(state.v)[1]
+  const current=renderName(state.v)
   function make([id,label,note]){
     const item=document.createElement('div')
     item.className='history-item'
-    const main=row(label,note,()=>go({v:id}),state.v===id,'versions/'+id+'/thumb.webp')
+    const main=row(renderName(id),note,()=>go({v:id}),state.v===id,'versions/'+id+'/thumb.webp')
     item.append(main)
     if(id!==state.v){
       const swap=document.createElement('button')
       swap.className='pair-against'
-      swap.title='Compare '+label+' with '+current
+      swap.title='Compare '+renderName(id)+' with '+current
       swap.setAttribute('aria-label',swap.title)
       swap.innerHTML=icon('split')
       swap.onclick=()=>go({from:id,v:state.v,view:'compare'})
       item.append(swap)
     }
     const rig=archive.rigs?.[id]
-    const tag=archive.studies.some(r=>r[0]===id)?'close':/^(cpp|rust)-/.test(id)?'native':
+    const tag=detailKeys.has(id)?'close':/^(cpp|rust)-/.test(id)?'native':
       rig?.pair||['first-cast','studio','portrait','linen'].includes(id)?'pairs':
       rig?.motion||/^(steps-04|swing|drill|palm|balance|knee|wrist|grip|reaching|weight)/.test(id)?'move':'fit'
-    const text=[label,note,id,id.replaceAll('-',' '),rig?.motion,modes[rig?.motion],rig?.actor].join(' ').toLowerCase()
+    const text=[renderName(id),note,id,id.replaceAll('-',' '),rig?.motion,modes[rig?.motion],rig?.actor].join(' ').toLowerCase()
     return {item,tag,text}
   }
-  const main=archive.renders.slice().reverse().map(make)
-  const detail=archive.studies.slice().reverse().map(make)
+  const main=portraits.slice().reverse().map(make)
+  const detail=closeups.slice().reverse().map(make)
   const group=document.createElement('details')
   const summary=document.createElement('summary')
   group.append(summary,...detail.map(r=>r.item))
   const barInput=bar.querySelector('input'),filter=bar.querySelector('select')
   function refresh(){
-    const tokens=barInput.value.toLowerCase().trim().split(/\s+/)
+    const query=barInput.value.toLowerCase().trim().replace(/\bfit[\s-]([a-z]{2})\b(?!-07)/g,'fit-$1-07')
+    const tokens=query.split(/\s+/)
     const category=filter.value
     const count=rows=>rows.filter(({item,text,tag})=>{
       item.hidden=(category!=='all'&&category!==tag)||!tokens.every(word=>text.includes(word))
@@ -340,7 +354,7 @@ function timeline(){
     }).length
     const regular=count(main),details=count(detail)
     group.hidden=!details
-    group.open=!!details&&(!!barInput.value.trim()||category==='close'||archive.studies.some(r=>r[0]===state.v))
+    group.open=!!details&&(!!barInput.value.trim()||category==='close'||detailKeys.has(state.v))
     summary.textContent='Detail studies ('+details+')'
     help.textContent=regular+details?(regular+details)+' found · Use the split icon to compare with '+current:'No matching renders. Try a different name or category.'
     modal.scrollTop=0
@@ -355,7 +369,7 @@ $('#motions').onclick=()=>{
   for(const mode of state.choices)box.append(row(modes[mode],'',()=>state.view==='3d'&&viewerReady?setMotion(mode):live(true,mode),state.motion===mode))
   if(editablePair()){
     const who=state.actor==='rabbit'?'rabbit':'alice'
-    if(who==='alice'&&['fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','v7'].includes(archive.rigs[state.v].edition)){
+    if(who==='alice'&&['fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','v7'].includes(archive.rigs[state.v].edition)){
       box.append(row('Inside the boot','See the toe hinges and the shoe rise together',()=>editStudy('alice','toes')))
     }
     box.append(row('Motion studio','Pose '+person[who]+' or record a sequence',()=>editStudy(who,'studio')))
@@ -403,7 +417,7 @@ $('#files').onclick=()=>{
 
       }
     }
-    if(rig.pair&&['fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak'].includes(rig.edition)){
+    if(rig.pair&&['fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al'].includes(rig.edition)){
       const kit='https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Mechanism/study-04/'
       box.append(row('FreeCAD skeleton','206 solids and 97 angle controls · FCStd',kit+'Mechanism-04.FCStd'))
       box.append(row('Blender skeleton','124 muscle, tendon and ligament paths · BLEND',kit+'Mechanism-04.blend'))
@@ -538,7 +552,7 @@ async function paint(canvas,id){
   const w=canvas.width=Math.round(canvas.clientWidth*scale),h=canvas.height=Math.round(canvas.clientHeight*scale)
   if(!w||!h)return
   const ctx=canvas.getContext('2d',{alpha:false})
-  const separated=state.view==='compare'||archive.studies.some(r=>r[0]===id)||id==='first-cast'
+  const separated=state.view==='compare'||detailKeys.has(id)||id==='first-cast'
   const top=separated?Math.round(58*scale):w/scale<635?Math.round(36*scale):0
   const bottom=separated?Math.round(65*scale):Math.round(Math.max(0,73*scale-h*.102))
   const f=Math.min(w/img.width,(h-top-bottom)/img.height)
@@ -592,7 +606,7 @@ async function load3D(ticket,retrying=false){
   webgl.style.visibility='hidden'
   message(retrying?'Trying the other detail level…':'Loading 3D…')
   try{
-    const {createViewer}=await import('./viewer.js?edition=7ak')
+    const {createViewer}=await import('./viewer.js?edition=7al')
     if(ticket!==seq)return
     if(!viewer)viewer=await createViewer(webgl,{onFrame:progress,onOrbit:key=>{
       if(!viewerReady||!state.tracked)return
@@ -661,9 +675,9 @@ $('#reset-view').onclick=()=>{
   playing=false;updateMotion()
 }
 for(const s of [$('#a'),$('#b')]){
-  for(const [label,rows] of [['Cast',archive.renders],['Details',archive.studies]]){
+  for(const [label,rows] of [['Cast',portraits],['Details',closeups]]){
     const group=document.createElement('optgroup');group.label=label
-    for(const [key,title] of rows)group.append(new Option(title,key))
+    for(const [key] of rows)group.append(new Option(renderName(key),key))
     s.append(group)
   }
   s.onchange=()=>go({v:$('#b').value,from:$('#a').value,view:'compare'})
@@ -673,6 +687,7 @@ for(const s of [$('#a'),$('#b')]){
 // having to run two complete scenes at once.
 const takes=[
   ['tailored-07','07','Complete wardrobe'],
+  ['fit-al-07','07AL','Pleats and sleeves'],
   ['fit-ak-07','07AK','Blinks and bootlaces'],
   ['fit-aj-07','07AJ','Blouse and collar'],
   ['fit-ai-07','07AI','A softer fold'],
@@ -745,7 +760,7 @@ function show(){
   $('#motions').hidden=!!state.proof||state.choices.length<2
   $('#playback').hidden=!!state.proof
   $('#playback').style.paddingRight=state.choices.length<2?'.6em':''
-  $('#version span').textContent=is3d?state.piece?.label||person[state.actor]||(state.actor==='chain'?'Chain rig':'Three.js · Cast'):get(state.v)[1]
+  $('#version span').textContent=is3d?state.piece?.label||person[state.actor]||(state.actor==='chain'?'Chain rig':'Three.js · Cast'):renderName(state.v)
   if(canMatch()){
     const name=state.actor==='cast'?'Cast':person[state.actor]
     $('#version span').textContent=take(state.v)[1]+' · '+name
