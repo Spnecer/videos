@@ -1,4 +1,4 @@
-// Unpack only a static, local companion file. The original GLB is always available.
+// Unpack the lossless companion file. The original GLB is always available.
 import {transform} from './buffer07.js'
 self.onmessage=async({data:url})=>{
   try{

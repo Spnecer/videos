@@ -1465,6 +1465,116 @@
       "lace-ac-07",
       "On one foot",
       "07AC · Ballet balance, frame 94. The left boot clears the lace edging by 2.49 mm."
+    ],
+    [
+      "fit-ad-07",
+      "Gold and amber",
+      "Light 3D · A pierced gold barrette, flush amber irises, and a jaw that opens beneath the incisors. Try A second glance from the front and side."
+    ],
+    [
+      "rabbit-detail-ac-07",
+      "Before the new muzzle",
+      "07AC · The invitation, frame 97. The crease below the nose sits above the cheek pads."
+    ],
+    [
+      "jaw-peak-ac-07",
+      "Upper teeth at the turn",
+      "07AC · Count to five, frame 71. The chin can clip the edge of the two incisors at this angle."
+    ],
+    [
+      "jaw-stop-ac-07",
+      "First jaw limit",
+      "07AC · A 22° manual opening at frame 97. The teeth have passed the original pocket, and the chin presses against the clothes."
+    ],
+    [
+      "iris75-ad1-07",
+      "First amber inlay",
+      "07AD study 1 · A second glance, frame 75. A single sphere carries the pupil, iris, rim, white and catchlights."
+    ],
+    [
+      "iris87-ad1-07",
+      "Rolling the eye",
+      "07AD study 1 · A second glance, frame 87. The pupil turns on its own joint under the lid."
+    ],
+    [
+      "blink-ad1-07",
+      "White corner",
+      "07AD study 1 · The invitation, frame 48. A lighter patch shows at the outside corner of the closed lid."
+    ],
+    [
+      "iris75-ad-07",
+      "Amber at the hinge",
+      "07AD · A second glance, frame 75. The lid now matches the complexion of the temple."
+    ],
+    [
+      "iris87-ad-07",
+      "Turning toward the light",
+      "07AD · Frame 87 of the same turn. The two corners remain anchored while the iris moves."
+    ],
+    [
+      "blink-ad-07",
+      "Closing the corner",
+      "07AD · The invitation, frame 48. The temple now covers the outer return, with matching pigment on the eyelid."
+    ],
+    [
+      "portrait-ad-07",
+      "Gold in her hair",
+      "07AD · Two small flowers, a hinge, a spring pin and four comb teeth form the new hair clip. Compare both the pin and the eye inlay."
+    ],
+    [
+      "cheek-ad-07",
+      "Looking up",
+      "07AD · The invitation, frame 97. A second angle on the freckled cheek, nose and eyelid."
+    ],
+    [
+      "smile-ad-07",
+      "A closer look",
+      "07AD · The upper teeth move with the head while the lower lip follows the jaw."
+    ],
+    [
+      "ear-ad-07",
+      "Beneath the pin",
+      "07AD · The invitation, frame 97. Follow the lock of hair behind the ear from the side."
+    ],
+    [
+      "rabbit-detail-ad-07",
+      "Under the spectacles",
+      "07AD · The invitation, frame 97. The centre seam follows the cheek pads below the nose."
+    ],
+    [
+      "collar-ad-07",
+      "A turn in profile",
+      "07AD · The same six whiskers and nose in profile, with the head lifted above the cravat."
+    ],
+    [
+      "jaw-rest-ad-07",
+      "Resting the chin",
+      "07AD · Count to five, frame 98. The chin has room for both teeth when the mouth closes."
+    ],
+    [
+      "jaw-peak-ad-07",
+      "Opening the mouth",
+      "07AD · Count to five, frame 71. At 7.51°, the lower jaw passes the two incisors. A little cheek fur brushes the teeth."
+    ],
+    [
+      "jaw-stop-ad-07",
+      "At the jaw limit",
+      "07AD · A manual 22° opening in The invitation. The chin clears the enamel but presses into the lapel at this head angle."
+    ],
+    [
+      "lid-ad-07",
+      "Inside the frame",
+      "07AD · A second glance, frame 26. Inspect the rolled lid above the iris through the far lens."
+    ],
+    [
+      "lashes-ad-07",
+      "Through the lens",
+      "07AD · Count to five, frame 40. The lashes approach the inside of the lens without reaching it."
+    ],
+    [
+      "chin-ad-07",
+      "Beneath the chin",
+      "07AD · Check the time, frame 107. A low view of the turn above the raised collar."
     ]
   ],
   "studies": [
@@ -2036,6 +2146,16 @@
     },
     "fit-ac-07": {
       "edition": "fitting7ac",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-ad-07": {
+      "edition": "fitting7ad",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
@@ -2754,6 +2874,69 @@
     },
     "lace-ac-07": {
       "from": "lace-ab-07"
+    },
+    "rabbit-detail-ac-07": {
+      "from": "collar-ac-07"
+    },
+    "jaw-peak-ac-07": {
+      "from": "rabbit-detail-ac-07"
+    },
+    "jaw-stop-ac-07": {
+      "from": "jaw-peak-ac-07"
+    },
+    "iris75-ad1-07": {
+      "from": "smile-ac-07"
+    },
+    "iris87-ad1-07": {
+      "from": "iris75-ad1-07"
+    },
+    "blink-ad1-07": {
+      "from": "blink-ac-07"
+    },
+    "iris75-ad-07": {
+      "from": "iris75-ad1-07"
+    },
+    "iris87-ad-07": {
+      "from": "iris87-ad1-07"
+    },
+    "blink-ad-07": {
+      "from": "blink-ad1-07"
+    },
+    "portrait-ad-07": {
+      "from": "portrait-ac-07"
+    },
+    "cheek-ad-07": {
+      "from": "cheek-ac-07"
+    },
+    "smile-ad-07": {
+      "from": "smile-ac-07"
+    },
+    "ear-ad-07": {
+      "from": "ear-ac-07"
+    },
+    "rabbit-detail-ad-07": {
+      "from": "rabbit-detail-ac-07"
+    },
+    "collar-ad-07": {
+      "from": "collar-ac-07"
+    },
+    "jaw-rest-ad-07": {
+      "from": "jaw-peak-ac-07"
+    },
+    "jaw-peak-ad-07": {
+      "from": "jaw-peak-ac-07"
+    },
+    "jaw-stop-ad-07": {
+      "from": "jaw-stop-ac-07"
+    },
+    "lid-ad-07": {
+      "from": "rabbit-detail-ad-07"
+    },
+    "lashes-ad-07": {
+      "from": "lid-ad-07"
+    },
+    "chin-ad-07": {
+      "from": "collar-ad-07"
     }
   }
 }
