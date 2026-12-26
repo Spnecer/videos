@@ -201,6 +201,33 @@ function row(title,subtitle,action,selected=false,pic=''){
   else b.onclick=()=>{modal.close();action()}
   return b
 }
+function editablePair(){
+  const rig=archive.rigs?.[state.v]
+  return rig?.edition==='fitting7z'||rig?.edition==='v7'&&rig.pair
+}
+function editStudy(actor,mode){
+  const rig=archive.rigs[state.v]
+  const preview=rig.edition==='fitting7z'
+  const [frame,last]=state.tracked&&viewerReady?viewer.progress()||[]:[]
+  const time=last>1?((frame-1)/(last-1)).toFixed(6):rig.time??.5
+  const motion=state.motion==='turntable'?'portrait':state.motion
+  const q=new URLSearchParams({actor,edition:'v7',motion,time,camera:state.facing||'front'})
+  if(mode==='watch'){
+    q.set('focus','chain');q.set('drag','hands')
+    if(!['watch','portrait','count'].includes(motion)){q.set('motion','portrait');q.set('time','.5')}
+  }
+  if(mode==='split'){
+    q.set('split','50')
+    if(actor==='alice')q.set('inside','1')
+    else q.set('focus','torso')
+  }
+  if(mode==='kit'||mode==='studio'&&state.assetPlay){
+    q.set('kit','1');q.set('take','clip')
+    if(state.assetPlay&&state.piece.actor===actor)q.set('set',state.piece.key)
+  }
+  if(mode==='studio')q.set('studio','1')
+  location.href=(preview?'rig/07z.html#':'rig/#')+q
+}
 function previous(id){
   if(id==='fit-z-07')return 'inside-y-07'
   if(id==='inside-y-07')return 'balance-x-07'
@@ -275,7 +302,11 @@ $('#version').onclick=$('#archive').onclick=timeline
 $('#motions').onclick=()=>{
   const box=dialog('Choose animation')
   for(const mode of state.choices)box.append(row(modes[mode],'',()=>state.view==='3d'&&viewerReady?setMotion(mode):live(true,mode),state.motion===mode))
-  if(['v4','v5','v6','v7'].includes(archive.rigs?.[state.v]?.edition)||archive.rigs?.[state.v]?.actor==='machine')
+  if(editablePair()){
+    const who=state.actor==='rabbit'?'rabbit':'alice'
+    box.append(row('Motion studio','Pose '+person[who]+' or record a sequence',()=>editStudy(who,'studio')))
+    box.append(row('Split view · '+person[who],who==='alice'?'See the skeleton under the dress':'See the layers under the coat',()=>editStudy(who,'split')))
+  }else if(['v4','v5','v6','v7'].includes(archive.rigs?.[state.v]?.edition)||archive.rigs?.[state.v]?.actor==='machine')
     box.append(row('Motion studio','Pose, sequence and import a BVH file',()=>{
       const rig=archive.rigs[state.v]
       const actor=rig.actor==='machine'?'machine':state.actor==='rabbit'||state.actor==='alice'?state.actor:'alice'
@@ -300,6 +331,13 @@ $('#files').onclick=()=>{
   if(/^(cpp|rust)-/.test(state.v))for(const actor of ['alice','rabbit'])box.append(row(person[actor],'Individual render · WebP','versions/'+state.v+'/'+actor+'.webp'))
   const rig=archive.rigs?.[state.v]
   if(rig){
+    if(editablePair()){
+      const order=state.actor==='rabbit'?['rabbit','alice']:['alice','rabbit']
+      for(const actor of order){
+        box.append(row('Split view · '+person[actor],actor==='alice'?'Dress and skeleton in motion':'Look inside the moving coat',()=>editStudy(actor,'split')))
+        box.append(row('Build a set · '+person[actor],'Pick pieces to save on one skeleton',()=>editStudy(actor,'kit')))
+      }
+    }
     for(const actor of rig.actor==='machine'?['Mechanism']:['Alice','Rabbit'])
       box.append(row(actor,'Joint study · GLB',sourceURL('rig/'+rig.edition+'/'+actor+'.glb')))
     if(rig.pair&&rig.edition==='v7'){
@@ -307,10 +345,7 @@ $('#files').onclick=()=>{
       for(const actor of [chosen,chosen==='rabbit'?'alice':'rabbit']){
         const file=actor==='alice'?'Alice':'Rabbit'
         box.append(row(person[actor]+' · Lite','Lower triangle count · GLB',sourceURL('rig/lite7/'+file+'.glb')))
-        box.append(row('Build a set · '+person[actor],'Pick pieces to save on one skeleton',()=>{
-          const q=new URLSearchParams({actor,edition:'v7',kit:'1',motion:'portrait',time:'.5'})
-          location.href='rig/#'+q
-        }))
+
       }
     }
     if(rig.actor==='machine'&&rig.edition==='v7'){
@@ -353,6 +388,7 @@ $('#copy').onclick=async()=>{
 $('.dismiss').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
 function selectActor(actor,piece){
+  if(actor==='chain'&&!piece&&editablePair())return editStudy('rabbit','watch')
   if(actor==='chain'&&!piece&&['v6','v7'].includes(collection[0]?.kit)){
     location.href='rig/#actor=rabbit&edition='+collection[0].kit+'&focus=chain&motion=portrait&time=.5&drag=hands'
     return

@@ -252,7 +252,12 @@ export function compose(keys,seconds,axes){
     const from=dense.poses[i-1],to=dense.poses[i]
     for(let n=0;n<ticks;n++){
       const u=n/ticks,t=u*u*(3-2*u),frame={}
-      for(const [k,v] of Object.entries(from))frame[k]=v.map((a,j)=>Math.round((a+(to[k][j]-a)*t)*1e5)/1e5)
+      for(const [k,v] of Object.entries(from))frame[k]=v.map((a,j)=>{
+        const delta=to[k][j]-a
+        const short=k==='Root'&&j===2&&Math.abs(delta)>180
+        const value=a+(short?delta-360*Math.sign(delta):delta)*t
+        return Math.round((short?(value+540)%360-180:value)*1e5)/1e5
+      })
       poses.push(frame)
     }
   }
@@ -309,7 +314,16 @@ export function followThrough(frames,seconds,axes,amount=1){
       add('Curl'+side,curl,1.81,.53)
       const lag=pose['Curl'+side]||[]
       add('CurlTip'+side,curl.map((v,j)=>.63*v+.81*((lag[j]||0)-at(i,'Curl'+side,j))),1.33,.46)
-      add('Ear'+side,[s*(-.044*ht-.005*ax),.056*hp+.005*af,-.041*s*hy],2.08,.41)
+      const ear=[s*(-.044*ht-.005*ax),.056*hp+.005*af,-.041*s*hy]
+      add('Ear'+side,ear,2.08,.41)
+      // Drive the small joint from the moving ear base as well as the head.
+      // Keep any hand-keyed tip motion under this separate dynamic layer.
+      const base=pose['Ear'+side]||[]
+      add('EarTip'+side,ear.map((v,j)=>{
+        const earSpeed=angular(i,'Ear'+side,j)
+        const baseLag=(base[j]||0)-at(i,'Ear'+side,j)
+        return 18*Math.tanh((.67*baseLag+.24*v-.061*earSpeed)/18)
+      }),2.852,.414)
     }
     add('Tail',[-.08*angular(i,'Spine',0)+.0045*af],2.53,.49)
     poses.push(pose)
