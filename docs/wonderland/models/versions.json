@@ -1125,6 +1125,41 @@
       "aperture-y-07",
       "Pocket · The outer layer",
       "Blender · The guide, binding and chain at frame 137"
+    ],
+    [
+      "fit-z-07",
+      "The cutaway coat",
+      "Light 3D · Reshaped tails, seated curls, leather toe caps and a fitted watch bearing. The high collar still catches in the bow."
+    ],
+    [
+      "binding-y-07",
+      "The waistcoat opening",
+      "07Y · Frame 137. The gilt binding clears the wire by 0.45 mm."
+    ],
+    [
+      "crossing-y-07",
+      "Where the chain bends",
+      "07Y · Frame 104. Links 17 and 18 pass within 0.14 mm of each other."
+    ],
+    [
+      "locks-y-07",
+      "Curls over the cuff",
+      "07Y · From behind at frame 123, a lock crosses the undersleeve."
+    ],
+    [
+      "locks-z-07",
+      "Room for the sleeve",
+      "07Z · Same camera and pose, with the inner locks combed back from the moving sleeve."
+    ],
+    [
+      "lash-y-07",
+      "Flyaways across the brow",
+      "07Y · A loose strand grazes the upper lid as Alice blinks."
+    ],
+    [
+      "lash-z-07",
+      "The eye and the fringe",
+      "07Z · A looser fringe at the brow keeps both lids free to move."
     ]
   ],
   "studies": [
@@ -1663,6 +1698,16 @@
       "motion": "portrait",
       "preview": true,
       "pair": true
+    },
+    "fit-z-07": {
+      "edition": "fitting7z",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
     }
   },
   "catalogue": "v6",
@@ -2182,6 +2227,24 @@
     },
     "aperture-y-07": {
       "from": "pocket-x-07"
+    },
+    "binding-y-07": {
+      "from": "aperture-y-07"
+    },
+    "crossing-y-07": {
+      "from": "tight-v-07"
+    },
+    "locks-y-07": {
+      "from": "inside-y-07"
+    },
+    "locks-z-07": {
+      "from": "locks-y-07"
+    },
+    "lash-y-07": {
+      "from": "inside-y-07"
+    },
+    "lash-z-07": {
+      "from": "lash-y-07"
     }
   }
 }
