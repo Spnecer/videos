@@ -67,12 +67,12 @@ function parse(){
   const rig=archive.rigs?.[v]
   const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
   if(rig?.actor==='machine'&&choices.includes('watch'))choices.splice(choices.indexOf('watch'),1)
-  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','v7'].includes(rig?.edition))choices.push('curiosity')
+  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','v7'].includes(rig?.edition))choices.push('curiosity')
   if(!piece?.names&&(['v4','v5','v6','v7'].includes(rig?.edition)||rig?.actor==='machine')){
     choices.push('steps','drill')
     if(!rig.pair&&rig.actor!=='rabbit')choices.push('suspension')
   }
-  if(!piece?.names&&['fitting7d','fitting7k','fitting7u','fitting7x','v7'].includes(rig?.edition))choices.splice(2,0,'count')
+  if(!piece?.names&&['fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','v7'].includes(rig?.edition))choices.splice(2,0,'count')
   const assetPlay=piece?.kit==='v7'&&!!piece.names
   if(assetPlay){
     const clips=piece.motions||[]
@@ -201,6 +201,7 @@ function row(title,subtitle,action,selected=false,pic=''){
   return b
 }
 function previous(id){
+  if(id==='inside-y-07')return 'balance-x-07'
   if(id==='balance-x-07')return 'ear-motion-07'
   const before=archive.proofs?.[id]?.from
   if(get(before))return before
@@ -292,6 +293,7 @@ $('#files').onclick=()=>{
   box.append(row(get(state.v)[1],'Rendered image · WebP',source(state.v)))
   if(state.view==='compare')box.append(row(get(state.from)[1],'Left image · WebP',source(state.from)))
   box.append(row('Compare watch fittings','Inspect two synchronized chains in 3D',()=>{location.href='links/'}))
+  box.append(row('Inside the pocket','Compare the shirt and chain in 07X and 07Y',()=>{location.href='links/pocket.html'}))
   if(state.proof)return
   if(/^(cpp|rust)-/.test(state.v))for(const actor of ['alice','rabbit'])box.append(row(person[actor],'Individual render · WebP','versions/'+state.v+'/'+actor+'.webp'))
   const rig=archive.rigs?.[state.v]
@@ -492,7 +494,7 @@ async function load3D(ticket,retrying=false){
   webgl.style.visibility='hidden'
   message(retrying?'Trying the other detail level…':'Loading 3D…')
   try{
-    const {createViewer}=await import('./viewer.js?edition=7x')
+    const {createViewer}=await import('./viewer.js?edition=7y')
     if(ticket!==seq)return
     if(!viewer)viewer=await createViewer(webgl,{onFrame:progress,onOrbit:key=>{
       if(!viewerReady||!state.tracked)return
@@ -573,6 +575,7 @@ for(const s of [$('#a'),$('#b')]){
 // having to run two complete scenes at once.
 const takes=[
   ['tailored-07','07','Complete wardrobe'],
+  ['inside-y-07','07Y','Return inside the pocket'],
   ['balance-x-07','07X','Planted feet and swivel'],
   ['ear-motion-07','07U','Moving ears and curls'],
   ['articulation-07','07K','Jointed hands and hair'],
