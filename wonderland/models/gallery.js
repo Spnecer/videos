@@ -1,5 +1,5 @@
 // Deep links contain a revision and a view, so adding a new render never moves an old link.
-import {sourceURL} from './load07.js?edition=7z'
+import {sourceURL} from './load07.js?edition=7aa'
 const $=s=>document.querySelector(s)
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-')
@@ -68,12 +68,12 @@ function parse(){
   const rig=archive.rigs?.[v]
   const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
   if(rig?.actor==='machine'&&choices.includes('watch'))choices.splice(choices.indexOf('watch'),1)
-  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','v7'].includes(rig?.edition))choices.push('curiosity')
+  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','v7'].includes(rig?.edition))choices.push('curiosity')
   if(!piece?.names&&(['v4','v5','v6','v7'].includes(rig?.edition)||rig?.actor==='machine')){
     choices.push('steps','drill')
     if(!rig.pair&&rig.actor!=='rabbit')choices.push('suspension')
   }
-  if(!piece?.names&&['fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','v7'].includes(rig?.edition))choices.splice(2,0,'count')
+  if(!piece?.names&&['fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','v7'].includes(rig?.edition))choices.splice(2,0,'count')
   const assetPlay=piece?.kit==='v7'&&!!piece.names
   if(assetPlay){
     const clips=piece.motions||[]
@@ -229,6 +229,7 @@ function editStudy(actor,mode){
   location.href=(preview?'rig/07z.html#':'rig/#')+q
 }
 function previous(id){
+  if(id==='fit-aa-07')return 'fit-z-07'
   if(id==='fit-z-07')return 'inside-y-07'
   if(id==='inside-y-07')return 'balance-x-07'
   if(id==='balance-x-07')return 'ear-motion-07'
@@ -532,7 +533,7 @@ async function load3D(ticket,retrying=false){
   webgl.style.visibility='hidden'
   message(retrying?'Trying the other detail level…':'Loading 3D…')
   try{
-    const {createViewer}=await import('./viewer.js?edition=7z')
+    const {createViewer}=await import('./viewer.js?edition=7aa')
     if(ticket!==seq)return
     if(!viewer)viewer=await createViewer(webgl,{onFrame:progress,onOrbit:key=>{
       if(!viewerReady||!state.tracked)return
@@ -613,6 +614,7 @@ for(const s of [$('#a'),$('#b')]){
 // having to run two complete scenes at once.
 const takes=[
   ['tailored-07','07','Complete wardrobe'],
+  ['fit-aa-07','07AA','A bow in high linen'],
   ['fit-z-07','07Z','Curls, boots and cutaway coat'],
   ['inside-y-07','07Y','Return inside the pocket'],
   ['balance-x-07','07X','Planted feet and swivel'],
