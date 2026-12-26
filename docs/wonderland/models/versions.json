@@ -2505,6 +2505,21 @@
       "roll-al-07",
       "Where the collar folds",
       "07AL · Count to five, frame 71. The collar now moves with the jaw. Below the raised arm, a patch of ivory still breaks through the coat."
+    ],
+    [
+      "fit-am-07",
+      "Fitted shoulders and curls",
+      "Light 3D · Follow Alice’s curls through a turn. The Rabbit’s shirt and waistcoat have separate turned armholes. See how the sleeves and hind legs move."
+    ],
+    [
+      "cpp-am-07",
+      "Copper and wool",
+      "C++ · Shaded triangles · 07AM · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "rust-am-07",
+      "Ink on paper",
+      "Rust · Illustrated contours · 07AM · Invitation, frame 97. Both renders use the Blender portrait lens."
     ]
   ],
   "studies": [
@@ -3206,6 +3221,36 @@
     },
     "rust-al-07": {
       "edition": "fitting7al",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-am-07": {
+      "edition": "fitting7am",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "cpp-am-07": {
+      "edition": "fitting7am",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "rust-am-07": {
+      "edition": "fitting7am",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
