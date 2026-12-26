@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Compare renders · Wonderland</title>
+  <meta name="theme-color" content="#fcfaf6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='32' fill='%23243c28'>♠</text></svg>">
+  <link rel="stylesheet" href="review.css?e=1">
+</head>
+<body>
+  <header>
+    <a class="brand" id="home" href="./"><span aria-hidden="true">♠</span> Wonderland</a>
+    <div class="switch" aria-label="Comparison method" role="group">
+      <button data-mode="pair" aria-pressed="true">Side by side</button>
+      <button data-mode="split" aria-pressed="false">Divider</button>
+      <button data-mode="blend" aria-pressed="false">Overlay</button>
+    </div>
+    <a class="model" id="model" href="./">Open 3D <svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+  </header>
+  <main>
+    <div class="bar">
+      <label class="version first"><b>A</b><select id="left" aria-label="First render"></select></label>
+      <button id="swap" title="Swap sides" aria-label="Swap sides"><svg viewBox="0 0 24 24"><path d="m8 3-5 5 5 5M3 8h17m-4 3 5 5-5 5m5-5H4"/></svg></button>
+      <label class="version second"><b>B</b><select id="right" aria-label="Second render"></select></label>
+    </div>
+    <div id="view">
+      <canvas tabindex="0" role="img" aria-label="Linked render comparison. Drag to pan both renders. Use plus and minus to zoom."></canvas>
+      <div id="divider" hidden><button type="button" aria-label="Slide comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" role="slider"><svg viewBox="0 0 24 24"><path d="m9 6-6 6 6 6m6-12 6 6-6 6"/></svg></button></div>
+      <label id="opacity" hidden>A <input type="range" min="0" max="100" value="50" aria-label="Blend amount"> B</label>
+      <span id="notice" role="status">Loading renders…</span>
+    </div>
+  </main>
+  <footer>
+    <label class="upload" title="Open a local reference image in this tab">
+      <input id="upload" type="file" accept="image/png,image/webp,image/jpeg">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="8" r="1.5"/><path d="m3 17 5-5 3 3 4-5 6 8"/></svg>
+      <span>Reference</span>
+    </label>
+    <label class="detail"><select id="focus" aria-label="View a detail"></select></label>
+    <div class="controls">
+      <button id="minus" aria-label="Zoom out">−</button>
+      <output id="zoom">1×</output>
+      <button id="plus" aria-label="Zoom in">+</button>
+      <button id="reset" title="Fit both renders" aria-label="Fit both renders"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </div>
+  </footer>
+  <div id="tip" role="status" hidden></div>
+  <script id="library" type="application/json">{}</script>
+  <script src="review.js?e=1"></script>
+</body>
+</html>
