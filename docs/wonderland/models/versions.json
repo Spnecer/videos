@@ -2460,6 +2460,51 @@
       "rust-al-07",
       "Ink on paper",
       "Rust · Illustrated contours · 07AL · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "splay-ak-07",
+      "Pleats at the hem",
+      "07AK · The invitation, frame 97. Follow the folds down from the waistband to the edge of the lace."
+    ],
+    [
+      "splay-al-07",
+      "Pleats at the hem",
+      "07AL · The invitation, frame 97. The lower folds open further to each side. The lining and lace follow the new curve."
+    ],
+    [
+      "balance-fall-ak-07",
+      "Inside the turn",
+      "07AK · Ballet balance, frame 61. Look under the lifted skirt at the shorter inner layer."
+    ],
+    [
+      "balance-fall-al-07",
+      "Inside the turn",
+      "07AL · Ballet balance, frame 61. The outer fold flares away from the raised knee. The lining keeps its own scalloped edge."
+    ],
+    [
+      "smile-detail-ak-07",
+      "A softer expression",
+      "07AK · The invitation, frame 97. Compare the curve of the lip with the small shadow underneath."
+    ],
+    [
+      "smile-detail-al-07",
+      "A softer expression",
+      "07AL · The invitation, frame 97. The tip of the nose sits slightly higher. The nostrils follow the new rounded sides."
+    ],
+    [
+      "rabbit-detail-al-07",
+      "Under the spectacles",
+      "07AL · The invitation, frame 97. Follow the shadow from the rim of the glasses down to the softer tip of the nose."
+    ],
+    [
+      "gaze-al-07",
+      "Behind the near lens",
+      "07AL · The invitation, frame 97. Two small glints sit inside each dark pupil, behind the glass."
+    ],
+    [
+      "roll-al-07",
+      "Where the collar folds",
+      "07AL · Count to five, frame 71. The collar now moves with the jaw. Below the raised arm, a patch of ivory still breaks through the coat."
     ]
   ],
   "studies": [
@@ -4437,6 +4482,33 @@
     },
     "stock-ak-07": {
       "from": "stock-aj-07"
+    },
+    "splay-ak-07": {
+      "from": "splay-al-07"
+    },
+    "splay-al-07": {
+      "from": "splay-ak-07"
+    },
+    "balance-fall-ak-07": {
+      "from": "balance-fall-al-07"
+    },
+    "balance-fall-al-07": {
+      "from": "balance-fall-ak-07"
+    },
+    "smile-detail-ak-07": {
+      "from": "smile-detail-al-07"
+    },
+    "smile-detail-al-07": {
+      "from": "smile-detail-ak-07"
+    },
+    "rabbit-detail-al-07": {
+      "from": "rabbit-detail-ak-07"
+    },
+    "gaze-al-07": {
+      "from": "gaze-ak-07"
+    },
+    "roll-al-07": {
+      "from": "roll-ak-07"
     }
   }
 }
