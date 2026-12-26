@@ -12,25 +12,31 @@ function unpack(url){
     worker.postMessage(url.href)
   })
 }
-// Keep uncompressed, self-contained files beside the source archive.
-// The Pages build serves the smaller lossless payload first. Local
-// previews always use the local .glb fallback, including offline use.
+// Public editions keep standalone GLBs beside the source files in Git.
+// The same URLs resolve to the adjacent files on a local/offline preview.
 export function sourceURL(file){
   const u=new URL(file,typeof document==='undefined'?self.location.href:document.baseURI)
-  const match=u.pathname.match(/\/rig\/(fitting7x|fitting7y|fitting7z|fitting7aa|fitting7ab|fitting7ac|v7|lite7)\/(Alice|Rabbit)\.glb$/)
-  if(match&&u.hostname==='spnecer.github.io'&&u.pathname.startsWith('/videos/wonderland/models/')){
-    const dir={fitting7x:'Trial-07X',fitting7y:'Trial-07Y',fitting7z:'Trial-07Z',fitting7aa:'Trial-07AA',fitting7ab:'Trial-07AB',fitting7ac:'Trial-07AC',v7:'Tailored-07',lite7:'Lite-07'}[match[1]]
-    return 'https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/'+dir+'/'+match[2]+'.glb'
-  }
-  return u.href
+  if(u.origin!=='https://spnecer.github.io'||!u.pathname.startsWith('/videos/wonderland/models/rig/'))return u.href
+  const root='https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/'
+  const part=u.pathname.match(/\/rig\/v7\/parts\/([a-z0-9_-]+\.glb)$/)
+  if(part)return root+'Tailored-07/Parts/'+part[1]
+  const actor=u.pathname.match(/\/rig\/(fitting7(?:x|y|z|[a-z]{2})|v7|lite7)\/(Alice|Rabbit)\.(glb|w7)$/)
+  if(!actor)return u.href
+  const [,edition,name,ext]=actor
+  const trial=edition.startsWith('fitting7')?edition.slice(8).toUpperCase():''
+  // Preserve the existing compact payloads on Pages. Subsequent
+  // fitting studies keep both binaries alongside one another in main.
+  if(ext==='w7'&&(!trial||trial.length<2||trial<='AC'))return u.href
+  const dir=trial?'Trial-07'+trial:edition==='v7'?'Tailored-07':'Lite-07'
+  return root+dir+'/'+name+'.'+ext
 }
 export async function readModel(loader,file){
   const url=new URL(file,document.baseURI)
-  if(/\/(v7|lite7|fitting7k|fitting7u|fitting7x|fitting7y|fitting7z|fitting7aa|fitting7ab|fitting7ac)\/(Alice|Rabbit)\.glb$/.test(url.pathname)
+  if(/\/(v7|lite7|fitting7(?:k|u|x|y|z|[a-z]{2}))\/(Alice|Rabbit)\.glb$/.test(url.pathname)
      &&url.origin===location.origin&&globalThis.DecompressionStream&&globalThis.Worker){
     url.pathname=url.pathname.replace(/\.glb$/,'.w7')
     try{
-      const data=await unpack(url)
+      const data=await unpack(new URL(sourceURL(url)))
       return await loader.parseAsync(data,'')
     }catch{ /* The standard, self-contained file also works on older browsers. */ }
   }
