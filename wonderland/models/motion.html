@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Compare motion · Wonderland</title>
+  <meta name="theme-color" content="#fcfaf6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='32' fill='%23243c28'>♠</text></svg>">
+  <link rel="stylesheet" href="motion.css?e=1">
+</head>
+<body>
+  <svg aria-hidden="true" class="icons"><defs>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="4"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M8 3 3 8l5 5M3 8h17m-4 3 5 5-5 5M3 16h18"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.7 8M3 4v6h6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="slide" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></symbol>
+    <symbol id="image" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="2"/><circle cx="8" cy="8" r="1.7"/><path d="m3 17 5-5 4 4 4-5 5 5"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="m9 15 6-6m-5-2 2-2a5 5 0 0 1 7 7l-2 2M7 10l-2 2a5 5 0 0 0 7 7l2-2"/></symbol>
+  </defs></svg>
+  <header>
+    <a class="brand" id="home" href="./" aria-label="Wonderland gallery"><span aria-hidden="true">♠</span><strong>Wonderland</strong></a>
+    <div class="modes" role="group" aria-label="Compare motion">
+      <button data-layout="pair" aria-pressed="true">Side by side</button>
+      <button data-layout="split" aria-pressed="false">Divider</button>
+    </div>
+    <nav>
+      <a id="renders" aria-label="Compare still renders" title="Compare still renders" href="review.html"><svg><use href="#image"/></svg><span>Renders</span></a>
+      <button id="copy" aria-label="Copy comparison link" title="Copy comparison link"><svg><use href="#share"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <div class="choices">
+      <label><b>A</b><select id="a" aria-label="First model"></select><svg><use href="#chevron"/></svg></label>
+      <button id="flip" aria-label="Swap versions" title="Swap versions"><svg><use href="#swap"/></svg></button>
+      <label><b>B</b><select id="b" aria-label="Second model"></select><svg><use href="#chevron"/></svg></label>
+    </div>
+    <div id="view" aria-busy="true">
+      <div id="left" class="half"></div>
+      <div id="right" class="half"></div>
+      <div id="seam" hidden><button aria-label="Slide comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" role="slider"><svg><use href="#slide"/></svg></button></div>
+      <div id="note" role="status">Loading both rigs…</div>
+      <div id="tip" role="status" hidden></div>
+    </div>
+  </main>
+  <footer>
+    <div class="setup">
+      <label><select id="actor" aria-label="Character"><option value="rabbit">White Rabbit</option><option value="alice">Alice</option><option value="cast">Cast</option></select><svg><use href="#chevron"/></svg></label>
+      <label><select id="layer" aria-label="Outfit on side A"></select><svg><use href="#chevron"/></svg></label>
+      <label><select id="focus" aria-label="Frame a detail"></select><svg><use href="#chevron"/></svg></label>
+      <label><select id="angle" aria-label="Camera direction"><option value="front">Front</option><option value="quarter">Quarter</option><option value="left">Left</option><option value="right">Right</option><option value="back">Back</option></select><svg><use href="#chevron"/></svg></label>
+      <button id="resetView" aria-label="Reset camera" title="Reset camera"><svg><use href="#reset"/></svg></button>
+    </div>
+    <div class="transport">
+      <button id="toggle" aria-label="Play motion" disabled><svg><use href="#play"/></svg></button>
+      <label><select id="clip" aria-label="Motion"></select><svg><use href="#chevron"/></svg></label>
+      <input type="range" min="1" value="1" max="193" id="frame" aria-label="Frame" disabled>
+      <output for="frame" id="value">1 / 193</output>
+      <label><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1">1×</option></select><svg><use href="#chevron"/></svg></label>
+    </div>
+  </footer>
+  <script type="module" src="motion.js?e=7an2"></script>
+</body>
+</html>

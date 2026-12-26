@@ -80,7 +80,7 @@ function assembleTailored(asset,spec,pair){
     if(!wardrobe)return
     for(const o of map.values()){
       const {piece,layer}=o.userData
-      if(piece)o.visible=wardrobe.has(piece)&&(!rabbit||layer!=='Props'||carrying)
+      if(piece)o.visible=wardrobe.has(piece,layer)&&(!rabbit||layer!=='Props'||carrying)
     }
   }
   function disposeSkins(){for(const skin of skins.values())skin.dispose()}
@@ -323,7 +323,7 @@ function assemble(asset, spec, pair) {
   return {stand,pivot,size,contacts,begin,animate,dispose(){mixer.stopAllAction();mixer.uncacheRoot(node)}}
 }
 
-export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOrbit=()=>{}}={}) {
+export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOrbit=()=>{},onView=null,pixelBudget=1760000}={}) {
   const scene=new T.Scene()
   const flat=new T.OrthographicCamera(-1,1,1,-1,.01,50)
   const lens=new T.PerspectiveCamera(18,1,.005,50)
@@ -407,8 +407,8 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
   function project(){
     priorHeight=loaded[0]?.shot?.height||973
     const bar=container.parentElement?.querySelector('#actions')
-    const margin=bar?.classList.contains('tracked')?bar.offsetHeight+height*(studio?.024:.031)+(studio?16:14):73
-    const top=width<635?42:0,bottom=Math.max(0,margin-height*(studio?.108:.102))
+    const margin=onView?0:bar?.classList.contains('tracked')?bar.offsetHeight+height*(studio?.024:.031)+(studio?16:14):73
+    const top=!onView&&width<635?42:0,bottom=Math.max(0,margin-height*(studio?.108:.102))
     const span=priorHeight*Math.max(height/Math.max(1,height-top-bottom),853/973/aspect)
     const distance=loaded[0]?.shot?.revised?3500:3200
     lens.fov=360*Math.atan(span/(2*distance))/Math.PI
@@ -420,7 +420,7 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
     width=Math.max(1,container.clientWidth)
     height=Math.max(1,container.clientHeight)
     aspect=width/height
-    const ratio=Math.min(Math.max(1.15,window.devicePixelRatio || 1),1.7,Math.sqrt(1760000/(width*height)))
+    const ratio=Math.min(Math.max(1.15,window.devicePixelRatio || 1),1.7,Math.sqrt(pixelBudget/(width*height)))
     if (renderer.getPixelRatio()!==ratio) renderer.setPixelRatio(ratio)
     renderer.setSize(width,height,false)
     if(camera===lens){project();schedule();return}
@@ -473,7 +473,7 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
     if(loaded.length===2&&loaded[0].tailored)widthHint=loaded[0].defaultMotion==='portrait'?.918:pairedWidth(loaded[0].defaultMotion)
     resize()
   }
-  function seek(next,value) {
+  function seek(next,value,fit=true) {
     if(!loaded[0]?.progress)return
     stopMotion()
     if(mode!==next){
@@ -487,7 +487,8 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
     for(const m of loaded)m.animate(mode,age)
     if(studio)lighting.pose()
     onFrame(f,lastFrame)
-    resize()
+    if(fit)resize()
+    else schedule()
   }
   function facing(side='front'){
     // Keep the figures side by side even when checking their profiles.
@@ -600,6 +601,7 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
   function contextLost() {stopMotion();onError(Error('WebGL context lost.'))}
   function visibility() {last=0;if(!document.hidden)schedule()}
   controls.addEventListener('change',schedule)
+  if(onView)controls.addEventListener('change',()=>onView(orbitKey()))
   controls.addEventListener('start',()=>{canvas.style.cursor='grabbing'})
   controls.addEventListener('end',()=>{canvas.style.cursor='grab';onOrbit(orbitKey())})
   const observer=new ResizeObserver(resize)
