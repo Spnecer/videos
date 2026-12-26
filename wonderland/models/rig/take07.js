@@ -25,7 +25,7 @@ export function bakeTake({name,poses,seconds,controls,follow=true,unit=.00175,dr
       if(!d.joint)return o
       const key=d.joint
       const basis=(controls[key]||[]).map(([,v,l,h])=>[V(-v[0],-v[2],-v[1]).normalize(),l,h])
-      if(basis.length||key==='Watch')bones.push({o,id,key,basis})
+      if(basis.length||key==='Watch'||d.followRotation)bones.push({o,id,key,basis})
       return o
     })
     for(let i=0;i<nodes.length;i++){
@@ -74,6 +74,12 @@ export function bakeTake({name,poses,seconds,controls,follow=true,unit=.00175,dr
           if(key==='Root'&&j===2)theta=(theta+540)%360-180
           o.quaternion.multiply(q.setFromAxisAngle(axis,clamp(theta,low,high)*rad))
         }
+      }
+      // Auxiliary twists are never edited or interpolated as separate dials.
+      for(const {o} of bones){
+        if(!o.userData.followRotation)continue
+        const [parent,weight]=o.userData.followRotation
+        o.quaternion.identity().slerp(joints[parent].quaternion,weight)
       }
       const A=before.shift||[0,0,0],B=after.shift||A
       const at=j=>unit*((1-f)*(A[j]||0)+f*(B[j]??(A[j]||0)))

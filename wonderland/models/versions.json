@@ -1895,6 +1895,111 @@
       "pads-swing-af-07",
       "A paw in motion",
       "07AF · The invitation, frame 149. Both legs are close as the Rabbit starts to turn back toward the viewer."
+    ],
+    [
+      "fit-ag-07",
+      "Palm turn and pleats",
+      "Light 3D · A new forearm guide turns the fitted sleeves with each wrist. The skirt falls in deeper gathers. Changes to the crown, collar and gaze bring both portraits closer."
+    ],
+    [
+      "portrait-ag-07",
+      "A softer jaw",
+      "07AG · The invitation, frame 97. Follow the line from Alice’s ear to her chin. The same head turns in every view."
+    ],
+    [
+      "cheek-ag-07",
+      "Freckles in the light",
+      "07AG · The invitation, frame 97. A warmer cheek and fine freckles continue around the bridge of the nose."
+    ],
+    [
+      "look-ag-07",
+      "Following the gaze",
+      "07AG · A second glance, frame 75. The lids frame the eyes as Alice looks aside."
+    ],
+    [
+      "lash-ag-07",
+      "The lid and lashes",
+      "07AG · The invitation, frame 1. The upper lashes cast a small shadow over the iris."
+    ],
+    [
+      "ear-ag-07",
+      "At the temple",
+      "07AG · The invitation, frame 97. Compare the colour of the ear with the shadow of the swept locks."
+    ],
+    [
+      "smile-ag-07",
+      "A parted lip",
+      "07AG · The invitation, frame 97. The rounded chin sits below a small opening between the lips."
+    ],
+    [
+      "blouse-ag-07",
+      "Folds around the elbow",
+      "07AG · The invitation, frame 97. The shoulder gathers and fitted undersleeve share an armature with the hand."
+    ],
+    [
+      "cuff-ag-07",
+      "A sleeve turned back",
+      "07AG · The invitation, frame 97. The cuff and the fabric beneath it share the turn of the forearm."
+    ],
+    [
+      "cuff-fold-ag-07",
+      "The turning forearm",
+      "07AG · Count to five, frame 35. A half turn between elbow and palm keeps the undersleeve round under the band."
+    ],
+    [
+      "skirt-ag-07",
+      "Gathered at the waist",
+      "07AG · The invitation, frame 97. Follow the longer folds from the waistband to the hem."
+    ],
+    [
+      "dance-ag-07",
+      "Room for a raised boot",
+      "07AG · Ballet balance, frame 94. The boot rises close to the lace. The skirt and petticoat move on their own controls."
+    ],
+    [
+      "petticoat-ag-07",
+      "Layers under the hem",
+      "07AG · Ballet balance, frame 61. A view of the removable petticoat and lace inside the outer skirt."
+    ],
+    [
+      "rabbit-detail-ag-07",
+      "Where the Rabbit looks",
+      "07AG · The invitation, frame 97. The irises sit farther apart on the two moving eyes. The frames stay attached to the head."
+    ],
+    [
+      "jaw-peak-ag-07",
+      "Room for the jaw",
+      "07AG · Count to five, frame 71. The mouth opens above the collar and both silk wings."
+    ],
+    [
+      "cravat-ag-07",
+      "The knot and standing collar",
+      "07AG · The invitation, frame 97. The ribbon wraps around the standing collar and meets the knot at the throat."
+    ],
+    [
+      "chin-ag-07",
+      "Beneath the chin",
+      "07AG · Check the time, frame 107. See how the chin passes over the dressed neck in profile."
+    ],
+    [
+      "fold-af-07",
+      "The earlier ribbon",
+      "07AF · The invitation, frame 68. The first fold as the Rabbit turns."
+    ],
+    [
+      "fold-ag-07",
+      "A fold in the ribbon",
+      "07AG · The invitation, frame 68. The silk turns in at the knot and out again over the lapel."
+    ],
+    [
+      "vent-af-07",
+      "Opening behind the tail",
+      "07AF · The invitation, frame 129. The two tails of the coat open around the white fur."
+    ],
+    [
+      "vent-ag-07",
+      "The higher vent",
+      "07AG · The invitation, frame 129. Compare the curve of the piping beside the tail. The two wool panels can still swing apart."
     ]
   ],
   "studies": [
@@ -2496,6 +2601,16 @@
     },
     "fit-af-07": {
       "edition": "fitting7af",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-ag-07": {
+      "edition": "fitting7ag",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
@@ -3463,6 +3578,66 @@
     },
     "pads-swing-af-07": {
       "from": "pads-af-07"
+    },
+    "portrait-ag-07": {
+      "from": "portrait-af-07"
+    },
+    "cheek-ag-07": {
+      "from": "cheek-af-07"
+    },
+    "look-ag-07": {
+      "from": "look-af-07"
+    },
+    "lash-ag-07": {
+      "from": "lash-af-07"
+    },
+    "ear-ag-07": {
+      "from": "ear-af-07"
+    },
+    "smile-ag-07": {
+      "from": "smile-af-07"
+    },
+    "blouse-ag-07": {
+      "from": "blouse-af-07"
+    },
+    "cuff-ag-07": {
+      "from": "cuff-af-07"
+    },
+    "cuff-fold-ag-07": {
+      "from": "cuff-fold-af-07"
+    },
+    "skirt-ag-07": {
+      "from": "skirt-ae-07"
+    },
+    "dance-ag-07": {
+      "from": "dance-ae-07"
+    },
+    "petticoat-ag-07": {
+      "from": "petticoat-ae-07"
+    },
+    "rabbit-detail-ag-07": {
+      "from": "rabbit-detail-af-07"
+    },
+    "jaw-peak-ag-07": {
+      "from": "jaw-peak-af-07"
+    },
+    "cravat-ag-07": {
+      "from": "cravat-af-07"
+    },
+    "chin-ag-07": {
+      "from": "chin-af-07"
+    },
+    "fold-af-07": {
+      "from": "cravat-af-07"
+    },
+    "fold-ag-07": {
+      "from": "fold-af-07"
+    },
+    "vent-af-07": {
+      "from": "tails-turn-af-07"
+    },
+    "vent-ag-07": {
+      "from": "vent-af-07"
     }
   }
 }
