@@ -1,9 +1,23 @@
-import {createViewer} from './viewer.js?edition=7ap'
+import {createViewer} from './viewer.js?edition=7aq'
 
 const $=id=>document.getElementById(id)
 const a=$('a'),b=$('b'),actor=$('actor'),layer=$('layer'),clip=$('clip'),frame=$('frame')
 const angle=$('angle'),focus=$('focus'),view=$('view'),seam=$('seam'),speed=$('speed'),toggle=$('toggle')
 const motions={portrait:'Invitation',rest:'Rest turn',guard:'Guard',count:'Count the seconds',watch:'Check the time',turn:'Turn',reach:'Reach',balance:'Balance',bow:'Bow',greeting:'Greeting',curiosity:'Curious glance'}
+const practice={steps:'Side steps',drill:'Boxing footwork',rise:'Rise on toes'}
+function motionMenu(wanted=clip.value||'guard',missing=false){
+  const choices={...motions}
+  const both=[a,b].every(el=>{
+    const v=archive.rigs[el.value]
+    return v.edition==='v7'||!!v.practice
+  })
+  if(both&&!missing)Object.assign(choices,practice)
+  if(actor.value!=='alice')delete choices.rise
+  fill(clip,choices)
+  choose(clip,wanted,'guard')
+  shortLabels()
+  return wanted!==clip.value
+}
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v))
 const stages=[],initial=new URLSearchParams(location.hash.slice(1))
 const choose=(el,v,def)=>{el.value=v;if(el.selectedIndex<0)el.value=def}
@@ -54,7 +68,7 @@ function shortLabels(){
   }
   for(const el of [actor,layer,focus,clip])for(const o of el.options){
     o.dataset.long||=o.text
-    const compact={rabbit:'Rabbit',full:el===layer?'Outfit':'Full',coat:'A − Coat',boots:'A − Boots',hair:'A − Hair',clip:'A − Clip',specs:'A − Specs',vest:'A · Shirt',count:'Count',watch:'Watch',curiosity:'Glance'}
+    const compact={rabbit:'Rabbit',full:el===layer?'Outfit':'Full',coat:'A − Coat',boots:'A − Boots',hair:'A − Hair',clip:'A − Clip',specs:'A − Specs',vest:'A · Shirt',count:'Count',watch:'Watch',curiosity:'Glance',drill:'Boxing',steps:'Steps',rise:'Toe rise'}
     o.text=short&&compact[o.value]||o.dataset.long
     o.title=o.dataset.long
   }
@@ -138,7 +152,7 @@ function spec(el,i){
   const {edition}=archive.rigs[el.value],folder=edition==='v7'?'lite7':edition
   return ['alice','rabbit'].filter(k=>actor.value==='cast'||actor.value===k).map(k=>{
     const name=k==='alice'?'Alice':'Rabbit'
-    return {actor:name==='Alice'?name:'White Rabbit',url:'rig/'+folder+'/'+name+'.glb',motion:clip.value,edition,wardrobe:outfit(i)}
+    return {actor:name==='Alice'?name:'White Rabbit',url:'rig/'+folder+'/'+name+'.glb',motion:clip.value,edition,practice:archive.rigs[el.value].practice?.[k],wardrobe:outfit(i)}
   })
 }
 function problem(e){
@@ -153,6 +167,7 @@ function problem(e){
 }
 async function load(f=Number(frame.value)){
   const ticket=++stamp
+  const changed=motionMenu()
   ready=false
   play(false)
   toggle.disabled=frame.disabled=true
@@ -162,8 +177,12 @@ async function load(f=Number(frame.value)){
   try{
     const ok=await Promise.all([a,b].map((el,i)=>stages[i].load(spec(el,i))))
     if(ticket!==stamp||!ok.every(Boolean))return
+    const missing=stages.some(s=>s.missingMotion())
+    const fallback=missing&&motionMenu(clip.value,true)
+    if(missing)notice('Only built-in movements are available right now.')
+    else if(changed)notice('This movement is unavailable for that pair. Showing Guard.')
     ready=true
-    showFrame(f,true)
+    showFrame(changed||fallback?1:f,true)
     camera()
     for(const s of stages)s.wardrobeChanged()
     toggle.disabled=frame.disabled=false
@@ -246,11 +265,11 @@ window.addEventListener('resize',shortLabels)
 new ResizeObserver(()=>{if(ready&&!orbit&&focus.value!=='full')camera()}).observe($('left'))
 
 async function init(){
-  const req=await fetch('versions.json?e=7ap')
+  const req=await fetch('versions.json?e=7aq')
   if(!req.ok)throw Error('Missing versions')
   archive=await req.json()
-  // The ten authored actions are shared across this whole series. Native
-  // renderer comparisons and close-ups stay in the still-image viewer.
+  // Keep the ten common actions for every pair. Add exercises only where
+  // both frozen versions carry a matching motion layer.
   const entries=archive.renders.filter(([id])=>archive.rigs[id]?.pair&&
     (/^fit-(?:z|[a-z]{2})-07$/.test(id)||id==='tailored-07')).reverse()
   if(entries.length<2)throw Error('Missing comparison models')
@@ -262,8 +281,7 @@ async function init(){
   choose(actor,initial.get('actor'),'rabbit')
   choose(angle,initial.get('angle'),'quarter')
   choose(speed,initial.get('speed'),'1')
-  fill(clip,motions)
-  choose(clip,initial.get('motion'),'guard')
+  motionMenu(initial.get('motion')||'guard')
   configure()
   choose(focus,initial.get('focus'),'full')
   choose(layer,initial.get('layer'),'full')
