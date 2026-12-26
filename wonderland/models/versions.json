@@ -2600,6 +2600,21 @@
       "roll-am-07",
       "Where the collar folds",
       "07AM · Count to five, frame 71. The upper arm blends into the torso across a wider area. The patch of fur below the sleeve is covered."
+    ],
+    [
+      "fit-an-07",
+      "Waistcoat and cravat",
+      "Light 3D · Watch the links slip behind the lined pocket. The Rabbit has a rolled cravat, fuller cheeks and a roomier shirt. Alice has a closer-fitting waist and softer brown eyes."
+    ],
+    [
+      "cpp-an-07",
+      "Copper and wool",
+      "C++ · Shaded triangles · 07AN · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "rust-an-07",
+      "Ink on paper",
+      "Rust · Illustrated contours · 07AN · Invitation, frame 97. Both renders use the Blender portrait lens."
     ]
   ],
   "studies": [
@@ -3331,6 +3346,36 @@
     },
     "rust-am-07": {
       "edition": "fitting7am",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-an-07": {
+      "edition": "fitting7an",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "cpp-an-07": {
+      "edition": "fitting7an",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "rust-an-07": {
+      "edition": "fitting7an",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,

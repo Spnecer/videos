@@ -8,10 +8,10 @@ import {windowLight} from './reflector07.js'
 import {reflectedLight} from './bounce07.js?set=7ai'
 import {textile07} from './textile07.js?weave=2'
 import {trackFootShadows} from './footShadows.js'
-import {readModel} from './load07.js?edition=7am'
+import {readModel} from './load07.js?edition=7an'
 import {watchChain} from './live-chain.js'
 import {showPiece} from './piece07.js'
-const articulated = spec => ['fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','v7'].includes(spec.edition) && !spec.isolated
+const articulated = spec => ['fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','v7'].includes(spec.edition) && !spec.isolated
 
 const vec = (x=0, y=0, z=0) => new T.Vector3(x, y, z)
 const key = name => String(name || '').split('|').pop().trim().toLowerCase()
@@ -99,7 +99,7 @@ function assembleTailored(asset,spec,pair){
     if(rabbit&&o.userData.layer==='Props')props.push(o)
     finishSurface(o)
     if(o.isMesh)windowLight(o.material)
-    if(['v7','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am'].includes(spec.edition))textile07(T,o,['v7','fitting7al','fitting7am'].includes(spec.edition))
+    if(['v7','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an'].includes(spec.edition))textile07(T,o,['v7','fitting7al','fitting7am','fitting7an'].includes(spec.edition))
     if(articulated(spec)||spec.edition==='v7')finish07(o)
   }
   const stand=new T.Group(),pivot=new T.Group()
@@ -127,12 +127,12 @@ function assembleTailored(asset,spec,pair){
   const scale=1/(.00175*836)
   pivot.scale.setScalar(scale)
   node.position.y=-(rabbit?.78:spec.edition==='v1'?5.38:0)*.00175
-  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','v7'].includes(spec.edition)?.865:.804):1,.45)
+  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','v7'].includes(spec.edition)?.865:.804):1,.45)
   const contacts=[{x:-.044,z:.012,w:.067},{x:.044,z:0,w:.067}]
   const mixer=new T.AnimationMixer(node),actions=new Map(asset.animations.map(clip=>[clip.name,mixer.clipAction(clip)]))
-  const staged=pair&&['v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','v7'].includes(spec.edition)
-  const shot=staged?{height:1095,revised:['fitting7aj','fitting7ak','fitting7al','fitting7am','v7'].includes(spec.edition)}:null
-  const suspend=rabbit&&['v7','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am'].includes(spec.edition)?watchChain(T,node):null
+  const staged=pair&&['v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','v7'].includes(spec.edition)
+  const shot=staged?{height:1095,revised:['fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','v7'].includes(spec.edition)}:null
+  const suspend=rabbit&&['v7','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an'].includes(spec.edition)?watchChain(T,node):null
   let active,phase=0,frame=1
   function pose(t){
     if(!active)return
@@ -579,9 +579,9 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
       if(missingMotion)specs=specs.map(s=>['steps','drill','rise','suspension'].includes(s.motion)?{...s,motion:'portrait',time:0}:s)
       const prepared=assets.map((a,i)=>assemble(a,specs[i],specs.length===2))
       for(const [i,spec] of specs.entries()){
-        prepared[i].bounce=['fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','v7'].includes(spec.edition)
-        prepared[i].fine=['fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','v7'].includes(spec.edition)
-        prepared[i].portrait=articulated(spec)&&['fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','v7'].includes(spec.edition)
+        prepared[i].bounce=['fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','v7'].includes(spec.edition)
+        prepared[i].fine=['fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','v7'].includes(spec.edition)
+        prepared[i].portrait=articulated(spec)&&['fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','v7'].includes(spec.edition)
       }
       if((specs.length===2&&specs.every(articulated))||prepared[0].portrait)
         prepared.forEach((m,i)=>trackFootShadows(T,m,specs[i].actor==='White Rabbit',plane,shadowMat[1]))
