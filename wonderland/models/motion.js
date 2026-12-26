@@ -1,9 +1,9 @@
-import {createViewer} from './viewer.js?edition=7an2'
+import {createViewer} from './viewer.js?edition=7ao'
 
 const $=id=>document.getElementById(id)
 const a=$('a'),b=$('b'),actor=$('actor'),layer=$('layer'),clip=$('clip'),frame=$('frame')
 const angle=$('angle'),focus=$('focus'),view=$('view'),seam=$('seam'),speed=$('speed'),toggle=$('toggle')
-const motions={portrait:'Invitation',guard:'Guard',count:'Count the seconds',watch:'Check the time',turn:'Turn',reach:'Reach',balance:'Balance',bow:'Bow',greeting:'Greeting',curiosity:'Curious glance'}
+const motions={portrait:'Invitation',rest:'Rest turn',guard:'Guard',count:'Count the seconds',watch:'Check the time',turn:'Turn',reach:'Reach',balance:'Balance',bow:'Bow',greeting:'Greeting',curiosity:'Curious glance'}
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v))
 const stages=[],initial=new URLSearchParams(location.hash.slice(1))
 const choose=(el,v,def)=>{el.value=v;if(el.selectedIndex<0)el.value=def}
@@ -246,7 +246,7 @@ window.addEventListener('resize',shortLabels)
 new ResizeObserver(()=>{if(ready&&!orbit&&focus.value!=='full')camera()}).observe($('left'))
 
 async function init(){
-  const req=await fetch('versions.json?e=7an2')
+  const req=await fetch('versions.json?e=7ao')
   if(!req.ok)throw Error('Missing versions')
   archive=await req.json()
   // The ten authored actions are shared across this whole series. Native

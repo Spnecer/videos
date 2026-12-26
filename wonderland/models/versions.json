@@ -2650,6 +2650,91 @@
       "curl-detail-an-07",
       "Behind the hair clip",
       "07AN · The invitation, frame 97. Look at the new iris colour in the full portrait. The same gold clip holds the curls at the temple."
+    ],
+    [
+      "fit-ao-07",
+      "Moving coat lapels",
+      "Light 3D · Choose Guard to see the Rabbit fold his lapels. Hide the coat to see how his shoulders turn."
+    ],
+    [
+      "cpp-ao-07",
+      "Copper and wool",
+      "C++ · Shaded triangles · 07AO · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "rust-ao-07",
+      "Ink on paper",
+      "Rust · Illustrated contours · 07AO · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "opening-an-07",
+      "Guard and reach",
+      "07AN · At frame 46 the forearm reaches across the coat."
+    ],
+    [
+      "opening-ao-07",
+      "Guard and reach",
+      "07AO · The right lapel has folded 20° as the arm reaches."
+    ],
+    [
+      "high-guard-an-07",
+      "Above the shoulder",
+      "07AN · Look down the sleeve toward the collar as the Rabbit raises his guard."
+    ],
+    [
+      "high-guard-ao-07",
+      "Above the shoulder",
+      "07AO · The front of the shoulder now slides around the ribcage while the outside seam stays seated."
+    ],
+    [
+      "shoulder-drill-an-07",
+      "Boxing footwork",
+      "07AN · Frame 44 of the footwork exercise. Compare the shoulder and collar."
+    ],
+    [
+      "shoulder-drill-ao-07",
+      "Boxing footwork",
+      "07AO · The upper arm lifts, the torso turns and one lapel yields to the rising sleeve."
+    ],
+    [
+      "glance-jaw-an-07",
+      "In profile",
+      "07AN · A second glance, frame 70. Compare the curve from the ear to the chin."
+    ],
+    [
+      "glance-jaw-ao-07",
+      "In profile",
+      "07AO · A second glance, frame 70. The lower jaw now blends more gently into the cheek."
+    ],
+    [
+      "rabbit-detail-ao-07",
+      "Under the spectacles",
+      "07AO · Invitation, frame 97. The eyes pick up a small window reflection."
+    ],
+    [
+      "silk-roll-ao-07",
+      "Lapel and cravat",
+      "07AO · Invitation, frame 97. The collar opens at the knot and the left and right lapels fold separately."
+    ],
+    [
+      "curl-detail-ao-07",
+      "Behind the hair clip",
+      "07AO · Invitation, frame 97. Turn from the gold clip to the new catchlights and cheek."
+    ],
+    [
+      "seam-first-ao-07",
+      "First lapel fitting",
+      "07AO · First Blender fitting before narrowing the stitching next to the watch pocket."
+    ],
+    [
+      "seam-shaded-ao-07",
+      "First lapel fitting · C++",
+      "07AO · The earlier pocket seam in the shaded triangle render."
+    ],
+    [
+      "seam-ink-ao-07",
+      "First lapel fitting · Rust",
+      "07AO · The earlier pocket seam in the illustrated triangle render."
     ]
   ],
   "studies": [
@@ -3411,6 +3496,36 @@
     },
     "rust-an-07": {
       "edition": "fitting7an",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-ao-07": {
+      "edition": "fitting7ao",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "cpp-ao-07": {
+      "edition": "fitting7ao",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "rust-ao-07": {
+      "edition": "fitting7ao",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
@@ -4783,6 +4898,48 @@
     },
     "curl-detail-an-07": {
       "from": "curl-detail-am-07"
+    },
+    "opening-an-07": {
+      "from": "opening-ao-07"
+    },
+    "opening-ao-07": {
+      "from": "opening-an-07"
+    },
+    "high-guard-an-07": {
+      "from": "high-guard-ao-07"
+    },
+    "high-guard-ao-07": {
+      "from": "high-guard-an-07"
+    },
+    "shoulder-drill-an-07": {
+      "from": "shoulder-drill-ao-07"
+    },
+    "shoulder-drill-ao-07": {
+      "from": "shoulder-drill-an-07"
+    },
+    "glance-jaw-an-07": {
+      "from": "glance-jaw-ao-07"
+    },
+    "glance-jaw-ao-07": {
+      "from": "glance-jaw-an-07"
+    },
+    "rabbit-detail-ao-07": {
+      "from": "rabbit-detail-an-07"
+    },
+    "silk-roll-ao-07": {
+      "from": "silk-roll-an-07"
+    },
+    "curl-detail-ao-07": {
+      "from": "curl-detail-an-07"
+    },
+    "seam-first-ao-07": {
+      "from": "fit-ao-07"
+    },
+    "seam-shaded-ao-07": {
+      "from": "cpp-ao-07"
+    },
+    "seam-ink-ao-07": {
+      "from": "rust-ao-07"
     }
   }
 }
