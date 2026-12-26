@@ -1365,6 +1365,31 @@
       "boot-ab-07",
       "In the new light",
       "07AB · The invitation, frame 76. The laces and tongue are attached beneath the moving hem."
+    ],
+    [
+      "stud-ab-07",
+      "The caught stud",
+      "07AB · Court bow, frame 65. The fold in the waistcoat rises over the fourth button as the Rabbit bends."
+    ],
+    [
+      "grip-ab-07",
+      "At the fingertips",
+      "07AB · The invitation, frame 97. The little fingertip holds the bow. Watch the neighboring finger."
+    ],
+    [
+      "grip-rear-ab-07",
+      "Behind the hand",
+      "07AB · Side and back of the hand. Inspect where the pads meet the bow and how it clears the sleeve."
+    ],
+    [
+      "cheek-ab-07",
+      "Look straight ahead",
+      "07AB · Alice in the same pose from the front of her face. The edges of the lower eyelids show beneath her eyes."
+    ],
+    [
+      "seam-ab-07",
+      "The gathered cuff",
+      "07AB · The invitation, frame 97. A side angle shows the junction of the gathered sleeve and the turned cuff."
     ]
   ],
   "studies": [
@@ -2587,6 +2612,21 @@
     },
     "boot-ab-07": {
       "from": "boot-aa-07"
+    },
+    "stud-ab-07": {
+      "from": "vest-ab-07"
+    },
+    "grip-ab-07": {
+      "from": "watch-ab-07"
+    },
+    "grip-rear-ab-07": {
+      "from": "grip-ab-07"
+    },
+    "cheek-ab-07": {
+      "from": "portrait-ab-07"
+    },
+    "seam-ab-07": {
+      "from": "shirt-ab-07"
     }
   }
 }
