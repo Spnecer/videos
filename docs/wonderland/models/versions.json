@@ -1575,6 +1575,151 @@
       "chin-ad-07",
       "Beneath the chin",
       "07AD · Check the time, frame 107. A low view of the turn above the raised collar."
+    ],
+    [
+      "fit-ae-07",
+      "A new line of sight",
+      "Light 3D · The two gazes follow the same mark. A folded collar frames the cravat, and deeper pleats ride over the knees. Try opening the jaw with and without the coat."
+    ],
+    [
+      "iris87-ae-07",
+      "The edge of the eyelid",
+      "07AE · A second glance, frame 87. The skin over the hinge rounds off the outer corner while the iris turns."
+    ],
+    [
+      "blink-ae-07",
+      "Lashes at rest",
+      "07AE · The invitation, frame 48. A stronger crease shows where the brow folds over the closed lid."
+    ],
+    [
+      "portrait-ae-07",
+      "A point of interest",
+      "07AE · The invitation, frame 97. Both eyes now follow a distant mark above the camera. The two amber inlays sit on separate moving globes."
+    ],
+    [
+      "cheek-ae-07",
+      "Across the bridge",
+      "07AE · Turn to face Alice and compare the arch of the nose, cheek colour and new line of sight."
+    ],
+    [
+      "smile-ae-07",
+      "A hint of enamel",
+      "07AE · A shorter curved pair of front teeth sits beneath the upper lip. The lower lip follows the jaw."
+    ],
+    [
+      "skirt-ae-07",
+      "Deep front pleats",
+      "07AE · The skirt falls from the same waist. The long ridges are rounder and the narrow tucks end above the knees."
+    ],
+    [
+      "rabbit-detail-ae-07",
+      "Above the rim",
+      "07AE · The invitation, frame 97. The Rabbit looks toward the same mark, behind the two curved lenses."
+    ],
+    [
+      "collar-ae-07",
+      "The turned collar",
+      "07AE · The lower stock folds forward over the silk band. Watch where the edge turns just under the jaw."
+    ],
+    [
+      "jaw-peak-ae-07",
+      "A fold in the cheek",
+      "07AE · Count to five, frame 71. A flexible inner cheek stretches between the skull and the chin behind two fixed upper incisors."
+    ],
+    [
+      "jaw-fit-ae-07",
+      "Stopped by the lapel",
+      "07AE · A manual opening of 16.4° at the portrait mark clears the left lapel. Compare the earlier unrestricted pose."
+    ],
+    [
+      "jaw-stop-ae-07",
+      "Without the collar",
+      "07AE · With the coat, shirt and waistcoat off, the same joint reaches 22°. The soft inner lining connects the moving chin to the skull."
+    ],
+    [
+      "lid-ae-07",
+      "Turning the far eye",
+      "07AE · A second glance, frame 26. The rim of the iris rotates under the upper roll."
+    ],
+    [
+      "chin-ae-07",
+      "A raised chin",
+      "07AE · Check the time, frame 107. A low angle on the revised collar and the folded silk."
+    ],
+    [
+      "cravat-ae-07",
+      "Silk over brocade",
+      "07AE · The invitation, frame 97. The standing collar, silk ribbon, bow and waistcoat are separate meshes."
+    ],
+    [
+      "cravat-bow-ae-07",
+      "Into the bow",
+      "07AE · Court bow, frame 64. The short ribbon end comes within 0.39 mm of its loop as the Rabbit lowers his head."
+    ],
+    [
+      "cravat-turn-ae-07",
+      "Over the knot",
+      "07AE · A second glance, frame 41. The collar rises toward the jaw and the loose ends hang in front of the brocade."
+    ],
+    [
+      "lapel-ae-07",
+      "Edge of the lapel",
+      "07AE · Check the time, frame 39. In the exported pose the chin passes within 1.48 mm of the cord on the left lapel."
+    ],
+    [
+      "hinge-ae-07",
+      "A small jaw adjustment",
+      "07AE · Check the time, frame 73. A manual jaw setting of 0.89° tests the fit under the chin."
+    ],
+    [
+      "incisor-ae-07",
+      "Below the front teeth",
+      "07AE · Count to five, frame 91. A manual 8.71° setting opens the lower jaw. Both front teeth stay fixed to the skull."
+    ],
+    [
+      "incisor-rest-ae-07",
+      "As the mouth closes",
+      "07AE · Count to five, frame 98. The chin returns under the upper lip and the two front teeth."
+    ],
+    [
+      "dance-ae-07",
+      "A foot in the air",
+      "07AE · Ballet balance, frame 61. The petticoat and pleats follow the raised thigh on their separate skirt controls."
+    ],
+    [
+      "petticoat-ae-07",
+      "The inner layers",
+      "07AE · Ballet balance, frame 61. The skirt alone, viewed from the hem. The petticoat and lace hang inside the wool pleats."
+    ],
+    [
+      "look-ae-07",
+      "Looking across",
+      "07AE · A second glance, frame 75. Follow the moving iris at the edge of the opening while the head turns."
+    ],
+    [
+      "lash-ae-07",
+      "Under the brow",
+      "07AE · The invitation, frame 1. The lashes sit along the upper lid. The crease sits above them on its own support."
+    ],
+    [
+      "ear-ae-07",
+      "Inside the curl",
+      "07AE · The invitation, frame 97. The ear is a closed mesh seated between the side curl and cheek."
+    ],
+    [
+      "blouse-ae-07",
+      "A row of studs",
+      "07AE · The invitation, frame 97. Individual studs sit over the raised tucks and placket."
+    ],
+    [
+      "watch-flat-ad-07",
+      "An early coil",
+      "07AD · First tabletop study with the same working watch and coiled chain."
+    ],
+    [
+      "watch-flat-ae-07",
+      "Laid on the table",
+      "07AE · All 51 watch pieces laid on the table. The clasp is loose and each of the 39 chain links has its own orientation."
     ]
   ],
   "studies": [
@@ -2156,6 +2301,16 @@
     },
     "fit-ad-07": {
       "edition": "fitting7ad",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-ae-07": {
+      "edition": "fitting7ae",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
@@ -2937,6 +3092,90 @@
     },
     "chin-ad-07": {
       "from": "collar-ad-07"
+    },
+    "iris87-ae-07": {
+      "from": "iris87-ad-07"
+    },
+    "blink-ae-07": {
+      "from": "blink-ad-07"
+    },
+    "portrait-ae-07": {
+      "from": "portrait-ad-07"
+    },
+    "cheek-ae-07": {
+      "from": "cheek-ad-07"
+    },
+    "smile-ae-07": {
+      "from": "smile-ad-07"
+    },
+    "skirt-ae-07": {
+      "from": "skirt-ac-07"
+    },
+    "rabbit-detail-ae-07": {
+      "from": "rabbit-detail-ad-07"
+    },
+    "collar-ae-07": {
+      "from": "collar-ad-07"
+    },
+    "jaw-peak-ae-07": {
+      "from": "jaw-peak-ad-07"
+    },
+    "jaw-fit-ae-07": {
+      "from": "jaw-stop-ad-07"
+    },
+    "jaw-stop-ae-07": {
+      "from": "jaw-fit-ae-07"
+    },
+    "lid-ae-07": {
+      "from": "lid-ad-07"
+    },
+    "chin-ae-07": {
+      "from": "chin-ad-07"
+    },
+    "cravat-ae-07": {
+      "from": "collar-ae-07"
+    },
+    "cravat-bow-ae-07": {
+      "from": "cravat-ae-07"
+    },
+    "cravat-turn-ae-07": {
+      "from": "cravat-ae-07"
+    },
+    "lapel-ae-07": {
+      "from": "collar-ae-07"
+    },
+    "hinge-ae-07": {
+      "from": "jaw-fit-ae-07"
+    },
+    "incisor-ae-07": {
+      "from": "jaw-peak-ae-07"
+    },
+    "incisor-rest-ae-07": {
+      "from": "incisor-ae-07"
+    },
+    "dance-ae-07": {
+      "from": "skirt-ae-07"
+    },
+    "petticoat-ae-07": {
+      "from": "dance-ae-07"
+    },
+    "look-ae-07": {
+      "from": "iris87-ae-07"
+    },
+    "lash-ae-07": {
+      "from": "blink-ae-07"
+    },
+    "ear-ae-07": {
+      "from": "cheek-ae-07"
+    },
+    "blouse-ae-07": {
+      "from": "portrait-ae-07"
+    },
+    "watch-flat-ad-07": {
+      "from": "fit-ad-07"
+    },
+    "watch-flat-ae-07": {
+      "from": "watch-flat-ad-07"
     }
   }
 }
