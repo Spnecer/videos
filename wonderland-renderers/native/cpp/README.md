@@ -46,3 +46,9 @@ material texture and light response are specific to this rendition.
 ## Paired perspective
 
 Use `bash native/cpp/render.sh INPUT OUTPUT all 1.5 --studio07` for the fitted Blender camera in `cast.png`. The two independent portraits retain their own framing. [Complete 07AK recipe](../../rig/Trial-07AK/README.md#render-the-same-frame-in-c-and-rust).
+
+## Window and fibre study
+
+From [07AP](../../rig/Trial-07AP/README.md#render-the-same-frame-in-c-and-rust), the `--studio07` path uses a shared three-dimensional window for both of Alice’s eyes. Her cheek material has its own diffuse fill. The Rabbit’s facial fibres sample more indirect light than the cloth, and keep the strand pigment from the mesh. The cast and both individual portraits use the same material definitions.
+
+For 07AO and earlier shading, use the renderer at [c7e34c4](https://github.com/Spnecer/videos/tree/c7e34c4/wonderland-renderers/native/cpp).

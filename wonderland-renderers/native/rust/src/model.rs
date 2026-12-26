@@ -101,6 +101,9 @@ fn finish(m:&J,node:&str)->Finish {
     let has=|words:&[&str]|words.iter().any(|w|name.contains(w));
     let kind=if metal>0.6 {Gold}
         else if has(&["Window","Catchlight","Glint"]) {Glint}
+        else if node=="Freckles" && has(&["Speckles","Deep speckles"]) {Freckle}
+        else if node.starts_with("Eye.") && has(&["Shell white","Hazel rim"]) {EyeDetail}
+        else if has(&["Eyelids"]) {EyeDetail}
         else if has(&["iris","Pupil","Sclera","Limbal","Cinnamon","Tea","Cream"]) && node.to_lowercase().contains("eye"){Eye}
         else if node=="Hair" {Hair}
         else if has(&["Peaches","Porcelain","Ruddy ears","Peach bisque"]) {Face}

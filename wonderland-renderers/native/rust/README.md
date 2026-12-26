@@ -30,3 +30,9 @@ The style choices are specific to this production. The renders illustrate one po
 ## Paired perspective
 
 Pass `--studio07` after Cargo’s `--` to use the paired Blender camera for the cast. Screen-space barycentric weights are corrected for perspective before shading. [Complete 07AK recipe](../../rig/Trial-07AK/README.md#render-the-same-frame-in-c-and-rust).
+
+## Face and sample study
+
+From [07AP](../../rig/Trial-07AP/README.md#render-the-same-frame-in-c-and-rust), skin and small freckles use a lighter ink treatment. The eye surfaces omit cloth hatching. Each of the four samples evaluates shadows and grain at its own position. The geometry, camera and number of samples are unchanged.
+
+For 07AO and earlier shading, use the renderer at [c7e34c4](https://github.com/Spnecer/videos/tree/c7e34c4/wonderland-renderers/native/rust).

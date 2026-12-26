@@ -3,10 +3,16 @@
 const fs=require('node:fs'),path=require('node:path')
 const folder=process.argv[2]
 const fd=fs.openSync(process.argv[3],'w')
-function surface(m) {
+function surface(m,actor,node) {
   const name=m.name.toLowerCase(), p=m.pbrMetallicRoughness
   if(p.metallicFactor>.55)return 5
   if(/window/.test(name))return 8
+  if(process.argv[4]==='--studio07'){
+    if(actor===1&&/ivory undercoat.*face/.test(name))return 11
+    if(actor===1&&/ivory filaments/.test(name)&&/^(Face|Chin)$/.test(node.name))return 12
+    if(actor===0&&/^Eye\.[LR]$/.test(node.name))return 13
+    if(actor===0&&/alice.*(peaches|eyelid|speckles)/.test(name))return 14
+  }
   if(process.argv[4]==='--studio07'&&/ivory filaments|fibre • down/.test(name))return 7
   if(/iris|pupil|limbal|sclera|cream$|tea$/.test(name)&&!name.includes('peaches'))return 6
   if(/coffee|auburn|walnut curl|filament/.test(name))return 2
@@ -31,7 +37,7 @@ function read(filename,actor) {
     const node=gl.nodes[index], pos=p.map((v,i)=>v+(node.translation?.[i]||0))
     if(node.matrix||node.rotation||node.scale)throw Error('Only the studio’s baked local transforms are supported')
     if(node.mesh!==undefined) for(const prim of gl.meshes[node.mesh].primitives) {
-      const m=gl.materials[prim.material], mat=m.pbrMetallicRoughness, id=surface(m)
+      const m=gl.materials[prim.material], mat=m.pbrMetallicRoughness, id=surface(m,actor,node)
       const xyz=get(prim.attributes.POSITION), normal=get(prim.attributes.NORMAL)
       const color=prim.attributes.COLOR_0===undefined?null:get(prim.attributes.COLOR_0)
       const idx=get(prim.indices), c=mat.baseColorFactor

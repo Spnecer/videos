@@ -39,7 +39,7 @@ impl Frame {
 }
 
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
-pub enum Kind { Cotton, Face, Rabbit, Ear, Hair, Skirt, Coat, Eye, Glint, Gold, Thread }
+pub enum Kind { Cotton, Face, Freckle, Rabbit, Ear, Hair, Skirt, Coat, Eye, EyeDetail, Glint, Gold, Thread }
 
 #[derive(Clone,Copy)]
 pub struct Finish {pub kind:Kind, pub albedo:V, pub gloss:f32, pub metal:f32}

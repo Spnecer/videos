@@ -59,6 +59,10 @@ fn contours(view:&View,ix:i32,iy:i32,p:Sample,k:Kind)->(f32,f32) {
             edge=edge.max(if dy>0 || dx<0 {0.97}else{0.79});
         } else {
             let dz=p.z-q.z;
+            // Freckles are tiny raised discs. Treat the adjacent skin as one surface.
+            if k==Kind::Face && view.materials[q.mat as usize].kind==Kind::Freckle && dz.abs()<6.8 {
+                continue;
+            }
             if q.id!=p.id && k==Kind::Rabbit && view.materials[q.mat as usize].kind==Kind::Rabbit {
                 // A fitted foot shares its fur with the ankle. Don't ink its hidden seam.
                 gap=gap.max(band(dz,7.,17.)*0.48);
@@ -73,7 +77,7 @@ fn contours(view:&View,ix:i32,iy:i32,p:Sample,k:Kind)->(f32,f32) {
     }
     let strength=match k {
         Kind::Hair=>0.28,Kind::Face=>0.56,Kind::Thread=>0.,Kind::Gold=>0.65,
-        Kind::Eye|Kind::Glint=>0.11,_=>1.,
+        Kind::Freckle=>0.,Kind::EyeDetail=>0.56,Kind::Eye|Kind::Glint=>0.11,_=>1.,
     };
     (edge,gap.max(kink*0.52)*strength)
 }
@@ -159,7 +163,10 @@ fn wash(m:Finish,base:V,normal:V,solar:V,visibility:f32,occ:f32,irregular:f32,x:
     }
     let hatch_phase=(x*0.83+y*0.52)*TAU/4.45 + 1.13*irregular;
     let hatch=band(hatch_phase.cos(),0.66,0.96)*(1.-band(light,-0.35,0.24));
-    let h=match m.kind { Hair|Face|Eye|Glint=>0.055, Rabbit=>0.089, Skirt|Coat=>0.236,_=>0.185 };
+    let h=match m.kind {
+        Eye|EyeDetail|Glint|Freckle=>0., Hair|Face=>0.055,
+        Rabbit=>0.089, Skirt|Coat=>0.236,_=>0.185
+    };
     if matches!(m.kind,Skirt|Coat){
         let warp=band(((x*0.74-y*0.46)*TAU/3.3+irregular).cos(),0.62,0.94);
         paint=paint+ONE*(0.024*warp*style);
@@ -177,7 +184,7 @@ pub fn render(view:&View,sm:&Shadow,aa:usize)->Vec<u8> {
             let irregular=noise(x*0.126,y*0.126)*0.7+noise(x*0.427,y*0.427)*0.38+grain*0.27;
             let mut paint=V::default();
             let mut paper_sample=None;
-            let mut on_object=0.;
+            let mut extra_tooth=0.;
             for v in 0..aa {
                 for u in 0..aa {
                     let ix=(i*aa+u) as i32;
@@ -188,12 +195,17 @@ pub fn render(view:&View,sm:&Shadow,aa:usize)->Vec<u8> {
                         paint=paint+*ground;
                         continue
                     }
-                    on_object+=1.;
                     let m=view.materials[p.mat as usize];
+                    if !matches!(m.kind,Kind::Face|Kind::Freckle|Kind::EyeDetail|Kind::Eye|Kind::Glint) {
+                        extra_tooth+=1.;
+                    }
                     let (edge,kink)=contours(view,ix,iy,p,m.kind);
                     let occ=ambient(view,ix,iy,p);
-                    let visibility=sm.visibility(view.position(x,y,p.z),p.normal);
-                    let col=wash(m,p.albedo,p.normal,sm.light(),visibility,occ,irregular,x,y);
+                    // Match each depth and normal to its own sample on the sensor.
+                    let sx=(ix as f32+0.5)/view.px;
+                    let sy=(iy as f32+0.5)/view.px;
+                    let visibility=sm.visibility(view.position(sx,sy,p.z),p.normal);
+                    let col=wash(m,p.albedo,p.normal,sm.light(),visibility,occ,irregular,sx,sy);
                     let mut density=edge.max(kink)*(0.922+0.17*irregular);
                     if matches!(m.kind,Kind::Gold | Kind::Eye) {density*=0.58;}
                     if m.kind==Kind::Hair {density*=0.69;}
@@ -205,7 +217,7 @@ pub fn render(view:&View,sm:&Shadow,aa:usize)->Vec<u8> {
             }
             let n=(aa*aa) as f32;
             paint=paint*(1./n);
-            let tint=grain*(0.031+0.024*on_object/n)+irregular*0.02;
+            let tint=grain*(0.031+0.024*extra_tooth/n)+irregular*0.02;
             let pos=(j*(view.width/aa)+i)*3;
             for (dst,s) in pixels[pos..pos+3].iter_mut().zip([paint.0,paint.1,paint.2]){
                 *dst=((s+tint)*255.+0.5).clamp(0.,255.) as u8;

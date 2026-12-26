@@ -2735,6 +2735,71 @@
       "seam-ink-ao-07",
       "First lapel fitting · Rust",
       "07AO · The earlier pocket seam in the illustrated triangle render."
+    ],
+    [
+      "fit-ap-07",
+      "A turn of the shoulder",
+      "Light 3D · Orbit the Rabbit to see his tucked sleeve clear the vest. The hand stays in place as the elbow turns."
+    ],
+    [
+      "cpp-ap-07",
+      "Copper and wool",
+      "C++ · Shaded triangles · 07AP · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "rust-ap-07",
+      "Ink on paper",
+      "Rust · Illustrated contours · 07AP · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "sleeve-rest-ao-07",
+      "Behind the elbow · earlier cut",
+      "07AO · Invitation, frame 97. The sleeve passes through the side of the waistcoat."
+    ],
+    [
+      "sleeve-rest-ap-07",
+      "Behind the elbow",
+      "07AP · Invitation, frame 97. The hand stays tucked while the elbow swings away from the vest."
+    ],
+    [
+      "punch-ao-07",
+      "Buttons in the way",
+      "07AO · Boxing footwork, frame 59¼. The sleeve meets the edge of a coat button."
+    ],
+    [
+      "punch-ap-07",
+      "Room to reach",
+      "07AP · Boxing footwork, frame 59¼. The revised elbow path clears the button."
+    ],
+    [
+      "rabbit-detail-ap-07",
+      "Four shades of down",
+      "07AP · Invitation, frame 97. Separate tufts carry the different shades of the Rabbit’s fur."
+    ],
+    [
+      "curl-detail-ap-07",
+      "Swept over the shoulder",
+      "07AP · Invitation, frame 97. Alice’s hair curves over the back of her blouse."
+    ],
+    [
+      "cotton-ap-07",
+      "Feet on the floor",
+      "07AP · Invitation, frame 97. The hocks rise behind a longer pair of toes."
+    ],
+    [
+      "soft-cpp-ap-07",
+      "Window light · C++",
+      "07AO · A lighting trial using the same cast meshes. Both of Alice’s eyes reflect the same window."
+    ],
+    [
+      "tone-cpp-ap-07",
+      "Light on the fur · C++",
+      "07AO · A second lighting trial brings back more of the shadow beneath the Rabbit’s cheek."
+    ],
+    [
+      "soft-ink-ap-07",
+      "Portrait ink · Rust",
+      "07AO · Eye and freckle details have their own ink treatment. The cast and camera stay in place."
     ]
   ],
   "studies": [
@@ -3526,6 +3591,36 @@
     },
     "rust-ao-07": {
       "edition": "fitting7ao",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-ap-07": {
+      "edition": "fitting7ap",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "cpp-ap-07": {
+      "edition": "fitting7ap",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "rust-ap-07": {
+      "edition": "fitting7ap",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
@@ -4939,6 +5034,36 @@
       "from": "cpp-ao-07"
     },
     "seam-ink-ao-07": {
+      "from": "rust-ao-07"
+    },
+    "sleeve-rest-ao-07": {
+      "from": "sleeve-rest-ap-07"
+    },
+    "sleeve-rest-ap-07": {
+      "from": "sleeve-rest-ao-07"
+    },
+    "punch-ao-07": {
+      "from": "punch-ap-07"
+    },
+    "punch-ap-07": {
+      "from": "punch-ao-07"
+    },
+    "rabbit-detail-ap-07": {
+      "from": "rabbit-detail-ao-07"
+    },
+    "curl-detail-ap-07": {
+      "from": "curl-detail-ao-07"
+    },
+    "cotton-ap-07": {
+      "from": "fit-ap-07"
+    },
+    "soft-cpp-ap-07": {
+      "from": "cpp-ao-07"
+    },
+    "tone-cpp-ap-07": {
+      "from": "soft-cpp-ap-07"
+    },
+    "soft-ink-ap-07": {
       "from": "rust-ao-07"
     }
   }

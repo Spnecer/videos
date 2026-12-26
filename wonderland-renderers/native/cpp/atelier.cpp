@@ -44,10 +44,10 @@ struct Random {
     float sym(){return 2*next()-1;}
     V vec(){return {sym(),sym(),sym()};}
 };
-enum Surface : uint32_t { Plain, Skin, Hair, Linen, Tweed, Gold, Glass, Fur, Glint, Ear, Shoe };
+enum Surface : uint32_t { Plain, Skin, Hair, Linen, Tweed, Gold, Glass, Fur, Glint, Ear, Shoe, FaceCoat, FaceFibre, Cornea, Complexion };
 struct Vertex {V p,n,c;};
 struct Info {uint32_t nv,ni,kind,actor;float rough,metal;};
-struct Mesh {Info h;vector<Vertex> v;vector<uint32_t> i;};
+struct Mesh {Info h;vector<Vertex> v;vector<uint32_t> i;vector<uint8_t> coatKind{};};
 static_assert(sizeof(Vertex)==36 && sizeof(Info)==24);
 using Geometry=vector<Mesh>;
 Geometry load(string filename){
@@ -72,7 +72,8 @@ void groom(Geometry& model) {
     Mesh fur{{0,0,Fur,1,.81f,0},{},{}}, hair{{0,0,Hair,0,.61f,0},{},{}};
     for(auto& m:model){
         bool curls=m.h.kind==Hair;
-        if(!curls && m.h.kind!=Fur && m.h.kind!=Ear) continue;
+        bool cheek=m.h.kind==FaceCoat || m.h.kind==FaceFibre;
+        if(!curls && !cheek && m.h.kind!=Fur && m.h.kind!=Ear) continue;
         Mesh& strands=curls?hair:fur;
         for(size_t i=0;i<m.i.size();i+=3){
             auto a=m.v[m.i[i]], b=m.v[m.i[i+1]], c=m.v[m.i[i+2]];
@@ -123,6 +124,8 @@ void groom(Geometry& model) {
                 strands.v.push_back({root+w,nn,col*1.12f});
                 strands.v.push_back({end,nn,col*1.03f});
                 strands.i.insert(strands.i.end(),{k,k+1,k+2});
+                // Keep the triangle stream and shadow pass intact, including their order.
+                if(!curls)strands.coatKind.push_back(cheek?FaceFibre:Fur);
             }
         }
     }
@@ -196,7 +199,8 @@ void raster(const Geometry& meshes,Buffer& buf,int actor) {
                         float j=u*(1+b.z*k1)/denom,t=v*(1+c.z*k1)/denom;
                         V n=unit(va.n*(1-j-t)+vb.n*j+vc.n*t);
                         if(dot(n,view.forward)<0)n=n*(-1);
-                        buf.hit[k]={n,va.c*(1-j-t)+vb.c*j+vc.c*t,m.h.kind,m.h.rough,m.h.metal};
+                        uint32_t kind=m.coatKind.empty()?m.h.kind:m.coatKind[i/3];
+                        buf.hit[k]={n,va.c*(1-j-t)+vb.c*j+vc.c*t,kind,m.h.rough,m.h.metal};
                     }
                 }
             }
@@ -262,7 +266,11 @@ V shade(const Buffer& g,const Lighting& l,int x,int y,int k){
     float lit=dot(n,l.main);
     float rim=sat(dot(n,l.rim));
     bool cloth=h.kind==Linen||h.kind==Tweed;
-    bool soft=h.kind==Skin||h.kind==Ear||h.kind==Fur;
+    bool coat=h.kind==FaceCoat||h.kind==FaceFibre;
+    bool skin=h.kind==Complexion;
+    bool soft=coat||skin||h.kind==Skin||h.kind==Ear||h.kind==Fur;
+    if(coat)ao*=.73f;
+    if(skin)ao*=.82f;
     if(h.kind==Glint)return {2.6f,2.4f,2.22f};
     if(cloth){
         float a=p.x+.27f*p.z+.097f*p.y,b=p.y+.17f*p.z-.09f*p.x;
@@ -275,6 +283,13 @@ V shade(const Buffer& g,const Lighting& l,int x,int y,int k){
     }else if(h.kind==Hair){
         float streak=noise((p.x+.12f*p.z+8*sinf(p.y*.058f+p.x*.018f))*1.13f,p.y*.12f);
         c=c*V{1.14f,1.02f,.98f}*(.74f+.54f*streak+.18f*grain);
+    }else if(coat){
+        // The GLB strips carry dye, but their random cross-strip orientation
+        // does not represent the bulk normal. Approximate scattering off
+        // neighbouring ivory fibres, keeping the filament's own colour.
+        if(h.kind==FaceFibre)c=mix(c,{.611f,.459f,.311f},.34f);
+    }else if(skin){
+        c=c*(1.f+.044f*grain);
     }else if(soft||h.kind==Shoe){
         c=c*(1.f+(h.kind==Skin?.115f:.17f)*grain);
         if(h.kind==Fur)c=c*V{.932f,.872f,.844f};
@@ -287,6 +302,14 @@ V shade(const Buffer& g,const Lighting& l,int x,int y,int k){
     light=light+V{1.12f,.982f,.801f}*(diffuse*(.067f+.933f*key)*(1-.38f*ao));
     light=light+V{.93f,.79f,.566f}*(rim*rim*(1-.83f*ao));
     if(soft)light=light+V{.117f,.053f,.031f}*((1-diffuse)*(1-.37f*ao));
+    if(coat){
+        // Lift the soft coat in shade. The solid shell retains its directional
+        // lighting, while the translucent strips also pick up diffuse bounce.
+        light=light*.855f+V{.285f,.306f,.323f};
+        if(h.kind==FaceFibre)light=mix(light,{.858f,.833f,.816f},.40f);
+    }
+    if(skin)light=light+V{.94f,1.f,1.065f}*(.103f+.58f*sat(n.x));
+    if(h.kind==Cornea)light=light+V{.23f,.25f,.27f};
     V rgb=light*c;
     if(h.m>.4f){
         V r=n*(2*ndv)-v;
@@ -302,6 +325,17 @@ V shade(const Buffer& g,const Lighting& l,int x,int y,int k){
         float edge=(soft||cloth||h.kind==Hair?.135f:.042f)*fresnel*(.32f+rim);
         rgb=rgb+V{1,.905f,.76f}*((spec+edge)*(1-ao));
         if(h.kind==Hair)rgb=rgb+V{.095f,.04f,.012f}*(shine*key+rim*rim*rim);
+    }
+    if(h.kind==Cornea){
+        // Alice's linked studio window from stage.py in the renderer's units.
+        // This is a shared world-space reflection on the visible eye surface.
+        V window=V{2.690f,1.849f,.437f}*(1.f/.00175f)+V{castSpacing()*.5f,0,0};
+        V L=unit(window-p),R=n*(2.f*ndv)-v;
+        V U=unit(cross({0,1,0},L)),W=cross(L,U);
+        if(dot(R,L)>0.f){
+            float pane=bell(dot(R,U)/.104f,dot(R,W)/.077f);
+            rgb=rgb+V{1.f,.989f,.944f}*(1.13f*pane);
+        }
     }
     return rgb*.89f;
 }

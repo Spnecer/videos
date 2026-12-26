@@ -1,4 +1,4 @@
-import {createViewer} from './viewer.js?edition=7ao'
+import {createViewer} from './viewer.js?edition=7ap'
 
 const $=id=>document.getElementById(id)
 const a=$('a'),b=$('b'),actor=$('actor'),layer=$('layer'),clip=$('clip'),frame=$('frame')
@@ -246,7 +246,7 @@ window.addEventListener('resize',shortLabels)
 new ResizeObserver(()=>{if(ready&&!orbit&&focus.value!=='full')camera()}).observe($('left'))
 
 async function init(){
-  const req=await fetch('versions.json?e=7ao')
+  const req=await fetch('versions.json?e=7ap')
   if(!req.ok)throw Error('Missing versions')
   archive=await req.json()
   // The ten authored actions are shared across this whole series. Native
