@@ -1,0 +1,2015 @@
+{
+  "bonesSHA": "f5a394456c0c0d3d1941850da48dc824c790abd6ed8e40baa3e6608d9b007ab7",
+  "framesSHA": "c6ce7e9470450813567579ad8cb9441170dfd2c9d18aeeee90c5f072f0a71b88",
+  "controlsSHA": "8ddce0f51542f63b8ebcbb0d9b8888d2ef93b41d72b4a77b1def3e9798641896",
+  "sides": {
+    ".L": {
+      "seatPairs": [
+        {
+          "mm": 0.46763942232957145,
+          "names": [
+            "Pisiform.L",
+            "Triquetrum.L"
+          ],
+          "faces": [
+            31,
+            58
+          ]
+        },
+        {
+          "mm": 0.5630399820813792,
+          "names": [
+            "Metacarpal 2.L",
+            "Trapezium.L"
+          ],
+          "faces": [
+            41,
+            100
+          ]
+        },
+        {
+          "mm": 0.5772933497012678,
+          "names": [
+            "Metacarpal 5.L",
+            "Hamate.L"
+          ],
+          "faces": [
+            657,
+            180
+          ]
+        },
+        {
+          "mm": 0.6423550000000002,
+          "names": [
+            "Triquetrum.L",
+            "Lunate.L"
+          ],
+          "faces": [
+            32,
+            50
+          ]
+        },
+        {
+          "mm": 0.6649822383695713,
+          "names": [
+            "Capitate.L",
+            "Triquetrum.L"
+          ],
+          "faces": [
+            284,
+            307
+          ]
+        },
+        {
+          "mm": 0.6649902600731832,
+          "names": [
+            "Trapezoid.L",
+            "Lunate.L"
+          ],
+          "faces": [
+            332,
+            307
+          ]
+        },
+        {
+          "mm": 0.6649979257547335,
+          "names": [
+            "Trapezium.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            271,
+            311
+          ]
+        },
+        {
+          "mm": 0.6948549999999999,
+          "names": [
+            "Capitate.L",
+            "Trapezoid.L"
+          ],
+          "faces": [
+            32,
+            50
+          ]
+        },
+        {
+          "mm": 0.8720934388549131,
+          "names": [
+            "Metacarpal 4.L",
+            "Capitate.L"
+          ],
+          "faces": [
+            625,
+            313
+          ]
+        },
+        {
+          "mm": 0.8775492481526184,
+          "names": [
+            "Metacarpal 3.L",
+            "Trapezoid.L"
+          ],
+          "faces": [
+            624,
+            96
+          ]
+        },
+        {
+          "mm": 1.1673549999999997,
+          "names": [
+            "Lunate.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            32,
+            57
+          ]
+        },
+        {
+          "mm": 1.254855000000001,
+          "names": [
+            "Trapezoid.L",
+            "Trapezium.L"
+          ],
+          "faces": [
+            32,
+            50
+          ]
+        },
+        {
+          "mm": 1.3423550000000013,
+          "names": [
+            "Hamate.L",
+            "Capitate.L"
+          ],
+          "faces": [
+            32,
+            50
+          ]
+        },
+        {
+          "mm": 1.4763801171657804,
+          "names": [
+            "Capitate.L",
+            "Lunate.L"
+          ],
+          "faces": [
+            195,
+            187
+          ]
+        },
+        {
+          "mm": 1.76890273909066,
+          "names": [
+            "Trapezoid.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            195,
+            182
+          ]
+        },
+        {
+          "mm": 1.9352897070884367,
+          "names": [
+            "Hamate.L",
+            "Triquetrum.L"
+          ],
+          "faces": [
+            195,
+            187
+          ]
+        },
+        {
+          "mm": 2.3308342061423994,
+          "names": [
+            "Hamate.L",
+            "Pisiform.L"
+          ],
+          "faces": [
+            139,
+            138
+          ]
+        },
+        {
+          "mm": 2.3421956763819898,
+          "names": [
+            "Metacarpal 4.L",
+            "Metacarpal 3.L"
+          ],
+          "faces": [
+            49,
+            65
+          ]
+        },
+        {
+          "mm": 2.634220063159155,
+          "names": [
+            "Metacarpal 3.L",
+            "Metacarpal 2.L"
+          ],
+          "faces": [
+            57,
+            82
+          ]
+        },
+        {
+          "mm": 2.6415105524090916,
+          "names": [
+            "Metacarpal 5.L",
+            "Metacarpal 4.L"
+          ],
+          "faces": [
+            52,
+            86
+          ]
+        },
+        {
+          "mm": 3.1710058873849913,
+          "names": [
+            "Metacarpal 3.L",
+            "Capitate.L"
+          ],
+          "faces": [
+            64,
+            98
+          ]
+        },
+        {
+          "mm": 3.2464491869489973,
+          "names": [
+            "Metacarpal 4.L",
+            "Hamate.L"
+          ],
+          "faces": [
+            64,
+            18
+          ]
+        },
+        {
+          "mm": 3.483801837196243,
+          "names": [
+            "Metacarpal 4.L",
+            "Trapezoid.L"
+          ],
+          "faces": [
+            48,
+            187
+          ]
+        },
+        {
+          "mm": 3.491090326002525,
+          "names": [
+            "Metacarpal 3.L",
+            "Trapezium.L"
+          ],
+          "faces": [
+            48,
+            188
+          ]
+        },
+        {
+          "mm": 3.9267046418015608,
+          "names": [
+            "Metacarpal 2.L",
+            "Trapezoid.L"
+          ],
+          "faces": [
+            67,
+            99
+          ]
+        },
+        {
+          "mm": 4.056146989128875,
+          "names": [
+            "Capitate.L",
+            "Pisiform.L"
+          ],
+          "faces": [
+            287,
+            26
+          ]
+        },
+        {
+          "mm": 4.269739329090453,
+          "names": [
+            "Metacarpal 5.L",
+            "Capitate.L"
+          ],
+          "faces": [
+            44,
+            187
+          ]
+        },
+        {
+          "mm": 4.757866313764615,
+          "names": [
+            "Trapezoid.L",
+            "Triquetrum.L"
+          ],
+          "faces": [
+            64,
+            18
+          ]
+        },
+        {
+          "mm": 5.264157593780423,
+          "names": [
+            "Trapezium.L",
+            "Lunate.L"
+          ],
+          "faces": [
+            64,
+            18
+          ]
+        },
+        {
+          "mm": 6.172562776913453,
+          "names": [
+            "Pisiform.L",
+            "Lunate.L"
+          ],
+          "faces": [
+            36,
+            67
+          ]
+        },
+        {
+          "mm": 7.906403042607687,
+          "names": [
+            "Capitate.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            29,
+            50
+          ]
+        },
+        {
+          "mm": 8.070176822545841,
+          "names": [
+            "Hamate.L",
+            "Lunate.L"
+          ],
+          "faces": [
+            29,
+            188
+          ]
+        },
+        {
+          "mm": 8.242102351771406,
+          "names": [
+            "Metacarpal 4.L",
+            "Triquetrum.L"
+          ],
+          "faces": [
+            627,
+            311
+          ]
+        },
+        {
+          "mm": 8.424392183442096,
+          "names": [
+            "Metacarpal 2.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            41,
+            96
+          ]
+        },
+        {
+          "mm": 8.517355,
+          "names": [
+            "Triquetrum.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            32,
+            57
+          ]
+        },
+        {
+          "mm": 8.579749392252946,
+          "names": [
+            "Metacarpal 3.L",
+            "Lunate.L"
+          ],
+          "faces": [
+            627,
+            310
+          ]
+        },
+        {
+          "mm": 8.60960408732666,
+          "names": [
+            "Metacarpal 3.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            48,
+            310
+          ]
+        },
+        {
+          "mm": 8.657355,
+          "names": [
+            "Capitate.L",
+            "Trapezium.L"
+          ],
+          "faces": [
+            32,
+            50
+          ]
+        },
+        {
+          "mm": 8.744855000000001,
+          "names": [
+            "Hamate.L",
+            "Trapezoid.L"
+          ],
+          "faces": [
+            32,
+            50
+          ]
+        },
+        {
+          "mm": 9.03561996138998,
+          "names": [
+            "Metacarpal 5.L",
+            "Pisiform.L"
+          ],
+          "faces": [
+            664,
+            150
+          ]
+        },
+        {
+          "mm": 9.044683734211878,
+          "names": [
+            "Metacarpal 4.L",
+            "Lunate.L"
+          ],
+          "faces": [
+            622,
+            313
+          ]
+        },
+        {
+          "mm": 9.539376471912064,
+          "names": [
+            "Metacarpal 4.L",
+            "Pisiform.L"
+          ],
+          "faces": [
+            633,
+            115
+          ]
+        },
+        {
+          "mm": 9.58271466665695,
+          "names": [
+            "Trapezoid.L",
+            "Pisiform.L"
+          ],
+          "faces": [
+            66,
+            27
+          ]
+        },
+        {
+          "mm": 9.595995926533014,
+          "names": [
+            "Metacarpal 5.L",
+            "Triquetrum.L"
+          ],
+          "faces": [
+            657,
+            187
+          ]
+        },
+        {
+          "mm": 10.325053383458863,
+          "names": [
+            "Metacarpal 3.L",
+            "Triquetrum.L"
+          ],
+          "faces": [
+            627,
+            98
+          ]
+        },
+        {
+          "mm": 10.3909998504153,
+          "names": [
+            "Metacarpal 3.L",
+            "Hamate.L"
+          ],
+          "faces": [
+            298,
+            18
+          ]
+        },
+        {
+          "mm": 10.542602477164973,
+          "names": [
+            "Metacarpal 4.L",
+            "Metacarpal 2.L"
+          ],
+          "faces": [
+            49,
+            82
+          ]
+        },
+        {
+          "mm": 10.599773474792386,
+          "names": [
+            "Metacarpal 2.L",
+            "Capitate.L"
+          ],
+          "faces": [
+            67,
+            18
+          ]
+        },
+        {
+          "mm": 10.606559284809922,
+          "names": [
+            "Metacarpal 5.L",
+            "Metacarpal 3.L"
+          ],
+          "faces": [
+            48,
+            65
+          ]
+        },
+        {
+          "mm": 10.69060876236503,
+          "names": [
+            "Metacarpal 4.L",
+            "Trapezium.L"
+          ],
+          "faces": [
+            48,
+            188
+          ]
+        },
+        {
+          "mm": 10.986713925340384,
+          "names": [
+            "Metacarpal 5.L",
+            "Trapezoid.L"
+          ],
+          "faces": [
+            49,
+            188
+          ]
+        },
+        {
+          "mm": 11.040812480567974,
+          "names": [
+            "Metacarpal 2.L",
+            "Lunate.L"
+          ],
+          "faces": [
+            653,
+            98
+          ]
+        },
+        {
+          "mm": 12.129488444372093,
+          "names": [
+            "Trapezium.L",
+            "Triquetrum.L"
+          ],
+          "faces": [
+            64,
+            18
+          ]
+        },
+        {
+          "mm": 12.72141261779868,
+          "names": [
+            "Metacarpal 4.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            622,
+            182
+          ]
+        },
+        {
+          "mm": 13.163899717545242,
+          "names": [
+            "Metacarpal 5.L",
+            "Lunate.L"
+          ],
+          "faces": [
+            49,
+            187
+          ]
+        },
+        {
+          "mm": 13.500944358523027,
+          "names": [
+            "Pisiform.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            36,
+            65
+          ]
+        },
+        {
+          "mm": 13.734721422666562,
+          "names": [
+            "Metacarpal 3.L",
+            "Pisiform.L"
+          ],
+          "faces": [
+            631,
+            108
+          ]
+        },
+        {
+          "mm": 15.67894251027721,
+          "names": [
+            "Hamate.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            29,
+            50
+          ]
+        },
+        {
+          "mm": 16.07436521713124,
+          "names": [
+            "Metacarpal 2.L",
+            "Triquetrum.L"
+          ],
+          "faces": [
+            655,
+            98
+          ]
+        },
+        {
+          "mm": 16.707355,
+          "names": [
+            "Hamate.L",
+            "Trapezium.L"
+          ],
+          "faces": [
+            32,
+            50
+          ]
+        },
+        {
+          "mm": 16.87387868722106,
+          "names": [
+            "Trapezium.L",
+            "Pisiform.L"
+          ],
+          "faces": [
+            65,
+            27
+          ]
+        },
+        {
+          "mm": 18.443327746720374,
+          "names": [
+            "Metacarpal 2.L",
+            "Hamate.L"
+          ],
+          "faces": [
+            67,
+            18
+          ]
+        },
+        {
+          "mm": 18.74508562442349,
+          "names": [
+            "Metacarpal 5.L",
+            "Trapezium.L"
+          ],
+          "faces": [
+            44,
+            49
+          ]
+        },
+        {
+          "mm": 18.765123054361712,
+          "names": [
+            "Metacarpal 5.L",
+            "Metacarpal 2.L"
+          ],
+          "faces": [
+            48,
+            82
+          ]
+        },
+        {
+          "mm": 19.30431082758635,
+          "names": [
+            "Metacarpal 5.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            49,
+            50
+          ]
+        },
+        {
+          "mm": 20.030743647451146,
+          "names": [
+            "Metacarpal 2.L",
+            "Pisiform.L"
+          ],
+          "faces": [
+            66,
+            22
+          ]
+        }
+      ],
+      "witnesses": {
+        "neutral": {
+          "mm": 7.5074559020295695,
+          "names": [
+            "Radius.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            2482,
+            328
+          ],
+          "errorMM": 2.398081733190338e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "grid": {
+          "mm": 0.5236242197069542,
+          "names": [
+            "Ulna.L",
+            "Pisiform.L"
+          ],
+          "faces": [
+            541,
+            143
+          ],
+          "errorMM": 3.097522238704187e-14,
+          "frame": 4495,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 0
+        },
+        "stress": {
+          "mm": 0.5129565526975526,
+          "names": [
+            "Ulna.L",
+            "Pisiform.L"
+          ],
+          "faces": [
+            526,
+            292
+          ],
+          "errorMM": 3.752553823233029e-14,
+          "frame": 319,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 13
+        },
+        "corner": {
+          "mm": 0.508708896602029,
+          "names": [
+            "Ulna.L",
+            "Pisiform.L"
+          ],
+          "faces": [
+            539,
+            292
+          ],
+          "errorMM": 1.1102230246251565e-15,
+          "frame": 87,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 8
+        },
+        "turn": {
+          "mm": 7.5074559020295695,
+          "names": [
+            "Radius.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            2482,
+            328
+          ],
+          "errorMM": 2.398081733190338e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "reach": {
+          "mm": 7.5074559020295695,
+          "names": [
+            "Radius.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            2482,
+            328
+          ],
+          "errorMM": 2.398081733190338e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "greeting": {
+          "mm": 7.5074559020295695,
+          "names": [
+            "Radius.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            2482,
+            328
+          ],
+          "errorMM": 2.398081733190338e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "bow": {
+          "mm": 7.5074559020295695,
+          "names": [
+            "Radius.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            2482,
+            328
+          ],
+          "errorMM": 2.398081733190338e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "watch": {
+          "mm": 7.5074559020295695,
+          "names": [
+            "Radius.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            2482,
+            328
+          ],
+          "errorMM": 2.398081733190338e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "portrait": {
+          "mm": 7.237630723050464,
+          "names": [
+            "Ulna.L",
+            "Pisiform.L"
+          ],
+          "faces": [
+            519,
+            245
+          ],
+          "errorMM": 2.4868995751603507e-14,
+          "frame": 76,
+          "curl": 11.51,
+          "deviation": -11.97,
+          "palmTurn": 21.62
+        },
+        "guard": {
+          "mm": 7.5074559020295695,
+          "names": [
+            "Radius.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            2482,
+            328
+          ],
+          "errorMM": 2.398081733190338e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "balance": {
+          "mm": 7.109143530271254,
+          "names": [
+            "Radius.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            2470,
+            242
+          ],
+          "errorMM": 9.681144774731365e-14,
+          "frame": 55,
+          "curl": -14,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "curiosity": {
+          "mm": 7.5074559020295695,
+          "names": [
+            "Radius.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            2482,
+            328
+          ],
+          "errorMM": 2.398081733190338e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "count": {
+          "mm": 7.5074559020295695,
+          "names": [
+            "Radius.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            2482,
+            328
+          ],
+          "errorMM": 2.398081733190338e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "steps": {
+          "mm": 5.873938027146749,
+          "names": [
+            "Radius.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            127,
+            236
+          ],
+          "errorMM": 7.993605777301127e-15,
+          "frame": 42,
+          "curl": -15,
+          "deviation": 6.99627,
+          "palmTurn": -19.22885
+        },
+        "drill": {
+          "mm": 7.376265679403949,
+          "names": [
+            "Radius.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            2482,
+            2
+          ],
+          "errorMM": 1.5987211554602254e-14,
+          "frame": 25,
+          "curl": 5,
+          "deviation": 0,
+          "palmTurn": -20
+        },
+        "rise": {
+          "mm": 7.5074559020295695,
+          "names": [
+            "Radius.L",
+            "Scaphoid.L"
+          ],
+          "faces": [
+            2482,
+            328
+          ],
+          "errorMM": 2.398081733190338e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        }
+      }
+    },
+    ".R": {
+      "seatPairs": [
+        {
+          "mm": 0.46761515142333854,
+          "names": [
+            "Pisiform.R",
+            "Triquetrum.R"
+          ],
+          "faces": [
+            21,
+            39
+          ]
+        },
+        {
+          "mm": 0.5629906297706484,
+          "names": [
+            "Metacarpal 2.R",
+            "Trapezium.R"
+          ],
+          "faces": [
+            44,
+            96
+          ]
+        },
+        {
+          "mm": 0.5772939189324449,
+          "names": [
+            "Metacarpal 5.R",
+            "Hamate.R"
+          ],
+          "faces": [
+            657,
+            181
+          ]
+        },
+        {
+          "mm": 0.6423550000000002,
+          "names": [
+            "Triquetrum.R",
+            "Lunate.R"
+          ],
+          "faces": [
+            33,
+            64
+          ]
+        },
+        {
+          "mm": 0.6649895023238463,
+          "names": [
+            "Trapezium.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            338,
+            311
+          ]
+        },
+        {
+          "mm": 0.6649897464524247,
+          "names": [
+            "Trapezoid.R",
+            "Lunate.R"
+          ],
+          "faces": [
+            338,
+            311
+          ]
+        },
+        {
+          "mm": 0.6649898929295719,
+          "names": [
+            "Capitate.R",
+            "Triquetrum.R"
+          ],
+          "faces": [
+            338,
+            311
+          ]
+        },
+        {
+          "mm": 0.6948549999999999,
+          "names": [
+            "Capitate.R",
+            "Trapezoid.R"
+          ],
+          "faces": [
+            33,
+            64
+          ]
+        },
+        {
+          "mm": 0.8721001091255977,
+          "names": [
+            "Metacarpal 4.R",
+            "Capitate.R"
+          ],
+          "faces": [
+            623,
+            311
+          ]
+        },
+        {
+          "mm": 0.8775024958127557,
+          "names": [
+            "Metacarpal 3.R",
+            "Trapezoid.R"
+          ],
+          "faces": [
+            624,
+            101
+          ]
+        },
+        {
+          "mm": 1.1673549999999997,
+          "names": [
+            "Lunate.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            33,
+            64
+          ]
+        },
+        {
+          "mm": 1.254855000000001,
+          "names": [
+            "Trapezoid.R",
+            "Trapezium.R"
+          ],
+          "faces": [
+            33,
+            64
+          ]
+        },
+        {
+          "mm": 1.3423550000000013,
+          "names": [
+            "Hamate.R",
+            "Capitate.R"
+          ],
+          "faces": [
+            33,
+            64
+          ]
+        },
+        {
+          "mm": 1.4763759419477644,
+          "names": [
+            "Capitate.R",
+            "Lunate.R"
+          ],
+          "faces": [
+            195,
+            187
+          ]
+        },
+        {
+          "mm": 1.7688992543279973,
+          "names": [
+            "Trapezoid.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            195,
+            187
+          ]
+        },
+        {
+          "mm": 1.935286521929544,
+          "names": [
+            "Hamate.R",
+            "Triquetrum.R"
+          ],
+          "faces": [
+            195,
+            187
+          ]
+        },
+        {
+          "mm": 2.3325166371054094,
+          "names": [
+            "Hamate.R",
+            "Pisiform.R"
+          ],
+          "faces": [
+            237,
+            229
+          ]
+        },
+        {
+          "mm": 2.342193624599066,
+          "names": [
+            "Metacarpal 4.R",
+            "Metacarpal 3.R"
+          ],
+          "faces": [
+            49,
+            64
+          ]
+        },
+        {
+          "mm": 2.6342274179907674,
+          "names": [
+            "Metacarpal 3.R",
+            "Metacarpal 2.R"
+          ],
+          "faces": [
+            249,
+            69
+          ]
+        },
+        {
+          "mm": 2.641508956098546,
+          "names": [
+            "Metacarpal 5.R",
+            "Metacarpal 4.R"
+          ],
+          "faces": [
+            52,
+            314
+          ]
+        },
+        {
+          "mm": 3.1710267411325592,
+          "names": [
+            "Metacarpal 3.R",
+            "Capitate.R"
+          ],
+          "faces": [
+            63,
+            98
+          ]
+        },
+        {
+          "mm": 3.246442046405935,
+          "names": [
+            "Metacarpal 4.R",
+            "Hamate.R"
+          ],
+          "faces": [
+            64,
+            22
+          ]
+        },
+        {
+          "mm": 3.483802864461592,
+          "names": [
+            "Metacarpal 4.R",
+            "Trapezoid.R"
+          ],
+          "faces": [
+            47,
+            182
+          ]
+        },
+        {
+          "mm": 3.4910832719384137,
+          "names": [
+            "Metacarpal 3.R",
+            "Trapezium.R"
+          ],
+          "faces": [
+            46,
+            171
+          ]
+        },
+        {
+          "mm": 3.9267176231223013,
+          "names": [
+            "Metacarpal 2.R",
+            "Trapezoid.R"
+          ],
+          "faces": [
+            69,
+            99
+          ]
+        },
+        {
+          "mm": 4.056961561855751,
+          "names": [
+            "Capitate.R",
+            "Pisiform.R"
+          ],
+          "faces": [
+            250,
+            82
+          ]
+        },
+        {
+          "mm": 4.269733307964549,
+          "names": [
+            "Metacarpal 5.R",
+            "Capitate.R"
+          ],
+          "faces": [
+            44,
+            187
+          ]
+        },
+        {
+          "mm": 4.757837064143478,
+          "names": [
+            "Trapezoid.R",
+            "Triquetrum.R"
+          ],
+          "faces": [
+            64,
+            95
+          ]
+        },
+        {
+          "mm": 5.264131157317173,
+          "names": [
+            "Trapezium.R",
+            "Lunate.R"
+          ],
+          "faces": [
+            64,
+            95
+          ]
+        },
+        {
+          "mm": 6.172554079322124,
+          "names": [
+            "Pisiform.R",
+            "Lunate.R"
+          ],
+          "faces": [
+            15,
+            64
+          ]
+        },
+        {
+          "mm": 7.90638544098613,
+          "names": [
+            "Capitate.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            33,
+            171
+          ]
+        },
+        {
+          "mm": 8.070159578127154,
+          "names": [
+            "Hamate.R",
+            "Lunate.R"
+          ],
+          "faces": [
+            33,
+            171
+          ]
+        },
+        {
+          "mm": 8.242102554458624,
+          "names": [
+            "Metacarpal 4.R",
+            "Triquetrum.R"
+          ],
+          "faces": [
+            64,
+            309
+          ]
+        },
+        {
+          "mm": 8.424379711472756,
+          "names": [
+            "Metacarpal 2.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            656,
+            100
+          ]
+        },
+        {
+          "mm": 8.517355,
+          "names": [
+            "Triquetrum.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            33,
+            64
+          ]
+        },
+        {
+          "mm": 8.579748674853542,
+          "names": [
+            "Metacarpal 3.R",
+            "Lunate.R"
+          ],
+          "faces": [
+            623,
+            312
+          ]
+        },
+        {
+          "mm": 8.609613811264595,
+          "names": [
+            "Metacarpal 3.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            624,
+            180
+          ]
+        },
+        {
+          "mm": 8.657355,
+          "names": [
+            "Capitate.R",
+            "Trapezium.R"
+          ],
+          "faces": [
+            33,
+            64
+          ]
+        },
+        {
+          "mm": 8.744855000000001,
+          "names": [
+            "Hamate.R",
+            "Trapezoid.R"
+          ],
+          "faces": [
+            33,
+            64
+          ]
+        },
+        {
+          "mm": 9.033505016721788,
+          "names": [
+            "Metacarpal 5.R",
+            "Pisiform.R"
+          ],
+          "faces": [
+            89,
+            217
+          ]
+        },
+        {
+          "mm": 9.044718852216288,
+          "names": [
+            "Metacarpal 4.R",
+            "Lunate.R"
+          ],
+          "faces": [
+            624,
+            314
+          ]
+        },
+        {
+          "mm": 9.545162493872686,
+          "names": [
+            "Metacarpal 4.R",
+            "Pisiform.R"
+          ],
+          "faces": [
+            78,
+            83
+          ]
+        },
+        {
+          "mm": 9.58198840379994,
+          "names": [
+            "Trapezoid.R",
+            "Pisiform.R"
+          ],
+          "faces": [
+            63,
+            93
+          ]
+        },
+        {
+          "mm": 9.595998434490957,
+          "names": [
+            "Metacarpal 5.R",
+            "Triquetrum.R"
+          ],
+          "faces": [
+            657,
+            186
+          ]
+        },
+        {
+          "mm": 10.325094219706,
+          "names": [
+            "Metacarpal 3.R",
+            "Triquetrum.R"
+          ],
+          "faces": [
+            623,
+            99
+          ]
+        },
+        {
+          "mm": 10.39100165116281,
+          "names": [
+            "Metacarpal 3.R",
+            "Hamate.R"
+          ],
+          "faces": [
+            64,
+            22
+          ]
+        },
+        {
+          "mm": 10.542603131779769,
+          "names": [
+            "Metacarpal 4.R",
+            "Metacarpal 2.R"
+          ],
+          "faces": [
+            49,
+            69
+          ]
+        },
+        {
+          "mm": 10.599782045363904,
+          "names": [
+            "Metacarpal 2.R",
+            "Capitate.R"
+          ],
+          "faces": [
+            69,
+            95
+          ]
+        },
+        {
+          "mm": 10.606559753948849,
+          "names": [
+            "Metacarpal 5.R",
+            "Metacarpal 3.R"
+          ],
+          "faces": [
+            45,
+            64
+          ]
+        },
+        {
+          "mm": 10.690603170711695,
+          "names": [
+            "Metacarpal 4.R",
+            "Trapezium.R"
+          ],
+          "faces": [
+            49,
+            171
+          ]
+        },
+        {
+          "mm": 10.986711823374108,
+          "names": [
+            "Metacarpal 5.R",
+            "Trapezoid.R"
+          ],
+          "faces": [
+            44,
+            171
+          ]
+        },
+        {
+          "mm": 11.040837458614629,
+          "names": [
+            "Metacarpal 2.R",
+            "Lunate.R"
+          ],
+          "faces": [
+            655,
+            99
+          ]
+        },
+        {
+          "mm": 12.129476971058457,
+          "names": [
+            "Trapezium.R",
+            "Triquetrum.R"
+          ],
+          "faces": [
+            64,
+            95
+          ]
+        },
+        {
+          "mm": 12.721418295504064,
+          "names": [
+            "Metacarpal 4.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            626,
+            187
+          ]
+        },
+        {
+          "mm": 13.1638978472166,
+          "names": [
+            "Metacarpal 5.R",
+            "Lunate.R"
+          ],
+          "faces": [
+            660,
+            187
+          ]
+        },
+        {
+          "mm": 13.500946226854422,
+          "names": [
+            "Pisiform.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            17,
+            64
+          ]
+        },
+        {
+          "mm": 13.737274369008528,
+          "names": [
+            "Metacarpal 3.R",
+            "Pisiform.R"
+          ],
+          "faces": [
+            617,
+            92
+          ]
+        },
+        {
+          "mm": 15.67893253980592,
+          "names": [
+            "Hamate.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            33,
+            49
+          ]
+        },
+        {
+          "mm": 16.074379954403184,
+          "names": [
+            "Metacarpal 2.R",
+            "Triquetrum.R"
+          ],
+          "faces": [
+            657,
+            99
+          ]
+        },
+        {
+          "mm": 16.707355,
+          "names": [
+            "Hamate.R",
+            "Trapezium.R"
+          ],
+          "faces": [
+            33,
+            64
+          ]
+        },
+        {
+          "mm": 16.876947640016827,
+          "names": [
+            "Trapezium.R",
+            "Pisiform.R"
+          ],
+          "faces": [
+            63,
+            18
+          ]
+        },
+        {
+          "mm": 18.44333781093296,
+          "names": [
+            "Metacarpal 2.R",
+            "Hamate.R"
+          ],
+          "faces": [
+            69,
+            18
+          ]
+        },
+        {
+          "mm": 18.745086576981823,
+          "names": [
+            "Metacarpal 5.R",
+            "Trapezium.R"
+          ],
+          "faces": [
+            44,
+            49
+          ]
+        },
+        {
+          "mm": 18.765122715848744,
+          "names": [
+            "Metacarpal 5.R",
+            "Metacarpal 2.R"
+          ],
+          "faces": [
+            45,
+            69
+          ]
+        },
+        {
+          "mm": 19.30429818589081,
+          "names": [
+            "Metacarpal 5.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            660,
+            171
+          ]
+        },
+        {
+          "mm": 20.07695231048857,
+          "names": [
+            "Metacarpal 2.R",
+            "Pisiform.R"
+          ],
+          "faces": [
+            651,
+            95
+          ]
+        }
+      ],
+      "witnesses": {
+        "neutral": {
+          "mm": 7.507462793949463,
+          "names": [
+            "Radius.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            2534,
+            333
+          ],
+          "errorMM": 1.865174681370263e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "grid": {
+          "mm": 0.5807268619264209,
+          "names": [
+            "Ulna.R",
+            "Pisiform.R"
+          ],
+          "faces": [
+            536,
+            243
+          ],
+          "errorMM": 6.328271240363392e-15,
+          "frame": 4495,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 0
+        },
+        "stress": {
+          "mm": 0.5947750500468071,
+          "names": [
+            "Ulna.R",
+            "Pisiform.R"
+          ],
+          "faces": [
+            539,
+            242
+          ],
+          "errorMM": 2.4646951146678475e-14,
+          "frame": 247,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": -6
+        },
+        "corner": {
+          "mm": 0.5793821952574119,
+          "names": [
+            "Ulna.R",
+            "Pisiform.R"
+          ],
+          "faces": [
+            537,
+            244
+          ],
+          "errorMM": 7.327471962526033e-15,
+          "frame": 81,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 2
+        },
+        "turn": {
+          "mm": 7.507462793949463,
+          "names": [
+            "Radius.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            2534,
+            333
+          ],
+          "errorMM": 1.865174681370263e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "reach": {
+          "mm": 7.507462793949463,
+          "names": [
+            "Radius.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            2534,
+            333
+          ],
+          "errorMM": 1.865174681370263e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "greeting": {
+          "mm": 3.977892275808471,
+          "names": [
+            "Radius.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            20,
+            212
+          ],
+          "errorMM": 1.0302869668521453e-13,
+          "frame": 51,
+          "curl": 7,
+          "deviation": 18,
+          "palmTurn": 18
+        },
+        "bow": {
+          "mm": 7.507462793949463,
+          "names": [
+            "Radius.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            2534,
+            333
+          ],
+          "errorMM": 1.865174681370263e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "watch": {
+          "mm": 7.507462793949463,
+          "names": [
+            "Radius.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            2534,
+            333
+          ],
+          "errorMM": 1.865174681370263e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "portrait": {
+          "mm": 6.5435255782418755,
+          "names": [
+            "Radius.R",
+            "Lunate.R"
+          ],
+          "faces": [
+            298,
+            143
+          ],
+          "errorMM": 3.6415315207705135e-14,
+          "frame": 76,
+          "curl": -36.72,
+          "deviation": -5.98,
+          "palmTurn": 18.39
+        },
+        "guard": {
+          "mm": 7.507462793949463,
+          "names": [
+            "Radius.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            2534,
+            333
+          ],
+          "errorMM": 1.865174681370263e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "balance": {
+          "mm": 7.068575108320242,
+          "names": [
+            "Radius.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            2541,
+            2
+          ],
+          "errorMM": 3.907985046680551e-14,
+          "frame": 55,
+          "curl": -14,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "curiosity": {
+          "mm": 7.507462793949463,
+          "names": [
+            "Radius.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            2534,
+            333
+          ],
+          "errorMM": 1.865174681370263e-14,
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "count": {
+          "mm": 7.168561124120625,
+          "names": [
+            "Ulna.R",
+            "Triquetrum.R"
+          ],
+          "faces": [
+            3418,
+            283
+          ],
+          "errorMM": 2.3092638912203256e-14,
+          "frame": 130,
+          "curl": -7.9,
+          "deviation": -15.858871010976799,
+          "palmTurn": -21.84
+        },
+        "steps": {
+          "mm": 5.842505297753635,
+          "names": [
+            "Radius.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            248,
+            6
+          ],
+          "errorMM": 4.440892098500626e-14,
+          "frame": 90,
+          "curl": -15,
+          "deviation": 6.99627,
+          "palmTurn": -19.22885
+        },
+        "drill": {
+          "mm": 7.376532952171992,
+          "names": [
+            "Radius.R",
+            "Scaphoid.R"
+          ],
+          "faces": [
+            2526,
+            344
+          ],
+          "errorMM": 6.927791673660977e-14,
+          "frame": 25,
+          "curl": 5,
+          "deviation": 0,
+          "palmTurn": -20
+        },
+        "rise": {
+          "mm": 7.483104708349369,
+          "names": [
+            "Radius.R",
+            "Lunate.R"
+          ],
+          "faces": [
+            299,
+            6
+          ],
+          "errorMM": 1.1457501614131615e-13,
+          "frame": 53,
+          "curl": -15.72,
+          "deviation": -6.8,
+          "palmTurn": 21.25
+        }
+      }
+    }
+  }
+}

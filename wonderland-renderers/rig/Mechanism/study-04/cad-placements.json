@@ -1,0 +1,114 @@
+{
+  "sha256": {
+    "Mechanism-04.FCStd": "ed4d2f7a0cc30aec579cf9075a531f77f9e7ee3aba886b7a2d9ada0024d755c9",
+    "frames.json": "c6ce7e9470450813567579ad8cb9441170dfd2c9d18aeeee90c5f072f0a71b88",
+    "Alice.json": "77b1a916a32b601cccb0ca7b4d5e27f416d3be542917808cd7d7e7d140fd50f3"
+  },
+  "stride": 1,
+  "frames": 57,
+  "channels": 97,
+  "positions": 1888,
+  "comparisons": 430464,
+  "lengths": "mm",
+  "probeSpacing": 17.5,
+  "clips": {
+    "turn": {
+      "tested": 145,
+      "maxMM": 5.796914039811764e-13,
+      "joint": "IndexTip.L",
+      "frame": 74,
+      "probe": 3
+    },
+    "reach": {
+      "tested": 121,
+      "maxMM": 7.546485703273762e-13,
+      "joint": "MiddleTip.L",
+      "frame": 89,
+      "probe": 1
+    },
+    "greeting": {
+      "tested": 121,
+      "maxMM": 9.866059234417311e-13,
+      "joint": "MiddleTip.R",
+      "frame": 95,
+      "probe": 2
+    },
+    "bow": {
+      "tested": 145,
+      "maxMM": 1.0184335716967847e-12,
+      "joint": "LittleTip.L",
+      "frame": 112,
+      "probe": 2
+    },
+    "watch": {
+      "tested": 145,
+      "maxMM": 9.010174997085504e-13,
+      "joint": "Ring.L",
+      "frame": 26,
+      "probe": 1
+    },
+    "portrait": {
+      "tested": 193,
+      "maxMM": 1.3089423805092172e-12,
+      "joint": "Thumb.R",
+      "frame": 61,
+      "probe": 1
+    },
+    "guard": {
+      "tested": 121,
+      "maxMM": 1.0060642819341784e-12,
+      "joint": "ThumbTip.L",
+      "frame": 43,
+      "probe": 1
+    },
+    "balance": {
+      "tested": 145,
+      "maxMM": 1.048526129676288e-12,
+      "joint": "RingTip.R",
+      "frame": 127,
+      "probe": 3
+    },
+    "curiosity": {
+      "tested": 145,
+      "maxMM": 9.927530603188489e-13,
+      "joint": "RingTip.R",
+      "frame": 125,
+      "probe": 2
+    },
+    "count": {
+      "tested": 169,
+      "maxMM": 1.1749549803763777e-12,
+      "joint": "LittleTip.R",
+      "frame": 67,
+      "probe": 1
+    },
+    "steps": {
+      "tested": 193,
+      "maxMM": 1.4658550024054906e-12,
+      "joint": "MiddleMid.L",
+      "frame": 102,
+      "probe": 1
+    },
+    "drill": {
+      "tested": 145,
+      "maxMM": 1.0259656450529832e-12,
+      "joint": "RingTip.L",
+      "frame": 5,
+      "probe": 2
+    },
+    "rise": {
+      "tested": 97,
+      "maxMM": 1.3842277055443811e-12,
+      "joint": "LittleMid.L",
+      "frame": 52,
+      "probe": 1
+    },
+    "limits": {
+      "tested": 3,
+      "maxMM": 1.255712165537632e-12,
+      "joint": "IndexTip.R",
+      "frame": 2,
+      "probe": 0
+    }
+  }
+}

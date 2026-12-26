@@ -1,8 +1,8 @@
 // A fresh worker owns all temporary buffers and is released on completion.
 import {transform} from '../buffer07.js'
-import {sourceURL} from '../load07.js?edition=7af'
+import {sourceURL} from '../load07.js?edition=7ag'
 import {assemble07} from './assemble07.js'
-import {bakeTake} from './take07.js?edition=7ab3'
+import {bakeTake} from './take07.js?edition=7ag'
 
 async function actorBuffer(name,source){
   const src=new URL('./'+source+'/'+name,import.meta.url)
@@ -22,7 +22,7 @@ async function actorBuffer(name,source){
 self.onmessage=async({data:{actor,names,clips,take,source='v7'}})=>{
   try{
     if(!['Alice','Rabbit'].includes(actor))throw Error('Select one character.')
-    if(!['v7','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af'].includes(source))throw Error('Unknown fitting.')
+    if(!['v7','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag'].includes(source))throw Error('Unknown fitting.')
     const src=await actorBuffer(actor,source)
     const glb=assemble07(src,names,clips,take?bakeTake(take):null)
     self.postMessage({glb},[glb])

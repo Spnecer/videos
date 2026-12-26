@@ -1,0 +1,85 @@
+{
+  "hashes": [
+    "c766581c0f295053b149ff7ca2ff3aac9d264c0db05b74203c9145a68850a351",
+    "f5a394456c0c0d3d1941850da48dc824c790abd6ed8e40baa3e6608d9b007ab7"
+  ],
+  "format": "mirrored",
+  "stride": 1,
+  "parts": 206,
+  "vertices": 108972,
+  "clips": {
+    "neutral": {
+      "tested": 1,
+      "failures": 0,
+      "worst": {}
+    },
+    "turn": {
+      "tested": 145,
+      "failures": 0,
+      "worst": {}
+    },
+    "reach": {
+      "tested": 121,
+      "failures": 0,
+      "worst": {}
+    },
+    "greeting": {
+      "tested": 121,
+      "failures": 0,
+      "worst": {}
+    },
+    "bow": {
+      "tested": 145,
+      "failures": 0,
+      "worst": {}
+    },
+    "watch": {
+      "tested": 145,
+      "failures": 0,
+      "worst": {}
+    },
+    "portrait": {
+      "tested": 193,
+      "failures": 0,
+      "worst": {}
+    },
+    "guard": {
+      "tested": 121,
+      "failures": 0,
+      "worst": {}
+    },
+    "balance": {
+      "tested": 145,
+      "failures": 0,
+      "worst": {}
+    },
+    "curiosity": {
+      "tested": 145,
+      "failures": 0,
+      "worst": {}
+    },
+    "count": {
+      "tested": 169,
+      "failures": 0,
+      "worst": {}
+    },
+    "steps": {
+      "tested": 193,
+      "failures": 0,
+      "worst": {}
+    },
+    "drill": {
+      "tested": 145,
+      "failures": 0,
+      "worst": {}
+    },
+    "rise": {
+      "tested": 97,
+      "failures": 0,
+      "worst": {}
+    }
+  },
+  "worst": {},
+  "testFrames": 1886,
+  "failedFrames": 0
+}

@@ -1,0 +1,1053 @@
+{
+  "file": "Mechanism.glb",
+  "sha256": "806967e815aa7e4633f79c53b0df2fd24b55d44b5a7f60a97eae3c666c24e0dd",
+  "paths": 124,
+  "segments": 512,
+  "bellies": 64,
+  "wholePathWidth": 56,
+  "clips": {
+    "turn": {
+      "frames": 145,
+      "samples": 147968,
+      "maxKeyGapMM": [
+        2.9432413550909136e-05,
+        29.0,
+        "Wrist extensor.L / 2"
+      ],
+      "maxBetweenGapMM": [
+        0.011961271241340759,
+        77.5,
+        "Thumb flexor.L / 2"
+      ],
+      "maxKeyWidthError": [
+        4.1432892738946236e-07,
+        103.0,
+        "Pronator quadratus.L / 1"
+      ],
+      "maxBetweenWidthError": [
+        3.251752099620031e-05,
+        1.5,
+        "Pronator quadratus.L / 1"
+      ],
+      "halfTurnErrorDegrees": 8.365239156607494e-06,
+      "maxPlacementMM": [
+        2.203818802810498e-05,
+        35,
+        "IndexTip.L",
+        1
+      ],
+      "muscles": {
+        "Biceps.L": {
+          "restMM": 274.6268096712991,
+          "rangeMM": [
+            274.5662492665859,
+            279.5628324493018
+          ],
+          "widthRange": [
+            0.9924576878547668,
+            1.000083565711975
+          ]
+        },
+        "Triceps.L": {
+          "restMM": 183.64854982399157,
+          "rangeMM": [
+            183.64854982399143,
+            183.64854982399143
+          ],
+          "widthRange": [
+            1.0,
+            1.0
+          ]
+        },
+        "Gastrocnemius.L": {
+          "restMM": 286.289863279876,
+          "rangeMM": [
+            286.28986327987604,
+            286.28986327987604
+          ],
+          "widthRange": [
+            1.0,
+            1.0
+          ]
+        },
+        "Hallux dorsal cord.L": {
+          "restMM": 48.57962560354671,
+          "rangeMM": [
+            48.57962560354674,
+            48.57962560354674
+          ]
+        },
+        "Hallux plantar cord.L": {
+          "restMM": 49.645367323172806,
+          "rangeMM": [
+            49.64536732317283,
+            49.64536732317283
+          ]
+        }
+      }
+    },
+    "reach": {
+      "frames": 121,
+      "samples": 123392,
+      "maxKeyGapMM": [
+        3.7011117633992914e-05,
+        30.0,
+        "Wrist extensor.L / 1"
+      ],
+      "maxBetweenGapMM": [
+        0.011974547479491782,
+        92.5,
+        "Pronator teres.L / 1"
+      ],
+      "maxKeyWidthError": [
+        1.166501957250432e-07,
+        46.0,
+        "Pronator quadratus.L / 1"
+      ],
+      "maxBetweenWidthError": [
+        3.199325182334789e-05,
+        32.5,
+        "Pronator teres.L / 2"
+      ],
+      "halfTurnErrorDegrees": 4.829673078902933e-06,
+      "maxPlacementMM": [
+        5.2023374947822735e-05,
+        30,
+        "MiddleTip.L",
+        1
+      ],
+      "muscles": {
+        "Biceps.L": {
+          "restMM": 274.6268096712991,
+          "rangeMM": [
+            269.84758294748457,
+            274.6268096712987
+          ],
+          "widthRange": [
+            1.0,
+            1.0074890851974487
+          ]
+        },
+        "Triceps.L": {
+          "restMM": 183.64854982399157,
+          "rangeMM": [
+            183.64854982399143,
+            199.41567446868618
+          ],
+          "widthRange": [
+            0.9655994176864624,
+            1.0
+          ]
+        },
+        "Gastrocnemius.L": {
+          "restMM": 286.289863279876,
+          "rangeMM": [
+            286.28986327987604,
+            286.28986327987604
+          ],
+          "widthRange": [
+            1.0,
+            1.0
+          ]
+        },
+        "Hallux dorsal cord.L": {
+          "restMM": 48.57962560354671,
+          "rangeMM": [
+            48.57962560354674,
+            48.57962560354674
+          ]
+        },
+        "Hallux plantar cord.L": {
+          "restMM": 49.645367323172806,
+          "rangeMM": [
+            49.64536732317283,
+            49.64536732317283
+          ]
+        }
+      }
+    },
+    "greeting": {
+      "frames": 121,
+      "samples": 123392,
+      "maxKeyGapMM": [
+        2.474620883901436e-05,
+        32.0,
+        "Little flexor.R / 2"
+      ],
+      "maxBetweenGapMM": [
+        0.011972199298532823,
+        20.5,
+        "Wrist extensor.R / 3"
+      ],
+      "maxKeyWidthError": [
+        6.275855823911769e-08,
+        14.0,
+        "Pronator quadratus.R / 1"
+      ],
+      "maxBetweenWidthError": [
+        4.20678406054531e-05,
+        21.5,
+        "Pronator teres.R / 2"
+      ],
+      "halfTurnErrorDegrees": 2.9575586669421963e-06,
+      "maxPlacementMM": [
+        5.029884179165115e-05,
+        17,
+        "MiddleTip.R",
+        0
+      ],
+      "muscles": {
+        "Biceps.L": {
+          "restMM": 274.6268096712991,
+          "rangeMM": [
+            273.6806897389763,
+            274.6268096712987
+          ],
+          "widthRange": [
+            1.0,
+            1.0014678239822388
+          ]
+        },
+        "Triceps.L": {
+          "restMM": 183.64854982399157,
+          "rangeMM": [
+            183.64854982399115,
+            183.64854982399163
+          ],
+          "widthRange": [
+            1.0,
+            1.0
+          ]
+        },
+        "Gastrocnemius.L": {
+          "restMM": 286.289863279876,
+          "rangeMM": [
+            286.28986327987604,
+            286.28986327987604
+          ],
+          "widthRange": [
+            1.0,
+            1.0
+          ]
+        },
+        "Hallux dorsal cord.L": {
+          "restMM": 48.57962560354671,
+          "rangeMM": [
+            48.57962560354674,
+            48.57962560354674
+          ]
+        },
+        "Hallux plantar cord.L": {
+          "restMM": 49.645367323172806,
+          "rangeMM": [
+            49.64536732317283,
+            49.64536732317283
+          ]
+        }
+      }
+    },
+    "bow": {
+      "frames": 145,
+      "samples": 147968,
+      "maxKeyGapMM": [
+        4.6685592038725185e-05,
+        32.0,
+        "Biceps femoris.L / 2"
+      ],
+      "maxBetweenGapMM": [
+        0.001987702105356377,
+        28.5,
+        "Biceps femoris.L / 2"
+      ],
+      "maxKeyWidthError": [
+        5.978852302135351e-08,
+        78.0,
+        "Rectus femoris.L / 2"
+      ],
+      "maxBetweenWidthError": [
+        1.3006460908293604e-06,
+        25.5,
+        "Posterior deltoid.L / 5"
+      ],
+      "halfTurnErrorDegrees": 0.0,
+      "maxPlacementMM": [
+        4.198261644234835e-05,
+        102,
+        "MiddleTip.L",
+        1
+      ],
+      "muscles": {
+        "Biceps.L": {
+          "restMM": 274.6268096712991,
+          "rangeMM": [
+            274.6268096712987,
+            278.4342972312197
+          ],
+          "widthRange": [
+            0.9941652417182922,
+            1.0
+          ]
+        },
+        "Triceps.L": {
+          "restMM": 183.64854982399157,
+          "rangeMM": [
+            183.64854982399143,
+            185.89444553280237
+          ],
+          "widthRange": [
+            0.9948473572731018,
+            1.0
+          ]
+        },
+        "Gastrocnemius.L": {
+          "restMM": 286.289863279876,
+          "rangeMM": [
+            286.28986327987604,
+            286.28986327987604
+          ],
+          "widthRange": [
+            1.0,
+            1.0
+          ]
+        },
+        "Hallux dorsal cord.L": {
+          "restMM": 48.57962560354671,
+          "rangeMM": [
+            48.579625603546724,
+            48.579625603546745
+          ]
+        },
+        "Hallux plantar cord.L": {
+          "restMM": 49.645367323172806,
+          "rangeMM": [
+            49.64536732317283,
+            49.64536732317284
+          ]
+        }
+      }
+    },
+    "watch": {
+      "frames": 145,
+      "samples": 147968,
+      "maxKeyGapMM": [
+        3.00050469583926e-05,
+        19.0,
+        "Wrist extensor.R / 2"
+      ],
+      "maxBetweenGapMM": [
+        0.004588061972937203,
+        19.5,
+        "Sternocleidomastoid.R / 1"
+      ],
+      "maxKeyWidthError": [
+        9.100841513731694e-08,
+        29.0,
+        "Pronator quadratus.L / 1"
+      ],
+      "maxBetweenWidthError": [
+        1.8733535511739063e-06,
+        21.5,
+        "Sternocleidomastoid.R / 1"
+      ],
+      "halfTurnErrorDegrees": 2.4148365394514667e-06,
+      "maxPlacementMM": [
+        1.3669627053091711e-05,
+        36,
+        "RingTip.R",
+        0
+      ],
+      "muscles": {
+        "Biceps.L": {
+          "restMM": 274.6268096712991,
+          "rangeMM": [
+            274.6268096712987,
+            275.623926857737
+          ],
+          "widthRange": [
+            0.9984608888626099,
+            1.0
+          ]
+        },
+        "Triceps.L": {
+          "restMM": 183.64854982399157,
+          "rangeMM": [
+            183.64854982399143,
+            184.90131114294184
+          ],
+          "widthRange": [
+            0.997114896774292,
+            1.0
+          ]
+        },
+        "Gastrocnemius.L": {
+          "restMM": 286.289863279876,
+          "rangeMM": [
+            286.28986327987604,
+            286.28986327987604
+          ],
+          "widthRange": [
+            1.0,
+            1.0
+          ]
+        },
+        "Hallux dorsal cord.L": {
+          "restMM": 48.57962560354671,
+          "rangeMM": [
+            48.57962560354674,
+            48.57962560354674
+          ]
+        },
+        "Hallux plantar cord.L": {
+          "restMM": 49.645367323172806,
+          "rangeMM": [
+            49.64536732317283,
+            49.64536732317283
+          ]
+        }
+      }
+    },
+    "portrait": {
+      "frames": 193,
+      "samples": 197120,
+      "maxKeyGapMM": [
+        4.822479600454339e-05,
+        46.0,
+        "Biceps femoris.L / 2"
+      ],
+      "maxBetweenGapMM": [
+        0.01197258132599396,
+        39.5,
+        "Semitendinosus.L / 2"
+      ],
+      "maxKeyWidthError": [
+        7.258965173395637e-08,
+        65.0,
+        "Pronator quadratus.R / 1"
+      ],
+      "maxBetweenWidthError": [
+        1.6887797760878343e-05,
+        35.5,
+        "Posterior deltoid.L / 5"
+      ],
+      "halfTurnErrorDegrees": 2.4148365394514667e-06,
+      "maxPlacementMM": [
+        6.686465467356196e-05,
+        59,
+        "IndexTip.L",
+        1
+      ],
+      "muscles": {
+        "Biceps.L": {
+          "restMM": 274.6268096712991,
+          "rangeMM": [
+            273.3342463066786,
+            278.58746095271556
+          ],
+          "widthRange": [
+            0.9939329624176025,
+            1.002007007598877
+          ]
+        },
+        "Triceps.L": {
+          "restMM": 183.64854982399157,
+          "rangeMM": [
+            183.64854982399143,
+            189.84837674848566
+          ],
+          "widthRange": [
+            0.9859883189201355,
+            1.0
+          ]
+        },
+        "Gastrocnemius.L": {
+          "restMM": 286.289863279876,
+          "rangeMM": [
+            278.52388851982806,
+            286.28986327987604
+          ],
+          "widthRange": [
+            1.0,
+            1.0117565393447876
+          ]
+        },
+        "Hallux dorsal cord.L": {
+          "restMM": 48.57962560354671,
+          "rangeMM": [
+            47.78720814988216,
+            48.579625603546766
+          ]
+        },
+        "Hallux plantar cord.L": {
+          "restMM": 49.645367323172806,
+          "rangeMM": [
+            49.64536732317279,
+            50.185295289620974
+          ]
+        }
+      }
+    },
+    "guard": {
+      "frames": 121,
+      "samples": 123392,
+      "maxKeyGapMM": [
+        3.481421780318125e-05,
+        48.0,
+        "Wrist extensor.L / 2"
+      ],
+      "maxBetweenGapMM": [
+        0.011999551321899683,
+        39.5,
+        "Wrist extensor.R / 2"
+      ],
+      "maxKeyWidthError": [
+        2.854242449057409e-07,
+        46.0,
+        "Pronator quadratus.R / 1"
+      ],
+      "maxBetweenWidthError": [
+        4.989828998236412e-05,
+        51.5,
+        "Anterior deltoid.R / 4"
+      ],
+      "halfTurnErrorDegrees": 4.517745487845101e-06,
+      "maxPlacementMM": [
+        7.125291362293073e-05,
+        45,
+        "LittleMid.R",
+        3
+      ],
+      "muscles": {
+        "Biceps.L": {
+          "restMM": 274.6268096712991,
+          "rangeMM": [
+            264.0299717464125,
+            274.6268096712987
+          ],
+          "widthRange": [
+            1.0,
+            1.016864538192749
+          ]
+        },
+        "Triceps.L": {
+          "restMM": 183.64854982399157,
+          "rangeMM": [
+            183.64854982399143,
+            198.9546308268217
+          ],
+          "widthRange": [
+            0.9665497541427612,
+            1.0
+          ]
+        },
+        "Gastrocnemius.L": {
+          "restMM": 286.289863279876,
+          "rangeMM": [
+            286.28986327987604,
+            286.28986327987604
+          ],
+          "widthRange": [
+            1.0,
+            1.0
+          ]
+        },
+        "Hallux dorsal cord.L": {
+          "restMM": 48.57962560354671,
+          "rangeMM": [
+            48.57962560354674,
+            48.57962560354674
+          ]
+        },
+        "Hallux plantar cord.L": {
+          "restMM": 49.645367323172806,
+          "rangeMM": [
+            49.64536732317283,
+            49.64536732317283
+          ]
+        }
+      }
+    },
+    "balance": {
+      "frames": 145,
+      "samples": 147968,
+      "maxKeyGapMM": [
+        6.520898198874726e-05,
+        38.0,
+        "Biceps femoris.L / 2"
+      ],
+      "maxBetweenGapMM": [
+        0.01170110188959912,
+        23.5,
+        "Biceps femoris.L / 2"
+      ],
+      "maxKeyWidthError": [
+        5.9596694468311284e-08,
+        14.0,
+        "Brachialis.R / 2"
+      ],
+      "maxBetweenWidthError": [
+        5.203529415798158e-06,
+        40.5,
+        "Gastrocnemius.L / 3"
+      ],
+      "halfTurnErrorDegrees": 0.0,
+      "maxPlacementMM": [
+        8.930915936860186e-05,
+        55,
+        "Toes.L",
+        2
+      ],
+      "muscles": {
+        "Biceps.L": {
+          "restMM": 274.6268096712991,
+          "rangeMM": [
+            272.5146830788847,
+            274.6794685599316
+          ],
+          "widthRange": [
+            0.9999185800552368,
+            1.003286600112915
+          ]
+        },
+        "Triceps.L": {
+          "restMM": 183.64854982399157,
+          "rangeMM": [
+            183.64854982399143,
+            185.56022093816898
+          ],
+          "widthRange": [
+            0.9956085681915283,
+            1.0
+          ]
+        },
+        "Gastrocnemius.L": {
+          "restMM": 286.289863279876,
+          "rangeMM": [
+            272.9244495761498,
+            286.28986327987604
+          ],
+          "widthRange": [
+            1.0,
+            1.0205249786376953
+          ]
+        },
+        "Hallux dorsal cord.L": {
+          "restMM": 48.57962560354671,
+          "rangeMM": [
+            48.579625603546646,
+            48.57962560354678
+          ]
+        },
+        "Hallux plantar cord.L": {
+          "restMM": 49.645367323172806,
+          "rangeMM": [
+            49.64536732317274,
+            49.6453673231729
+          ]
+        }
+      }
+    },
+    "curiosity": {
+      "frames": 145,
+      "samples": 147968,
+      "maxKeyGapMM": [
+        2.5485339502697816e-05,
+        110.0,
+        "Wrist flexor.R / 1"
+      ],
+      "maxBetweenGapMM": [
+        0.010735157421894376,
+        59.5,
+        "Sternocleidomastoid.L / 1"
+      ],
+      "maxKeyWidthError": [
+        5.981883033356894e-08,
+        131.0,
+        "Sternocleidomastoid.R / 1"
+      ],
+      "maxBetweenWidthError": [
+        1.8895307888566748e-05,
+        16.5,
+        "Posterior deltoid.L / 5"
+      ],
+      "halfTurnErrorDegrees": 0.0,
+      "maxPlacementMM": [
+        2.826520628756412e-05,
+        87,
+        "MiddleTip.L",
+        1
+      ],
+      "muscles": {
+        "Biceps.L": {
+          "restMM": 274.6268096712991,
+          "rangeMM": [
+            273.96972306902506,
+            274.6268096712987
+          ],
+          "widthRange": [
+            1.0,
+            1.0010184049606323
+          ]
+        },
+        "Triceps.L": {
+          "restMM": 183.64854982399157,
+          "rangeMM": [
+            183.64854982399143,
+            185.52694593526692
+          ],
+          "widthRange": [
+            0.9956844449043274,
+            1.0
+          ]
+        },
+        "Gastrocnemius.L": {
+          "restMM": 286.289863279876,
+          "rangeMM": [
+            286.28986327987604,
+            286.28986327987604
+          ],
+          "widthRange": [
+            1.0,
+            1.0
+          ]
+        },
+        "Hallux dorsal cord.L": {
+          "restMM": 48.57962560354671,
+          "rangeMM": [
+            48.57962560354674,
+            48.57962560354674
+          ]
+        },
+        "Hallux plantar cord.L": {
+          "restMM": 49.645367323172806,
+          "rangeMM": [
+            49.64536732317283,
+            49.64536732317283
+          ]
+        }
+      }
+    },
+    "count": {
+      "frames": 169,
+      "samples": 172544,
+      "maxKeyGapMM": [
+        2.752654165092165e-05,
+        139.0,
+        "Wrist extensor.R / 2"
+      ],
+      "maxBetweenGapMM": [
+        0.011916718354889303,
+        45.5,
+        "Index flexor tendon.R / 5"
+      ],
+      "maxKeyWidthError": [
+        1.051816169717057e-07,
+        138.0,
+        "Pronator quadratus.R / 1"
+      ],
+      "maxBetweenWidthError": [
+        4.633794018404913e-05,
+        18.5,
+        "Pronator teres.R / 2"
+      ],
+      "halfTurnErrorDegrees": 2.9575586669421963e-06,
+      "maxPlacementMM": [
+        4.764777767938819e-05,
+        149,
+        "MiddleTip.R",
+        2
+      ],
+      "muscles": {
+        "Biceps.L": {
+          "restMM": 274.6268096712991,
+          "rangeMM": [
+            273.4200941230349,
+            274.6268096712987
+          ],
+          "widthRange": [
+            1.0,
+            1.0018733739852905
+          ]
+        },
+        "Triceps.L": {
+          "restMM": 183.64854982399157,
+          "rangeMM": [
+            183.64854982399143,
+            184.9828141925428
+          ],
+          "widthRange": [
+            0.9969281554222107,
+            1.0
+          ]
+        },
+        "Gastrocnemius.L": {
+          "restMM": 286.289863279876,
+          "rangeMM": [
+            286.28986327987604,
+            286.28986327987604
+          ],
+          "widthRange": [
+            1.0,
+            1.0
+          ]
+        },
+        "Hallux dorsal cord.L": {
+          "restMM": 48.57962560354671,
+          "rangeMM": [
+            48.57962560354674,
+            48.57962560354674
+          ]
+        },
+        "Hallux plantar cord.L": {
+          "restMM": 49.645367323172806,
+          "rangeMM": [
+            49.64536732317283,
+            49.64536732317283
+          ]
+        }
+      }
+    },
+    "steps": {
+      "frames": 193,
+      "samples": 197120,
+      "maxKeyGapMM": [
+        5.8514896235331076e-05,
+        69.0,
+        "Biceps femoris.R / 2"
+      ],
+      "maxBetweenGapMM": [
+        0.011982150760144231,
+        174.5,
+        "Pronator teres.L / 2"
+      ],
+      "maxKeyWidthError": [
+        3.7015829645881126e-07,
+        71.0,
+        "Pronator quadratus.L / 1"
+      ],
+      "maxBetweenWidthError": [
+        2.092324831060033e-05,
+        14.5,
+        "Pronator quadratus.R / 1"
+      ],
+      "halfTurnErrorDegrees": 5.663293681020316e-06,
+      "maxPlacementMM": [
+        8.650936278261694e-05,
+        110,
+        "MiddleTip.L",
+        1
+      ],
+      "muscles": {
+        "Biceps.L": {
+          "restMM": 274.6268096712991,
+          "rangeMM": [
+            270.45270731479286,
+            274.6268096712987
+          ],
+          "widthRange": [
+            1.0,
+            1.006530523300171
+          ]
+        },
+        "Triceps.L": {
+          "restMM": 183.64854982399157,
+          "rangeMM": [
+            183.64854982399143,
+            189.60656016244036
+          ],
+          "widthRange": [
+            0.9865225553512573,
+            1.0
+          ]
+        },
+        "Gastrocnemius.L": {
+          "restMM": 286.289863279876,
+          "rangeMM": [
+            277.36922001420277,
+            286.28986327987604
+          ],
+          "widthRange": [
+            1.0,
+            1.0135444402694702
+          ]
+        },
+        "Hallux dorsal cord.L": {
+          "restMM": 48.57962560354671,
+          "rangeMM": [
+            48.57962560354671,
+            48.579625603546766
+          ]
+        },
+        "Hallux plantar cord.L": {
+          "restMM": 49.645367323172806,
+          "rangeMM": [
+            49.64536732317279,
+            49.64536732317286
+          ]
+        }
+      }
+    },
+    "drill": {
+      "frames": 145,
+      "samples": 147968,
+      "maxKeyGapMM": [
+        5.2905331821720684e-05,
+        96.0,
+        "Biceps femoris.L / 2"
+      ],
+      "maxBetweenGapMM": [
+        0.011994818040046082,
+        37.5,
+        "Sternocleidomastoid.R / 1"
+      ],
+      "maxKeyWidthError": [
+        3.5345992266400117e-07,
+        85.0,
+        "Pronator quadratus.L / 1"
+      ],
+      "maxBetweenWidthError": [
+        4.9868578062328695e-05,
+        54.5,
+        "Pronator teres.R / 2"
+      ],
+      "halfTurnErrorDegrees": 6.830189170012752e-06,
+      "maxPlacementMM": [
+        6.799597767732448e-05,
+        41,
+        "MiddleMid.L",
+        3
+      ],
+      "muscles": {
+        "Biceps.L": {
+          "restMM": 274.6268096712991,
+          "rangeMM": [
+            265.0202303792298,
+            274.6268096712987
+          ],
+          "widthRange": [
+            1.0,
+            1.0152480602264404
+          ]
+        },
+        "Triceps.L": {
+          "restMM": 183.64854982399157,
+          "rangeMM": [
+            183.64854982399143,
+            198.5268555604551
+          ],
+          "widthRange": [
+            0.9674343466758728,
+            1.0
+          ]
+        },
+        "Gastrocnemius.L": {
+          "restMM": 286.289863279876,
+          "rangeMM": [
+            276.67738364036035,
+            286.28986327987604
+          ],
+          "widthRange": [
+            1.0,
+            1.0146207809448242
+          ]
+        },
+        "Hallux dorsal cord.L": {
+          "restMM": 48.57962560354671,
+          "rangeMM": [
+            48.579625603546674,
+            48.579625603546795
+          ]
+        },
+        "Hallux plantar cord.L": {
+          "restMM": 49.645367323172806,
+          "rangeMM": [
+            49.64536732317276,
+            49.64536732317287
+          ]
+        }
+      }
+    },
+    "rise": {
+      "frames": 97,
+      "samples": 98816,
+      "maxKeyGapMM": [
+        4.482295326544026e-05,
+        40.0,
+        "Semitendinosus.L / 2"
+      ],
+      "maxBetweenGapMM": [
+        0.011897228184366098,
+        25.5,
+        "Semitendinosus.L / 2"
+      ],
+      "maxKeyWidthError": [
+        7.398399082259033e-08,
+        39.0,
+        "Pronator quadratus.L / 1"
+      ],
+      "maxBetweenWidthError": [
+        3.5088771616065273e-06,
+        70.5,
+        "Pronator quadratus.L / 1"
+      ],
+      "halfTurnErrorDegrees": 2.4148365394514667e-06,
+      "maxPlacementMM": [
+        3.288381616127938e-05,
+        56,
+        "MiddleTip.L",
+        1
+      ],
+      "muscles": {
+        "Biceps.L": {
+          "restMM": 274.6268096712991,
+          "rangeMM": [
+            274.56216464625595,
+            275.30153864399534
+          ],
+          "widthRange": [
+            0.998957633972168,
+            1.000100016593933
+          ]
+        },
+        "Triceps.L": {
+          "restMM": 183.64854982399157,
+          "rangeMM": [
+            183.64854982399126,
+            185.1223521003955
+          ],
+          "widthRange": [
+            0.9966086745262146,
+            1.0
+          ]
+        },
+        "Gastrocnemius.L": {
+          "restMM": 286.289863279876,
+          "rangeMM": [
+            283.4879437373411,
+            286.28986327987604
+          ],
+          "widthRange": [
+            1.0,
+            1.0041886568069458
+          ]
+        },
+        "Hallux dorsal cord.L": {
+          "restMM": 48.57962560354671,
+          "rangeMM": [
+            45.762257316656274,
+            48.57962560354676
+          ]
+        },
+        "Hallux plantar cord.L": {
+          "restMM": 49.645367323172806,
+          "rangeMM": [
+            49.64536732317279,
+            51.444682183074214
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Keyed samples and half-frames. The viewer retargets the insertions live. Values are residuals of the standalone GLB.",
+  "rigFrames": 69,
+  "probeSpacingMM": 17.5
+}

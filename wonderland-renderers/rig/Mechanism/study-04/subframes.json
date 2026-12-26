@@ -1,0 +1,484 @@
+{
+  "inputSHA256": "c83b73e417a5f91c37c56aaa7a3b660d13397a71b58e2ea178ea392c264ffc6e",
+  "outputSHA256": "806967e815aa7e4633f79c53b0df2fd24b55d44b5a7f60a97eae3c666c24e0dd",
+  "inputBytes": 18371444,
+  "outputBytes": 18779372,
+  "substeps": 32,
+  "designGapMM": 0.012,
+  "designWidth": 5e-05,
+  "scope": "Sampled GLB SLERP and linear TRS. All tissue segment tips against their actual joint targets. No continuous guarantee.",
+  "preservation": {
+    "unchangedAccessors": 6027,
+    "updatedAccessors": 385,
+    "addedTimelines": 183
+  },
+  "clips": {
+    "turn": {
+      "originalMidpointMM": [
+        0.029330000915896718,
+        93.5,
+        "Interosseous band 1.L / 1"
+      ],
+      "changedSegments": 10,
+      "subdivisions": 2,
+      "addedValues": 376,
+      "changedSamplers": 20,
+      "frames": 145,
+      "segments": 512,
+      "samples": 2359808,
+      "maxBetweenGapMM": [
+        0.011961271164141536,
+        77.5,
+        "Thumb flexor.L / 2"
+      ],
+      "maxKeyGapMM": [
+        2.943241362924595e-05,
+        45.0,
+        "Wrist extensor.L / 2"
+      ],
+      "maxBetweenWidthError": [
+        3.251749096533363e-05,
+        1.5,
+        "Pronator quadratus.L / 1"
+      ],
+      "maxKeyWidthError": [
+        4.1432892627923934e-07,
+        103.0,
+        "Pronator quadratus.L / 1"
+      ]
+    },
+    "reach": {
+      "originalMidpointMM": [
+        0.058076127712170175,
+        19.5,
+        "Wrist extensor.L / 1"
+      ],
+      "changedSegments": 6,
+      "subdivisions": 4,
+      "addedValues": 924,
+      "changedSamplers": 12,
+      "frames": 121,
+      "segments": 512,
+      "samples": 1966592,
+      "maxBetweenGapMM": [
+        0.01197455067609471,
+        92.5,
+        "Pronator teres.L / 1"
+      ],
+      "maxKeyGapMM": [
+        3.701111765664897e-05,
+        30.0,
+        "Wrist extensor.L / 1"
+      ],
+      "maxBetweenWidthError": [
+        3.1993234619998034e-05,
+        32.5,
+        "Pronator teres.L / 2"
+      ],
+      "maxKeyWidthError": [
+        1.1665019628015472e-07,
+        46.0,
+        "Pronator quadratus.L / 1"
+      ]
+    },
+    "greeting": {
+      "originalMidpointMM": [
+        0.11649943647716086,
+        12.5,
+        "Wrist flexor.R / 1"
+      ],
+      "changedSegments": 11,
+      "subdivisions": 4,
+      "addedValues": 994,
+      "changedSamplers": 22,
+      "frames": 121,
+      "segments": 512,
+      "samples": 1966592,
+      "maxBetweenGapMM": [
+        0.01197219942625802,
+        20.5,
+        "Wrist extensor.R / 3"
+      ],
+      "maxKeyGapMM": [
+        2.4746208844696192e-05,
+        90.0,
+        "Little flexor.R / 2"
+      ],
+      "maxBetweenWidthError": [
+        4.2067861380834515e-05,
+        21.5,
+        "Pronator teres.R / 2"
+      ],
+      "maxKeyWidthError": [
+        6.275855923831841e-08,
+        14.0,
+        "Pronator quadratus.R / 1"
+      ]
+    },
+    "bow": {
+      "originalMidpointMM": [
+        0.001987702020733349,
+        28.5,
+        "Biceps femoris.L / 2"
+      ],
+      "changedSegments": 0,
+      "subdivisions": 1,
+      "addedValues": 0,
+      "changedSamplers": 0,
+      "frames": 145,
+      "segments": 512,
+      "samples": 2359808,
+      "maxBetweenGapMM": [
+        0.001987702020733349,
+        28.5,
+        "Biceps femoris.L / 2"
+      ],
+      "maxKeyGapMM": [
+        4.6685592051909456e-05,
+        32.0,
+        "Biceps femoris.L / 2"
+      ],
+      "maxBetweenWidthError": [
+        1.3006442997065548e-06,
+        25.5,
+        "Posterior deltoid.L / 5"
+      ],
+      "maxKeyWidthError": [
+        5.978852302135351e-08,
+        78.0,
+        "Rectus femoris.L / 2"
+      ]
+    },
+    "watch": {
+      "originalMidpointMM": [
+        0.004588062879909798,
+        19.5,
+        "Sternocleidomastoid.R / 1"
+      ],
+      "changedSegments": 0,
+      "subdivisions": 1,
+      "addedValues": 0,
+      "changedSamplers": 0,
+      "frames": 145,
+      "segments": 512,
+      "samples": 2359808,
+      "maxBetweenGapMM": [
+        0.004588062879909798,
+        19.5,
+        "Sternocleidomastoid.R / 1"
+      ],
+      "maxKeyGapMM": [
+        3.0005046982851872e-05,
+        19.0,
+        "Wrist extensor.R / 2"
+      ],
+      "maxBetweenWidthError": [
+        1.8733505269263873e-06,
+        21.5,
+        "Sternocleidomastoid.R / 1"
+      ],
+      "maxKeyWidthError": [
+        9.100841469322773e-08,
+        29.0,
+        "Pronator quadratus.L / 1"
+      ]
+    },
+    "portrait": {
+      "originalMidpointMM": [
+        0.10557976658985538,
+        19.5,
+        "Achilles tendon.R / 2"
+      ],
+      "changedSegments": 8,
+      "subdivisions": 4,
+      "addedValues": 548,
+      "changedSamplers": 16,
+      "frames": 193,
+      "segments": 512,
+      "samples": 3146240,
+      "maxBetweenGapMM": [
+        0.011972579230717744,
+        39.5,
+        "Semitendinosus.L / 2"
+      ],
+      "maxKeyGapMM": [
+        4.8224796041428715e-05,
+        148.0,
+        "Biceps femoris.L / 2"
+      ],
+      "maxBetweenWidthError": [
+        1.6887797814613137e-05,
+        35.5,
+        "Posterior deltoid.L / 5"
+      ],
+      "maxKeyWidthError": [
+        7.258965606382617e-08,
+        65.0,
+        "Pronator quadratus.R / 1"
+      ]
+    },
+    "guard": {
+      "originalMidpointMM": [
+        0.36225218227806805,
+        22.5,
+        "Wrist extensor.L / 1"
+      ],
+      "changedSegments": 48,
+      "subdivisions": 8,
+      "addedValues": 4256,
+      "changedSamplers": 90,
+      "frames": 121,
+      "segments": 512,
+      "samples": 1966592,
+      "maxBetweenGapMM": [
+        0.011999551293112325,
+        39.5,
+        "Wrist extensor.R / 2"
+      ],
+      "maxKeyGapMM": [
+        3.4814217718669884e-05,
+        48.0,
+        "Wrist extensor.L / 2"
+      ],
+      "maxBetweenWidthError": [
+        5.091019646852324e-05,
+        85.75,
+        "Pronator teres.L / 2"
+      ],
+      "maxKeyWidthError": [
+        2.8542424646005315e-07,
+        46.0,
+        "Pronator quadratus.R / 1"
+      ]
+    },
+    "balance": {
+      "originalMidpointMM": [
+        0.018072305580093945,
+        14.5,
+        "Biceps femoris.L / 2"
+      ],
+      "changedSegments": 1,
+      "subdivisions": 2,
+      "addedValues": 56,
+      "changedSamplers": 2,
+      "frames": 145,
+      "segments": 512,
+      "samples": 2359808,
+      "maxBetweenGapMM": [
+        0.0117011103544594,
+        23.5,
+        "Biceps femoris.L / 2"
+      ],
+      "maxKeyGapMM": [
+        6.52089819731683e-05,
+        38.0,
+        "Biceps femoris.L / 2"
+      ],
+      "maxBetweenWidthError": [
+        5.2035299327179985e-06,
+        40.5,
+        "Gastrocnemius.L / 3"
+      ],
+      "maxKeyWidthError": [
+        5.9596694468311284e-08,
+        14.0,
+        "Brachialis.R / 2"
+      ]
+    },
+    "curiosity": {
+      "originalMidpointMM": [
+        0.010735156099790095,
+        59.5,
+        "Sternocleidomastoid.L / 1"
+      ],
+      "changedSegments": 0,
+      "subdivisions": 1,
+      "addedValues": 0,
+      "changedSamplers": 0,
+      "frames": 145,
+      "segments": 512,
+      "samples": 2359808,
+      "maxBetweenGapMM": [
+        0.010735156099790095,
+        59.5,
+        "Sternocleidomastoid.L / 1"
+      ],
+      "maxKeyGapMM": [
+        2.5485339547686935e-05,
+        110.0,
+        "Wrist flexor.L / 1"
+      ],
+      "maxBetweenWidthError": [
+        1.8895310762268025e-05,
+        16.5,
+        "Posterior deltoid.R / 5"
+      ],
+      "maxKeyWidthError": [
+        5.981883011152433e-08,
+        131.0,
+        "Sternocleidomastoid.R / 1"
+      ]
+    },
+    "count": {
+      "originalMidpointMM": [
+        0.21263819488435107,
+        153.5,
+        "Wrist extensor.R / 1"
+      ],
+      "changedSegments": 15,
+      "subdivisions": 8,
+      "addedValues": 806,
+      "changedSamplers": 30,
+      "frames": 169,
+      "segments": 512,
+      "samples": 2753024,
+      "maxBetweenGapMM": [
+        0.011996412353258884,
+        143.25,
+        "Wrist flexor.R / 1"
+      ],
+      "maxKeyGapMM": [
+        2.752654168752151e-05,
+        139.0,
+        "Wrist extensor.R / 2"
+      ],
+      "maxBetweenWidthError": [
+        4.634375265699653e-05,
+        18.53125,
+        "Pronator teres.R / 2"
+      ],
+      "maxKeyWidthError": [
+        1.0518161230876899e-07,
+        138.0,
+        "Pronator quadratus.R / 1"
+      ]
+    },
+    "steps": {
+      "originalMidpointMM": [
+        0.1398592000140683,
+        176.5,
+        "Achilles tendon.L / 2"
+      ],
+      "changedSegments": 14,
+      "subdivisions": 4,
+      "addedValues": 706,
+      "changedSamplers": 28,
+      "frames": 193,
+      "segments": 512,
+      "samples": 3146240,
+      "maxBetweenGapMM": [
+        0.011982150689921176,
+        174.5,
+        "Pronator teres.L / 2"
+      ],
+      "maxKeyGapMM": [
+        5.8514896274115915e-05,
+        69.0,
+        "Biceps femoris.R / 2"
+      ],
+      "maxBetweenWidthError": [
+        2.092329596492526e-05,
+        14.5,
+        "Pronator quadratus.R / 1"
+      ],
+      "maxKeyWidthError": [
+        3.701582946824544e-07,
+        71.0,
+        "Pronator quadratus.L / 1"
+      ]
+    },
+    "drill": {
+      "originalMidpointMM": [
+        1.6500868233236137,
+        82.5,
+        "Wrist extensor.L / 1"
+      ],
+      "changedSegments": 84,
+      "subdivisions": 16,
+      "addedValues": 8398,
+      "changedSamplers": 157,
+      "frames": 145,
+      "segments": 512,
+      "samples": 2359808,
+      "maxBetweenGapMM": [
+        0.012724094586224373,
+        86.25,
+        "Triceps.L / 4"
+      ],
+      "maxKeyGapMM": [
+        5.290533189926379e-05,
+        96.0,
+        "Biceps femoris.L / 2"
+      ],
+      "maxBetweenWidthError": [
+        4.9868578092304716e-05,
+        54.5,
+        "Pronator teres.R / 2"
+      ],
+      "maxKeyWidthError": [
+        3.53459923330135e-07,
+        85.0,
+        "Pronator quadratus.L / 1"
+      ]
+    },
+    "rise": {
+      "originalMidpointMM": [
+        0.04608206496733685,
+        93.5,
+        "Biceps femoris.L / 2"
+      ],
+      "changedSegments": 4,
+      "subdivisions": 2,
+      "addedValues": 144,
+      "changedSamplers": 8,
+      "frames": 97,
+      "segments": 512,
+      "samples": 1573376,
+      "maxBetweenGapMM": [
+        0.011897228726396798,
+        25.5,
+        "Semitendinosus.L / 2"
+      ],
+      "maxKeyGapMM": [
+        4.4822953292848766e-05,
+        40.0,
+        "Semitendinosus.L / 2"
+      ],
+      "maxBetweenWidthError": [
+        3.5088700697238906e-06,
+        70.5,
+        "Pronator quadratus.L / 1"
+      ],
+      "maxKeyWidthError": [
+        7.398399159974645e-08,
+        39.0,
+        "Pronator quadratus.L / 1"
+      ]
+    }
+  },
+  "samples": 30677504,
+  "maxBetweenGapMM": [
+    "drill",
+    0.012724094586224373,
+    86.25,
+    "Triceps.L / 4"
+  ],
+  "maxKeyGapMM": [
+    "balance",
+    6.52089819731683e-05,
+    38.0,
+    "Biceps femoris.L / 2"
+  ],
+  "maxBetweenWidthError": [
+    "guard",
+    5.091019646852324e-05,
+    85.75,
+    "Pronator teres.L / 2"
+  ],
+  "maxKeyWidthError": [
+    "turn",
+    4.1432892627923934e-07,
+    103.0,
+    "Pronator quadratus.L / 1"
+  ]
+}

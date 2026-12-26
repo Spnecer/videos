@@ -1,0 +1,687 @@
+{
+  "inputs": {
+    "Alice.glb": "c766581c0f295053b149ff7ca2ff3aac9d264c0db05b74203c9145a68850a351",
+    "bones.json": "f5a394456c0c0d3d1941850da48dc824c790abd6ed8e40baa3e6608d9b007ab7",
+    "frames.json": "c6ce7e9470450813567579ad8cb9441170dfd2c9d18aeeee90c5f072f0a71b88",
+    "routes.json": "b41f995fcfe09ac51b6e0dd2e754814b7bd721dbb2d567e9da3d2a7d3d7c8265",
+    "check_toe_cords.py": "b7edce4220a222a3379eba6a69ad6ae4808a2d1d9307f9b286468db436567dfd"
+  },
+  "scope": "Meshes and nominal cable radii. Distance searches capped at 1.925 mm before radius. Terminal seats intentionally overlap.",
+  "degrees": [
+    -12,
+    28
+  ],
+  "step": 0.125,
+  "count": 321,
+  "paths": 20,
+  "segments": 110,
+  "minima": {
+    "skin": {
+      "name": "Hallux plantar cord.L",
+      "sample": {
+        "gap": 1.108848207689172,
+        "angle": 28.0,
+        "seg": 2,
+        "other": "Foot"
+      },
+      "gapMM": 0.6363482076891719,
+      "boundMM": 0.5484741200030594
+    },
+    "bone": {
+      "name": "Hallux plantar cord.L",
+      "sample": {
+        "gap": 1.2184050477631398,
+        "angle": -12.0,
+        "seg": 4,
+        "other": "Hallux Proximal"
+      },
+      "gapMM": 0.7459050477631398,
+      "boundMM": 0.6747290517402302
+    },
+    "pivot": {
+      "name": "Toe II plantar cord.L",
+      "sample": {
+        "gap": 1.1281537914650852,
+        "angle": 28.0,
+        "seg": 3,
+        "other": "29.57"
+      },
+      "gapMM": 0.7081537914650853,
+      "boundMM": 0.6750343952135403
+    },
+    "cord": {
+      "gapMM": 1.5399999999999943,
+      "boundMM": 1.4737612074969042
+    }
+  },
+  "details": {
+    ".L": {
+      "rods": [
+        {
+          "name": "Hallux dorsal cord.L",
+          "min": 45.26576798317519,
+          "max": 49.85795303822022,
+          "neutral": 48.5796256035467,
+          "radius_mm": 0.525,
+          "bad": [],
+          "pivot": {
+            "gap": 2.325705542194539,
+            "angle": -12.0,
+            "seg": 2,
+            "other": "23.84"
+          },
+          "cuff_origin": 0.8315221073857056,
+          "start": 0.06162748435558447,
+          "cuff_insertion": 1.0006846254480626,
+          "end": 0.07553689853333426,
+          "skin_bound": 1.4,
+          "bone_bound": 1.4,
+          "pivot_bound": 1.8007055421945393,
+          "angles": [
+            49.85795303822022,
+            45.26576798317519
+          ],
+          "shortestsegment": 5.041579613573498
+        },
+        {
+          "name": "Hallux plantar cord.L",
+          "min": 48.72570916933159,
+          "max": 51.72665501652214,
+          "neutral": 49.645367323172806,
+          "radius_mm": 0.47250000000000003,
+          "bad": [],
+          "pivot": {
+            "gap": 1.1924549005801444,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "23.84"
+          },
+          "cuff_origin": 1.023680771444544,
+          "start": 0.08340331030282731,
+          "skin": {
+            "gap": 1.108848207689172,
+            "angle": 28.0,
+            "seg": 2,
+            "other": "Foot"
+          },
+          "bone": {
+            "gap": 1.2184050477631398,
+            "angle": -12.0,
+            "seg": 4,
+            "other": "Hallux Proximal"
+          },
+          "cuff_insertion": 1.800260871357474,
+          "end": 0.1633114692553623,
+          "skin_bound": 0.6363482076891719,
+          "bone_bound": 0.7459050477631398,
+          "pivot_bound": 0.7199549005801443,
+          "angles": [
+            48.72570916933159,
+            51.72665501652214
+          ],
+          "shortestsegment": 3.020968387785617
+        },
+        {
+          "name": "Toe II dorsal cord.L",
+          "min": 48.50154896089641,
+          "max": 52.39503774301235,
+          "neutral": 51.32634276379196,
+          "radius_mm": 0.455,
+          "bad": [],
+          "pivot": {
+            "gap": 1.9601154042920037,
+            "angle": -12.0,
+            "seg": 2,
+            "other": "29.57"
+          },
+          "cuff_origin": 0.6992894237061236,
+          "start": 0.06150715256440426,
+          "cuff_insertion": 1.1372157819357238,
+          "end": 0.06186718833955139,
+          "skin_bound": 1.47,
+          "bone_bound": 1.47,
+          "pivot_bound": 1.5051154042920036,
+          "angles": [
+            52.39503774301235,
+            48.50154896089641
+          ],
+          "shortestsegment": 4.649898520398029
+        },
+        {
+          "name": "Toe II plantar cord.L",
+          "min": 52.35273409244354,
+          "max": 55.36286801434124,
+          "neutral": 53.26900577336774,
+          "radius_mm": 0.42,
+          "bad": [],
+          "pivot": {
+            "gap": 1.1281537914650852,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "29.57"
+          },
+          "cuff_origin": 0.9398629348141925,
+          "start": 0.09412171062556449,
+          "bone": {
+            "gap": 1.171117290143556,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "Metatarsal 2"
+          },
+          "cuff_insertion": 1.1867391410813923,
+          "end": 0.0942821772660955,
+          "skin_bound": 1.5050000000000001,
+          "bone_bound": 0.7511172901435561,
+          "pivot_bound": 0.7081537914650853,
+          "angles": [
+            52.35273409244354,
+            55.36286801434124
+          ],
+          "shortestsegment": 3.020968387785617
+        },
+        {
+          "name": "Toe III dorsal cord.L",
+          "min": 47.15208517003284,
+          "max": 51.04557395214879,
+          "neutral": 49.97687897292841,
+          "radius_mm": 0.455,
+          "bad": [],
+          "pivot": {
+            "gap": 2.0476154042920034,
+            "angle": -12.0,
+            "seg": 2,
+            "other": "35.1"
+          },
+          "cuff_origin": 0.6823934455304521,
+          "start": 0.053209652446907195,
+          "cuff_insertion": 1.0970529389293528,
+          "end": 0.06850232799723195,
+          "skin_bound": 1.47,
+          "bone_bound": 1.47,
+          "pivot_bound": 1.5926154042920033,
+          "angles": [
+            51.04557395214879,
+            47.15208517003284
+          ],
+          "shortestsegment": 4.679540575740292
+        },
+        {
+          "name": "Toe III plantar cord.L",
+          "min": 51.031497390652405,
+          "max": 54.041631312550116,
+          "neutral": 51.94776907157659,
+          "radius_mm": 0.42,
+          "bad": [],
+          "pivot": {
+            "gap": 1.215653791465085,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "35.1"
+          },
+          "cuff_origin": 0.949582274201835,
+          "start": 0.11352638720450448,
+          "bone": {
+            "gap": 1.2573189626185866,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "Metatarsal 3"
+          },
+          "cuff_insertion": 1.2209763092290684,
+          "end": 0.13289750848211657,
+          "skin_bound": 1.5050000000000001,
+          "bone_bound": 0.8373189626185866,
+          "pivot_bound": 0.795653791465085,
+          "angles": [
+            51.031497390652405,
+            54.041631312550116
+          ],
+          "shortestsegment": 3.020968387785617
+        },
+        {
+          "name": "Toe IV dorsal cord.L",
+          "min": 45.99811761304651,
+          "max": 49.891606395162455,
+          "neutral": 48.82291141594207,
+          "radius_mm": 0.455,
+          "bad": [],
+          "pivot": {
+            "gap": 2.1526154042920034,
+            "angle": -12.0,
+            "seg": 2,
+            "other": "40.63"
+          },
+          "cuff_origin": 0.690013948256611,
+          "start": 0.05732788776348695,
+          "cuff_insertion": 1.0235405641224922,
+          "end": 0.08489055659236096,
+          "skin_bound": 1.47,
+          "bone_bound": 1.47,
+          "pivot_bound": 1.6976154042920033,
+          "angles": [
+            49.891606395162455,
+            45.99811761304651
+          ],
+          "shortestsegment": 4.689510235621603
+        },
+        {
+          "name": "Toe IV plantar cord.L",
+          "min": 49.92234065655059,
+          "max": 52.93247457844827,
+          "neutral": 50.83861233747477,
+          "radius_mm": 0.42,
+          "bad": [],
+          "pivot": {
+            "gap": 1.320653791465085,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "40.63"
+          },
+          "cuff_origin": 0.9312025045330006,
+          "start": 0.09785847218317716,
+          "bone": {
+            "gap": 1.3607702566231639,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "Metatarsal 4"
+          },
+          "cuff_insertion": 1.3062497813969487,
+          "end": 0.13590892259002071,
+          "skin_bound": 1.5050000000000001,
+          "bone_bound": 0.9407702566231639,
+          "pivot_bound": 0.9006537914650852,
+          "angles": [
+            49.92234065655059,
+            52.93247457844827
+          ],
+          "shortestsegment": 3.020968387785617
+        },
+        {
+          "name": "Toe V dorsal cord.L",
+          "min": 45.092596064577585,
+          "max": 48.98608484669354,
+          "neutral": 47.91738986747315,
+          "radius_mm": 0.455,
+          "bad": [],
+          "pivot": {
+            "gap": 2.3101154042920036,
+            "angle": -12.0,
+            "seg": 2,
+            "other": "45.97"
+          },
+          "cuff_origin": 0.6900506475384716,
+          "start": 0.054729667290087144,
+          "cuff_insertion": 1.0264628163229572,
+          "end": 0.07514288137324465,
+          "skin_bound": 1.47,
+          "bone_bound": 1.47,
+          "pivot_bound": 1.8551154042920035,
+          "angles": [
+            48.98608484669354,
+            45.092596064577585
+          ],
+          "shortestsegment": 4.740013185635648
+        },
+        {
+          "name": "Toe V plantar cord.L",
+          "min": 48.642044199952565,
+          "max": 51.367540440324944,
+          "neutral": 49.45653857938451,
+          "radius_mm": 0.42,
+          "bad": [],
+          "pivot": {
+            "gap": 1.3421702433451401,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "45.97"
+          },
+          "cuff_origin": 0.9683142485135466,
+          "start": 0.12362406105014212,
+          "skin": {
+            "gap": 1.1740437016393739,
+            "angle": 28.0,
+            "seg": 2,
+            "other": "Foot"
+          },
+          "bone": {
+            "gap": 1.360662559583551,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "Metatarsal 5"
+          },
+          "cuff_insertion": 1.1977746133962148,
+          "end": 0.09551422234723297,
+          "skin_bound": 0.754043701639374,
+          "bone_bound": 0.9406625595835512,
+          "pivot_bound": 0.9221702433451402,
+          "angles": [
+            48.642044199952565,
+            51.367540440324944
+          ],
+          "shortestsegment": 2.9976125917136174
+        }
+      ],
+      "wire": [
+        1.5399999999999943,
+        "Toe V plantar cord.L",
+        5,
+        "Toe V dorsal cord.L",
+        4,
+        15.625
+      ]
+    },
+    ".R": {
+      "rods": [
+        {
+          "name": "Hallux dorsal cord.R",
+          "min": 45.26576798317519,
+          "max": 49.85795303822022,
+          "neutral": 48.5796256035467,
+          "radius_mm": 0.525,
+          "bad": [],
+          "pivot": {
+            "gap": 2.325705542194539,
+            "angle": -12.0,
+            "seg": 2,
+            "other": "23.84"
+          },
+          "cuff_origin": 0.8315221073857056,
+          "start": 0.061627259113440816,
+          "cuff_insertion": 1.0176088734184328,
+          "end": 0.07558846009213083,
+          "skin_bound": 1.4,
+          "bone_bound": 1.4,
+          "pivot_bound": 1.8007055421945393,
+          "angles": [
+            49.85795303822022,
+            45.26576798317519
+          ],
+          "shortestsegment": 5.041579613573498
+        },
+        {
+          "name": "Hallux plantar cord.R",
+          "min": 48.72570916933159,
+          "max": 51.72665501652214,
+          "neutral": 49.645367323172806,
+          "radius_mm": 0.47250000000000003,
+          "bad": [],
+          "pivot": {
+            "gap": 1.1924549005801444,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "23.84"
+          },
+          "cuff_origin": 1.023680771444544,
+          "start": 0.08339832901692715,
+          "skin": {
+            "gap": 1.108848207689172,
+            "angle": 28.0,
+            "seg": 2,
+            "other": "Foot"
+          },
+          "bone": {
+            "gap": 1.2198233931139086,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "Metatarsal 1"
+          },
+          "cuff_insertion": 1.8037607055622962,
+          "end": 0.16819121531022918,
+          "skin_bound": 0.6363482076891719,
+          "bone_bound": 0.7473233931139086,
+          "pivot_bound": 0.7199549005801443,
+          "angles": [
+            48.72570916933159,
+            51.72665501652214
+          ],
+          "shortestsegment": 3.020968387785617
+        },
+        {
+          "name": "Toe II dorsal cord.R",
+          "min": 48.50154896089641,
+          "max": 52.39503774301235,
+          "neutral": 51.32634276379196,
+          "radius_mm": 0.455,
+          "bad": [],
+          "pivot": {
+            "gap": 1.9601154042920037,
+            "angle": -12.0,
+            "seg": 2,
+            "other": "29.57"
+          },
+          "cuff_origin": 0.6768580419884627,
+          "start": 0.04597084386980019,
+          "cuff_insertion": 1.1136597774683754,
+          "end": 0.059702653312714626,
+          "skin_bound": 1.47,
+          "bone_bound": 1.47,
+          "pivot_bound": 1.5051154042920036,
+          "angles": [
+            52.39503774301235,
+            48.50154896089641
+          ],
+          "shortestsegment": 4.649898520398029
+        },
+        {
+          "name": "Toe II plantar cord.R",
+          "min": 52.35273409244354,
+          "max": 55.36286801434124,
+          "neutral": 53.26900577336774,
+          "radius_mm": 0.42,
+          "bad": [],
+          "pivot": {
+            "gap": 1.1281537914650852,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "29.57"
+          },
+          "cuff_origin": 0.9523944406117151,
+          "start": 0.11636698847890589,
+          "bone": {
+            "gap": 1.171117290143556,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "Metatarsal 2"
+          },
+          "cuff_insertion": 1.1873177559722168,
+          "end": 0.0971449311548034,
+          "skin_bound": 1.5050000000000001,
+          "bone_bound": 0.7511172901435561,
+          "pivot_bound": 0.7081537914650853,
+          "angles": [
+            52.35273409244354,
+            55.36286801434124
+          ],
+          "shortestsegment": 3.020968387785617
+        },
+        {
+          "name": "Toe III dorsal cord.R",
+          "min": 47.15208517003284,
+          "max": 51.04557395214879,
+          "neutral": 49.97687897292841,
+          "radius_mm": 0.455,
+          "bad": [],
+          "pivot": {
+            "gap": 2.0476154042920034,
+            "angle": -12.0,
+            "seg": 2,
+            "other": "35.1"
+          },
+          "cuff_origin": 0.6929951044459951,
+          "start": 0.06091345933248529,
+          "cuff_insertion": 1.101908419263068,
+          "end": 0.07113545668411901,
+          "skin_bound": 1.47,
+          "bone_bound": 1.47,
+          "pivot_bound": 1.5926154042920033,
+          "angles": [
+            51.04557395214879,
+            47.15208517003284
+          ],
+          "shortestsegment": 4.679540575740292
+        },
+        {
+          "name": "Toe III plantar cord.R",
+          "min": 51.031497390652405,
+          "max": 54.041631312550116,
+          "neutral": 51.94776907157659,
+          "radius_mm": 0.42,
+          "bad": [],
+          "pivot": {
+            "gap": 1.215653791465085,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "35.1"
+          },
+          "cuff_origin": 0.9336480147501001,
+          "start": 0.09920998362729189,
+          "bone": {
+            "gap": 1.2573189626185866,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "Metatarsal 3"
+          },
+          "cuff_insertion": 1.2206844888874744,
+          "end": 0.1298917965440442,
+          "skin_bound": 1.5050000000000001,
+          "bone_bound": 0.8373189626185866,
+          "pivot_bound": 0.795653791465085,
+          "angles": [
+            51.031497390652405,
+            54.041631312550116
+          ],
+          "shortestsegment": 3.020968387785617
+        },
+        {
+          "name": "Toe IV dorsal cord.R",
+          "min": 45.99811761304651,
+          "max": 49.891606395162455,
+          "neutral": 48.82291141594207,
+          "radius_mm": 0.455,
+          "bad": [],
+          "pivot": {
+            "gap": 2.1526154042920034,
+            "angle": -12.0,
+            "seg": 2,
+            "other": "40.63"
+          },
+          "cuff_origin": 0.6825562576166785,
+          "start": 0.05004898284686292,
+          "cuff_insertion": 1.0181022893131166,
+          "end": 0.08473954794471938,
+          "skin_bound": 1.47,
+          "bone_bound": 1.47,
+          "pivot_bound": 1.6976154042920033,
+          "angles": [
+            49.891606395162455,
+            45.99811761304651
+          ],
+          "shortestsegment": 4.689510235621603
+        },
+        {
+          "name": "Toe IV plantar cord.R",
+          "min": 49.92234065655059,
+          "max": 52.93247457844827,
+          "neutral": 50.83861233747477,
+          "radius_mm": 0.42,
+          "bad": [],
+          "pivot": {
+            "gap": 1.320653791465085,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "40.63"
+          },
+          "cuff_origin": 0.9617091386772074,
+          "start": 0.11355153384668343,
+          "bone": {
+            "gap": 1.3607702566231639,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "Metatarsal 4"
+          },
+          "cuff_insertion": 1.3053627851669372,
+          "end": 0.1332110839888574,
+          "skin_bound": 1.5050000000000001,
+          "bone_bound": 0.9407702566231639,
+          "pivot_bound": 0.9006537914650852,
+          "angles": [
+            49.92234065655059,
+            52.93247457844827
+          ],
+          "shortestsegment": 3.020968387785617
+        },
+        {
+          "name": "Toe V dorsal cord.R",
+          "min": 45.092596064577585,
+          "max": 48.98608484669354,
+          "neutral": 47.91738986747315,
+          "radius_mm": 0.455,
+          "bad": [],
+          "pivot": {
+            "gap": 2.3101154042920036,
+            "angle": -12.0,
+            "seg": 2,
+            "other": "45.97"
+          },
+          "cuff_origin": 0.7199744739468796,
+          "start": 0.08178999433432164,
+          "cuff_insertion": 1.0539470236371289,
+          "end": 0.07427575157179518,
+          "skin_bound": 1.47,
+          "bone_bound": 1.47,
+          "pivot_bound": 1.8551154042920035,
+          "angles": [
+            48.98608484669354,
+            45.092596064577585
+          ],
+          "shortestsegment": 4.740013185635648
+        },
+        {
+          "name": "Toe V plantar cord.R",
+          "min": 48.642044199952565,
+          "max": 51.367540440324944,
+          "neutral": 49.45653857938451,
+          "radius_mm": 0.42,
+          "bad": [],
+          "pivot": {
+            "gap": 1.3421702433451401,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "45.97"
+          },
+          "cuff_origin": 0.9231596980647283,
+          "start": 0.0857456390694796,
+          "skin": {
+            "gap": 1.1740437016393739,
+            "angle": 28.0,
+            "seg": 2,
+            "other": "Foot"
+          },
+          "bone": {
+            "gap": 1.360662559583551,
+            "angle": 28.0,
+            "seg": 3,
+            "other": "Metatarsal 5"
+          },
+          "cuff_insertion": 1.1962995215077958,
+          "end": 0.09251319595835276,
+          "skin_bound": 0.754043701639374,
+          "bone_bound": 0.9406625595835512,
+          "pivot_bound": 0.9221702433451402,
+          "angles": [
+            48.642044199952565,
+            51.367540440324944
+          ],
+          "shortestsegment": 2.9976125917136174
+        }
+      ],
+      "wire": [
+        1.5399999999999943,
+        "Toe V plantar cord.R",
+        5,
+        "Toe V dorsal cord.R",
+        4,
+        15.625
+      ]
+    }
+  }
+}

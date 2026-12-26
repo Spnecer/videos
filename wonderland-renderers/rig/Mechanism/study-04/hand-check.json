@@ -1,0 +1,150 @@
+{
+  "framesEachHand": 1885,
+  "stride": 1,
+  "sides": {
+    ".L": {
+      "posesChecked": 1885,
+      "uniqueHands": 500,
+      "overlapFrames": 0,
+      "clips": {
+        "turn": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "reach": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "greeting": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "bow": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "watch": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "portrait": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "guard": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "balance": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "curiosity": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "count": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "steps": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "drill": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "rise": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        }
+      }
+    },
+    ".R": {
+      "posesChecked": 1885,
+      "uniqueHands": 633,
+      "overlapFrames": 0,
+      "clips": {
+        "turn": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "reach": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "greeting": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "bow": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "watch": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "portrait": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "guard": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "balance": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "curiosity": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "count": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "steps": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "drill": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        },
+        "rise": {
+          "overlapFrames": 0,
+          "pairs": {},
+          "maxPairs": 0
+        }
+      }
+    }
+  }
+}

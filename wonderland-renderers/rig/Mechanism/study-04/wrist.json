@@ -1,0 +1,961 @@
+{
+  "bonesSHA": "f5a394456c0c0d3d1941850da48dc824c790abd6ed8e40baa3e6608d9b007ab7",
+  "controlsSHA": "8ddce0f51542f63b8ebcbb0d9b8888d2ef93b41d72b4a77b1def3e9798641896",
+  "framesSHA": "c6ce7e9470450813567579ad8cb9441170dfd2c9d18aeeee90c5f072f0a71b88",
+  "measure": "deepest sampled vertex inside opposite triangle mesh, mm",
+  "stepDeg": 1,
+  "sides": {
+    ".L": {
+      "neutral": {
+        "frames": 1,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 18.40388379458579,
+          "mm": 7.5074559020295935,
+          "arm": "Radius.L",
+          "carpal": "Scaphoid.L",
+          "kind": "carpal vertex",
+          "indices": [
+            175
+          ],
+          "clip": "neutral",
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "pairs": {},
+        "summaries": {
+          "neutral": {
+            "frames": 1,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "grid": {
+        "frames": 4536,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 0.08952892194734663,
+          "mm": 0.5236242197069851,
+          "arm": "Ulna.L",
+          "carpal": "Pisiform.L",
+          "kind": "edge-edge",
+          "indices": [
+            5,
+            96,
+            417,
+            419
+          ],
+          "clip": "grid",
+          "frame": 4495,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 0
+        },
+        "pairs": {},
+        "summaries": {
+          "grid": {
+            "frames": 4536,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "stress": {
+        "frames": 504,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 0.08591817957727199,
+          "mm": 0.5129565526975901,
+          "arm": "Ulna.L",
+          "carpal": "Pisiform.L",
+          "kind": "forearm vertex",
+          "indices": [
+            413
+          ],
+          "clip": "roll13",
+          "frame": 319,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 13
+        },
+        "pairs": {},
+        "summaries": {
+          "roll-78": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-72": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-52": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-39": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-26": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-13": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-6": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll6": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll13": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll26": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll39": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll52": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll72": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll78": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "corner": {
+        "frames": 157,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 0.08450114007577232,
+          "mm": 0.5087088966020279,
+          "arm": "Ulna.L",
+          "carpal": "Pisiform.L",
+          "kind": "edge-edge",
+          "indices": [
+            5,
+            96,
+            413,
+            417
+          ],
+          "clip": "corner",
+          "frame": 87,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 8
+        },
+        "pairs": {},
+        "summaries": {
+          "corner": {
+            "frames": 157,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "animation": {
+        "frames": 1885,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 11.266334023432016,
+          "mm": 5.873938027146741,
+          "arm": "Radius.L",
+          "carpal": "Scaphoid.L",
+          "kind": "edge-edge",
+          "indices": [
+            143,
+            145,
+            20,
+            113
+          ],
+          "clip": "steps",
+          "frame": 42,
+          "curl": -15,
+          "deviation": 6.99627,
+          "palmTurn": -19.22885
+        },
+        "pairs": {},
+        "summaries": {
+          "turn": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.40388379458579,
+              "mm": 7.5074559020295935,
+              "arm": "Radius.L",
+              "carpal": "Scaphoid.L",
+              "kind": "carpal vertex",
+              "indices": [
+                175
+              ],
+              "clip": "turn",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "reach": {
+            "frames": 121,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.40388379458579,
+              "mm": 7.5074559020295935,
+              "arm": "Radius.L",
+              "carpal": "Scaphoid.L",
+              "kind": "carpal vertex",
+              "indices": [
+                175
+              ],
+              "clip": "reach",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "greeting": {
+            "frames": 121,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.40388379458579,
+              "mm": 7.5074559020295935,
+              "arm": "Radius.L",
+              "carpal": "Scaphoid.L",
+              "kind": "carpal vertex",
+              "indices": [
+                175
+              ],
+              "clip": "greeting",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "bow": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.40388379458579,
+              "mm": 7.5074559020295935,
+              "arm": "Radius.L",
+              "carpal": "Scaphoid.L",
+              "kind": "carpal vertex",
+              "indices": [
+                175
+              ],
+              "clip": "bow",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "watch": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.40388379458579,
+              "mm": 7.5074559020295935,
+              "arm": "Radius.L",
+              "carpal": "Scaphoid.L",
+              "kind": "carpal vertex",
+              "indices": [
+                175
+              ],
+              "clip": "watch",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "portrait": {
+            "frames": 193,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 17.10475052514101,
+              "mm": 7.237630723050489,
+              "arm": "Ulna.L",
+              "carpal": "Pisiform.L",
+              "kind": "carpal vertex",
+              "indices": [
+                148
+              ],
+              "clip": "portrait",
+              "frame": 76,
+              "curl": 11.51,
+              "deviation": -11.97,
+              "palmTurn": 21.62
+            }
+          },
+          "guard": {
+            "frames": 121,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.40388379458579,
+              "mm": 7.5074559020295935,
+              "arm": "Radius.L",
+              "carpal": "Scaphoid.L",
+              "kind": "carpal vertex",
+              "indices": [
+                175
+              ],
+              "clip": "guard",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "balance": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 16.50283158661102,
+              "mm": 7.109143530271157,
+              "arm": "Radius.L",
+              "carpal": "Scaphoid.L",
+              "kind": "carpal vertex",
+              "indices": [
+                148
+              ],
+              "clip": "balance",
+              "frame": 55,
+              "curl": -14,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "curiosity": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.40388379458579,
+              "mm": 7.5074559020295935,
+              "arm": "Radius.L",
+              "carpal": "Scaphoid.L",
+              "kind": "carpal vertex",
+              "indices": [
+                175
+              ],
+              "clip": "curiosity",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "count": {
+            "frames": 169,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.40388379458579,
+              "mm": 7.5074559020295935,
+              "arm": "Radius.L",
+              "carpal": "Scaphoid.L",
+              "kind": "carpal vertex",
+              "indices": [
+                175
+              ],
+              "clip": "count",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "steps": {
+            "frames": 193,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 11.266334023432016,
+              "mm": 5.873938027146741,
+              "arm": "Radius.L",
+              "carpal": "Scaphoid.L",
+              "kind": "edge-edge",
+              "indices": [
+                143,
+                145,
+                20,
+                113
+              ],
+              "clip": "steps",
+              "frame": 42,
+              "curl": -15,
+              "deviation": 6.99627,
+              "palmTurn": -19.22885
+            }
+          },
+          "drill": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 17.766300530008937,
+              "mm": 7.376265679403933,
+              "arm": "Radius.L",
+              "carpal": "Scaphoid.L",
+              "kind": "carpal vertex",
+              "indices": [
+                6
+              ],
+              "clip": "drill",
+              "frame": 25,
+              "curl": 5,
+              "deviation": 0,
+              "palmTurn": -20
+            }
+          },
+          "rise": {
+            "frames": 97,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.40388379458579,
+              "mm": 7.5074559020295935,
+              "arm": "Radius.L",
+              "carpal": "Scaphoid.L",
+              "kind": "carpal vertex",
+              "indices": [
+                175
+              ],
+              "clip": "rise",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          }
+        }
+      }
+    },
+    ".R": {
+      "neutral": {
+        "frames": 1,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 18.403917584501286,
+          "mm": 7.507462793949444,
+          "arm": "Radius.R",
+          "carpal": "Scaphoid.R",
+          "kind": "forearm vertex",
+          "indices": [
+            29
+          ],
+          "clip": "neutral",
+          "frame": 1,
+          "curl": 0,
+          "deviation": 0,
+          "palmTurn": 0
+        },
+        "pairs": {},
+        "summaries": {
+          "neutral": {
+            "frames": 1,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "grid": {
+        "frames": 4536,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 0.11012038797156429,
+          "mm": 0.5807268619264272,
+          "arm": "Ulna.R",
+          "carpal": "Pisiform.R",
+          "kind": "edge-edge",
+          "indices": [
+            147,
+            149,
+            418,
+            420
+          ],
+          "clip": "grid",
+          "frame": 4495,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 0
+        },
+        "pairs": {},
+        "summaries": {
+          "grid": {
+            "frames": 4536,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "stress": {
+        "frames": 504,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 0.1155126073985804,
+          "mm": 0.5947750500467824,
+          "arm": "Ulna.R",
+          "carpal": "Pisiform.R",
+          "kind": "forearm vertex",
+          "indices": [
+            420
+          ],
+          "clip": "roll-6",
+          "frame": 247,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": -6
+        },
+        "pairs": {},
+        "summaries": {
+          "roll-78": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-72": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-52": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-39": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-26": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-13": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll-6": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll6": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll13": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll26": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll39": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll52": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll72": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          },
+          "roll78": {
+            "frames": 36,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "corner": {
+        "frames": 157,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 0.10961101328368628,
+          "mm": 0.5793821952574045,
+          "arm": "Ulna.R",
+          "carpal": "Pisiform.R",
+          "kind": "edge-edge",
+          "indices": [
+            147,
+            149,
+            418,
+            420
+          ],
+          "clip": "corner",
+          "frame": 81,
+          "curl": 55,
+          "deviation": -23,
+          "palmTurn": 2
+        },
+        "pairs": {},
+        "summaries": {
+          "corner": {
+            "frames": 157,
+            "penetrating": 0,
+            "maxMM": 0
+          }
+        }
+      },
+      "animation": {
+        "frames": 1885,
+        "penetrating": 0,
+        "edgeOnlyFrames": 0,
+        "worst": null,
+        "minimumGap": {
+          "dist2": 5.16689859851021,
+          "mm": 3.977892275808574,
+          "arm": "Radius.R",
+          "carpal": "Scaphoid.R",
+          "kind": "forearm vertex",
+          "indices": [
+            27
+          ],
+          "clip": "greeting",
+          "frame": 51,
+          "curl": 7,
+          "deviation": 18,
+          "palmTurn": 18
+        },
+        "pairs": {},
+        "summaries": {
+          "turn": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.403917584501286,
+              "mm": 7.507462793949444,
+              "arm": "Radius.R",
+              "carpal": "Scaphoid.R",
+              "kind": "forearm vertex",
+              "indices": [
+                29
+              ],
+              "clip": "turn",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "reach": {
+            "frames": 121,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.403917584501286,
+              "mm": 7.507462793949444,
+              "arm": "Radius.R",
+              "carpal": "Scaphoid.R",
+              "kind": "forearm vertex",
+              "indices": [
+                29
+              ],
+              "clip": "reach",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "greeting": {
+            "frames": 121,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 5.16689859851021,
+              "mm": 3.977892275808574,
+              "arm": "Radius.R",
+              "carpal": "Scaphoid.R",
+              "kind": "forearm vertex",
+              "indices": [
+                27
+              ],
+              "clip": "greeting",
+              "frame": 51,
+              "curl": 7,
+              "deviation": 18,
+              "palmTurn": 18
+            }
+          },
+          "bow": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.403917584501286,
+              "mm": 7.507462793949444,
+              "arm": "Radius.R",
+              "carpal": "Scaphoid.R",
+              "kind": "forearm vertex",
+              "indices": [
+                29
+              ],
+              "clip": "bow",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "watch": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.403917584501286,
+              "mm": 7.507462793949444,
+              "arm": "Radius.R",
+              "carpal": "Scaphoid.R",
+              "kind": "forearm vertex",
+              "indices": [
+                29
+              ],
+              "clip": "watch",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "portrait": {
+            "frames": 193,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 13.981298609993534,
+              "mm": 6.543525578241839,
+              "arm": "Radius.R",
+              "carpal": "Lunate.R",
+              "kind": "forearm vertex",
+              "indices": [
+                254
+              ],
+              "clip": "portrait",
+              "frame": 76,
+              "curl": -36.72,
+              "deviation": -5.98,
+              "palmTurn": 18.39
+            }
+          },
+          "guard": {
+            "frames": 121,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.403917584501286,
+              "mm": 7.507462793949444,
+              "arm": "Radius.R",
+              "carpal": "Scaphoid.R",
+              "kind": "forearm vertex",
+              "indices": [
+                29
+              ],
+              "clip": "guard",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "balance": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 16.315021734518844,
+              "mm": 7.068575108320203,
+              "arm": "Radius.R",
+              "carpal": "Scaphoid.R",
+              "kind": "carpal vertex",
+              "indices": [
+                4
+              ],
+              "clip": "balance",
+              "frame": 55,
+              "curl": -14,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "curiosity": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.403917584501286,
+              "mm": 7.507462793949444,
+              "arm": "Radius.R",
+              "carpal": "Scaphoid.R",
+              "kind": "forearm vertex",
+              "indices": [
+                29
+              ],
+              "clip": "curiosity",
+              "frame": 1,
+              "curl": 0,
+              "deviation": 0,
+              "palmTurn": 0
+            }
+          },
+          "count": {
+            "frames": 169,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 16.779842804980863,
+              "mm": 7.168561124120648,
+              "arm": "Ulna.R",
+              "carpal": "Triquetrum.R",
+              "kind": "carpal vertex",
+              "indices": [
+                170
+              ],
+              "clip": "count",
+              "frame": 130,
+              "curl": -7.9,
+              "deviation": -15.858871010976799,
+              "palmTurn": -21.84
+            }
+          },
+          "steps": {
+            "frames": 193,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 11.14607939731552,
+              "mm": 5.842505297753591,
+              "arm": "Radius.R",
+              "carpal": "Scaphoid.R",
+              "kind": "forearm vertex",
+              "indices": [
+                210
+              ],
+              "clip": "steps",
+              "frame": 90,
+              "curl": -15,
+              "deviation": 6.99627,
+              "palmTurn": -19.22885
+            }
+          },
+          "drill": {
+            "frames": 145,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 17.76758804717723,
+              "mm": 7.376532952172061,
+              "arm": "Radius.R",
+              "carpal": "Scaphoid.R",
+              "kind": "carpal vertex",
+              "indices": [
+                148
+              ],
+              "clip": "drill",
+              "frame": 25,
+              "curl": 5,
+              "deviation": 0,
+              "palmTurn": -20
+            }
+          },
+          "rise": {
+            "frames": 97,
+            "penetrating": 0,
+            "maxMM": 0,
+            "minimumGap": {
+              "dist2": 18.284687698325623,
+              "mm": 7.483104708349484,
+              "arm": "Radius.R",
+              "carpal": "Lunate.R",
+              "kind": "forearm vertex",
+              "indices": [
+                254
+              ],
+              "clip": "rise",
+              "frame": 53,
+              "curl": -15.72,
+              "deviation": -6.8,
+              "palmTurn": 21.25
+            }
+          }
+        }
+      }
+    }
+  }
+}
