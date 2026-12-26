@@ -192,7 +192,7 @@ pub fn render(view:&View,sm:&Shadow,aa:usize)->Vec<u8> {
                     let m=view.materials[p.mat as usize];
                     let (edge,kink)=contours(view,ix,iy,p,m.kind);
                     let occ=ambient(view,ix,iy,p);
-                    let visibility=sm.visibility(V(x,973.-y,p.z),p.normal);
+                    let visibility=sm.visibility(view.position(x,y,p.z),p.normal);
                     let col=wash(m,p.albedo,p.normal,sm.light(),visibility,occ,irregular,x,y);
                     let mut density=edge.max(kink)*(0.922+0.17*irregular);
                     if matches!(m.kind,Kind::Gold | Kind::Eye) {density*=0.58;}

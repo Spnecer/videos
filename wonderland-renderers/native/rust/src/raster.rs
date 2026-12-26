@@ -1,4 +1,4 @@
-//! An orthographic scan converter with a geometry pass and a light-space pass.
+//! A perspective and orthographic scan converter with a geometry pass and a light-space pass.
 //! The design grid is 853x973. All following filters operate in design pixels.
 use crate::geom::*;
 
@@ -8,9 +8,21 @@ pub struct Sample {
 }
 pub struct View {
     pub samples:Vec<Sample>, pub width:usize, pub height:usize,
+    inv_distance:f32,
     pub px:f32, pub materials:Vec<Finish>, pub feet:Vec<(f32,f32,f32)>,
 }
+const AIM:V=V(426.5,486.5,0.);
+const UNIT:f32=973./977.8894;
+fn project(p:V,inv:f32)->V {
+    AIM+(p-AIM)*(1./(1.-p.2*inv))
+}
+fn unproject(p:V,inv:f32)->V {
+    AIM+(p-AIM)*(1./(1.+p.2*inv))
+}
 impl View {
+    pub fn position(&self,x:f32,y:f32,z:f32)->V {
+        unproject(V(x,973.-y,z),self.inv_distance)
+    }
     pub fn at(&self,x:i32,y:i32)->Sample {
         if x>=0 && y>=0 && x<self.width as i32 && y<self.height as i32 {
             self.samples[y as usize*self.width+x as usize]
@@ -75,11 +87,13 @@ fn triangle(width:usize,height:usize,a:V,b:V,c:V,mut write:impl FnMut(usize,f32,
     }
 }
 
-pub fn scan(models:&[(&[Batch],f32,f32)],width:usize,height:usize)->(View,Shadow) {
+pub fn scan(models:&[(&[Batch],f32,f32)],width:usize,height:usize,studio:bool)->(View,Shadow) {
     let px=height as f32/973.;
-    let mut view=View{px,width,height,feet:Vec::new(),samples:vec![Sample::default();width*height],materials:Vec::new()};
+    let inv_distance=if studio {1./(3500.*UNIT)} else {0.};
+    let mut view=View{inv_distance,px,width,height,feet:Vec::new(),samples:vec![Sample::default();width*height],materials:Vec::new()};
     let mut shadow=Shadow::new();
-    let (s,c)=2f32.to_radians().sin_cos();
+    let pitch:f32=if studio {2.55} else {2.};
+    let (s,c)=pitch.to_radians().sin_cos();
     let rotate=|p:V|V(p.0,c*p.1-s*p.2,c*p.2+s*p.1);
     let mut id_offset=0;
     for &(batches,center,zoom) in models {
@@ -90,9 +104,13 @@ pub fn scan(models:&[(&[Batch],f32,f32)],width:usize,height:usize)->(View,Shadow
             let mut sensor=Vec::with_capacity(b.vertices.len());
             let mut sun=Vec::with_capacity(b.vertices.len());
             for vert in &b.vertices {
-                let p=rotate(vert.pos)*(zoom/0.00175)+V(center,114.,0.);
-                if p.1<121. {contact_points.push(p);}
-                sensor.push(V(p.0*px,(973.-p.1)*px,p.2));
+                let pos=vert.pos*(zoom/0.00175);
+                let p=if studio {
+                    rotate(pos+V(center+33.4,-370.75,0.))*UNIT+AIM
+                } else {rotate(vert.pos)*(zoom/0.00175)+V(center,114.,0.)};
+                let uv=if studio {project(p,inv_distance)} else {p};
+                if if studio {pos.1<7.} else {p.1<121.} {contact_points.push(uv);}
+                sensor.push(V(uv.0*px,(973.-uv.1)*px,uv.2));
                 sun.push(shadow.project(p));
             }
             for &[i,j,k] in &b.indices {
@@ -103,6 +121,11 @@ pub fn scan(models:&[(&[Batch],f32,f32)],width:usize,height:usize)->(View,Shadow
                 triangle(width,height,sensor[i],sensor[j],sensor[k],|idx,z,w|{
                     let target=&mut view.samples[idx];
                     if target.id==0 || z>target.z {
+                        let w=if studio {
+                            // Convert screen weights to object weights before shading.
+                            let r=V(sensor[i].2,sensor[j].2,sensor[k].2)*inv_distance+ONE;
+                            w*r*(1./(1.+z*inv_distance))
+                        } else {w};
                         let mut normal=rotate(a.norm*w.0+t.norm*w.1+u.norm*w.2).unit();
                         if normal.2<0. {normal=normal*(-1.);}
                         let albedo=a.color*w.0+t.color*w.1+u.color*w.2;
@@ -133,6 +156,15 @@ mod tests {
     use super::*;
 
     #[test]
+    fn perspective_points_round_trip() {
+        let d=1./(3500.*UNIT);
+        for p in [V(125.,14.,-79.),AIM,V(734.,780.,109.)] {
+            let e=unproject(project(p,d),d)-p;
+            assert!(e.dot(e)<1e-6);
+        }
+    }
+
+    #[test]
     fn depth_decides_which_surface_is_visible() {
         let surface=|z:f32,object:u16| {
             let vertices=[(-0.2,0.3),(0.2,0.3),(0.,0.9)].map(|(x,y)|Vertex{
@@ -143,7 +175,7 @@ mod tests {
         };
         let mut geometry=[surface(0.,1),surface(0.12,2)];
         for _ in 0..2 {
-            let(view,_)=scan(&[(&geometry,125.,1.)],250,973);
+            let(view,_)=scan(&[(&geometry,125.,1.)],250,973,false);
             assert_eq!(view.at(125,548).id,2);
             assert_eq!(view.at(125,20).id,0);
             geometry.reverse();

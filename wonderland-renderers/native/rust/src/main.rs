@@ -10,11 +10,11 @@ use std::fs::{File,create_dir_all};
 use std::time::Instant;
 use geom::Batch;
 
-fn picture(name:&str,out:&Path,subjects:&[(&[Batch],f32,f32)],preview:bool) {
+fn picture(name:&str,out:&Path,subjects:&[(&[Batch],f32,f32)],preview:bool,studio:bool) {
     let path=out.join(format!("{name}.png"));
     let (width,height,aa)=if preview {(853,973,2)} else {(1280,1460,2)};
     let start=Instant::now();
-    let (sensor,shadow)=raster::scan(subjects,width*aa,height*aa);
+    let (sensor,shadow)=raster::scan(subjects,width*aa,height*aa,studio);
     let rgb=ink::render(&sensor,&shadow,aa);
     let file=BufWriter::new(File::create(&path).unwrap());
     let mut enc=png::Encoder::new(file,width as u32,height as u32);
@@ -38,13 +38,15 @@ fn main() {
     let now=std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs();
     let mut out=root.join(format!("versions/rust-{now}"));
     let mut preview=false;
+    let mut studio=false;
     let mut args=std::env::args().skip(1);
     while let Some(arg)=args.next() {
         match arg.as_str() {
             "--models"=>src=PathBuf::from(args.next().expect("expected input directory")),
             "--out"=>out=PathBuf::from(args.next().expect("expected output directory")),
             "--proof"=>preview=true,
-            _=>panic!("Use [--models DIR] [--out DIR] [--proof]")
+            "--studio07"=>studio=true,
+            _=>panic!("Use [--models DIR] [--out DIR] [--proof] [--studio07]")
         }
     }
     for file in ["cast.png","cast.webp","alice.png","rabbit.png"] {
@@ -53,10 +55,15 @@ fn main() {
     create_dir_all(&out).unwrap();
     let alice=model::load(&src.join("Alice.glb"));
     let rabbit=model::load(&src.join("White-Rabbit.glb"));
-    picture("cast",&out,&[(&alice,300.,1.),(&rabbit,620.,1.)],preview);
+    if studio {
+        // Subject marks are relative to the centre of the paired set.
+        picture("cast",&out,&[(&alice,-160.75,1.),(&rabbit,160.75,1.)],preview,true);
+    } else {
+        picture("cast",&out,&[(&alice,300.,1.),(&rabbit,620.,1.)],preview,false);
+    }
     if !preview {
-        picture("alice",&out,&[(&alice,415.,1.)],false);
-        picture("rabbit",&out,&[(&rabbit,431.,1.26)],false);
+        picture("alice",&out,&[(&alice,415.,1.)],false,false);
+        picture("rabbit",&out,&[(&rabbit,431.,1.26)],false,false);
     }
 }
 

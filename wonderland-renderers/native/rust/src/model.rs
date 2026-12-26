@@ -105,7 +105,7 @@ fn finish(m:&J,node:&str)->Finish {
         else if node=="Hair" {Hair}
         else if has(&["Peaches","Porcelain","Ruddy ears","Peach bisque"]) {Face}
         else if node.starts_with("Ear ")&&has(&["Peach","Deep pink"]) {Ear}
-        else if has(&["undercoat","Winter white","Cream glove"]) {Rabbit}
+        else if has(&["undercoat","Winter white","Cream glove","Ivory filaments","Fibre • Down"]) {Rabbit}
         else if has(&["Tweed","tweed","selvedge","Dry flax"]) {Skirt}
         else if has(&["Merlot","merlot","Bias piping","Silk cravat"]) {Coat}
         else if has(&["White silk"]) {Thread}

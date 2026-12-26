@@ -129,8 +129,13 @@ void groom(Geometry& model) {
     cerr<<"Surface fibres: "<<fur.i.size()/3<<" fur, "<<hair.i.size()/3<<" hair\n";
     model.push_back(move(fur)); model.push_back(move(hair));
 }
+// The tailored portrait is in design units. The default retains the
+// original orthographic camera for archived recipes.
+static bool portrait=false;
+static float castSpacing(){return portrait?321.5f:320.f;}
 struct View {
     int width,height;
+    float inverseDistance=0;
     float scale;
     V right,up,forward,center;
     View(int w,int h,float scale,V look,V target):width(w),height(h),scale(scale),center(target){
@@ -138,10 +143,12 @@ struct View {
     }
     V project(V a) const {
         a=a-center;
-        return {dot(a,right)*scale+width*.5f,-dot(a,up)*scale+height*.5f,dot(a,forward)};
+        float z=dot(a,forward),q=1/(1-inverseDistance*z);
+        return {dot(a,right)*scale*q+width*.5f,-dot(a,up)*scale*q+height*.5f,z*q};
     }
     V world(float x,float y,float z)const{
-        return center+right*((x-width*.5f)/scale)+up*((height*.5f-y)/scale)+forward*z;
+        float depth=1/(1+inverseDistance*z);
+        return center+(right*((x-width*.5f)/scale)+up*((height*.5f-y)/scale)+forward*z)*depth;
     }
 };
 struct Hit{ V n,c; uint32_t kind;float r,m; };
@@ -157,7 +164,7 @@ void raster(const Geometry& meshes,Buffer& buf,int actor) {
     for(auto& m:meshes){
         if(actor>=0 && m.h.actor!=uint32_t(actor)) continue;
         if(depth && (m.h.kind==Glint || m.i.size()>600000)) continue;
-        V base=actor>=0?V{}:V{m.h.actor?320.f:0,0,0};
+        V base=actor>=0?V{}:V{m.h.actor?castSpacing():0,0,0};
         vector<V> scr;
         scr.reserve(m.v.size());
         for(auto& v:m.v)scr.push_back(view.project(v.p+base));
@@ -184,9 +191,12 @@ void raster(const Geometry& meshes,Buffer& buf,int actor) {
                     buf.z[k]=z;
                     if constexpr(!depth) {
                         auto& va=m.v[ia];auto& vb=m.v[ib];auto& vc=m.v[ic];
-                        V n=unit(va.n*(1-u-v)+vb.n*u+vc.n*v);
+                        // Interpolate attributes with reciprocal-depth weights.
+                        float k1=view.inverseDistance,denom=1+z*k1;
+                        float j=u*(1+b.z*k1)/denom,t=v*(1+c.z*k1)/denom;
+                        V n=unit(va.n*(1-j-t)+vb.n*j+vc.n*t);
                         if(dot(n,view.forward)<0)n=n*(-1);
-                        buf.hit[k]={n,va.c*(1-u-v)+vb.c*u+vc.c*v,m.h.kind,m.h.rough,m.h.metal};
+                        buf.hit[k]={n,va.c*(1-j-t)+vb.c*j+vc.c*t,m.h.kind,m.h.rough,m.h.metal};
                     }
                 }
             }
@@ -244,6 +254,7 @@ V shade(const Buffer& g,const Lighting& l,int x,int y,int k){
     auto& h=g.hit[k];
     V n=h.n,c=h.c,v=g.view.forward;
     V p=g.view.world(x+.5f,y+.5f,g.z[k]);
+    if(g.view.inverseDistance>0)v=unit(v+(g.view.center-p)*g.view.inverseDistance);
     float ao=occlusion(g,x,y,g.z[k],n);
     float key=l.visibility(p,n);
     float grain=pixelHash(x+271,y+39)-.5f;
@@ -305,7 +316,7 @@ float groundShadow(float x,float y,int actor){
         ellipse(25,-1,83,5,.31f);ellipse(49,0,51,2.4f,.65f);
     }
     if(actor!=0){
-        float shift=actor<0?320:0;
+        float shift=actor<0?castSpacing():0;
         ellipse(shift-52,0,167,18,.214f);
         ellipse(shift-43,3,57,6.6f,.37f);ellipse(shift-37,4,34,2.85f,.73f);
         ellipse(shift+36,-2,83,5,.33f);ellipse(shift+45,-2,59,2.8f,.63f);
@@ -358,6 +369,17 @@ void render(const Geometry& model,int actor,const string& name,float size,int aa
     float zoom=actor==1?1.235f:1.f;
     V origin{center,372.5f/zoom,0};
     View camera(width*aa,height*aa,size*aa*zoom,{0,.05854f,1},origin);
+    if(portrait&&actor<0){
+        camera=View(width*aa,height*aa,height*aa/977.8894f,{0,tanf(2.55f*.01745329252f),1},
+                    {castSpacing()*.5f-33.4f,370.75f,0});
+        camera.inverseDistance=1.f/3500;
+        origin=camera.center;
+        // A projection must round-trip in front of and behind the aim point.
+        for(V p:{V{0,14,-79},V{170,338,0},V{310,780,109}}){
+            V b=camera.project(p),e=camera.world(b.x,b.y,b.z)-p;
+            if(dot(e,e)>.000001f)throw runtime_error("Studio projection mismatch");
+        }
+    }
     Buffer view(camera);
     raster<false>(model,view,actor);
     Lighting lights(model,actor,origin);
@@ -378,7 +400,8 @@ void render(const Geometry& model,int actor,const string& name,float size,int aa
     writePNG(name,width,height,bytes);
 }
 int main(int argc,char** argv){
-    if(argc!=5)return 2;
+    if(argc==6&&string(argv[5])=="--studio07")portrait=true;
+    else if(argc!=5)return 2;
     Geometry meshes=load(argv[1]);
     string out=argv[2],selector=argv[3];
     float scale=stof(argv[4]);

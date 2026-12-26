@@ -15,6 +15,6 @@ fi
 temp="$(mktemp -d)"
 trap 'rm -f -- "$temp/mesh.bin" "$temp/atelier"; rmdir -- "$temp"' EXIT
 mkdir -p "$dest"
-node "$src/prepare.cjs" "$model" "$temp/mesh.bin"
+node "$src/prepare.cjs" "$model" "$temp/mesh.bin" "${5:-}"
 g++ -std=c++17 -O3 -march=native -ffp-contract=off "$src/atelier.cpp" -lz -o "$temp/atelier"
-"$temp/atelier" "$temp/mesh.bin" "$dest" "${3:-all}" "${4:-1.5}"
+"$temp/atelier" "$temp/mesh.bin" "$dest" "${3:-all}" "${4:-1.5}" "${@:5}"

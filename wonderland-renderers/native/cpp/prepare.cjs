@@ -7,6 +7,7 @@ function surface(m) {
   const name=m.name.toLowerCase(), p=m.pbrMetallicRoughness
   if(p.metallicFactor>.55)return 5
   if(/window/.test(name))return 8
+  if(process.argv[4]==='--studio07'&&/ivory filaments|fibre • down/.test(name))return 7
   if(/iris|pupil|limbal|sclera|cream$|tea$/.test(name)&&!name.includes('peaches'))return 6
   if(/coffee|auburn|walnut curl|filament/.test(name))return 2
   if(/ivory undercoat|winter white|cream glove/.test(name))return 7

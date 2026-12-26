@@ -42,3 +42,7 @@ mapping, grain and sRGB encoding. zlib compresses the PNG scanlines.
 
 The GLBs omit Blender's groom curves and shader graphs, so strand placement,
 material texture and light response are specific to this rendition.
+
+## Paired perspective
+
+Use `bash native/cpp/render.sh INPUT OUTPUT all 1.5 --studio07` for the fitted Blender camera in `cast.png`. The two independent portraits retain their own framing. [Complete 07AK recipe](../../rig/Trial-07AK/README.md#render-the-same-frame-in-c-and-rust).

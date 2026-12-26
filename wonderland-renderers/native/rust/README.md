@@ -26,3 +26,7 @@ Once Cargo has downloaded the locked dependencies, you can add `--offline` befor
 3. `ink.rs` uses normal and depth changes to draw outlines, then adds stepped light, colour washes, hatching, metallic highlights and deterministic grain. The image background is generated procedurally. Each output pixel combines four geometric samples.
 
 The style choices are specific to this production. The renders illustrate one possible art direction for the shared geometry.
+
+## Paired perspective
+
+Pass `--studio07` after Cargo’s `--` to use the paired Blender camera for the cast. Screen-space barycentric weights are corrected for perspective before shading. [Complete 07AK recipe](../../rig/Trial-07AK/README.md#render-the-same-frame-in-c-and-rust).
