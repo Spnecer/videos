@@ -13,7 +13,7 @@ export function studyFile(piece,source){
     return entry.ready
   }
   cancelStudy()
-  const task=new Worker(new URL('./rig/kit-worker07.js?edition=7ar',import.meta.url),{type:'module'})
+  const task=new Worker(new URL('./rig/kit-worker07.js?edition=7as',import.meta.url),{type:'module'})
   const entry={}
   entry.ready=new Promise((resolve,reject)=>{
     const finish=()=>{clearTimeout(timer);task.terminate();entry.cancel=null}
