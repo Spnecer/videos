@@ -2215,6 +2215,11 @@
       "curl-134-ai-07",
       "Settling curls",
       "07AI · Side steps, frame 134. Compare how the hair settles behind the other shoulder."
+    ],
+    [
+      "fit-aj-07",
+      "Blouse and collar",
+      "Light 3D · A wider arc through the ears, fine inner fur and a closer collar. Alice’s hair turns in at the waist and her blouse has room to gather above the waistband."
     ]
   ],
   "studies": [
@@ -2846,6 +2851,16 @@
     },
     "fit-ai-07": {
       "edition": "fitting7ai",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-aj-07": {
+      "edition": "fitting7aj",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
