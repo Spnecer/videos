@@ -1,10 +1,40 @@
 // Deep links contain a revision and a view, so adding a new render never moves an old link.
-import {sourceURL} from './load07.js?edition=7ab'
+import {sourceURL} from './load07.js?edition=7ac'
 const $=s=>document.querySelector(s)
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-')
 const json=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error(path);return r.json()}
-const [archive,parts]=await Promise.all([json('./versions.json'),json('./models/studio/parts.json')])
+const [archive,parts]=await Promise.all([json('./versions.json'),json('./models/studio/parts.json')]).catch(error=>{
+  const main=$('main'),note=$('#status')
+  main.inert=false
+  for(const item of main.querySelectorAll('button,input,select'))item.disabled=true
+  for(const tool of main.querySelectorAll('.top-tools,.command,#archive,#find'))tool.hidden=true
+  const requested=new URLSearchParams(location.hash.slice(1)).get('v')||'tailored-06'
+  const still=new Image()
+  if(/^[a-z0-9-]+$/.test(requested)){
+    still.alt='Saved render · '+requested
+    still.style.cssText='width:100%;height:100%;object-fit:contain;display:block'
+    still.onload=()=>$('#still').replaceChildren(still)
+    still.src='./versions/'+requested+'/cast.webp'
+  }
+  note.textContent='Library unavailable.'
+  const retry=document.createElement('a')
+  retry.href=location.href
+  retry.textContent='Try again'
+  retry.style.cssText='margin-left:.5em;text-decoration:underline;text-underline-offset:.2em'
+  retry.onclick=e=>{e.preventDefault();location.reload()}
+  note.append(retry)
+  note.style.pointerEvents='auto'
+  note.style.background='#fcfaf6'
+  note.style.color='#173421'
+  note.style.bottom='1.5rem'
+  const fallback=document.createElement('a')
+  fallback.href='./rig/#actor=machine&edition=v7&motion=turn'
+  fallback.textContent='Open the joint controls'
+  fallback.style.cssText='text-decoration:underline;text-underline-offset:.2em'
+  $('.side-head').append(fallback)
+  throw error
+})
 const revisions=[...archive.renders,...archive.studies]
 const get=id=>revisions.find(row=>row[0]===id)
 const latest=archive.featured
@@ -68,12 +98,12 @@ function parse(){
   const rig=archive.rigs?.[v]
   const choices=piece?.names?['turntable']:rig?[...(rig.edition==='v1'?[]:['portrait','watch']),'turn','reach','greeting','bow','guard','balance']:actor==='chain'?['clip','turntable']:actor==='alice'?['curious','greeting','turntable']:['curious','watch','greeting','turntable']
   if(rig?.actor==='machine'&&choices.includes('watch'))choices.splice(choices.indexOf('watch'),1)
-  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','v7'].includes(rig?.edition))choices.push('curiosity')
+  if(!piece?.names&&['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','v7'].includes(rig?.edition))choices.push('curiosity')
   if(!piece?.names&&(['v4','v5','v6','v7'].includes(rig?.edition)||rig?.actor==='machine')){
     choices.push('steps','drill')
     if(!rig.pair&&rig.actor!=='rabbit')choices.push('suspension')
   }
-  if(!piece?.names&&['fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','v7'].includes(rig?.edition))choices.splice(2,0,'count')
+  if(!piece?.names&&['fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','v7'].includes(rig?.edition))choices.splice(2,0,'count')
   const assetPlay=piece?.kit==='v7'&&!!piece.names
   if(assetPlay){
     const clips=piece.motions||[]
@@ -203,7 +233,7 @@ function row(title,subtitle,action,selected=false,pic=''){
 }
 function editablePair(){
   const rig=archive.rigs?.[state.v]
-  return ['fitting7z','fitting7aa','fitting7ab'].includes(rig?.edition)||rig?.edition==='v7'&&rig.pair
+  return ['fitting7z','fitting7aa','fitting7ab','fitting7ac'].includes(rig?.edition)||rig?.edition==='v7'&&rig.pair
 }
 function editStudy(actor,mode){
   const rig=archive.rigs[state.v]
@@ -229,6 +259,7 @@ function editStudy(actor,mode){
   location.href=(preview?'rig/'+rig.edition.replace('fitting7','07')+'.html#':'rig/#')+q
 }
 function previous(id){
+  if(id==='fit-ac-07')return 'fit-ab-07'
   if(id==='fit-ab-07')return 'fit-aa-07'
   if(id==='fit-aa-07')return 'fit-z-07'
   if(id==='fit-z-07')return 'inside-y-07'
@@ -534,7 +565,7 @@ async function load3D(ticket,retrying=false){
   webgl.style.visibility='hidden'
   message(retrying?'Trying the other detail level…':'Loading 3D…')
   try{
-    const {createViewer}=await import('./viewer.js?edition=7ab')
+    const {createViewer}=await import('./viewer.js?edition=7ac')
     if(ticket!==seq)return
     if(!viewer)viewer=await createViewer(webgl,{onFrame:progress,onOrbit:key=>{
       if(!viewerReady||!state.tracked)return
@@ -615,6 +646,7 @@ for(const s of [$('#a'),$('#b')]){
 // having to run two complete scenes at once.
 const takes=[
   ['tailored-07','07','Complete wardrobe'],
+  ['fit-ac-07','07AC','The watchmaker’s bow'],
   ['fit-ab-07','07AB','The dressmaker’s fitting'],
   ['fit-aa-07','07AA','A bow in high linen'],
   ['fit-z-07','07Z','Curls, boots and cutaway coat'],
@@ -697,3 +729,5 @@ function show(){
 }
 addEventListener('hashchange',show)
 show()
+$('main').inert=false
+for(const button of document.querySelectorAll('button[data-start]'))button.disabled=false

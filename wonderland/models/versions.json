@@ -1390,6 +1390,81 @@
       "seam-ab-07",
       "The gathered cuff",
       "07AB · The invitation, frame 97. A side angle shows the junction of the gathered sleeve and the turned cuff."
+    ],
+    [
+      "fit-ac-07",
+      "The watchmaker’s bow",
+      "Light 3D · A closer grip on the watch, a raised waistcoat button and a softer ear. Compare the gesture in The invitation with the bow at court."
+    ],
+    [
+      "stud-ac-07",
+      "The fourth button",
+      "07AC · The raised stud clears the fold at frame 65 of Court bow. The shank stays seated throughout the bend."
+    ],
+    [
+      "grip-ac-07",
+      "Round the bow",
+      "07AC · The invitation, frame 97. The next finger curls in to within 0.29 mm of the gold ring."
+    ],
+    [
+      "grip-rear-ac-07",
+      "A second angle",
+      "07AC · A side view of the same grip. The little finger remains in contact and the winding bow clears the turned cuff."
+    ],
+    [
+      "collar-ac-07",
+      "Six whiskers",
+      "07AC · Three finer whiskers grow from each side of the muzzle. This angle shows the larger cheek above the cravat."
+    ],
+    [
+      "portrait-ac-07",
+      "Raised eyes",
+      "07AC · Alice pauses at frame 97. Inspect her iris, the corners of her mouth and the line of the upper eyelids."
+    ],
+    [
+      "cheek-ac-07",
+      "Face to face",
+      "07AC · A second angle on the same head pose. The hollow at the inside corner of each eye is easiest to see here."
+    ],
+    [
+      "blink-ac-07",
+      "The blink",
+      "07AC · The invitation, frame 48. The lashes follow the upper eyelid as the two lids meet."
+    ],
+    [
+      "smile-ac-07",
+      "A breath in",
+      "07AC · The invitation, frame 97. The edge of the two front teeth is visible between the lips."
+    ],
+    [
+      "ear-ac-07",
+      "Beneath the curls",
+      "07AC · A recessed inner ear and rolled rim sit behind the swept locks."
+    ],
+    [
+      "seam-ac-07",
+      "Running stitches",
+      "07AC · A side view of the gathered linen and cuff in the portrait pose."
+    ],
+    [
+      "shirt-ac-07",
+      "The new gathers",
+      "07AC · Raised tucks shape each sleeve at the shoulder and wrist. Studs, collar and blouse remain separate pieces."
+    ],
+    [
+      "boot-ac-07",
+      "The bootmaker",
+      "07AC · The invitation, frame 76. Inspect both heels, the toes and the lacing."
+    ],
+    [
+      "skirt-ac-07",
+      "A finer thread",
+      "07AC · The weave follows the folded skirt as the cloth moves with the hips."
+    ],
+    [
+      "lace-ac-07",
+      "On one foot",
+      "07AC · Ballet balance, frame 94. The left boot clears the lace edging by 2.49 mm."
     ]
   ],
   "studies": [
@@ -1951,6 +2026,16 @@
     },
     "fit-ab-07": {
       "edition": "fitting7ab",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-ac-07": {
+      "edition": "fitting7ac",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
@@ -2627,6 +2712,48 @@
     },
     "seam-ab-07": {
       "from": "shirt-ab-07"
+    },
+    "stud-ac-07": {
+      "from": "stud-ab-07"
+    },
+    "grip-ac-07": {
+      "from": "grip-ab-07"
+    },
+    "grip-rear-ac-07": {
+      "from": "grip-rear-ab-07"
+    },
+    "collar-ac-07": {
+      "from": "collar-ab-07"
+    },
+    "portrait-ac-07": {
+      "from": "portrait-ab-07"
+    },
+    "cheek-ac-07": {
+      "from": "cheek-ab-07"
+    },
+    "blink-ac-07": {
+      "from": "blink-ab-07"
+    },
+    "smile-ac-07": {
+      "from": "smile-ab-07"
+    },
+    "ear-ac-07": {
+      "from": "ear-ab-07"
+    },
+    "seam-ac-07": {
+      "from": "seam-ab-07"
+    },
+    "shirt-ac-07": {
+      "from": "shirt-ab-07"
+    },
+    "boot-ac-07": {
+      "from": "boot-ab-07"
+    },
+    "skirt-ac-07": {
+      "from": "skirt-ab-07"
+    },
+    "lace-ac-07": {
+      "from": "lace-ab-07"
     }
   }
 }
