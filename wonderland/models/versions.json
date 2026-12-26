@@ -2520,6 +2520,86 @@
       "rust-am-07",
       "Ink on paper",
       "Rust · Illustrated contours · 07AM · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "tuck-al-07",
+      "Under the raised arm",
+      "07AL · Count to five, frame 71. A strip of white fur appears below the sleeve as the elbow rises."
+    ],
+    [
+      "tuck-am-07",
+      "Under the raised arm",
+      "07AM · Count to five, frame 71. The same bent elbow now stays inside the burgundy wool."
+    ],
+    [
+      "armhole-al-07",
+      "The outer armhole",
+      "07AL · The invitation, frame 97. The brocade continues across the entire shoulder."
+    ],
+    [
+      "armhole-am-07",
+      "The outer armhole",
+      "07AM · The invitation, frame 97. A rolled opening gives the moving arm room. The button placket and watch guide remain separate."
+    ],
+    [
+      "lining-al-07",
+      "The inner armhole",
+      "07AL · The invitation, frame 97. The shirt wraps all the way around the torso."
+    ],
+    [
+      "lining-am-07",
+      "The inner armhole",
+      "07AM · The invitation, frame 97. The shirt has its own opening, with a different cut from the vest."
+    ],
+    [
+      "stance-detail-al-07",
+      "Where the coat falls",
+      "07AL · The invitation, frame 97. The hind legs taper into the ankles below a dark fold of wool."
+    ],
+    [
+      "stance-detail-am-07",
+      "Where the coat falls",
+      "07AM · The invitation, frame 97. The fuller upper legs and new hock angles change the silhouette beneath the coat."
+    ],
+    [
+      "casement-al-07",
+      "A window in each eye",
+      "07AL · The invitation, frame 97. White inlays sit on the two irises."
+    ],
+    [
+      "casement-am-07",
+      "A window in each eye",
+      "07AM · The invitation, frame 97. One studio light reflects from both curved eyes as Alice looks up."
+    ],
+    [
+      "curl-detail-al-07",
+      "Behind the hair clip",
+      "07AL · The invitation, frame 97. The curl at the temple turns under the clip."
+    ],
+    [
+      "curl-detail-am-07",
+      "Behind the hair clip",
+      "07AM · The invitation, frame 97. The main locks are spaced farther apart on both sides."
+    ],
+    [
+      "curl-back-al-07",
+      "Curls in motion",
+      "07AL · Side steps, frame 123. The lower curls turn toward the puff sleeves as Alice moves across the floor."
+    ],
+    [
+      "curl-back-am-07",
+      "Curls in motion",
+      "07AM · Side steps, frame 123. The recut locks follow the same head, shoulders and moving curl joints."
+    ],
+    [
+      "rabbit-detail-am-07",
+      "Under the spectacles",
+      "07AM · The invitation, frame 97. The new folds of the nose meet a narrower split between the cheeks."
+    ],
+    [
+      "roll-am-07",
+      "Where the collar folds",
+      "07AM · Count to five, frame 71. The upper arm blends into the torso across a wider area. The patch of fur below the sleeve is covered."
     ]
   ],
   "studies": [
@@ -4554,6 +4634,54 @@
     },
     "roll-al-07": {
       "from": "roll-ak-07"
+    },
+    "tuck-al-07": {
+      "from": "tuck-am-07"
+    },
+    "tuck-am-07": {
+      "from": "tuck-al-07"
+    },
+    "armhole-al-07": {
+      "from": "armhole-am-07"
+    },
+    "armhole-am-07": {
+      "from": "armhole-al-07"
+    },
+    "lining-al-07": {
+      "from": "lining-am-07"
+    },
+    "lining-am-07": {
+      "from": "lining-al-07"
+    },
+    "stance-detail-al-07": {
+      "from": "stance-detail-am-07"
+    },
+    "stance-detail-am-07": {
+      "from": "stance-detail-al-07"
+    },
+    "casement-al-07": {
+      "from": "casement-am-07"
+    },
+    "casement-am-07": {
+      "from": "casement-al-07"
+    },
+    "curl-detail-al-07": {
+      "from": "curl-detail-am-07"
+    },
+    "curl-detail-am-07": {
+      "from": "curl-detail-al-07"
+    },
+    "curl-back-al-07": {
+      "from": "curl-back-am-07"
+    },
+    "curl-back-am-07": {
+      "from": "curl-back-al-07"
+    },
+    "rabbit-detail-am-07": {
+      "from": "rabbit-detail-al-07"
+    },
+    "roll-am-07": {
+      "from": "roll-al-07"
     }
   }
 }
