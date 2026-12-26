@@ -1160,6 +1160,41 @@
       "lash-z-07",
       "The eye and the fringe",
       "07Z · A looser fringe at the brow keeps both lids free to move."
+    ],
+    [
+      "fit-aa-07",
+      "A bow in high linen",
+      "Light 3D · A free jaw over the high collar, a fuller skirt at the raised knee and newly fitted eyes. Try Court bow, Check the time or Ballet balance."
+    ],
+    [
+      "collar-z-07",
+      "Chin against the bow",
+      "07Z · Check the time, frame 39. The Rabbit dips into his cravat."
+    ],
+    [
+      "collar-aa-07",
+      "Space for the cravat",
+      "07AA · Frame 39. A lower collar and a smaller nod expose the upper fold of the bow again."
+    ],
+    [
+      "gaze-z-07",
+      "Counting in a high collar",
+      "07Z · Count to five, frame 71. The chin covers the ribbon as he turns."
+    ],
+    [
+      "gaze-aa-07",
+      "A turn of the eyes",
+      "07AA · Frame 71. The eyes follow the raised paw while the jaw stays above the collar."
+    ],
+    [
+      "bow-z-07",
+      "Folded linen",
+      "07Z · Court bow, frame 65. The chin meets the stiff fold beside the lapel."
+    ],
+    [
+      "bow-aa-07",
+      "A lower collar",
+      "07AA · Court bow, frame 65. The recut linen follows the base of the neck as he bows."
     ]
   ],
   "studies": [
@@ -1708,6 +1743,16 @@
       "motion": "portrait",
       "preview": true,
       "pair": true
+    },
+    "fit-aa-07": {
+      "edition": "fitting7aa",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
     }
   },
   "catalogue": "v6",
@@ -2245,6 +2290,24 @@
     },
     "lash-z-07": {
       "from": "lash-y-07"
+    },
+    "collar-z-07": {
+      "from": "fit-z-07"
+    },
+    "collar-aa-07": {
+      "from": "collar-z-07"
+    },
+    "gaze-z-07": {
+      "from": "collar-z-07"
+    },
+    "gaze-aa-07": {
+      "from": "gaze-z-07"
+    },
+    "bow-z-07": {
+      "from": "collar-z-07"
+    },
+    "bow-aa-07": {
+      "from": "bow-z-07"
     }
   }
 }
