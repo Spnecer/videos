@@ -2615,6 +2615,41 @@
       "rust-an-07",
       "Ink on paper",
       "Rust · Illustrated contours · 07AN · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "pocket-detail-am-07",
+      "Inside the watch pocket",
+      "07AM · The invitation, frame 97. The watch chain runs over a bound opening in the waistcoat. The pale shirt is visible behind the clasp."
+    ],
+    [
+      "pocket-detail-an-07",
+      "Inside the watch pocket",
+      "07AN · The invitation, frame 97. Look behind the links to see the new ochre lining. Its two ends leave room for the links to move."
+    ],
+    [
+      "silk-roll-am-07",
+      "Folds in the cravat",
+      "07AM · The invitation, frame 97. The two loops fold around the knot above the vest."
+    ],
+    [
+      "silk-roll-an-07",
+      "Folds in the cravat",
+      "07AN · The invitation, frame 97. The rolled silk edges sweep back around the knot. The ends sit above the waistcoat."
+    ],
+    [
+      "rabbit-detail-an-07",
+      "Under the spectacles",
+      "07AN · The invitation, frame 97. The cheeks are fuller on both sides. The jaw and teeth still move independently of the nose."
+    ],
+    [
+      "casement-an-07",
+      "A window in each eye",
+      "07AN · The invitation, frame 97. Both eyes use a cooler brown. Three freckles on each cheek have a deeper tint."
+    ],
+    [
+      "curl-detail-an-07",
+      "Behind the hair clip",
+      "07AN · The invitation, frame 97. Look at the new iris colour in the full portrait. The same gold clip holds the curls at the temple."
     ]
   ],
   "studies": [
@@ -4727,6 +4762,27 @@
     },
     "roll-am-07": {
       "from": "roll-al-07"
+    },
+    "pocket-detail-am-07": {
+      "from": "pocket-detail-an-07"
+    },
+    "pocket-detail-an-07": {
+      "from": "pocket-detail-am-07"
+    },
+    "silk-roll-am-07": {
+      "from": "silk-roll-an-07"
+    },
+    "silk-roll-an-07": {
+      "from": "silk-roll-am-07"
+    },
+    "rabbit-detail-an-07": {
+      "from": "rabbit-detail-am-07"
+    },
+    "casement-an-07": {
+      "from": "casement-am-07"
+    },
+    "curl-detail-an-07": {
+      "from": "curl-detail-am-07"
     }
   }
 }
