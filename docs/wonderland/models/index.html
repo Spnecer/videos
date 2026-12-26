@@ -26,16 +26,16 @@
   <header>
     <a class="brand" href="#v=studio"><span aria-hidden="true">♠</span>Wonderland</a>
     <nav class="library-nav" aria-label="Choose model">
-      <button data-actor="cast">Cast</button><button data-actor="alice">Alice</button>
-      <button data-actor="rabbit">White Rabbit</button><button data-actor="chain">Chain</button>
+      <button disabled data-start data-actor="cast">Cast</button><button disabled data-start data-actor="alice">Alice</button>
+      <button disabled data-start data-actor="rabbit">White Rabbit</button><button disabled data-start data-actor="chain">Chain</button>
       <a href="rig/#actor=machine&amp;edition=v7&amp;motion=turn" aria-label="Joint controls and poses">Rig</a>
     </nav>
     <div class="utility">
-      <button id="copy" aria-label="Copy view link" title="Copy view link"><svg><use href="#link"/></svg></button>
-      <button id="files" aria-haspopup="dialog">Files<svg><use href="#download"/></svg></button>
+      <button disabled data-start id="copy" aria-label="Copy view link" title="Copy view link"><svg><use href="#link"/></svg></button>
+      <button disabled data-start id="files" aria-haspopup="dialog">Files<svg><use href="#download"/></svg></button>
     </div>
   </header>
-  <main>
+  <main inert>
     <section class="frame" aria-label="Model preview">
       <div class="stage" id="stage">
         <div id="still" class="layer">
@@ -73,7 +73,7 @@
           </div>
         </div>
         <div class="caption" id="caption" hidden></div>
-        <div id="status" role="status" hidden></div>
+        <div id="status" role="status">Loading the model library…</div>
       </div>
     </section>
     <aside aria-label="Browse models and progress">
@@ -89,6 +89,6 @@
     <div id="options"></div>
   </dialog>
   <noscript>Enable JavaScript for the interactive gallery. <a href="versions/studio/cast.webp">View the portrait</a>.</noscript>
-  <script type="module" src="gallery.js?edition=7ab"></script>
+  <script type="module" src="gallery.js?edition=7ac"></script>
 </body>
 </html>
