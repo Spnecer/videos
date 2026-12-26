@@ -1,4 +1,5 @@
 // Deep links contain a revision and a view, so adding a new render never moves an old link.
+import {sourceURL} from './load07.js?edition=7y'
 const $=s=>document.querySelector(s)
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-')
@@ -299,12 +300,12 @@ $('#files').onclick=()=>{
   const rig=archive.rigs?.[state.v]
   if(rig){
     for(const actor of rig.actor==='machine'?['Mechanism']:['Alice','Rabbit'])
-      box.append(row(actor,'Joint study · GLB','rig/'+rig.edition+'/'+actor+'.glb'))
+      box.append(row(actor,'Joint study · GLB',sourceURL('rig/'+rig.edition+'/'+actor+'.glb')))
     if(rig.pair&&rig.edition==='v7'){
       const chosen=state.actor==='rabbit'?'rabbit':'alice'
       for(const actor of [chosen,chosen==='rabbit'?'alice':'rabbit']){
         const file=actor==='alice'?'Alice':'Rabbit'
-        box.append(row(person[actor]+' · Lite','Lower triangle count · GLB','rig/lite7/'+file+'.glb'))
+        box.append(row(person[actor]+' · Lite','Lower triangle count · GLB',sourceURL('rig/lite7/'+file+'.glb')))
         box.append(row('Build a set · '+person[actor],'Pick pieces to save on one skeleton',()=>{
           const q=new URLSearchParams({actor,edition:'v7',kit:'1',motion:'portrait',time:'.5'})
           location.href='rig/#'+q
