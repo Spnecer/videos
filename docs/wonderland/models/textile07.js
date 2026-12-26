@@ -52,7 +52,7 @@ const swatches={
   5:[48, 'diffuseColor.rgb *= max(.62,1.+.282*(textile.a-.516)+.348*(textile.g-.43));'],
   6:[49, 'diffuseColor.rgb *= max(.72,1.0+.45*(textile.r-.52)+.18*(textile.g-.43));']
 }
-export function textile07(T,o) {
+export function textile07(T,o,filtered=false) {
   const m=o.material
   if(!o.isMesh||!m?.isMeshStandardMaterial||fitted.has(m))return
   fitted.add(m)
@@ -60,7 +60,8 @@ export function textile07(T,o) {
   if(!k||k===5&&!/Ivory undercoat/.test(m.name))return
   if(!tile)tile=yarn(T)
   const [scale,finish]=swatches[k]
-  m.customProgramCacheKey=()=> 'woven07-'+k
+  const twill=filtered&&k<=3
+  m.customProgramCacheKey=()=> 'woven07-'+k+(twill?'-twill':'')
   m.onBeforeCompile=shader=>{
     shader.uniforms.yarnMap={value:tile}
     const decl='varying vec3 threadPos;\nvarying vec3 threadNormal;\n'
@@ -72,6 +73,14 @@ export function textile07(T,o) {
         'vec3 w=abs(threadNormal);w*=w;w*=w;w/=max(.001,dot(vec3(1.),w));',
         'mat2 lean=mat2(.991,.133,-.133,.991);',
         'vec4 textile=w.x*texture2D(yarnMap,lean*p.zy)+w.y*texture2D(yarnMap,lean*p.xz)+w.z*texture2D(yarnMap,lean*p.xy);',
+        // Restore mid-distance yarn contrast after trilinear filtering.
+        // Taper at glancing angles and when a pixel spans a full thread.
+        twill ? `
+          float footprint=32.*max(length(dFdx(p)),length(dFdy(p)));
+          float gain=1.+.75*smoothstep(.20,.38,footprint)*(1.-smoothstep(.72,1.30,footprint));
+          vec2 dye=vec2(.52495,.43282);
+          textile.rg=dye+gain*(textile.rg-dye);
+        ` : '',
         finish
       ].join('\n')+'\n}')
   }

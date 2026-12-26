@@ -2445,6 +2445,21 @@
       "stock-ak-07",
       "The shoulder seam",
       "07AK · The invitation, frame 97. The top edge curves with the shoulder. The difference is easiest to see where the collar opens."
+    ],
+    [
+      "fit-al-07",
+      "Pleats and sleeves",
+      "Light 3D · The skirt opens from the hips. The Rabbit’s collar moves with his jaw and checks the bend of his elbows during edits."
+    ],
+    [
+      "cpp-al-07",
+      "Copper and wool",
+      "C++ · Shaded triangles · 07AL · Invitation, frame 97. Both renders use the Blender portrait lens."
+    ],
+    [
+      "rust-al-07",
+      "Ink on paper",
+      "Rust · Illustrated contours · 07AL · Invitation, frame 97. Both renders use the Blender portrait lens."
     ]
   ],
   "studies": [
@@ -3116,6 +3131,36 @@
     },
     "rust-ak-07": {
       "edition": "fitting7ak",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-al-07": {
+      "edition": "fitting7al",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "cpp-al-07": {
+      "edition": "fitting7al",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "rust-al-07": {
+      "edition": "fitting7al",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
