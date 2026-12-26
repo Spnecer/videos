@@ -2385,6 +2385,66 @@
       "muzzle-ak-07",
       "The chin from below",
       "07AK · Check the time, frame 107. Look below the whiskers at the jaw and the lifted collar seam."
+    ],
+    [
+      "cheek-aj-07",
+      "Across the cheek",
+      "07AJ · A second glance, frame 70. Follow the curve from the lower lid to the side of the mouth."
+    ],
+    [
+      "cheek-ak-07",
+      "Across the cheek",
+      "07AK · A second glance, frame 70. A fuller cheek softens the transition just beneath each eye."
+    ],
+    [
+      "ear-fold-aj-07",
+      "Around the ear",
+      "07AJ · The invitation, frame 97. The outer ear makes one smooth curve."
+    ],
+    [
+      "ear-fold-ak-07",
+      "Around the ear",
+      "07AK · The invitation, frame 97. A shallow fold runs inside each ear. Both sides come from the same shape."
+    ],
+    [
+      "laces-aj-07",
+      "Over and under",
+      "07AJ · The invitation, frame 76. The lower loops sit close to the crossing strand."
+    ],
+    [
+      "laces-ak-07",
+      "Over and under",
+      "07AK · The invitation, frame 76. Each crossing lifts one strand over the other. The eyelets keep their round opening in the lighter model."
+    ],
+    [
+      "archfoot-aj-07",
+      "Rising onto the toes",
+      "07AJ · Rise on toes, frame 48. From the side, the lower laces sit almost on the leather."
+    ],
+    [
+      "archfoot-ak-07",
+      "Rising onto the toes",
+      "07AK · Rise on toes, frame 48. The laces follow the lifted heel while the front of the boot stays on the floor."
+    ],
+    [
+      "roll-aj-07",
+      "Where the collar folds",
+      "07AJ · Count to five, frame 71. Watch the small ivory fold tucked behind the burgundy bow."
+    ],
+    [
+      "roll-ak-07",
+      "Where the collar folds",
+      "07AK · Count to five, frame 71. A small change to the back seam gives the neck more room during the count."
+    ],
+    [
+      "stock-aj-07",
+      "The shoulder seam",
+      "07AJ · The invitation, frame 97. Trace the boundary between the pale collar and the dark coat."
+    ],
+    [
+      "stock-ak-07",
+      "The shoulder seam",
+      "07AK · The invitation, frame 97. The top edge curves with the shoulder. The difference is easiest to see where the collar opens."
     ]
   ],
   "studies": [
@@ -4296,6 +4356,42 @@
     },
     "muzzle-ak-07": {
       "from": "muzzle-aj-07"
+    },
+    "cheek-aj-07": {
+      "from": "cheek-ak-07"
+    },
+    "cheek-ak-07": {
+      "from": "cheek-aj-07"
+    },
+    "ear-fold-aj-07": {
+      "from": "ear-fold-ak-07"
+    },
+    "ear-fold-ak-07": {
+      "from": "ear-fold-aj-07"
+    },
+    "laces-aj-07": {
+      "from": "laces-ak-07"
+    },
+    "laces-ak-07": {
+      "from": "laces-aj-07"
+    },
+    "archfoot-aj-07": {
+      "from": "archfoot-ak-07"
+    },
+    "archfoot-ak-07": {
+      "from": "archfoot-aj-07"
+    },
+    "roll-aj-07": {
+      "from": "roll-ak-07"
+    },
+    "roll-ak-07": {
+      "from": "roll-aj-07"
+    },
+    "stock-aj-07": {
+      "from": "stock-ak-07"
+    },
+    "stock-ak-07": {
+      "from": "stock-aj-07"
     }
   }
 }
