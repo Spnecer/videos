@@ -2120,6 +2120,31 @@
       "wave-ah-07",
       "The eye in motion",
       "07AH · Wave, frame 34. The new eye mount seen while the Rabbit raises a paw."
+    ],
+    [
+      "fit-ai-07",
+      "A softer fold",
+      "Light 3D · 07AI · A fuller muzzle, mirrored eye sockets, fitted sleeves, two-tone weave and a softer fold around the tail."
+    ],
+    [
+      "rabbit-detail-ai-07",
+      "A rounder face",
+      "07AI · The invitation, frame 97. The nose sits a little lower. Both eye sockets turn out by 17.5°, bringing more of the far iris into view."
+    ],
+    [
+      "gaze-ai-07",
+      "A sideways glance",
+      "07AI · The invitation, frame 97. Look through the near lens to see the new direction of the iris."
+    ],
+    [
+      "close-ai-07",
+      "The closed eye",
+      "07AI · Count to five, frame 41. The two eyelids meet beneath the gold rims."
+    ],
+    [
+      "wave-ai-07",
+      "Eyes open during a wave",
+      "07AI · Wave, frame 34. Watch the two lids part as the eyes turn."
     ]
   ],
   "studies": [
@@ -2741,6 +2766,16 @@
     },
     "fit-ah-07": {
       "edition": "fitting7ah",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-ai-07": {
+      "edition": "fitting7ai",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
@@ -3837,6 +3872,18 @@
     },
     "wave-ah-07": {
       "from": "wave-ag-07"
+    },
+    "rabbit-detail-ai-07": {
+      "from": "rabbit-detail-ah-07"
+    },
+    "gaze-ai-07": {
+      "from": "gaze-ah-07"
+    },
+    "close-ai-07": {
+      "from": "close-ah-07"
+    },
+    "wave-ai-07": {
+      "from": "wave-ah-07"
     }
   }
 }
