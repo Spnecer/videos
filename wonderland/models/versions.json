@@ -2145,6 +2145,76 @@
       "wave-ai-07",
       "Eyes open during a wave",
       "07AI · Wave, frame 34. Watch the two lids part as the eyes turn."
+    ],
+    [
+      "portrait-ai-07",
+      "Alice’s expression",
+      "07AI · The invitation, frame 97. Loose strands fall across the brow beside the filigree clasp."
+    ],
+    [
+      "cheek-ai-07",
+      "Across the nose",
+      "07AI · The invitation, frame 97. From the front you can see the freckles across the bridge of the nose."
+    ],
+    [
+      "ear-ai-07",
+      "The swept lock",
+      "07AI · The invitation, frame 97. The new swept hairline meets the ear just below the gold clasp."
+    ],
+    [
+      "smile-ai-07",
+      "Lips and teeth",
+      "07AI · The invitation, frame 97. Look at the lip edges, the two teeth and the small shadow under the mouth."
+    ],
+    [
+      "side-ai-07",
+      "The coat in profile",
+      "07AI · The invitation, frame 97. A tighter weave catches the light along the lining and sleeve."
+    ],
+    [
+      "back-ai-07",
+      "The opening around the tail",
+      "07AI · The invitation, frame 97. Look for the ridge where each panel curves around the tail."
+    ],
+    [
+      "rear-ai-07",
+      "The tailcoat in a bow",
+      "07AI · Court bow, frame 61. The hem folds out while the watch hangs from the other paw."
+    ],
+    [
+      "arm-ai-07",
+      "Under the raised arm",
+      "07AI · Side steps, frame 52. The new curl motion carries the hair away from the rising sleeve."
+    ],
+    [
+      "guard-ai-07",
+      "A folded sleeve",
+      "07AI · Guard & reach, frame 47. The forearm folds across the row of buttons."
+    ],
+    [
+      "collar-ai-07",
+      "A scalloped collar",
+      "07AI · The invitation, frame 97. The top stud sits between two tiers of lace."
+    ],
+    [
+      "curl-65-ai-07",
+      "A wave from behind",
+      "07AI · Side steps, frame 65. The back curls lift as the right arm swings up."
+    ],
+    [
+      "curl-80-ai-07",
+      "Hair in profile",
+      "07AI · Side steps, frame 80. A side view reveals the space between the upper arm and the curls."
+    ],
+    [
+      "curl-123-ai-07",
+      "The return step",
+      "07AI · Side steps, frame 123. On the opposite step the left sleeve comes closest to the hair."
+    ],
+    [
+      "curl-134-ai-07",
+      "Settling curls",
+      "07AI · Side steps, frame 134. Compare how the hair settles behind the other shoulder."
     ]
   ],
   "studies": [
@@ -3884,6 +3954,48 @@
     },
     "wave-ai-07": {
       "from": "wave-ah-07"
+    },
+    "portrait-ai-07": {
+      "from": "portrait-ah-07"
+    },
+    "cheek-ai-07": {
+      "from": "cheek-ah-07"
+    },
+    "ear-ai-07": {
+      "from": "ear-ah-07"
+    },
+    "smile-ai-07": {
+      "from": "smile-ah-07"
+    },
+    "side-ai-07": {
+      "from": "side-ah-07"
+    },
+    "back-ai-07": {
+      "from": "back-ah-07"
+    },
+    "rear-ai-07": {
+      "from": "rear-ah-07"
+    },
+    "arm-ai-07": {
+      "from": "arm-ah-07"
+    },
+    "guard-ai-07": {
+      "from": "guard-ah-07"
+    },
+    "collar-ai-07": {
+      "from": "collar-ah-07"
+    },
+    "curl-65-ai-07": {
+      "from": "curl-123-ai-07"
+    },
+    "curl-80-ai-07": {
+      "from": "curl-134-ai-07"
+    },
+    "curl-123-ai-07": {
+      "from": "curl-65-ai-07"
+    },
+    "curl-134-ai-07": {
+      "from": "curl-80-ai-07"
     }
   }
 }
