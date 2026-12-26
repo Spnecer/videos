@@ -2000,6 +2000,126 @@
       "vent-ag-07",
       "The higher vent",
       "07AG · The invitation, frame 129. Compare the curve of the piping beside the tail. The two wool panels can still swing apart."
+    ],
+    [
+      "fit-ah-07",
+      "Gaze and tailoring",
+      "Light 3D · Both eye sockets turn out symmetrically. A fitted insert follows the upper arm, and two lined coat tails fall around the repositioned knees."
+    ],
+    [
+      "portrait-ah-07",
+      "Alice’s expression",
+      "07AH · The invitation, frame 97. Fine strands catch the light around the gold clasp. Softer freckles follow the cheeks."
+    ],
+    [
+      "cheek-ah-07",
+      "Across the nose",
+      "07AH · The invitation, frame 97. The freckles fade towards the ears and the brows taper at the temples."
+    ],
+    [
+      "ear-ah-07",
+      "The swept lock",
+      "07AH · The invitation, frame 97. At the ear, the swept lock now meets a deeper shadow."
+    ],
+    [
+      "smile-ah-07",
+      "Lips and teeth",
+      "07AH · The invitation, frame 97. At close range you can see both teeth through the small opening in the lips."
+    ],
+    [
+      "rabbit-detail-ah-07",
+      "A different line of sight",
+      "07AH · The invitation, frame 97. Both eye sockets turn out by 24°. Compare how much of the far iris is visible through the spectacles."
+    ],
+    [
+      "side-ag-07",
+      "The coat in profile · 07AG",
+      "07AG · The invitation, frame 97. A pointed corner hangs behind the leg."
+    ],
+    [
+      "back-ag-07",
+      "The opening around the tail · 07AG",
+      "07AG · The invitation, frame 97. Separate left and right panels frame the tail."
+    ],
+    [
+      "rear-ag-07",
+      "The tailcoat in a bow · 07AG",
+      "07AG · Court bow, frame 61. The tails part as the Rabbit bows."
+    ],
+    [
+      "arm-ag-07",
+      "Under the raised arm · 07AG",
+      "07AG · Side steps, frame 52. The underarm of the original sleeve, before the insert."
+    ],
+    [
+      "guard-ag-07",
+      "A folded sleeve · 07AG",
+      "07AG · Guard & reach, frame 47. The elbow crosses the chest, gathering the puff sleeve."
+    ],
+    [
+      "collar-ag-07",
+      "A scalloped collar · 07AG",
+      "07AG · The invitation, frame 97. Two rows of fine stitched loops edge the collar."
+    ],
+    [
+      "gaze-ag-07",
+      "Behind the lens · 07AG",
+      "07AG · The invitation, frame 97. The near eye looks through the gold rim."
+    ],
+    [
+      "close-ag-07",
+      "A blink behind the lens · 07AG",
+      "07AG · Count to five, frame 41. The old lid at the bottom of its travel."
+    ],
+    [
+      "wave-ag-07",
+      "The eye in motion · 07AG",
+      "07AG · Wave, frame 34. Watch the pupil behind the fixed frame."
+    ],
+    [
+      "side-ah-07",
+      "The coat in profile",
+      "07AH · The invitation, frame 97. The lining turns under the coat, rounding the corner behind the leg."
+    ],
+    [
+      "back-ah-07",
+      "The opening around the tail",
+      "07AH · The invitation, frame 97. The lining fills the space behind each leg while leaving the centre vent open."
+    ],
+    [
+      "rear-ah-07",
+      "The tailcoat in a bow",
+      "07AH · Court bow, frame 61. Watch the lower panels swing away from the back legs and fold back in."
+    ],
+    [
+      "arm-ah-07",
+      "Under the raised arm",
+      "07AH · Side steps, frame 52. A fitted insert bridges the puff and bodice. Both renders use the earlier curl pose to isolate the seam."
+    ],
+    [
+      "guard-ah-07",
+      "A folded sleeve",
+      "07AH · Guard & reach, frame 47. The armhole moves with the raised shoulder and creases across the chest."
+    ],
+    [
+      "collar-ah-07",
+      "A scalloped collar",
+      "07AH · The invitation, frame 97. The small fastening rests between the lace and the top brass button."
+    ],
+    [
+      "gaze-ah-07",
+      "Behind the lens",
+      "07AH · The invitation, frame 97. The eye, iris and upper lid share the new mounting angle."
+    ],
+    [
+      "close-ah-07",
+      "A blink behind the lens",
+      "07AH · Count to five, frame 41. The upper and lower lids close over the turned eye."
+    ],
+    [
+      "wave-ah-07",
+      "The eye in motion",
+      "07AH · Wave, frame 34. The new eye mount seen while the Rabbit raises a paw."
     ]
   ],
   "studies": [
@@ -2611,6 +2731,16 @@
     },
     "fit-ag-07": {
       "edition": "fitting7ag",
+      "actor": "alice",
+      "focus": "full",
+      "time": 0.5,
+      "camera": "front",
+      "motion": "portrait",
+      "preview": true,
+      "pair": true
+    },
+    "fit-ah-07": {
+      "edition": "fitting7ah",
       "actor": "alice",
       "focus": "full",
       "time": 0.5,
@@ -3638,6 +3768,75 @@
     },
     "vent-ag-07": {
       "from": "vent-af-07"
+    },
+    "portrait-ah-07": {
+      "from": "portrait-ag-07"
+    },
+    "cheek-ah-07": {
+      "from": "cheek-ag-07"
+    },
+    "ear-ah-07": {
+      "from": "ear-ag-07"
+    },
+    "smile-ah-07": {
+      "from": "smile-ag-07"
+    },
+    "rabbit-detail-ah-07": {
+      "from": "rabbit-detail-ag-07"
+    },
+    "side-ag-07": {
+      "from": "vent-ag-07"
+    },
+    "back-ag-07": {
+      "from": "vent-ag-07"
+    },
+    "rear-ag-07": {
+      "from": "back-ag-07"
+    },
+    "arm-ag-07": {
+      "from": "blouse-ag-07"
+    },
+    "guard-ag-07": {
+      "from": "arm-ag-07"
+    },
+    "collar-ag-07": {
+      "from": "blouse-ag-07"
+    },
+    "gaze-ag-07": {
+      "from": "rabbit-detail-ag-07"
+    },
+    "close-ag-07": {
+      "from": "gaze-ag-07"
+    },
+    "wave-ag-07": {
+      "from": "gaze-ag-07"
+    },
+    "side-ah-07": {
+      "from": "side-ag-07"
+    },
+    "back-ah-07": {
+      "from": "back-ag-07"
+    },
+    "rear-ah-07": {
+      "from": "rear-ag-07"
+    },
+    "arm-ah-07": {
+      "from": "arm-ag-07"
+    },
+    "guard-ah-07": {
+      "from": "guard-ag-07"
+    },
+    "collar-ah-07": {
+      "from": "collar-ag-07"
+    },
+    "gaze-ah-07": {
+      "from": "gaze-ag-07"
+    },
+    "close-ah-07": {
+      "from": "close-ag-07"
+    },
+    "wave-ah-07": {
+      "from": "wave-ag-07"
     }
   }
 }
