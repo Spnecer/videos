@@ -20,14 +20,17 @@ main{margin:0 auto;width:min(93%,1370px)}
 h1,h2{font-weight:normal;letter-spacing:-.046em}
 h1{font-size:clamp(38px,4.1vw,64px);line-height:1}
 .text{border-bottom:1px solid;line-height:1.55}
-.lead{display:grid;grid-template-columns:1.43fr 1fr;align-items:center;gap:5%;padding-bottom:30px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3vw,44px);padding-bottom:30px}
+.lead{display:grid;grid-template-rows:auto 1fr;align-items:stretch;gap:18px}
+.lead>div{display:flex;flex-direction:column;align-items:flex-start}
+.lead p{margin-bottom:auto;max-width:39ch}
 .preview{display:block;position:relative;overflow:hidden;border-radius:10px;background:#e6d9cd}
 img{display:block;width:100%;height:auto;transition:transform .28s}
 .preview:hover img{transform:scale(1.025)}
-.lead .preview img{aspect-ratio:2.24;object-fit:cover}
+.lead .preview img{aspect-ratio:1.94;object-fit:cover}
 .corner{position:absolute;right:13px;top:13px;width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:#fffcf4e8;font:20px Arial,sans-serif}
 small{font:500 12px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:#686145}
-.lead h2{font-size:clamp(37px,3.8vw,62px);margin:7px 0 12px;line-height:1.04}
+.lead h2{font-size:clamp(32px,3.02vw,51px);margin:7px 0 12px;line-height:1.04}
 p{font-size:clamp(18px,1.54vw,23px);line-height:1.36;max-width:37ch;color:#424239}
 .actions{display:flex;gap:16px 21px;align-items:center;margin-top:22px;flex-wrap:wrap}
 .button{background:#193a28;color:#fffdf6;padding:.68em 1.14em;border-radius:36px;font-size:19px;display:inline-flex;gap:17px}
@@ -44,14 +47,14 @@ li a{border-bottom:1px solid}
 details p{font:15px/1.55 Arial,sans-serif;max-width:80ch}
 @media(max-width:900px){
  header{grid-template-columns:1fr auto}.brand{font-size:27px}header>a:last-child{display:none}
- .lead{gap:26px;grid-template-columns:1fr 1fr}.actions{gap:13px}.button,.text{font-size:16px}
- .lead .preview img{aspect-ratio:1.37}.related{grid-template-columns:1fr 1fr;gap:24px 18px}.related h2{font-size:27px}
+ .lead{gap:15px}.features{gap:17px}.actions{gap:13px}.button,.text{font-size:16px}.actions{margin-top:14px}.button{gap:9px;padding:.64em .93em}
+ .lead .preview img{aspect-ratio:1.66}.related{grid-template-columns:1fr 1fr;gap:24px 18px}.related h2{font-size:27px}
 }
 @media(max-width:650px){
  header{height:56px;padding:0 4%}.brand{font-size:21px}nav{gap:14px;font-size:17px}
- main{width:92%}.title{margin:23px 0 16px}.title .text{font-size:15px}.lead{grid-template-columns:1fr;gap:15px;padding-bottom:24px}
+ main{width:92%}.title{margin:23px 0 16px}.title .text{font-size:15px}.features{grid-template-columns:1fr;gap:25px;padding-bottom:24px}.lead{gap:13px}
  .lead .preview img{aspect-ratio:1.97}.lead h2{font-size:35px;margin:4px 0 8px}p{font-size:18px}
- .actions{margin-top:16px;gap:20px}.related{gap:22px 13px;padding:20px 0 25px}.related h2{display:block;font-size:23px;margin-top:7px}
+ .actions{margin-top:16px;gap:15px}.related{gap:22px 13px;padding:20px 0 25px}.related h2{display:block;font-size:23px;margin-top:7px}
  .related small{display:block;margin:4px 0;letter-spacing:.07em;font-size:11px}
  .corner{font-size:16px;top:8px;right:8px;width:26px;height:26px}
 }
@@ -65,12 +68,20 @@ details p{font:15px/1.55 Arial,sans-serif;max-width:80ch}
 </header>
 <main>
 <div class="title"><h1>Joint studies</h1><a href="#files" id="show" class="text">Model files ↓</a></div>
+<div class="features">
+<section class="lead">
+<a class="preview" aria-label="Open the connected shoulders" href="girdle-09b.html"><img width="930" height="510" src="studies/girdle-09b.webp" alt="The collarbones and shoulder blades attached to the chest"><span aria-hidden="true" class="corner">↗</span></a>
+<div><small>09B · Six axes per side</small><h2>Connected shoulders</h2>
+<p>Pose both arms together or turn off Mirror. Follow each collarbone from the breastbone to the shoulder blade.</p>
+<div class="actions"><a class="button" href="girdle-09b.html">Move in 3D <span aria-hidden="true">↗</span></a><a class="text" href="girdle-09b.html#view=hinge&amp;clip=arc&amp;f=55">Look inside</a></div>
+</div></section>
 <section class="lead">
 <a class="preview" aria-label="Open the 3D shoulder" href="shoulder-08d.html"><img width="804" height="440" src="studies/shoulder-08d.webp" alt="The rounded end of the upper arm beside the green shoulder cup"><span aria-hidden="true" class="corner">↗</span></a>
-<div><small>08D · Three axes</small><h2>Alice’s shoulder</h2>
+<div><small>08D · Three axes</small><h2>Shoulder &amp; sleeve</h2>
 <p>Lift, reach and roll her arm. Watch the space inside the joint change, then add the muscles and sleeve.</p>
 <div class="actions"><a class="button" href="shoulder-08d.html">Move in 3D <span aria-hidden="true">↗</span></a><a class="text" href="shoulder-08d.html#view=compare&amp;clip=count&amp;f=27">Compare sockets</a></div>
 </div></section>
+</div>
 <section class="related" aria-label="Earlier studies">
 <a href="arm-07g.html"><span class="preview"><img width="580" height="357" src="studies/arm-07g.webp" alt="A bent arm in a cream puff sleeve"><span aria-hidden="true" class="corner">↗</span></span><h2>Sleeve &amp; skin<small>07G</small></h2><p>Build a sleeve from the lining to the cuff.</p></a>
 <a href="elbow-07c.html"><span class="preview"><img width="580" height="357" src="studies/elbow-07c.webp" alt="A cutaway showing the joint and its golden axle"><span aria-hidden="true" class="corner">↗</span></span><h2>Elbow<small>07C</small></h2><p>Bend the hinge and follow its axle.</p></a>
@@ -79,6 +90,7 @@ details p{font:15px/1.55 Arial,sans-serif;max-width:80ch}
 </section>
 <details id="files"><summary>Model files</summary>
 <ul>
+<li><span>09A + 09B · Connected shoulders</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Girdle-09B/Wonderland-girdle-09.zip">Download ZIP · 21.5 MB ↓</a></li>
 <li><span>08D · Shoulder</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shoulder-08D/Wonderland-shoulder-08.zip">Download ZIP · 10.7 MB ↓</a></li>
 <li><span>07G · Sleeve &amp; skin</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Arm-07G/Wonderland-arm-07.zip">Download ZIP · 44.2 MB ↓</a></li>
 <li><span>07C · Elbow</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Elbow-07C/Wonderland-elbow-07.zip">Download ZIP · 10.9 MB ↓</a></li>
@@ -86,7 +98,7 @@ details p{font:15px/1.55 Arial,sans-serif;max-width:80ch}
 <li><span>05B · Head &amp; neck</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Neck-05B/Wonderland-neck-05.zip">Download ZIP · 7.5 MB ↓</a></li>
 </ul>
 <p>Each ZIP includes an offline 3D viewer and the editable FreeCAD assembly. Open the HTML in a browser with WebGL 2. In FreeCAD, select <strong>01 Joint angles</strong> in the tree to change the pose.</p>
-<p style="margin-top:12px"><a class="text" href="https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig/bearings08">View the FreeCAD scripts ↗</a></p>
+<p style="margin-top:12px"><a class="text" href="https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig/bearings08">Scripts 05–08 ↗</a> &nbsp; <a class="text" href="https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig/bearings09">Scripts 09 ↗</a></p>
 </details>
 </main>
 <script>const files=document.getElementById('files');if(location.hash==='#files')files.open=true;document.getElementById('show').onclick=()=>files.open=true;</script>
