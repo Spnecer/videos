@@ -1,0 +1,130 @@
+{
+  "sha256": {
+    "Mechanism-09.FCStd": "7b8fa966ac9d18e481082d3911fe2d4c9fb2f43db165e775e77e75821b8a45ed",
+    "frames.json": "7c6302df0c62cb7c1e4c9d4a127cf8dd515a0ddf54522df89e62d18dbae4c62c",
+    "Alice.json": "653a180467b456cbbe89be9a4d0e5bb8e4e2cca79b379e67ef7d83f2ef37d470"
+  },
+  "stride": 1,
+  "frames": 57,
+  "channels": 97,
+  "positions": 2226,
+  "comparisons": 507528,
+  "lengths": "mm",
+  "probeSpacing": 17.5,
+  "clips": {
+    "turn": {
+      "tested": 145,
+      "maxMM": 5.796914039811764e-13,
+      "joint": "IndexTip.L",
+      "frame": 74,
+      "probe": 3
+    },
+    "reach": {
+      "tested": 121,
+      "maxMM": 7.546485703273762e-13,
+      "joint": "MiddleTip.L",
+      "frame": 89,
+      "probe": 1
+    },
+    "greeting": {
+      "tested": 121,
+      "maxMM": 9.866059234417311e-13,
+      "joint": "MiddleTip.R",
+      "frame": 95,
+      "probe": 2
+    },
+    "bow": {
+      "tested": 145,
+      "maxMM": 9.600481549827313e-13,
+      "joint": "LittleMid.L",
+      "frame": 112,
+      "probe": 0
+    },
+    "watch": {
+      "tested": 145,
+      "maxMM": 9.010174997085504e-13,
+      "joint": "Ring.L",
+      "frame": 26,
+      "probe": 1
+    },
+    "portrait": {
+      "tested": 193,
+      "maxMM": 1.3089423805092172e-12,
+      "joint": "Thumb.R",
+      "frame": 61,
+      "probe": 1
+    },
+    "guard": {
+      "tested": 121,
+      "maxMM": 1.0060642819341784e-12,
+      "joint": "ThumbTip.L",
+      "frame": 43,
+      "probe": 1
+    },
+    "balance": {
+      "tested": 145,
+      "maxMM": 1.048526129676288e-12,
+      "joint": "RingTip.R",
+      "frame": 127,
+      "probe": 3
+    },
+    "curiosity": {
+      "tested": 145,
+      "maxMM": 9.110546151641093e-13,
+      "joint": "RingTip.L",
+      "frame": 139,
+      "probe": 3
+    },
+    "count": {
+      "tested": 169,
+      "maxMM": 1.1749549803763777e-12,
+      "joint": "LittleTip.R",
+      "frame": 67,
+      "probe": 1
+    },
+    "steps": {
+      "tested": 193,
+      "maxMM": 1.4658550024054906e-12,
+      "joint": "MiddleMid.L",
+      "frame": 102,
+      "probe": 1
+    },
+    "drill": {
+      "tested": 145,
+      "maxMM": 1.0259656450529832e-12,
+      "joint": "RingTip.L",
+      "frame": 5,
+      "probe": 2
+    },
+    "rise": {
+      "tested": 97,
+      "maxMM": 1.3842277055443811e-12,
+      "joint": "LittleMid.L",
+      "frame": 52,
+      "probe": 1
+    },
+    "recorded": {
+      "tested": 169,
+      "maxMM": 8.576400933973148e-13,
+      "joint": "ThumbTip.R",
+      "frame": 29,
+      "probe": 2
+    },
+    "fitted": {
+      "tested": 169,
+      "maxMM": 1.188552648892744e-12,
+      "joint": "IndexMid.R",
+      "frame": 37,
+      "probe": 1
+    },
+    "limits": {
+      "tested": 3,
+      "maxMM": 1.255712165537632e-12,
+      "joint": "IndexTip.R",
+      "frame": 2,
+      "probe": 0
+    }
+  },
+  "actorSHA256": "9f3a88e5d243b39f1a03089f3ff0d56b46fae335dd362cc8462f0aab22f1566f",
+  "fittedSHA256": "2aa7fc5afe3be20ba9063807f7dd3cc00ce510046a0ca39b79b60daba65790d4"
+}

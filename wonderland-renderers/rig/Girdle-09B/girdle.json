@@ -1,0 +1,885 @@
+{
+  "document": "Mechanism-09.FCStd",
+  "sha256": "7b8fa966ac9d18e481082d3911fe2d4c9fb2f43db165e775e77e75821b8a45ed",
+  "bounds": {
+    "tiltBoundDeg": 26.961712206713024,
+    "radialGapMM": 0.22999999999999998,
+    "postGapMM": 0.1553461936853564,
+    "retentionMM": 0.4905831151935476,
+    "thrustGapMM": 0.17,
+    "axleGapMM": 0.2,
+    "ridgeDepthMM": 0.3800000000000001
+  },
+  "samples": [
+    {
+      "side": "R",
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "pivotMM": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "angles": [
+        -1.9,
+        24,
+        16
+      ],
+      "pivotMM": [
+        0.0,
+        4.354792321283889e-14,
+        7.140866117879973e-14,
+        2.346136366938233e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "angles": [
+        2,
+        -9,
+        24
+      ],
+      "pivotMM": [
+        0.0,
+        2.2958338407482174e-13,
+        2.2768495365495274e-13,
+        2.2881241346943593e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "angles": [
+        17,
+        12,
+        30
+      ],
+      "pivotMM": [
+        0.0,
+        2.273892874185396e-13,
+        4.548028586499771e-13,
+        2.3437142008433856e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "angles": [
+        10,
+        22,
+        10
+      ],
+      "pivotMM": [
+        0.0,
+        4.584102129931161e-13,
+        6.875120599916388e-13,
+        2.314450494353413e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "angles": [
+        24,
+        24,
+        0
+      ],
+      "pivotMM": [
+        0.0,
+        0.0,
+        0.0,
+        1.7763568394002505e-14
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "angles": [
+        -10,
+        -14,
+        -8
+      ],
+      "pivotMM": [
+        0.0,
+        1.156679772130055e-13,
+        2.6877781738347495e-13,
+        3.03543989777123e-14
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "angles": [
+        -10,
+        -14,
+        36
+      ],
+      "pivotMM": [
+        0.0,
+        3.673581532754771e-13,
+        5.279763150152132e-13,
+        2.842170943040401e-14
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "angles": [
+        -10,
+        24,
+        -8
+      ],
+      "pivotMM": [
+        0.0,
+        4.688639953971192e-13,
+        4.692272733876466e-13,
+        8.788928253162695e-14
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "angles": [
+        -10,
+        24,
+        36
+      ],
+      "pivotMM": [
+        0.0,
+        1.1374233532693354e-13,
+        1.139086659085919e-13,
+        2.7919899571868e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "angles": [
+        24,
+        -14,
+        -8
+      ],
+      "pivotMM": [
+        0.0,
+        6.827128885029375e-13,
+        6.825118054165858e-13,
+        2.2826012588281245e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "angles": [
+        24,
+        -14,
+        36
+      ],
+      "pivotMM": [
+        0.0,
+        5.143956456589156e-13,
+        4.927941725577294e-13,
+        2.929642751054232e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "angles": [
+        24,
+        24,
+        -8
+      ],
+      "pivotMM": [
+        0.0,
+        6.976719223124072e-13,
+        4.706775815088575e-13,
+        1.0345658394727079e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "angles": [
+        24,
+        24,
+        36
+      ],
+      "pivotMM": [
+        0.0,
+        2.5903156787248613e-13,
+        2.4116620165382783e-13,
+        2.4085197845633805e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "pivotMM": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "angles": [
+        -1.9,
+        24,
+        16
+      ],
+      "pivotMM": [
+        0.0,
+        4.354792321283889e-14,
+        7.140866117879973e-14,
+        2.346136366938233e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "angles": [
+        2,
+        -9,
+        24
+      ],
+      "pivotMM": [
+        0.0,
+        2.2958338407482174e-13,
+        2.2768495365495274e-13,
+        2.2881241346943593e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "angles": [
+        17,
+        12,
+        30
+      ],
+      "pivotMM": [
+        0.0,
+        2.273892874185396e-13,
+        4.548028586499771e-13,
+        2.3437142008433856e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "angles": [
+        10,
+        22,
+        10
+      ],
+      "pivotMM": [
+        0.0,
+        4.584102129931161e-13,
+        6.875120599916388e-13,
+        2.314450494353413e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "angles": [
+        24,
+        24,
+        0
+      ],
+      "pivotMM": [
+        0.0,
+        0.0,
+        0.0,
+        1.7763568394002505e-14
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "angles": [
+        -10,
+        -14,
+        -8
+      ],
+      "pivotMM": [
+        0.0,
+        1.156679772130055e-13,
+        2.6877781738347495e-13,
+        3.03543989777123e-14
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "angles": [
+        -10,
+        -14,
+        36
+      ],
+      "pivotMM": [
+        0.0,
+        3.673581532754771e-13,
+        5.279763150152132e-13,
+        2.842170943040401e-14
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "angles": [
+        -10,
+        24,
+        -8
+      ],
+      "pivotMM": [
+        0.0,
+        4.688639953971192e-13,
+        4.692272733876466e-13,
+        8.788928253162695e-14
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "angles": [
+        -10,
+        24,
+        36
+      ],
+      "pivotMM": [
+        0.0,
+        1.1374233532693354e-13,
+        1.139086659085919e-13,
+        2.7919899571868e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "angles": [
+        24,
+        -14,
+        -8
+      ],
+      "pivotMM": [
+        0.0,
+        6.827128885029375e-13,
+        6.825118054165858e-13,
+        2.2826012588281245e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "angles": [
+        24,
+        -14,
+        36
+      ],
+      "pivotMM": [
+        0.0,
+        5.143956456589156e-13,
+        4.927941725577294e-13,
+        2.929642751054232e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "angles": [
+        24,
+        24,
+        -8
+      ],
+      "pivotMM": [
+        0.0,
+        6.976719223124072e-13,
+        4.706775815088575e-13,
+        1.0345658394727079e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "angles": [
+        24,
+        24,
+        36
+      ],
+      "pivotMM": [
+        0.0,
+        2.5903156787248613e-13,
+        2.4116620165382783e-13,
+        2.4085197845633805e-13
+      ],
+      "contact": {
+        "medial": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "lateral": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "first rib": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    }
+  ],
+  "solids": 206,
+  "maxPivotDriftMM": 6.976719223124072e-13
+}

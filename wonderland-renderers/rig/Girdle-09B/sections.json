@@ -1,0 +1,912 @@
+[
+  {
+    "name": "Anterior deltoid.L",
+    "maxScale": 1.1221588291041875,
+    "section": {
+      "axis": [
+        0.4588130669,
+        0.664345576,
+        0.5900301055
+      ],
+      "ratio": 0.36,
+      "breadth": 1.0,
+      "bias": 0.0,
+      "fadeIn": 1,
+      "fadeOut": 1
+    },
+    "native": {
+      "lowerBoundMM": 0.3567648,
+      "intervals": [
+        {
+          "first": 0,
+          "last": 4,
+          "triangles": 48236,
+          "planes": 188,
+          "near": 340,
+          "lowerBoundMM": 0.6585906,
+          "witness": 10771
+        },
+        {
+          "first": 4,
+          "last": 8,
+          "triangles": 48236,
+          "planes": 476,
+          "near": 712,
+          "lowerBoundMM": 0.3716042,
+          "witness": 17187
+        },
+        {
+          "first": 8,
+          "last": 12,
+          "triangles": 48236,
+          "planes": 476,
+          "near": 644,
+          "lowerBoundMM": 0.3567648,
+          "witness": 10825
+        },
+        {
+          "first": 12,
+          "last": 16,
+          "triangles": 48236,
+          "planes": 380,
+          "near": 297,
+          "lowerBoundMM": 0.586796,
+          "witness": 10834
+        },
+        {
+          "first": 16,
+          "last": 18,
+          "triangles": 48236,
+          "planes": 188,
+          "near": 8,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "Posterior deltoid.L",
+    "maxScale": 1.029887562959347,
+    "section": {
+      "axis": [
+        0.2914822297,
+        -0.8967869871,
+        0.332883177
+      ],
+      "ratio": 0.48,
+      "breadth": 1.0,
+      "bias": 0.0,
+      "fadeIn": 1,
+      "fadeOut": 1
+    },
+    "native": {
+      "lowerBoundMM": 0.313107,
+      "intervals": [
+        {
+          "first": 0,
+          "last": 4,
+          "triangles": 48236,
+          "planes": 188,
+          "near": 218,
+          "lowerBoundMM": 0.7394232,
+          "witness": 41564
+        },
+        {
+          "first": 4,
+          "last": 8,
+          "triangles": 48236,
+          "planes": 476,
+          "near": 851,
+          "lowerBoundMM": 0.3445528,
+          "witness": 11737
+        },
+        {
+          "first": 8,
+          "last": 12,
+          "triangles": 48236,
+          "planes": 476,
+          "near": 949,
+          "lowerBoundMM": 0.313107,
+          "witness": 11808
+        },
+        {
+          "first": 12,
+          "last": 16,
+          "triangles": 48236,
+          "planes": 380,
+          "near": 407,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 16,
+          "last": 18,
+          "triangles": 48236,
+          "planes": 188,
+          "near": 1,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "Biceps.L",
+    "maxScale": 1.10283505676575,
+    "section": {
+      "axis": [
+        0.3147678189,
+        0.9350598261,
+        0.1630470539
+      ],
+      "ratio": 0.39,
+      "breadth": 0.75,
+      "bias": 0.44,
+      "fadeIn": 3,
+      "fadeOut": 2
+    },
+    "native": {
+      "lowerBoundMM": 0.9719862,
+      "intervals": [
+        {
+          "first": 0,
+          "last": 4,
+          "triangles": 48236,
+          "planes": 290,
+          "near": 31,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 4,
+          "last": 8,
+          "triangles": 48236,
+          "planes": 442,
+          "near": 0,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 8,
+          "last": 12,
+          "triangles": 48236,
+          "planes": 442,
+          "near": 925,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 12,
+          "last": 16,
+          "triangles": 48236,
+          "planes": 360,
+          "near": 694,
+          "lowerBoundMM": 0.9719862,
+          "witness": 41
+        },
+        {
+          "first": 16,
+          "last": 18,
+          "triangles": 48236,
+          "planes": 234,
+          "near": 187,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "Brachialis.L",
+    "maxScale": 1.0623335679520889,
+    "section": {
+      "axis": [
+        -0.4976628928,
+        0.774737583,
+        -0.39001708
+      ],
+      "ratio": 0.35,
+      "breadth": 0.64,
+      "bias": 0.31,
+      "fadeIn": 3,
+      "fadeOut": 3
+    },
+    "native": {
+      "lowerBoundMM": 0.999999,
+      "intervals": [
+        {
+          "first": 0,
+          "last": 4,
+          "triangles": 48236,
+          "planes": 270,
+          "near": 214,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 4,
+          "last": 8,
+          "triangles": 48236,
+          "planes": 476,
+          "near": 569,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 8,
+          "last": 12,
+          "triangles": 48236,
+          "planes": 476,
+          "near": 572,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 12,
+          "last": 16,
+          "triangles": 48236,
+          "planes": 354,
+          "near": 299,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 16,
+          "last": 18,
+          "triangles": 48236,
+          "planes": 218,
+          "near": 68,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "Triceps.L",
+    "maxScale": 1.0048394237209175,
+    "section": {
+      "axis": [
+        -0.3003787325,
+        -0.9400550881,
+        -0.1614591231
+      ],
+      "ratio": 0.36,
+      "breadth": 0.73,
+      "bias": 0.515,
+      "fadeIn": 1,
+      "fadeOut": 2
+    },
+    "native": {
+      "lowerBoundMM": 0.6428472,
+      "intervals": [
+        {
+          "first": 1,
+          "last": 5,
+          "triangles": 48236,
+          "planes": 296,
+          "near": 2038,
+          "lowerBoundMM": 0.6428472,
+          "witness": 12174
+        },
+        {
+          "first": 5,
+          "last": 9,
+          "triangles": 48236,
+          "planes": 418,
+          "near": 956,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 9,
+          "last": 13,
+          "triangles": 48236,
+          "planes": 418,
+          "near": 0,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 13,
+          "last": 17,
+          "triangles": 48236,
+          "planes": 288,
+          "near": 0,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 17,
+          "last": 18,
+          "triangles": 48236,
+          "planes": 188,
+          "near": 38,
+          "lowerBoundMM": 0.8543555,
+          "witness": 9485
+        }
+      ]
+    }
+  },
+  {
+    "name": "Anterior deltoid.R",
+    "maxScale": 1.1221588291041875,
+    "section": {
+      "axis": [
+        -0.4588130669,
+        0.664345576,
+        0.5900301055
+      ],
+      "ratio": 0.36,
+      "breadth": 1.0,
+      "bias": 0.0,
+      "fadeIn": 1,
+      "fadeOut": 1
+    },
+    "native": {
+      "lowerBoundMM": 0.3268943,
+      "intervals": [
+        {
+          "first": 0,
+          "last": 4,
+          "triangles": 48034,
+          "planes": 188,
+          "near": 378,
+          "lowerBoundMM": 0.7658058,
+          "witness": 16247
+        },
+        {
+          "first": 4,
+          "last": 8,
+          "triangles": 48034,
+          "planes": 476,
+          "near": 784,
+          "lowerBoundMM": 0.3268943,
+          "witness": 4051
+        },
+        {
+          "first": 8,
+          "last": 12,
+          "triangles": 48034,
+          "planes": 476,
+          "near": 688,
+          "lowerBoundMM": 0.359955,
+          "witness": 16319
+        },
+        {
+          "first": 12,
+          "last": 16,
+          "triangles": 48034,
+          "planes": 380,
+          "near": 317,
+          "lowerBoundMM": 0.7641897,
+          "witness": 30711
+        },
+        {
+          "first": 16,
+          "last": 18,
+          "triangles": 48034,
+          "planes": 188,
+          "near": 5,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        }
+      ]
+    },
+    "visual": {
+      "lowerBoundMM": 0.3567648,
+      "intervals": [
+        {
+          "first": 0,
+          "last": 4,
+          "triangles": 48236,
+          "planes": 188,
+          "near": 340,
+          "lowerBoundMM": 0.6585906,
+          "witness": 10771
+        },
+        {
+          "first": 4,
+          "last": 8,
+          "triangles": 48236,
+          "planes": 476,
+          "near": 712,
+          "lowerBoundMM": 0.3716042,
+          "witness": 17187
+        },
+        {
+          "first": 8,
+          "last": 12,
+          "triangles": 48236,
+          "planes": 476,
+          "near": 644,
+          "lowerBoundMM": 0.3567648,
+          "witness": 10825
+        },
+        {
+          "first": 12,
+          "last": 16,
+          "triangles": 48236,
+          "planes": 380,
+          "near": 297,
+          "lowerBoundMM": 0.586796,
+          "witness": 10834
+        },
+        {
+          "first": 16,
+          "last": 18,
+          "triangles": 48236,
+          "planes": 188,
+          "near": 8,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "Posterior deltoid.R",
+    "maxScale": 1.029887562959347,
+    "section": {
+      "axis": [
+        -0.2914822297,
+        -0.8967869871,
+        0.332883177
+      ],
+      "ratio": 0.48,
+      "breadth": 1.0,
+      "bias": 0.0,
+      "fadeIn": 1,
+      "fadeOut": 1
+    },
+    "native": {
+      "lowerBoundMM": 0.2974601,
+      "intervals": [
+        {
+          "first": 0,
+          "last": 4,
+          "triangles": 48034,
+          "planes": 188,
+          "near": 238,
+          "lowerBoundMM": 0.7416795,
+          "witness": 41310
+        },
+        {
+          "first": 4,
+          "last": 8,
+          "triangles": 48034,
+          "planes": 476,
+          "near": 976,
+          "lowerBoundMM": 0.3296412,
+          "witness": 4183
+        },
+        {
+          "first": 8,
+          "last": 12,
+          "triangles": 48034,
+          "planes": 476,
+          "near": 1069,
+          "lowerBoundMM": 0.2974601,
+          "witness": 37331
+        },
+        {
+          "first": 12,
+          "last": 16,
+          "triangles": 48034,
+          "planes": 380,
+          "near": 420,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 16,
+          "last": 18,
+          "triangles": 48034,
+          "planes": 188,
+          "near": 1,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        }
+      ]
+    },
+    "visual": {
+      "lowerBoundMM": 0.313107,
+      "intervals": [
+        {
+          "first": 0,
+          "last": 4,
+          "triangles": 48236,
+          "planes": 188,
+          "near": 218,
+          "lowerBoundMM": 0.7394232,
+          "witness": 41564
+        },
+        {
+          "first": 4,
+          "last": 8,
+          "triangles": 48236,
+          "planes": 476,
+          "near": 851,
+          "lowerBoundMM": 0.3445528,
+          "witness": 11737
+        },
+        {
+          "first": 8,
+          "last": 12,
+          "triangles": 48236,
+          "planes": 476,
+          "near": 949,
+          "lowerBoundMM": 0.313107,
+          "witness": 11808
+        },
+        {
+          "first": 12,
+          "last": 16,
+          "triangles": 48236,
+          "planes": 380,
+          "near": 407,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 16,
+          "last": 18,
+          "triangles": 48236,
+          "planes": 188,
+          "near": 1,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "Biceps.R",
+    "maxScale": 1.10283505676575,
+    "section": {
+      "axis": [
+        -0.3147678189,
+        0.9350598261,
+        0.1630470539
+      ],
+      "ratio": 0.39,
+      "breadth": 0.75,
+      "bias": 0.44,
+      "fadeIn": 3,
+      "fadeOut": 2
+    },
+    "native": {
+      "lowerBoundMM": 0.9719862,
+      "intervals": [
+        {
+          "first": 0,
+          "last": 4,
+          "triangles": 48034,
+          "planes": 290,
+          "near": 32,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 4,
+          "last": 8,
+          "triangles": 48034,
+          "planes": 442,
+          "near": 0,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 8,
+          "last": 12,
+          "triangles": 48034,
+          "planes": 442,
+          "near": 897,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 12,
+          "last": 16,
+          "triangles": 48034,
+          "planes": 360,
+          "near": 641,
+          "lowerBoundMM": 0.9719862,
+          "witness": 1285
+        },
+        {
+          "first": 16,
+          "last": 18,
+          "triangles": 48034,
+          "planes": 234,
+          "near": 200,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        }
+      ]
+    },
+    "visual": {
+      "lowerBoundMM": 0.9719862,
+      "intervals": [
+        {
+          "first": 0,
+          "last": 4,
+          "triangles": 48236,
+          "planes": 290,
+          "near": 31,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 4,
+          "last": 8,
+          "triangles": 48236,
+          "planes": 442,
+          "near": 0,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 8,
+          "last": 12,
+          "triangles": 48236,
+          "planes": 442,
+          "near": 925,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 12,
+          "last": 16,
+          "triangles": 48236,
+          "planes": 360,
+          "near": 694,
+          "lowerBoundMM": 0.9719862,
+          "witness": 41
+        },
+        {
+          "first": 16,
+          "last": 18,
+          "triangles": 48236,
+          "planes": 234,
+          "near": 187,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "Brachialis.R",
+    "maxScale": 1.0623335679520889,
+    "section": {
+      "axis": [
+        0.4976628928,
+        0.774737583,
+        -0.39001708
+      ],
+      "ratio": 0.35,
+      "breadth": 0.64,
+      "bias": 0.31,
+      "fadeIn": 3,
+      "fadeOut": 3
+    },
+    "native": {
+      "lowerBoundMM": 0.999999,
+      "intervals": [
+        {
+          "first": 0,
+          "last": 4,
+          "triangles": 48034,
+          "planes": 270,
+          "near": 210,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 4,
+          "last": 8,
+          "triangles": 48034,
+          "planes": 476,
+          "near": 642,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 8,
+          "last": 12,
+          "triangles": 48034,
+          "planes": 476,
+          "near": 626,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 12,
+          "last": 16,
+          "triangles": 48034,
+          "planes": 354,
+          "near": 374,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 16,
+          "last": 18,
+          "triangles": 48034,
+          "planes": 218,
+          "near": 77,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        }
+      ]
+    },
+    "visual": {
+      "lowerBoundMM": 0.999999,
+      "intervals": [
+        {
+          "first": 0,
+          "last": 4,
+          "triangles": 48236,
+          "planes": 270,
+          "near": 214,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 4,
+          "last": 8,
+          "triangles": 48236,
+          "planes": 476,
+          "near": 569,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 8,
+          "last": 12,
+          "triangles": 48236,
+          "planes": 476,
+          "near": 572,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 12,
+          "last": 16,
+          "triangles": 48236,
+          "planes": 354,
+          "near": 299,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 16,
+          "last": 18,
+          "triangles": 48236,
+          "planes": 218,
+          "near": 68,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "Triceps.R",
+    "maxScale": 1.0048394237209175,
+    "section": {
+      "axis": [
+        0.3003787325,
+        -0.9400550881,
+        -0.1614591231
+      ],
+      "ratio": 0.36,
+      "breadth": 0.73,
+      "bias": 0.515,
+      "fadeIn": 1,
+      "fadeOut": 2
+    },
+    "native": {
+      "lowerBoundMM": 0.6424966,
+      "intervals": [
+        {
+          "first": 1,
+          "last": 5,
+          "triangles": 48034,
+          "planes": 296,
+          "near": 2104,
+          "lowerBoundMM": 0.6424966,
+          "witness": 10904
+        },
+        {
+          "first": 5,
+          "last": 9,
+          "triangles": 48034,
+          "planes": 418,
+          "near": 949,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 9,
+          "last": 13,
+          "triangles": 48034,
+          "planes": 418,
+          "near": 0,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 13,
+          "last": 17,
+          "triangles": 48034,
+          "planes": 288,
+          "near": 0,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 17,
+          "last": 18,
+          "triangles": 48034,
+          "planes": 188,
+          "near": 50,
+          "lowerBoundMM": 0.818372,
+          "witness": 23917
+        }
+      ]
+    },
+    "visual": {
+      "lowerBoundMM": 0.6428472,
+      "intervals": [
+        {
+          "first": 1,
+          "last": 5,
+          "triangles": 48236,
+          "planes": 296,
+          "near": 2038,
+          "lowerBoundMM": 0.6428472,
+          "witness": 12174
+        },
+        {
+          "first": 5,
+          "last": 9,
+          "triangles": 48236,
+          "planes": 418,
+          "near": 956,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 9,
+          "last": 13,
+          "triangles": 48236,
+          "planes": 418,
+          "near": 0,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 13,
+          "last": 17,
+          "triangles": 48236,
+          "planes": 288,
+          "near": 0,
+          "lowerBoundMM": 0.999999,
+          "witness": null
+        },
+        {
+          "first": 17,
+          "last": 18,
+          "triangles": 48236,
+          "planes": 188,
+          "near": 38,
+          "lowerBoundMM": 0.8543555,
+          "witness": 9485
+        }
+      ]
+    }
+  }
+]
