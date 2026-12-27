@@ -1,0 +1,7 @@
+{
+ "name":"wonderland-lite07",
+ "version":"1.0.0",
+ "private":true,
+ "type":"module",
+ "dependencies":{"meshoptimizer":"0.25.0","gltf-validator":"2.0.0-dev.3.10"}
+}
