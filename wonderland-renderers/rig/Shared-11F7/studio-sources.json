@@ -1,0 +1,50 @@
+{
+  "alice": {
+    "display": [
+      1,
+      0.004,
+      0
+    ],
+    "bytes": 24879584,
+    "name": "Alice.glb",
+    "zip": "Alice.glb.gz",
+    "sha": "f780e19a92080c20df0c7cde0d9b6509e06134eaecf0ba43ca78f4d405d93d70",
+    "pieces": 69,
+    "travel": {
+      "walk": 4.784382601069319,
+      "attention": 0.025909082511859062,
+      "bachata": 0
+    }
+  },
+  "rabbit": {
+    "display": [
+      0.957,
+      0.011,
+      0
+    ],
+    "bytes": 30253544,
+    "name": "Rabbit.glb",
+    "zip": "Rabbit.glb.gz",
+    "sha": "f2f37f74ab0c5641e80cb003f6c5cfc0612bbadd45f9e4f33492774cf6e3254f",
+    "pieces": 113,
+    "travel": {
+      "walk": 2.7443642641928703,
+      "attention": 0.014861679362281483,
+      "bachata": 0
+    }
+  },
+  "atlas": {
+    "name": "anatomy.bin",
+    "bytes": 15265220,
+    "zip": "anatomy.bin.gz",
+    "sha": "8bd1561e75637c7144131f2522e32e63d775972ac93383f964861678c1c8d4df",
+    "size": 8735001
+  },
+  "fit": {
+    "name": "fitting.json",
+    "bytes": 2153627,
+    "zip": "fitting.json.gz",
+    "sha": "e3c29cb82d77daa543ecf9ecafa1f1b920ba7f6846f019f5685964b8392d1cca",
+    "size": 877680
+  }
+}

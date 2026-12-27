@@ -1,0 +1,23 @@
+{
+  "cpp": {
+    "width": 853,
+    "height": 973,
+    "sha": "5afb96759ed3d4ff90c20b4dae18af7796cb7902bbd13131efcdb5474be993d3",
+    "src": "2dab5e49aed2149f1dfbcda512a6a6f6da8f72f86e767ff04eabae14336364fd",
+    "bytes": 226212
+  },
+  "rust": {
+    "width": 853,
+    "height": 973,
+    "sha": "d82d995f1d1bf5a9abe93f75e4c726c1ea714a9984e6e161e7ba9ce87979ef74",
+    "src": "71309557c28a3ee74a3c3e2318701677127787bdfaf147614945811bdda44174",
+    "bytes": 281906
+  },
+  "blender": {
+    "width": 853,
+    "height": 973,
+    "sha": "b9467721504aef20c794833983e4fc0301f83f29339cfe5bc561c88a022fd424",
+    "src": "8cca2a29dbd39fb84b523b534a0cbd039345851c57c5d5b5b293b70b65e5d4e9",
+    "bytes": 156160
+  }
+}
