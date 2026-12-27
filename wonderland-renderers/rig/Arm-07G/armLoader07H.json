@@ -1,0 +1,217 @@
+{
+  "tag": "07H",
+  "loader": "Three 188",
+  "files": {
+    "Alice-arm-07H.glb": {
+      "sha256": "532e76d3c5a7e33ba5f3490b26c5002ed2e2caf1ca5981e47c299ad802afb57e",
+      "samples": 2307,
+      "measurements": 55368,
+      "clips": [
+        {
+          "clip": "test",
+          "count": 253,
+          "worst": 0.00002671701386496143,
+          "morph": 2.7961168713730444e-8,
+          "morphCheck": {
+            "at": 57.625,
+            "deltaMM": 0.007667790909210373,
+            "keys": 379
+          }
+        },
+        {
+          "clip": "turn",
+          "count": 145,
+          "worst": 0.000012527927614519457,
+          "morph": 0
+        },
+        {
+          "clip": "count",
+          "count": 169,
+          "worst": 0.0000299702407931152,
+          "morph": 0
+        },
+        {
+          "clip": "greeting",
+          "count": 121,
+          "worst": 0.000029296936247935203,
+          "morph": 0
+        },
+        {
+          "clip": "reach",
+          "count": 121,
+          "worst": 0.000022062591128918997,
+          "morph": 0
+        },
+        {
+          "clip": "watch",
+          "count": 145,
+          "worst": 0.00000519740964131156,
+          "morph": 0
+        },
+        {
+          "clip": "portrait",
+          "count": 193,
+          "worst": 0.00003374806313457945,
+          "morph": 0
+        },
+        {
+          "clip": "bow",
+          "count": 145,
+          "worst": 0.000011930432224010974,
+          "morph": 0
+        },
+        {
+          "clip": "balance",
+          "count": 145,
+          "worst": 0.00001384293760946246,
+          "morph": 0
+        },
+        {
+          "clip": "guard",
+          "count": 121,
+          "worst": 0.00002932927938336708,
+          "morph": 0
+        },
+        {
+          "clip": "curiosity",
+          "count": 145,
+          "worst": 0.000010198748160038316,
+          "morph": 0
+        },
+        {
+          "clip": "rise",
+          "count": 97,
+          "worst": 0.000017652356298373197,
+          "morph": 0
+        },
+        {
+          "clip": "drill",
+          "count": 145,
+          "worst": 0.00003357288750210625,
+          "morph": 0
+        },
+        {
+          "clip": "steps",
+          "count": 193,
+          "worst": 0.00002519398532783248,
+          "morph": 0
+        },
+        {
+          "clip": "fitted",
+          "count": 169,
+          "worst": 0.000014805390037325886,
+          "morph": 0
+        }
+      ],
+      "peak": {
+        "mm": 0.00003374806313457945,
+        "name": "MiddleTip.R",
+        "frame": 56,
+        "clip": "portrait"
+      }
+    },
+    "Arm-mechanism-07H.glb": {
+      "sha256": "e1a3cbcc404c55b65634a5c1e03062812a854698ab984feac4633d588ae2aa64",
+      "samples": 2307,
+      "measurements": 55368,
+      "clips": [
+        {
+          "clip": "test",
+          "count": 253,
+          "worst": 0.00002671701386496143,
+          "morph": 0
+        },
+        {
+          "clip": "turn",
+          "count": 145,
+          "worst": 0.000012527927614519457,
+          "morph": 0
+        },
+        {
+          "clip": "count",
+          "count": 169,
+          "worst": 0.0000299702407931152,
+          "morph": 0
+        },
+        {
+          "clip": "greeting",
+          "count": 121,
+          "worst": 0.000029296936247935203,
+          "morph": 0
+        },
+        {
+          "clip": "reach",
+          "count": 121,
+          "worst": 0.000022062591128918997,
+          "morph": 0
+        },
+        {
+          "clip": "watch",
+          "count": 145,
+          "worst": 0.00000519740964131156,
+          "morph": 0
+        },
+        {
+          "clip": "portrait",
+          "count": 193,
+          "worst": 0.00003374806313457945,
+          "morph": 0
+        },
+        {
+          "clip": "bow",
+          "count": 145,
+          "worst": 0.000011930432224010974,
+          "morph": 0
+        },
+        {
+          "clip": "balance",
+          "count": 145,
+          "worst": 0.00001384293760946246,
+          "morph": 0
+        },
+        {
+          "clip": "guard",
+          "count": 121,
+          "worst": 0.00002932927938336708,
+          "morph": 0
+        },
+        {
+          "clip": "curiosity",
+          "count": 145,
+          "worst": 0.000010198748160038316,
+          "morph": 0
+        },
+        {
+          "clip": "rise",
+          "count": 97,
+          "worst": 0.000017652356298373197,
+          "morph": 0
+        },
+        {
+          "clip": "drill",
+          "count": 145,
+          "worst": 0.00003357288750210625,
+          "morph": 0
+        },
+        {
+          "clip": "steps",
+          "count": 193,
+          "worst": 0.00002519398532783248,
+          "morph": 0
+        },
+        {
+          "clip": "fitted",
+          "count": 169,
+          "worst": 0.000014805390037325886,
+          "morph": 0
+        }
+      ],
+      "peak": {
+        "mm": 0.00003374806313457945,
+        "name": "MiddleTip.R",
+        "frame": 56,
+        "clip": "portrait"
+      }
+    }
+  }
+}

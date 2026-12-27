@@ -1,0 +1,125 @@
+{
+  "hash": "d0864573be7da46c37a85ab363600c372d22896eb2a7983a332ca0e16515c25c",
+  "pairs": {
+    "Humerus-Ulna.L": {
+      "faces": [
+        58964,
+        59718
+      ],
+      "bend": "Forearm",
+      "roll": null,
+      "angles": [
+        0.0,
+        139.0,
+        0.0,
+        0.0
+      ],
+      "clear": true,
+      "clearanceMM": 0.075,
+      "boundTests": 300877,
+      "triangleTests": 79793,
+      "subdivisions": 20922,
+      "depth": 35
+    },
+    "Humerus-Radius.L": {
+      "faces": [
+        58964,
+        43402
+      ],
+      "bend": "Forearm",
+      "roll": "Radius",
+      "angles": [
+        0.0,
+        139.0,
+        -78.0,
+        78.0
+      ],
+      "clear": true,
+      "clearanceMM": 0.075,
+      "boundTests": 165691,
+      "triangleTests": 8534,
+      "subdivisions": 23317,
+      "depth": 35
+    },
+    "Ulna-Radius.L": {
+      "faces": [
+        59718,
+        43402
+      ],
+      "bend": "Radius",
+      "roll": null,
+      "angles": [
+        -78.0,
+        78.0,
+        0.0,
+        0.0
+      ],
+      "clear": true,
+      "clearanceMM": 0.075,
+      "boundTests": 89123,
+      "triangleTests": 629,
+      "subdivisions": 9670,
+      "depth": 38
+    },
+    "Humerus-Ulna.R": {
+      "faces": [
+        60012,
+        59686
+      ],
+      "bend": "Forearm",
+      "roll": null,
+      "angles": [
+        0.0,
+        139.0,
+        0.0,
+        0.0
+      ],
+      "clear": true,
+      "clearanceMM": 0.075,
+      "boundTests": 305351,
+      "triangleTests": 80119,
+      "subdivisions": 20993,
+      "depth": 35
+    },
+    "Humerus-Radius.R": {
+      "faces": [
+        60012,
+        44734
+      ],
+      "bend": "Forearm",
+      "roll": "Radius",
+      "angles": [
+        0.0,
+        139.0,
+        -78.0,
+        78.0
+      ],
+      "clear": true,
+      "clearanceMM": 0.075,
+      "boundTests": 156005,
+      "triangleTests": 6106,
+      "subdivisions": 23772,
+      "depth": 36
+    },
+    "Ulna-Radius.R": {
+      "faces": [
+        59686,
+        44734
+      ],
+      "bend": "Radius",
+      "roll": null,
+      "angles": [
+        -78.0,
+        78.0,
+        0.0,
+        0.0
+      ],
+      "clear": true,
+      "clearanceMM": 0.075,
+      "boundTests": 92065,
+      "triangleTests": 763,
+      "subdivisions": 9600,
+      "depth": 37
+    }
+  }
+}

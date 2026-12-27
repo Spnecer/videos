@@ -1,0 +1,455 @@
+{
+  "document": "Mechanism-07.FCStd",
+  "sha256": "b4bd205b62ec1bb8f3bf8896cc2ab74597934f7c743f5241ef4169474ed207aa",
+  "limits": {
+    "radialMM": 0.16999999999999993,
+    "axialMM": 0.16,
+    "retentionMM": 0.28,
+    "wallMM": 0.5900000000000001
+  },
+  "samples": [
+    {
+      "side": "L",
+      "bend": 0,
+      "turn": 0,
+      "axisDriftMM": 0.0,
+      "wristDriftMM": 0.0,
+      "wristOrbitMM": 0.0,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "bend": 0.1,
+      "turn": -78,
+      "axisDriftMM": 1.5543122344752192e-15,
+      "wristDriftMM": 1.302446348448666e-13,
+      "wristOrbitMM": 9.023418730378165,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "bend": 17,
+      "turn": 78,
+      "axisDriftMM": 1.1368683772161603e-13,
+      "wristDriftMM": 1.3406493525361332e-13,
+      "wristOrbitMM": 9.023418730378204,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "bend": 42,
+      "turn": -55,
+      "axisDriftMM": 1.2710574864626038e-13,
+      "wristDriftMM": 1.1457157353758233e-13,
+      "wristOrbitMM": 6.620715210642528,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "bend": 67.5,
+      "turn": 35,
+      "axisDriftMM": 1.1368683772161603e-13,
+      "wristDriftMM": 1.1368683772161603e-13,
+      "wristOrbitMM": 4.3116262911070855,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "bend": 90,
+      "turn": 0,
+      "axisDriftMM": 1.1368683772161603e-13,
+      "wristDriftMM": 2.604892696897332e-13,
+      "wristOrbitMM": 2.604892696897332e-13,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "bend": 105,
+      "turn": 78,
+      "axisDriftMM": 1.7053025658242404e-13,
+      "wristDriftMM": 1.4210854715202004e-13,
+      "wristOrbitMM": 9.023418730378276,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "bend": 116.65,
+      "turn": -78,
+      "axisDriftMM": 1.2710574864626038e-13,
+      "wristDriftMM": 1.1368683772161603e-13,
+      "wristOrbitMM": 9.023418730378177,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "bend": 126,
+      "turn": 0,
+      "axisDriftMM": 1.7053025658242404e-13,
+      "wristDriftMM": 6.355287432313019e-14,
+      "wristOrbitMM": 6.355287432313019e-14,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "bend": 137,
+      "turn": 78,
+      "axisDriftMM": 2.0495186137532011e-13,
+      "wristDriftMM": 2.278173318171838e-13,
+      "wristOrbitMM": 9.023418730378165,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "L",
+      "bend": 139,
+      "turn": -78,
+      "axisDriftMM": 4.2915840113384717e-13,
+      "wristDriftMM": 4.0194366942304644e-14,
+      "wristOrbitMM": 9.023418730378147,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "bend": 0,
+      "turn": 0,
+      "axisDriftMM": 2.842170943040401e-14,
+      "wristDriftMM": 0.0,
+      "wristOrbitMM": 0.0,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "bend": 0.1,
+      "turn": -78,
+      "axisDriftMM": 2.8464178426024444e-14,
+      "wristDriftMM": 1.302446348448666e-13,
+      "wristOrbitMM": 9.023418730378165,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "bend": 17,
+      "turn": 78,
+      "axisDriftMM": 1.1718571004216928e-13,
+      "wristDriftMM": 1.3406493525361332e-13,
+      "wristOrbitMM": 9.023418730378204,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "bend": 42,
+      "turn": -55,
+      "axisDriftMM": 1.1718571004216928e-13,
+      "wristDriftMM": 1.1457157353758233e-13,
+      "wristOrbitMM": 6.620715210642528,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "bend": 67.5,
+      "turn": 35,
+      "axisDriftMM": 1.1718571004216928e-13,
+      "wristDriftMM": 1.1368683772161603e-13,
+      "wristOrbitMM": 4.3116262911070855,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "bend": 90,
+      "turn": 0,
+      "axisDriftMM": 1.1718571004216928e-13,
+      "wristDriftMM": 2.604892696897332e-13,
+      "wristOrbitMM": 2.604892696897332e-13,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "bend": 105,
+      "turn": 78,
+      "axisDriftMM": 1.2710574864626038e-13,
+      "wristDriftMM": 1.4210854715202004e-13,
+      "wristOrbitMM": 9.023418730378276,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "bend": 116.65,
+      "turn": -78,
+      "axisDriftMM": 1.632702903446565e-13,
+      "wristDriftMM": 1.1368683772161603e-13,
+      "wristOrbitMM": 9.023418730378177,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "bend": 126,
+      "turn": 0,
+      "axisDriftMM": 2.0691316789454157e-13,
+      "wristDriftMM": 6.355287432313019e-14,
+      "wristOrbitMM": 6.355287432313019e-14,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "bend": 137,
+      "turn": 78,
+      "axisDriftMM": 1.9065862296939058e-13,
+      "wristDriftMM": 2.278173318171838e-13,
+      "wristOrbitMM": 9.023418730378165,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    },
+    {
+      "side": "R",
+      "bend": 139,
+      "turn": -78,
+      "axisDriftMM": 4.2251908630869667e-13,
+      "wristDriftMM": 4.0194366942304644e-14,
+      "wristOrbitMM": 9.023418730378147,
+      "pairs": {
+        "humerusUlna": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        },
+        "humerusRadius": {
+          "commonMM3": 0,
+          "intersectionMM": 0,
+          "points": 0
+        }
+      }
+    }
+  ],
+  "solids": 206,
+  "maxPivotDriftMM": 4.2915840113384717e-13,
+  "maxWristDriftMM": 2.604892696897332e-13
+}
