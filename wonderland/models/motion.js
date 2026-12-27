@@ -1,4 +1,4 @@
-import {createViewer} from './viewer.js?edition=7as'
+import {createViewer} from './viewer.js?edition=7at'
 
 const $=id=>document.getElementById(id)
 const a=$('a'),b=$('b'),actor=$('actor'),layer=$('layer'),clip=$('clip'),frame=$('frame')
@@ -7,6 +7,18 @@ const motions={portrait:'Invitation',rest:'Rest turn',guard:'Guard',count:'Count
 // The same piece identifiers are present in every fitting from 07Z.
 const catalogue=new Map()
 const selectedPiece=()=>catalogue.get(focus.value)
+const tracking={
+  // Three joints include the winding bow. For a bare hand, centre on the
+  // knuckles so opening and curling keep both the wrist and tips in view.
+  grip:[['LittleTip.L','RingTip.L','Middle.L'],.121,.126],
+  left:[['Middle.L','Index.L','Ring.L','MiddleMid.L'],.12,.126],
+  counting:[['Middle.R','Index.R','Ring.R','MiddleMid.R'],.12,.126],
+  elbow:[['Forearm.R'],.26,.258],
+  knee:[['Shin.L'],.232,.244],
+  toes:[['Foot.L','Toes.L'],.206,.216]
+}
+const trackingShot=()=>focus.value==='grip'&&actor.value==='alice'?tracking.left:
+  Object.hasOwn(tracking,focus.value)?tracking[focus.value]:null
 const practice={steps:'Side steps',drill:'Boxing footwork',rise:'Rise on toes'}
 function motionMenu(wanted=clip.value||'guard',missing=false){
   const choices={...motions}
@@ -60,7 +72,7 @@ function store(){
   if(layout==='split')p.at=+cut.toFixed(4)
   if(orbit)p.orbit=orbit
   history.replaceState(null,'','#'+new URLSearchParams(p))
-  $('home').href='./#'+new URLSearchParams({v:b.value,view:'3d',actor:p.actor,motion:p.motion,frame:p.frame,facing:p.angle,...(p.piece?{piece:p.piece}:{}),...(orbit?{orbit}:{})})
+  $('home').href='./#'+new URLSearchParams({v:b.value,view:'3d',actor:p.actor,motion:p.motion,frame:p.frame,facing:p.angle,...(p.piece?{piece:p.piece}:{}),...(orbit&&!trackingShot()?{orbit}:{})})
   $('renders').href='review.html#'+new URLSearchParams({from:a.value,v:b.value,mode:'split',focus:p.actor})
 }
 function outfit(which){
@@ -73,6 +85,7 @@ function outfit(which){
       case 'vest':return !['Coat','Waistcoat','Props'].includes(group)
       case 'hair':return group!=='Hair'&&piece!=='Hair clip'
       case 'boots':return group!=='Boots'
+      case 'skirt':return group!=='Skirt'
       case 'clip':return piece!=='Hair clip'
       case 'specs':return !/spectacl|lens/i.test(piece)
     }
@@ -88,7 +101,7 @@ function shortLabels(){
   }
   for(const el of [actor,layer,focus,clip])for(const o of el.options){
     o.dataset.long||=o.text
-    const compact={rabbit:'Rabbit',full:el===layer?'Outfit':'Full',coat:'A − Coat',boots:'A − Boots',hair:'A − Hair',clip:'A − Clip',specs:'A − Specs',vest:'A · Shirt',count:'Count',watch:'Watch',curiosity:'Glance',drill:'Boxing',steps:'Steps',rise:'Toe rise'}
+    const compact={grip:actor.value==='alice'?'L hand':'L paw',counting:actor.value==='alice'?'R hand':'R paw',elbow:'R elbow',knee:'L knee',toes:'L boot',rabbit:'Rabbit',full:el===layer?'Outfit':'Full',coat:'A − Coat',skirt:'A − Skirt',boots:'A − Boots',hair:'A − Hair',clip:'A − Clip',specs:'A − Specs',vest:'A · Shirt',count:'Count',watch:'Watch',curiosity:'Glance',drill:'Boxing',steps:'Steps',rise:'Toe rise'}
     o.text=short&&compact[o.value]||o.dataset.long
     o.title=o.dataset.long
   }
@@ -97,10 +110,16 @@ function configure(){
   const both=actor.value==='cast'
   const alice=actor.value==='alice'
   const before=layer.value,part=focus.value
-  fill(layer,{full:'Full outfit',...(!alice?{coat:'A · No coat',vest:'A · Shirt',specs:'A · No glasses'}:{}),...(actor.value!=='rabbit'?{hair:'A · No hair',boots:'A · No boots',clip:'A · No clip'}:{})})
+  fill(layer,{full:'Full outfit',...(!alice?{coat:'A · No coat',vest:'A · Shirt',specs:'A · No glasses'}:{}),...(actor.value!=='rabbit'?{hair:'A · No hair',boots:'A · No boots',skirt:'A · No skirt',clip:'A · No clip'}:{})})
   choose(layer,before,'full')
   fill(focus,{full:'Full view',...(!both?{head:'Face',torso:'Torso',feet:'Feet'}:{}),...(alice?{hem:'Hem'}:{})})
   if(!both){
+    const follow=document.createElement('optgroup')
+    follow.label='Follow a joint'
+    const shots={grip:alice?'Left hand':'Left paw · watch',counting:alice?'Right hand':'Right paw',
+      elbow:'Right elbow',knee:'Left knee',...(alice?{toes:'Left boot'}:{})}
+    for(const [key,text] of Object.entries(shots))follow.append(new Option(text,key))
+    focus.append(follow)
     const list=[...catalogue.values()].filter(p=>p.actor===actor.value)
     for(const grouped of [true,false]){
       const group=document.createElement('optgroup')
@@ -157,9 +176,22 @@ function camera(){
   locking=true
   for(const s of stages)s.facing(angle.value)
   let key=orbit
-  if(!key&&focus.value!=='full'&&!selectedPiece()){
-    const el=$('left'),aspect=el.clientWidth/Math.max(el.clientHeight,1)
-    const r=actor.value==='rabbit'
+  const shot=trackingShot()
+  const r=actor.value==='rabbit',el=$('left')
+  const aspect=el.clientWidth/Math.max(el.clientHeight,1)
+  if(shot){
+    const both=stages.map(s=>s.follow(shot[0]))
+    if(!both.every(Boolean)){
+      for(const s of stages)s.follow(null)
+      focus.value='full'
+      orbit=key=''
+      notice('That joint is unavailable in this pair.')
+    }else if(!key){
+      const span=Math.max((r?.901:1.036)/.835,(r?.6:.79)/(aspect*.85))
+      const z=clamp(Math.min(span/shot[1],span*aspect/shot[2]),1,15.95)
+      key=[0,.39,5,0,0,0,z].join(',')
+    }
+  }else if(!key&&focus.value!=='full'&&!selectedPiece()){
     const [y,height,width]=({head:r?[.563,.35,.393]:[.895,.322,.357],
       torso:r?[.39,.295,.355]:[.686,.344,.396],feet:[.088,.212,.31],hem:[.253,.357,.51]})[focus.value]
     const span=Math.max((r?.901:1.036)/.835,(r?.6:.79)/(aspect*.85))
@@ -311,7 +343,7 @@ window.addEventListener('resize',shortLabels)
 new ResizeObserver(()=>{if(ready&&!orbit&&focus.value!=='full')camera()}).observe($('left'))
 
 async function init(){
-  const req=await fetch('versions.json?e=7as')
+  const req=await fetch('versions.json?e=7at')
   if(!req.ok)throw Error('Missing versions')
   archive=await req.json()
   try{

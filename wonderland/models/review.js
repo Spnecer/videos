@@ -1,4 +1,13 @@
 // The supplied reference stays local, including when a public comparison link is copied.
+// Keep full-size studies beside the same immutable model versions in Git.
+// The production site only routes published rows. Local previews stay relative.
+function plate(book,id,name='cast'){
+  const folder=book?.remotePlates?.[id]
+  if(location.origin==='https://spnecer.github.io'&&/^((Trial|Tailored)-07[A-Z]{0,2})$/.test(folder)&&/^[a-z0-9-]+$/.test(id)){
+    return 'https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/'+folder+'/Gallery/'+id+'/'+name+'.webp'
+  }
+  return 'versions/'+id+'/'+name+'.webp'
+}
 const $=q=>document.querySelector(q)
 const view=$('#view'),canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:false})
 const fields=[$('#left'),$('#right')]
@@ -82,6 +91,7 @@ function imageOf(id){
       resolve({image,top,width,height:Math.min(image.naturalHeight-top,877*k)})
     }
     image.onerror=()=>reject(Error('Could not read the image. Choose a different file.'))
+    if(path.startsWith('https://'))image.crossOrigin='anonymous'
     image.src=path
   })
 }
@@ -247,7 +257,7 @@ async function start(){
     if(!m&&!native&&id!=='tailored-07')continue
     const code=m?'07'+m[1].toUpperCase():native?(native[1]==='cpp'?'C++':'Rust')+' 07'+(native[2]||'').toUpperCase():'07'
     library.push([id,code+' · '+title])
-    files.set(id,local?path:'versions/'+id+'/cast.webp')
+    files.set(id,local?path:plate(history,id))
   }
   if(!local){
     const rows=[...data,...history.studies]
@@ -262,7 +272,7 @@ async function start(){
       const model=history.rigs?.[key]?.pair?key:files.has(fit)?fit:''
       detailLinks.set(key,{id:model})
       library.push([key,code?code+' · '+title:title])
-      files.set(key,'versions/'+key+'/cast.webp')
+      files.set(key,plate(history,key))
     }
   }
   if(library.length<2)throw Error('Two cast images are needed.')

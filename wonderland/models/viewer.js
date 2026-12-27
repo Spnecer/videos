@@ -7,14 +7,14 @@ import {printRoom} from './press07.js'
 import {windowLight} from './reflector07.js'
 import {reflectedLight} from './bounce07.js?set=7ai'
 import {textile07} from './textile07.js?weave=4'
-import {studioColour} from './colour07.js?weave=4'
+import {studioColour} from './colour07.js?weave=5'
 import {trackFootShadows} from './footShadows.js'
-import {readModel} from './load07.js?edition=7as'
+import {readModel} from './load07.js?edition=7at'
 import {watchChain} from './live-chain.js'
 import {showPiece} from './piece07.js?pair=1'
-const tweedEdition=id=>['v7','fitting7as'].includes(id)
-const measuredEdition=id=>['v7','fitting7ar','fitting7as'].includes(id)
-const articulated = spec => ['fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','v7'].includes(spec.edition) && !spec.isolated
+const tweedEdition=id=>['v7','fitting7as','fitting7at'].includes(id)
+const measuredEdition=id=>['v7','fitting7ar','fitting7as','fitting7at'].includes(id)
+const articulated = spec => ['fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','fitting7at','v7'].includes(spec.edition) && !spec.isolated
 
 const vec = (x=0, y=0, z=0) => new T.Vector3(x, y, z)
 const key = name => String(name || '').split('|').pop().trim().toLowerCase()
@@ -102,7 +102,7 @@ function assembleTailored(asset,spec,pair){
     if(rabbit&&o.userData.layer==='Props')props.push(o)
     finishSurface(o)
     if(o.isMesh)windowLight(o.material)
-    if(['v7','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as'].includes(spec.edition))textile07(T,o,['v7','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as'].includes(spec.edition),measuredEdition(spec.edition),tweedEdition(spec.edition))
+    if(['v7','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','fitting7at'].includes(spec.edition))textile07(T,o,['v7','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','fitting7at'].includes(spec.edition),measuredEdition(spec.edition),tweedEdition(spec.edition))
     if(articulated(spec)||spec.edition==='v7')finish07(o)
   }
   const stand=new T.Group(),pivot=new T.Group()
@@ -142,12 +142,12 @@ function assembleTailored(asset,spec,pair){
   const scale=1/(.00175*836)
   pivot.scale.setScalar(scale)
   node.position.y=-(rabbit?.78:spec.edition==='v1'?5.38:0)*.00175
-  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','v7'].includes(spec.edition)?.865:.804):1,.45)
+  const size=vec(pair?(rabbit?.397:.445):(rabbit?.6:.79),rabbit?(['v5','v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','fitting7at','v7'].includes(spec.edition)?.865:.804):1,.45)
   const contacts=[{x:-.044,z:.012,w:.067},{x:.044,z:0,w:.067}]
   const mixer=new T.AnimationMixer(node),actions=new Map(asset.animations.map(clip=>[clip.name,mixer.clipAction(clip)]))
-  const staged=pair&&['v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','v7'].includes(spec.edition)
-  const shot=staged?{height:1095,revised:['fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','v7'].includes(spec.edition)}:null
-  const suspend=rabbit&&['v7','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as'].includes(spec.edition)?watchChain(T,node):null
+  const staged=pair&&['v6','fitting7','fitting7d','fitting7k','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','fitting7at','v7'].includes(spec.edition)
+  const shot=staged?{height:1095,revised:['fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','fitting7at','v7'].includes(spec.edition)}:null
+  const suspend=rabbit&&['v7','fitting7u','fitting7x','fitting7y','fitting7z','fitting7aa','fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','fitting7at'].includes(spec.edition)?watchChain(T,node):null
   let active,phase=0,frame=1,rest=false
   function pose(t){
     if(rest){
@@ -202,8 +202,22 @@ function assembleTailored(asset,spec,pair){
     if(active)active.reset().play()
     pose(0)
   }
+  // A tracking shot follows the joint controls after skinning and secondary
+  // motion are posed. The two actors keep their own independently moving bones.
+  const markers=new Map()
+  for(const o of map.values())if(o.userData.joint)markers.set(o.userData.joint,o)
+  function landmark(names){
+    const chain=names.map(name=>markers.get(name)).filter(Boolean)
+    if(!chain.length)return null
+    const mark=vec(),tmp=vec()
+    return out=>{
+      mark.set(0,0,0)
+      for(const joint of chain)mark.add(joint.getWorldPosition(tmp))
+      out.copy(mark).multiplyScalar(1/chain.length)
+    }
+  }
   function progress(){return [frame,rest?193:Math.round((active?.getClip().duration||0)*24)+1]}
-  return {stand,pivot,size,contacts,begin,dress,animate:(mode,t)=>pose(t),tailored:true,shot,defaultMotion:spec.motion,progress,
+  return {stand,pivot,size,contacts,begin,dress,animate:(mode,t)=>pose(t),tailored:true,shot,defaultMotion:spec.motion,progress,landmark,
     dispose(){
       mixer.stopAllAction();mixer.uncacheRoot(node)
       disposeSkins()
@@ -413,6 +427,25 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
   let loaded=[],running=false,dead=false,mode=null,age=0,last=0
   let generation=0,raf=0,aspect=1,width=1,height=1
   let focus=vec(),widthHint=1,heightHint=1
+  // Store orbit keys relative to the chosen anatomical frame. Panning is
+  // preserved when the subject moves and shared between both comparison views.
+  const anchor=vec(),nextAnchor=vec()
+  let track=null
+  function follow(names){
+    track=names?.length&&loaded.length===1 ? loaded[0].landmark?.(names) : null
+    controls.maxZoom=track?16:9
+    anchor.set(0,0,0)
+    if(track)track(anchor)
+    return !!track
+  }
+  function advanceCamera(){
+    if(!track)return
+    track(nextAnchor)
+    nextAnchor.sub(anchor)
+    camera.position.add(nextAnchor)
+    controls.target.add(nextAnchor)
+    anchor.add(nextAnchor)
+  }
 
   function schedule() {
     if (!dead && !raf && !document.hidden) raf=requestAnimationFrame(draw)
@@ -425,6 +458,7 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
       age+=last?Math.min(.18,(now-last)/1000):0
       last=now
       for (const m of loaded) m.animate(mode,age)
+      advanceCamera()
       if(studio)lighting.pose()
     }
     if(loaded[0]?.progress)onFrame(...loaded[0].progress())
@@ -519,12 +553,14 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
     const f=Math.min(Math.max(1,Math.round(value)),lastFrame)
     age=(f-1)/24-(f===lastFrame&&next!=='rest' ? .00001 : 0)
     for(const m of loaded)m.animate(mode,age)
+    advanceCamera()
     if(studio)lighting.pose()
     onFrame(f,lastFrame)
     if(fit)resize()
     else schedule()
   }
   function facing(side='front'){
+    follow(null)
     // Keep the figures side by side even when checking their profiles.
     const yaw=({front:0,left:-.5,back:1,right:.5,quarter:.25}[side]||0)*Math.PI
     for(const m of loaded)m.stand.rotation.y=yaw
@@ -542,21 +578,22 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
   }
   // Orbit and pan are independent of each model's turntable orientation.
   function orbitKey(){
-    return [...camera.position.toArray(),...controls.target.toArray(),camera.zoom].map(x=>+x.toFixed(5)).join(',')
+    return [...camera.position.clone().sub(anchor).toArray(),...controls.target.clone().sub(anchor).toArray(),camera.zoom].map(x=>+x.toFixed(5)).join(',')
   }
   function restoreOrbit(key){
     const v=String(key).split(',').map(Number)
-    if(v.length!==7||v.some(x=>!Number.isFinite(x)||Math.abs(x)>19)||v[6]<.41||v[6]>9.01)return
+    if(v.length!==7||v.some(x=>!Number.isFinite(x)||Math.abs(x)>19)||v[6]<.41||v[6]>controls.maxZoom+.01)return
     const origin=vec(...v.slice(0,3)),t=vec(...v.slice(3,6))
     if(origin.distanceTo(t)<.34||origin.distanceTo(t)>10.41)return
-    camera.position.copy(origin)
-    controls.target.copy(t)
+    camera.position.copy(origin).add(anchor)
+    controls.target.copy(t).add(anchor)
     camera.zoom=v[6]
     controls.update()
     camera.updateProjectionMatrix()
     schedule()
   }
   function clear() {
+    follow(null)
     for (const model of loaded) {
       scene.remove(model.stand)
       model.dispose()
@@ -624,9 +661,10 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
       for(const [i,spec] of specs.entries()){
         prepared[i].matched=measuredEdition(spec.edition)
         prepared[i].donegal=tweedEdition(spec.edition)
-        prepared[i].bounce=['fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','v7'].includes(spec.edition)
-        prepared[i].fine=['fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','v7'].includes(spec.edition)
-        prepared[i].portrait=articulated(spec)&&['fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','v7'].includes(spec.edition)
+        prepared[i].glazed=spec.edition==='v7'||spec.edition==='fitting7at'
+        prepared[i].bounce=['fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','fitting7at','v7'].includes(spec.edition)
+        prepared[i].fine=['fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','fitting7at','v7'].includes(spec.edition)
+        prepared[i].portrait=articulated(spec)&&['fitting7ab','fitting7ac','fitting7ad','fitting7ae','fitting7af','fitting7ag','fitting7ah','fitting7ai','fitting7aj','fitting7ak','fitting7al','fitting7am','fitting7an','fitting7ao','fitting7ap','fitting7aq','fitting7ar','fitting7as','fitting7at','v7'].includes(spec.edition)
       }
       if((specs.length===2&&specs.every(articulated))||prepared[0].portrait)
         prepared.forEach((m,i)=>trackFootShadows(T,m,specs[i].actor==='White Rabbit',plane,shadowMat[1]))
@@ -680,5 +718,5 @@ export async function createViewer(container,{onError=()=>{},onFrame=()=>{},onOr
     if(studio)lighting.pose()
     schedule()
   }
-  return {load,wardrobeChanged,partScale:()=>loaded[0]?.partScale?.(),matchScale:value=>loaded[0]?.matchScale?.(value),missingMotion:()=>missingMotion,reset,toggleMotion,setMotion,stopMotion,dispose,seek,facing,restoreOrbit,initial:()=>loaded[0]?.defaultMotion,progress:()=>loaded[0]?.progress?.()}
+  return {load,wardrobeChanged,partScale:()=>loaded[0]?.partScale?.(),matchScale:value=>loaded[0]?.matchScale?.(value),missingMotion:()=>missingMotion,reset,toggleMotion,setMotion,stopMotion,dispose,seek,facing,follow,restoreOrbit,initial:()=>loaded[0]?.defaultMotion,progress:()=>loaded[0]?.progress?.()}
 }
