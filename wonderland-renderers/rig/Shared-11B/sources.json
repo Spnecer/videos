@@ -1,0 +1,26 @@
+{
+  "alice": {
+    "bytes": 13527136,
+    "name": "Alice.glb",
+    "zip": "Alice.glb.gz",
+    "sha": "66f0ba618320bf4c03ddfbd4bb73af81e124c9cc339bb7c1a5f968b328a6ad9e",
+    "pieces": 69,
+    "travel": {
+      "walk": 4.784382601069318,
+      "attention": 0.02590908251185907,
+      "bachata": 0
+    }
+  },
+  "rabbit": {
+    "bytes": 18759972,
+    "name": "Rabbit.glb",
+    "zip": "Rabbit.glb.gz",
+    "sha": "d025436632b6cc8c35a47c0213ca7a091684b1aab6a0b77bbda8a4c2a7ecea6f",
+    "pieces": 113,
+    "travel": {
+      "walk": 2.74436426419287,
+      "attention": 0.01486167936228148,
+      "bachata": 0
+    }
+  }
+}

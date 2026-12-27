@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23183626' d='M32 2C23 17 6 22 6 37c0 11 14 16 24 6L23 59h18l-7-16c10 10 24 5 24-6C58 22 41 17 32 2Z'/%3E%3C/svg%3E">
 <title>Wonderland · Joint studies</title>
-<meta name="description" content="Pose Alice’s articulated shoulder, elbow, hand and neck in 3D. Inspect each layer from the joint to the sleeve.">
+<meta name="description" content="Play the same movements on Alice and the White Rabbit. Inspect the shared D2P bones, clothes and props.">
 <style>
 *{box-sizing:border-box}
 :root{color:#172e20;background:#fcfaf6;font:18px Georgia,'Times New Roman',serif;color-scheme:light}
@@ -35,8 +35,8 @@ p{font-size:clamp(18px,1.54vw,23px);line-height:1.36;max-width:37ch;color:#42423
 .actions{display:flex;gap:16px 21px;align-items:center;margin-top:22px;flex-wrap:wrap}
 .button{background:#193a28;color:#fffdf6;padding:.68em 1.14em;border-radius:36px;font-size:19px;display:inline-flex;gap:17px}
 .button:hover{background:#2c503b}
-.related{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,26px);border-top:1px solid;padding:25px 0 34px}
-.related h2{font-size:clamp(22px,2vw,34px);line-height:1.08;display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 6px}
+.related{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,26px);border-top:1px solid;padding:25px 0 34px}
+.related h2{font-size:clamp(19px,1.8vw,31px);line-height:1.08;display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 6px}
 .related a:hover h2,.text:hover,header>a:last-child:hover{color:#985018}
 .related p{font-size:clamp(16px,1.2vw,19px);color:#545347}
 details{border-block:1px solid;padding:17px 0;margin-bottom:32px}
@@ -60,6 +60,12 @@ details p{font:15px/1.55 Arial,sans-serif;max-width:80ch}
 }
 @media(max-width:378px){nav{gap:10px;font-size:15px}.brand{font-size:19px}h1{font-size:32px}.title{gap:8px}.title .text{font-size:14px}.related h2{font-size:20px}.related p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){img{transition:none}}
+.lead .preview img{aspect-ratio:1.55}.lead:not(.current) img{object-fit:cover}.related img{aspect-ratio:1.63;object-fit:cover}
+.revisions{border-top:1px solid;display:flex;align-items:baseline;gap:12px clamp(18px,3vw,54px);padding:19px 0 22px;flex-wrap:wrap}
+.revisions span{font-size:clamp(22px,2.4vw,36px);letter-spacing:-.03em;margin-right:auto}
+.revisions a:hover{color:#985018}
+@media(max-width:900px){.revisions{display:grid;grid-template-columns:repeat(3,max-content);justify-content:space-between}.revisions span{grid-column:1/-1}.revisions a{font-size:16px}}
+@media(max-width:510px){.revisions{grid-template-columns:1fr;justify-items:start;gap:11px}}
 </style></head>
 <body><header>
 <a class="brand" href="../"><span aria-hidden="true">♠</span> Wonderland</a>
@@ -69,20 +75,24 @@ details p{font:15px/1.55 Arial,sans-serif;max-width:80ch}
 <main>
 <div class="title"><h1>Joint studies</h1><a href="#files" id="show" class="text">Model files ↓</a></div>
 <div class="features">
+<section class="lead current">
+<a class="preview" aria-label="Open the 3D cast on the shared rig" href="shared-11c.html"><img width="925" height="600" src="studies/shared-11c.webp" alt="Alice walking next to the White Rabbit carrying the pocket watch"><span aria-hidden="true" class="corner">↗</span></a>
+<div><small>11C · D2P Skeleton</small><h2>One rig, two sizes</h2>
+<p>Play the same walk, glance or dance on both characters. Follow their feet or choose Full path to see the distance each covers.</p>
+<div class="actions"><a class="button" href="shared-11c.html">View in 3D <span aria-hidden="true">↗</span></a><a class="text" href="shared-11c.html#view=xray&amp;clip=bachata&amp;f=61">Show the bones</a></div>
+</div></section>
 <section class="lead">
 <a class="preview" aria-label="Open the connected shoulders" href="girdle-09b.html"><img width="930" height="510" src="studies/girdle-09b.webp" alt="The collarbones and shoulder blades attached to the chest"><span aria-hidden="true" class="corner">↗</span></a>
 <div><small>09B · Six axes per side</small><h2>Connected shoulders</h2>
 <p>Pose both arms together or turn off Mirror. Follow each collarbone from the breastbone to the shoulder blade.</p>
 <div class="actions"><a class="button" href="girdle-09b.html">Move in 3D <span aria-hidden="true">↗</span></a><a class="text" href="girdle-09b.html#view=hinge&amp;clip=arc&amp;f=55">Look inside</a></div>
 </div></section>
-<section class="lead">
-<a class="preview" aria-label="Open the 3D shoulder" href="shoulder-08d.html"><img width="804" height="440" src="studies/shoulder-08d.webp" alt="The rounded end of the upper arm beside the green shoulder cup"><span aria-hidden="true" class="corner">↗</span></a>
-<div><small>08D · Three axes</small><h2>Shoulder &amp; sleeve</h2>
-<p>Lift, reach and roll her arm. Watch the space inside the joint change, then add the muscles and sleeve.</p>
-<div class="actions"><a class="button" href="shoulder-08d.html">Move in 3D <span aria-hidden="true">↗</span></a><a class="text" href="shoulder-08d.html#view=compare&amp;clip=count&amp;f=27">Compare sockets</a></div>
-</div></section>
 </div>
+<section class="revisions" aria-label="Shared rig versions">
+<span>Compare versions</span><a class="text" href="shared-11a.html">11A · First fit</a><a class="text" href="shared-11b.html">11B · Foot contact</a><a class="text" href="shared-11c.html#cast=rabbit&amp;clip=walk&amp;f=3&amp;angle=quarter">11C · Watch grip</a>
+</section>
 <section class="related" aria-label="Earlier studies">
+<a href="shoulder-08d.html"><span class="preview"><img width="804" height="440" src="studies/shoulder-08d.webp" alt="Alice’s shoulder beside the sleeve"><span aria-hidden="true" class="corner">↗</span></span><h2>Shoulder<small>08D</small></h2><p>Lift the arm and add the sleeve.</p></a>
 <a href="arm-07g.html"><span class="preview"><img width="580" height="357" src="studies/arm-07g.webp" alt="A bent arm in a cream puff sleeve"><span aria-hidden="true" class="corner">↗</span></span><h2>Sleeve &amp; skin<small>07G</small></h2><p>Build a sleeve from the lining to the cuff.</p></a>
 <a href="elbow-07c.html"><span class="preview"><img width="580" height="357" src="studies/elbow-07c.webp" alt="A cutaway showing the joint and its golden axle"><span aria-hidden="true" class="corner">↗</span></span><h2>Elbow<small>07C</small></h2><p>Bend the hinge and follow its axle.</p></a>
 <a href="wrist-06d.html#view=hand&amp;clip=count&amp;f=27&amp;soft=1"><span class="preview"><img width="580" height="357" src="studies/wrist-06d.webp" alt="Finger bones and the cables attached to them"><span aria-hidden="true" class="corner">↗</span></span><h2>Hand &amp; wrist<small>06D</small></h2><p>Turn the palm and curl each finger.</p></a>
@@ -90,6 +100,9 @@ details p{font:15px/1.55 Arial,sans-serif;max-width:80ch}
 </section>
 <details id="files"><summary>Model files</summary>
 <ul>
+<li><span>11C · Wrist and skirt</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shared-11C/Wonderland-shared-11C.zip">Download ZIP · 26 MB ↓</a></li>
+<li><span>11B · Sole contact</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shared-11B/Wonderland-shared-11B.zip">Download ZIP · 25.9 MB ↓</a></li>
+<li><span>11A · First fit</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shared-11A/Wonderland-shared-11A.zip">Download ZIP · 21.9 MB ↓</a></li>
 <li><span>09A + 09B · Connected shoulders</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Girdle-09B/Wonderland-girdle-09.zip">Download ZIP · 21.5 MB ↓</a></li>
 <li><span>08D · Shoulder</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shoulder-08D/Wonderland-shoulder-08.zip">Download ZIP · 10.7 MB ↓</a></li>
 <li><span>07G · Sleeve &amp; skin</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Arm-07G/Wonderland-arm-07.zip">Download ZIP · 44.2 MB ↓</a></li>
@@ -97,8 +110,8 @@ details p{font:15px/1.55 Arial,sans-serif;max-width:80ch}
 <li><span>06D · Hand &amp; wrist</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wrist-06D/Wonderland-wrist-06.zip">Download ZIP · 8.1 MB ↓</a></li>
 <li><span>05B · Head &amp; neck</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Neck-05B/Wonderland-neck-05.zip">Download ZIP · 7.5 MB ↓</a></li>
 </ul>
-<p>Each ZIP includes an offline 3D viewer and the editable FreeCAD assembly. Open the HTML in a browser with WebGL 2. In FreeCAD, select <strong>01 Joint angles</strong> in the tree to change the pose.</p>
-<p style="margin-top:12px"><a class="text" href="https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig/bearings08">Scripts 05–08 ↗</a> &nbsp; <a class="text" href="https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig/bearings09">Scripts 09 ↗</a></p>
+<p>The three shared rig ZIPs include an offline viewer, fitted D2P profiles and motions. Use Model files in the viewer to save the animated GLBs. These are working versions. In 11C the tucked chain can show through the vest. The earlier joint ZIPs include their editable FreeCAD assemblies. Open the HTML in a browser with WebGL 2. In FreeCAD, select <strong>01 Joint angles</strong> in the tree to change the pose.</p>
+<p style="margin-top:12px"><a class="text" href="https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig/bearings08">Scripts 05–08 ↗</a> &nbsp; <a class="text" href="https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig/bearings09">Scripts 09 ↗</a> &nbsp; <a class="text" href="https://github.com/Spnecer/skeleton">D2P Skeleton ↗</a></p>
 </details>
 </main>
 <script>const files=document.getElementById('files');if(location.hash==='#files')files.open=true;document.getElementById('show').onclick=()=>files.open=true;</script>
