@@ -27,7 +27,7 @@ h1{font-size:clamp(38px,4.1vw,64px);line-height:1}
 .preview{display:block;position:relative;overflow:hidden;border-radius:10px;background:#e6d9cd}
 img{display:block;width:100%;height:auto;transition:transform .28s}
 .preview:hover img{transform:scale(1.025)}
-.lead .preview img{aspect-ratio:1.94;object-fit:cover}
+.lead .preview img{aspect-ratio:1.62;object-fit:cover}
 .corner{position:absolute;right:13px;top:13px;width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:#fffcf4e8;font:20px Arial,sans-serif}
 small{font:500 12px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:#686145}
 .lead h2{font-size:clamp(32px,3.02vw,51px);margin:7px 0 12px;line-height:1.04}
@@ -35,8 +35,8 @@ p{font-size:clamp(18px,1.54vw,23px);line-height:1.36;max-width:37ch;color:#42423
 .actions{display:flex;gap:16px 21px;align-items:center;margin-top:22px;flex-wrap:wrap}
 .button{background:#193a28;color:#fffdf6;padding:.68em 1.14em;border-radius:36px;font-size:19px;display:inline-flex;gap:17px}
 .button:hover{background:#2c503b}
-.related{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,26px);border-top:1px solid;padding:25px 0 34px}
-.related h2{font-size:clamp(19px,1.8vw,31px);line-height:1.08;display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 6px}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,26px);border-top:1px solid;padding:25px 0 34px}
+.related .preview img{aspect-ratio:1.75;object-fit:cover}.related h2{font-size:clamp(22px,2.1vw,34px);line-height:1.08;display:flex;align-items:baseline;justify-content:space-between;margin:12px 0 6px}
 .related a:hover h2,.text:hover,header>a:last-child:hover{color:#985018}
 .related p{font-size:clamp(16px,1.2vw,19px);color:#545347}
 details{border-block:1px solid;padding:17px 0;margin-bottom:32px}
@@ -64,7 +64,7 @@ details p{font:15px/1.55 Arial,sans-serif;max-width:80ch}
 .revisions{border-top:1px solid;display:flex;align-items:baseline;gap:12px clamp(18px,3vw,54px);padding:19px 0 22px;flex-wrap:wrap}
 .revisions span{font-size:clamp(22px,2.4vw,36px);letter-spacing:-.03em;margin-right:auto}
 .revisions a:hover{color:#985018}
-@media(max-width:900px){.revisions{display:grid;grid-template-columns:repeat(3,max-content);justify-content:space-between}.revisions span{grid-column:1/-1}.revisions a{font-size:16px}}
+@media(max-width:900px){.revisions{display:grid;grid-template-columns:repeat(2,max-content);justify-content:space-between}.revisions span{grid-column:1/-1}.revisions a{font-size:16px}}
 @media(max-width:510px){.revisions{grid-template-columns:1fr;justify-items:start;gap:11px}}
 </style></head>
 <body><header>
@@ -76,22 +76,23 @@ details p{font:15px/1.55 Arial,sans-serif;max-width:80ch}
 <div class="title"><h1>Joint studies</h1><a href="#files" id="show" class="text">Model files ↓</a></div>
 <div class="features">
 <section class="lead current">
-<a class="preview" aria-label="Open the 3D cast on the shared rig" href="shared-11c.html"><img width="925" height="600" src="studies/shared-11c.webp" alt="Alice walking next to the White Rabbit carrying the pocket watch"><span aria-hidden="true" class="corner">↗</span></a>
-<div><small>11C · D2P Skeleton</small><h2>One rig, two sizes</h2>
-<p>Play the same walk, glance or dance on both characters. Follow their feet or choose Full path to see the distance each covers.</p>
-<div class="actions"><a class="button" href="shared-11c.html">View in 3D <span aria-hidden="true">↗</span></a><a class="text" href="shared-11c.html#view=xray&amp;clip=bachata&amp;f=61">Show the bones</a></div>
+<a class="preview" aria-label="Open the 3D cast on the shared rig" href="shared-11d.html"><img width="925" height="600" src="studies/shared-11d.webp" alt="Alice walking next to the White Rabbit carrying the pocket watch"><span aria-hidden="true" class="corner">↗</span></a>
+<div><small>11D · D2P Skeleton</small><h2>The full cast</h2>
+<p>Play three motions at two different sizes. Explore the shared bones or try on a single piece from the wardrobe.</p>
+<div class="actions"><a class="button" href="shared-11d.html">View in 3D <span aria-hidden="true">↗</span></a><a class="text" href="shared-11d.html#tab=anatomy&amp;view=bones&amp;clip=bachata&amp;f=61">See the anatomy</a></div>
 </div></section>
 <section class="lead">
-<a class="preview" aria-label="Open the connected shoulders" href="girdle-09b.html"><img width="930" height="510" src="studies/girdle-09b.webp" alt="The collarbones and shoulder blades attached to the chest"><span aria-hidden="true" class="corner">↗</span></a>
-<div><small>09B · Six axes per side</small><h2>Connected shoulders</h2>
-<p>Pose both arms together or turn off Mirror. Follow each collarbone from the breastbone to the shoulder blade.</p>
-<div class="actions"><a class="button" href="girdle-09b.html">Move in 3D <span aria-hidden="true">↗</span></a><a class="text" href="girdle-09b.html#view=hinge&amp;clip=arc&amp;f=55">Look inside</a></div>
+<a class="preview" aria-label="Compare the three renders" href="renders-11d.html"><img width="925" height="600" src="studies/renders-11d.webp" alt="The same pose in Blender, C++ and Rust"><span aria-hidden="true" class="corner">↗</span></a>
+<div><small>11D · Frame 3</small><h2>Three ways to render</h2>
+<p>Slide between the Blender, C++ and Rust renders of the same step. No 3D hardware is needed for this view.</p>
+<div class="actions"><a class="button" href="renders-11d.html">Compare renders <span aria-hidden="true">↗</span></a><a class="text" href="shared-11d.html#tab=parts">Browse 182 pieces</a></div>
 </div></section>
 </div>
 <section class="revisions" aria-label="Shared rig versions">
-<span>Compare versions</span><a class="text" href="shared-11a.html">11A · First fit</a><a class="text" href="shared-11b.html">11B · Foot contact</a><a class="text" href="shared-11c.html#cast=rabbit&amp;clip=walk&amp;f=3&amp;angle=quarter">11C · Watch grip</a>
+<span>Compare versions</span><a class="text" href="shared-11a.html">11A · First fit</a><a class="text" href="shared-11b.html">11B · Foot contact</a><a class="text" href="shared-11c.html#cast=rabbit&amp;clip=walk&amp;f=3&amp;angle=quarter">11C · Watch grip</a><a class="text" href="shared-11d.html">11D · Wardrobe</a>
 </section>
 <section class="related" aria-label="Earlier studies">
+<a href="girdle-09b.html"><span class="preview"><img width="930" height="510" src="studies/girdle-09b.webp" alt="The collarbones and shoulder blades attached to the chest"><span aria-hidden="true" class="corner">↗</span></span><h2>Connected shoulders<small>09B</small></h2><p>Turn both shoulders or move one at a time.</p></a>
 <a href="shoulder-08d.html"><span class="preview"><img width="804" height="440" src="studies/shoulder-08d.webp" alt="Alice’s shoulder beside the sleeve"><span aria-hidden="true" class="corner">↗</span></span><h2>Shoulder<small>08D</small></h2><p>Lift the arm and add the sleeve.</p></a>
 <a href="arm-07g.html"><span class="preview"><img width="580" height="357" src="studies/arm-07g.webp" alt="A bent arm in a cream puff sleeve"><span aria-hidden="true" class="corner">↗</span></span><h2>Sleeve &amp; skin<small>07G</small></h2><p>Build a sleeve from the lining to the cuff.</p></a>
 <a href="elbow-07c.html"><span class="preview"><img width="580" height="357" src="studies/elbow-07c.webp" alt="A cutaway showing the joint and its golden axle"><span aria-hidden="true" class="corner">↗</span></span><h2>Elbow<small>07C</small></h2><p>Bend the hinge and follow its axle.</p></a>
@@ -100,6 +101,11 @@ details p{font:15px/1.55 Arial,sans-serif;max-width:80ch}
 </section>
 <details id="files"><summary>Model files</summary>
 <ul>
+<li><span>11D · Offline 3D viewer and renders</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shared-11D/Wonderland-shared-11D.zip">Download ZIP · 38.9 MB ↓</a></li>
+<li><span>11D · 182 pieces and 16 sets</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shared-11D/Wonderland-pieces-11D.zip">Download ZIP · 23.1 MB ↓</a></li>
+<li><span>11D · Alice</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shared-11D/native/Alice.blend">Alice.blend · 74.2 MB ↓</a></li>
+<li><span>11D · White Rabbit</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shared-11D/native/Rabbit.blend">Rabbit.blend · 103.1 MB ↓</a></li>
+<li><span>11D · Stage with both characters</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shared-11D/native/Linked.blend">Linked.blend · 59.8 MB ↓</a></li>
 <li><span>11C · Wrist and skirt</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shared-11C/Wonderland-shared-11C.zip">Download ZIP · 26 MB ↓</a></li>
 <li><span>11B · Sole contact</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shared-11B/Wonderland-shared-11B.zip">Download ZIP · 25.9 MB ↓</a></li>
 <li><span>11A · First fit</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shared-11A/Wonderland-shared-11A.zip">Download ZIP · 21.9 MB ↓</a></li>
@@ -110,8 +116,8 @@ details p{font:15px/1.55 Arial,sans-serif;max-width:80ch}
 <li><span>06D · Hand &amp; wrist</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Wrist-06D/Wonderland-wrist-06.zip">Download ZIP · 8.1 MB ↓</a></li>
 <li><span>05B · Head &amp; neck</span><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Neck-05B/Wonderland-neck-05.zip">Download ZIP · 7.5 MB ↓</a></li>
 </ul>
-<p>The three shared rig ZIPs include an offline viewer, fitted D2P profiles and motions. Use Model files in the viewer to save the animated GLBs. These are working versions. In 11C the tucked chain can show through the vest. The earlier joint ZIPs include their editable FreeCAD assemblies. Open the HTML in a browser with WebGL 2. In FreeCAD, select <strong>01 Joint angles</strong> in the tree to change the pose.</p>
-<p style="margin-top:12px"><a class="text" href="https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig/bearings08">Scripts 05–08 ↗</a> &nbsp; <a class="text" href="https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig/bearings09">Scripts 09 ↗</a> &nbsp; <a class="text" href="https://github.com/Spnecer/skeleton">D2P Skeleton ↗</a></p>
+<p>Keep the three Blender files together. Open Linked.blend to see the cast and edit Alice.blend or Rabbit.blend to change a mesh in the pair. For a single ZIP use Model files in the 11D viewer. The interactive web versions include the rig profiles and motions. Each viewer saves its own animated GLBs. These are working versions. Some anatomy extends through the clothes or skin and the 11D watch hand angles are illustrative. The earlier joint ZIPs include their editable FreeCAD assemblies. Open the HTML in a browser with WebGL 2. In FreeCAD, select <strong>01 Joint angles</strong> in the tree to change the pose.</p>
+<p style="margin-top:12px"><a class="text" href="https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig/bearings08">Scripts 05–08 ↗</a> &nbsp; <a class="text" href="https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig/bearings09">Scripts 09 ↗</a> &nbsp; <a class="text" href="https://github.com/Spnecer/videos/tree/main/wonderland-renderers/rig/Shared-11D">11D files ↗</a> &nbsp; <a class="text" href="https://github.com/Spnecer/skeleton">D2P Skeleton ↗</a></p>
 </details>
 </main>
 <script>const files=document.getElementById('files');if(location.hash==='#files')files.open=true;document.getElementById('show').onclick=()=>files.open=true;</script>
