@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wonderland · A change of scale · 11G3</title><link rel="icon" href="data:,">
+<style>body{background:#fcf9f3;color:#193125;min-height:90vh;display:grid;place-items:center;font:20px/1.5 Georgia,serif}main{max-width:28em;margin:24px}h1{font-size:clamp(34px,6.6vw,51px);font-weight:400;line-height:1.04;letter-spacing:-.03em}a{color:inherit;text-underline-offset:.2em}</style></head>
+<body><main><h1>♠ Wonderland</h1><p id="status" role="status">Opening 11G3…</p><p><a href="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shared-11G3/Wonderland-shared-11G3.zip">Offline library ↓</a> &nbsp; <a href="studies.html">All versions</a></p></main>
+<script type="module">
+const remote="https://raw.githubusercontent.com/Spnecer/videos/main/wonderland-renderers/rig/Shared-11G3/",local="shared-11g3/"
+const url=(location.hostname==="spnecer.github.io"?remote:local)+"scale.html.gz"
+try{
+ const response=await fetch(url,{signal:AbortSignal.timeout(120000)})
+ if(!response.ok)throw Error('File unavailable')
+ const source=new Uint8Array(await response.arrayBuffer())
+ const binary=source[0]===31&&source[1]===139?await new Response(new Blob([source]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():source
+ const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',binary))].map(x=>x.toString(16).padStart(2,'0')).join('')
+ if(digest!=="c6572c1facaee44314f02707f040dc3c9a7a8703b692db2b889781a2300a9d5c")throw Error('Wrong edition')
+ const html=new DOMParser().parseFromString(new TextDecoder().decode(binary),'text/html')
+ const module=html.querySelector('body > script:not([type="application/octet-stream"])')
+ if(!module)throw Error('Missing study')
+ const script=document.createElement('script')
+ script.type='module'
+ script.textContent=module.textContent
+ module.remove()
+ document.head.querySelector('style').replaceWith(html.head.querySelector('style'))
+ document.body.replaceWith(html.body)
+ document.body.appendChild(script)
+}catch(e){
+ const p=document.getElementById('status')
+ if(p)p.textContent='This edition could not load. Refresh the page or open the offline library.'
+ console.error(e)
+}
+</script></body></html>
