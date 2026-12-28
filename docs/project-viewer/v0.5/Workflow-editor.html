@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>D2P · Workflow editor</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 'Segoe UI',Arial,sans-serif;--ink:#10182c;--blue:#1849e4;--gray:#56637b;--line:#d6ddea;color:var(--ink)}
+body{margin:0}header,nav,.row,.tools,.brand,.top,.line,.actions{display:flex;align-items:center;gap:12px}
+header,nav{padding:0 24px;border-bottom:1px solid var(--line);background:#fff;min-height:66px}
+nav{min-height:56px}h1,h2,h3,p{margin:0}h1{font-size:23px;border-left:1px solid #c5cede;letter-spacing:-.6px;line-height:1.15;padding-left:17px;margin-left:5px}
+h2{font-size:20px;letter-spacing:-.4px}h3{font-size:16px}p{color:var(--gray);font-size:14px}
+.brand{gap:9px;letter-spacing:-.8px;font-size:26px;font-weight:750}.brand svg{width:34px;color:var(--blue)}
+.push{margin-left:auto}button,input,textarea{font:inherit;color:inherit}button,a{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;background:white;border:1px solid #c6cfdf;border-radius:8px;padding:8px 14px;font-size:15px;font-weight:600;white-space:nowrap;color:var(--ink);text-decoration:none}
+button:hover,a:hover{color:#113ec3;background:#edf3ff}button:disabled{opacity:.38;cursor:default}.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.primary:hover{color:#fff;background:#0d36bc}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #8bafff;outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.brand svg{height:34px}
+input[type=text],textarea{display:block;width:100%;min-width:0;background:#fff;border:1px solid #c6cfdf;border-radius:8px;padding:10px 12px}
+input[type=checkbox]{accent-color:var(--blue);width:18px;height:18px;margin:0;cursor:pointer;flex:none}
+textarea{resize:vertical;font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,29vw,420px);height:calc(100dvh - 122px)}
+#canvas{background:radial-gradient(circle,#c1cde0 1px,transparent 1.15px) center/18px 18px,#f9fbfe;overflow:auto;min-width:0}
+.column{max-width:870px;margin:0 auto;padding:36px 5% 80px}
+.top{justify-content:space-between;margin:26px 0 16px}.top .actions{gap:4px}.flat{border:0;background:transparent;color:var(--blue);padding:5px 8px;font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 8px}
+#name{font-size:22px;font-weight:650;letter-spacing:-.4px;padding:12px 15px}
+#list{margin:0;padding:0;list-style:none}li{position:relative;padding-left:48px;margin:17px 0}
+li:before{content:'';position:absolute;left:16px;height:calc(100% + 17px);top:35px;border-left:2px solid #aebfe5}li:last-child:before{display:none}
+.badge{position:absolute;left:0;top:calc(50% - 17px);width:34px;height:34px;display:grid;place-items:center;background:#fff;border:1px solid #b3c2db;color:#445570;font-weight:600;font-size:14px;border-radius:50%;font-variant-numeric:tabular-nums}
+.row{border:1px solid #b7c5dd;background:#fff;border-radius:13px;padding:13px 15px;box-shadow:0 1px 3px #1425530b}
+li.active .row{border-color:var(--blue);box-shadow:0 0 0 3px #dce8ff}li.active .badge{background:var(--blue);border-color:var(--blue);color:#fff}
+li.skip .row{background:#f2f5fb;border-style:dashed}li.skip .label{color:var(--gray);text-decoration:line-through}
+.tools{gap:2px}.tools button{padding:6px;border:0;color:#586886;background:transparent}.tools button:hover{background:#edf3ff;color:var(--blue)}.tools button:last-child:hover{color:#a02f26;background:#fff2ef}
+.summary{display:block;text-align:left;overflow:hidden;padding:0 3px;background:transparent;border:0;min-width:0;flex:1}
+.summary span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.label{font-size:16px;font-weight:650}.sub{color:var(--gray);font-size:13px;font-weight:400;margin-top:3px}
+.row button:focus-visible{outline-offset:0}#add{width:calc(100% - 48px);margin-left:48px;border:1px dashed #9baed4;background:#f7faff;color:#1746cf;padding:12px}#add:hover{background:#e8f0ff}
+aside{overflow:auto;border-left:1px solid var(--line);padding:25px}aside h2{margin-bottom:20px}aside input,aside textarea{margin-bottom:18px}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+#source{white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;margin-top:8px}
+#sourceLabel{overflow-wrap:anywhere;margin-top:12px;color:#23479e}
+#note{color:var(--gray);font-size:14px}#note.error,#problem{color:#aa3b22}
+dialog{border:1px solid var(--line);border-radius:16px;padding:24px;width:min(590px,94vw);color:inherit;box-shadow:0 16px 70px #10182c40}dialog::backdrop{background:#0e193e57}
+dialog p{margin:12px 0}#drop{border:1px dashed #98abe0;padding:20px;border-radius:12px;background:#f4f8ff;text-align:center;margin:15px 0}#drop p{margin:8px 0 0}
+body.dragging #canvas{box-shadow:inset 0 0 0 4px var(--blue)}body.dragging #drop{border-color:var(--blue)}
+#paste{font:14px/1.5 Consolas,monospace}
+[hidden]{display:none!important}
+@media(max-width:940px){.column{padding:22px 16px 45px}.row{gap:8px;padding:10px 12px}aside{padding:18px}li{padding-left:40px}.tools button{padding:5px}}
+@media(max-width:760px){header,nav{padding:10px 12px;gap:7px;flex-wrap:wrap;min-height:auto}h1{font-size:18px;padding-left:10px;margin:0}.brand{font-size:19px;gap:5px}.brand svg{width:24px;height:24px}
+header a{font-size:13px;padding:6px}header a svg{display:none}nav button{font-size:14px;padding:7px 10px}#note{order:4;flex-basis:100%}
+main{display:flex;height:auto;flex-direction:column}#canvas{max-height:53dvh;min-height:265px}
+.column{padding:16px 12px 25px}.top{margin:12px 0}.top h2{font-size:16px}.top .actions{gap:0}#name{font-size:18px;padding:8px 10px}
+li{padding-left:29px;margin:13px 0}li:before{left:10px;height:calc(100% + 13px)}.badge{width:23px;height:23px;top:calc(50% - 12px);font-size:12px}
+.row{padding:11px 8px;gap:7px}.tools{gap:0}.tools button{padding:6px 5px}.label{font-size:15px}.sub{font-size:12px}#add{margin-left:29px;width:calc(100% - 29px)}
+aside{border-left:0;border-top:1px solid var(--line);overflow:visible;padding:16px}aside h2{font-size:18px;margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5L9 2l6 4 7-3v16l-7 3-6-4-7 3ZM9 2v16m6-12v16"/></svg>D2P</div>
+ <h1>Workflow editor</h1>
+ <a href="index.html" class="push" id="viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Project map</a>
+</header>
+<nav aria-label="Workflow actions">
+ <button id="new">New</button>
+ <button id="import">Import JSON</button>
+ <span role="status" id="note">Local draft · Export to keep your work</span>
+ <button class="primary push" id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export JSON</button>
+</nav>
+<main>
+ <section id="canvas" aria-label="Workflow sequence">
+  <div class="column">
+   <label for="name">Workflow name</label>
+   <input type="text" id="name" maxlength="80" placeholder="Name your workflow" autocomplete="off">
+   <div class="top">
+    <h2 id="count">Steps</h2>
+    <div class="actions"><button id="all" class="flat">Select all</button><button id="none" class="flat">Clear selection</button></div>
+   </div>
+   <ol id="list"></ol>
+   <button id="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Add step</button>
+  </div>
+ </section>
+ <aside aria-label="Step inspector">
+  <h2 id="stepName">Step details</h2>
+  <section id="fields">
+   <label for="title">Step name</label><input id="title" type="text" maxlength="80" placeholder="Describe an action" autocomplete="off">
+   <label for="details">Instructions</label><textarea id="details" maxlength="1600" rows="4" placeholder="What should happen and how will you know it worked?"></textarea>
+   <section id="evidence" hidden><hr><h3>Original evidence</h3><p id="sourceLabel"></p><p id="source"></p></section>
+   <hr>
+  </section>
+  <h3>Build a reusable workflow</h3>
+  <p style="margin-top:8px">Add your own steps or drop a viewer JSON file here. Select the actions to keep, rename them and use the arrows to change their order.</p>
+  <p style="margin-top:10px">Export the plan, then load it in the project map under Sessions and choose Start run. No steps run here.</p>
+ </aside>
+</main>
+<dialog id="openDialog" aria-labelledby="dialogTitle">
+ <h2 id="dialogTitle">Import session or workflow</h2>
+ <p>Use a session trace or workflow draft exported from the viewer. This replaces the current draft. Your file stays in this tab.</p>
+ <div id="drop"><button id="choose">Choose JSON file</button><p>or drop a file here</p><input type="file" id="file" accept=".json,application/json" hidden></div>
+ <label for="paste">Paste JSON</label><textarea id="paste" rows="6" spellcheck="false" placeholder='{"title":"…","events":[…]}'></textarea>
+ <p role="alert" id="problem"></p>
+ <div class="line"><button class="push" id="cancel">Cancel</button><button class="primary" id="load">Import pasted JSON</button></div>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let steps=[],active=-1,dirty=false;
+const fresh=()=>({title:'',text:'',keep:true});
+const paths={up:'M12 20V4m-7 7 7-7 7 7',down:'M12 4v16m7-7-7 7-7-7',remove:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7'};
+function note(message,error=false){
+ $('note').textContent=message;
+ $('note').classList.toggle('error',error);
+}
+function changed(){
+ dirty=true;
+ note('Edited locally · Export to keep your work');
+}
+function count(){
+ const kept=steps.filter(s=>s.keep).length;
+ $('count').textContent=kept+' of '+steps.length+' selected';
+ $('all').disabled=kept===steps.length;
+ $('none').disabled=kept===0;
+ $('export').disabled=!kept;
+}
+function inspect(i,focus=false){
+ active=i;
+ const s=steps[i];
+ $('fields').hidden=!s;
+ $('stepName').textContent=s?'Step '+(i+1):'Step details';
+ if(!s)return;
+ $('title').value=s.title;
+ $('details').value=s.text;
+ $('evidence').hidden=!s.sourceEvent;
+ $('sourceLabel').textContent=[s.sourceEvent,s.sourceKind,s.observedParent?'Parent '+s.observedParent:''].filter(Boolean).join(' · ');
+ $('source').textContent=s.original||'See the source session for the original event.';
+ const old=$('list').querySelector('.active');
+ if(old){old.classList.remove('active');old.querySelector('.summary').setAttribute('aria-pressed','false')}
+ const li=$('list').children[i];
+ li.classList.add('active');
+ li.querySelector('.summary').setAttribute('aria-pressed','true');
+ if(focus){li.scrollIntoView({block:'nearest'});$('title').focus();$('title').select()}
+}
+function paint(){
+ const fragment=document.createDocumentFragment();
+ steps.forEach((s,i)=>{
+  const li=document.createElement('li');
+  li.classList.toggle('skip',!s.keep);
+  const badge=document.createElement('span');
+  badge.className='badge';badge.textContent=i+1;
+  const row=document.createElement('div');row.className='row';
+  const check=document.createElement('input');check.type='checkbox';check.checked=s.keep;
+  check.setAttribute('aria-label','Include step '+(i+1));
+  check.onchange=()=>{s.keep=check.checked;li.classList.toggle('skip',!s.keep);count();changed()};
+  const summary=document.createElement('button');
+  summary.className='summary';summary.setAttribute('aria-pressed','false');
+  const label=document.createElement('span');label.className='label';label.textContent=s.title||'Untitled step';
+  const sub=document.createElement('span');sub.className='sub';
+  sub.textContent=s.sourceEvent?[s.sourceEvent,s.sourceKind].filter(Boolean).join(' · '):'New step';
+  summary.append(label,sub);summary.onclick=()=>inspect(i,true);
+  const tools=document.createElement('div');tools.className='tools';
+  for(const [key,action,offset] of [['up','Move up',-1],['down','Move down',1],['remove','Remove',0]]){
+    const b=document.createElement('button');
+    b.title=action;b.setAttribute('aria-label',action+' step '+(i+1));
+    b.disabled=i+offset<0||i+offset>=steps.length;
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[key]+'"/></svg>';
+    b.onclick=()=>{
+     steps.splice(i,1);
+     if(offset)steps.splice(i+offset,0,s);
+     active=Math.min(steps.length-1,i+offset);
+     changed();paint();
+     const target=$('list').children[active];
+     if(target)target.querySelector('.summary').focus();
+    };
+    tools.append(b);
+  }
+  row.append(check,summary,tools);li.append(badge,row);fragment.append(li);
+ });
+ $('list').replaceChildren(fragment);count();inspect(active);
+}
+function reset(){
+ steps=[fresh()];active=0;dirty=false;$('name').value='';
+ paint();note('Local draft · Export to keep your work');
+}
+function replaceOK(){return !dirty||confirm('Replace the current draft? Unsaved edits will be lost.')}
+$('new').onclick=()=>{if(replaceOK()){reset();$('name').focus()}};
+$('name').oninput=changed;
+$('title').oninput=()=>{
+ const title=$('title').value;
+ steps[active].title=title;
+ $('list').children[active].querySelector('.label').textContent=title||'Untitled step';
+ changed();
+};
+$('details').oninput=()=>{steps[active].text=$('details').value;changed()};
+$('add').onclick=()=>{
+ if(steps.length>=4000)return note('The viewer accepts up to 4,000 steps.',true);
+ steps.push(fresh());active=steps.length-1;paint();changed();inspect(active,true);
+};
+$('title').onkeydown=e=>{
+ if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('add').click()}
+};
+for(const id of ['all','none'])$(id).onclick=()=>{steps.forEach(s=>s.keep=id==='all');paint();changed()};
+
+const plain=(s,limit)=>typeof s==='string'?s.slice(0,limit).trim():'';
+const sourceId=v=>typeof v==='number'?String(v):plain(v,128);
+function load(data){
+ if(!Array.isArray(data?.events)||!data.events.length||data.events.length>4000)throw Error('Choose a viewer JSON file with 1 to 4,000 events.');
+ const draft=data.type==='workflow'||(!data.type&&data.events.every(e=>e?.kind==='plan'&&e?.sourceEvent));
+ const incoming=data.events.map((e,i)=>{
+  const title=plain(e?.title,80)||plain(e?.text,80).split('\n')[0];
+  if(!title)throw Error('Event '+(i+1)+' needs a title or text.');
+  const text=plain(e.text,1600);
+  const step={title,text:draft&&text!==title?text:'',keep:true};
+  step.sourceEvent=draft?sourceId(e.sourceEvent):sourceId(e.id)||'E'+(i+1);
+  if(step.sourceEvent){
+   step.sourceKind=plain(draft?e.sourceKind:e.kind,40);
+   step.observedParent=sourceId(draft?e.observedParent:e.parent);
+   step.original=draft?'':text;
+  }
+  return step;
+ });
+ if(!replaceOK())return;
+ $('name').value=plain(data.title,80);
+ steps=incoming;active=0;dirty=false;paint();
+ $('canvas').scrollTop=0;$('openDialog').close();$('paste').value='';
+ note('Loaded '+steps.length+(draft?' planned steps':' events')+' · Review labels before export');
+}
+function failure(err){
+ const t=err instanceof SyntaxError?'Invalid JSON. Use a session or draft exported from the viewer.':err.message;
+ if($('openDialog').open)$('problem').textContent=t;else note(t,true);
+}
+const maxSize=32*1024*1024;
+async function loadFile(file){
+ if(!file)return;
+ try{
+  if(file.size>maxSize)throw Error('Choose a file under 32 MiB.');
+  load(JSON.parse(await file.text()));
+ }catch(err){failure(err)}
+}
+$('import').onclick=()=>{$('problem').textContent='';$('openDialog').showModal()};
+$('choose').onclick=()=>$('file').click();
+$('file').onchange=()=>{loadFile($('file').files[0]);$('file').value=''};
+$('cancel').onclick=()=>$('openDialog').close();
+$('load').onclick=()=>{
+ try{
+  if($('paste').value.length>maxSize)throw Error('Choose a smaller excerpt.');
+  load(JSON.parse($('paste').value));
+ }catch(err){failure(err)}
+};
+document.addEventListener('dragover',e=>{
+ if(!e.dataTransfer.types.includes('Files'))return;
+ e.preventDefault();document.body.classList.add('dragging');
+});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('dragging')});
+document.addEventListener('drop',e=>{
+ if(!e.dataTransfer.files.length)return;
+ e.preventDefault();document.body.classList.remove('dragging');
+ if(e.dataTransfer.files.length>1)return failure(Error('Drop one file at a time.'));
+ loadFile(e.dataTransfer.files[0]);
+});
+$('export').onclick=()=>{
+ const title=$('name').value.trim();
+ if(!title){note('Name the workflow first.',true);$('name').focus();return}
+ const unnamed=steps.findIndex(s=>s.keep&&!s.title.trim());
+ if(unnamed>=0){note('Name step '+(unnamed+1)+' or uncheck it.',true);inspect(unnamed,true);return}
+ const events=steps.filter(s=>s.keep).map((s,i)=>{
+  const title=s.title.trim();
+  const event={id:'E'+(i+1),kind:'plan',title,text:s.text.trim()||title,status:'unknown'};
+  for(const key of ['sourceEvent','sourceKind','observedParent'])if(s[key])event[key]=s[key];
+  return event;
+ });
+ const data={type:'workflow',title,events};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.download='workflow-draft.json';link.href=url;link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+ dirty=false;note('Export requested · Load workflow-draft.json in Sessions');
+};
+$('viewer').onclick=e=>{if(dirty&&!confirm('Leave the editor without exporting your changes?'))e.preventDefault()};
+reset();
+// The only message sent by the editor is an empty readiness signal.
+const owner=window.opener;
+if(owner&&owner!==window){
+ const local=location.protocol==='file:';
+ const expected=local?'null':location.origin;
+ function receive(e){
+  if(e.source!==owner||e.origin!==expected||e.data?.type!=='d2p-trace')return;
+  const payload=e.data.payload;
+  if(!payload||!Array.isArray(payload.events)||typeof payload.title!=='string')return;
+  window.removeEventListener('message',receive);
+  try{load(payload)}catch(err){failure(err)}
+ }
+ window.addEventListener('message',receive);
+ owner.postMessage({type:'d2p-editor-ready'},local?'*':expected);
+}
+</script>
+</body>
+</html>
