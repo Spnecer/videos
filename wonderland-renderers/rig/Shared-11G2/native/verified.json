@@ -1,0 +1,17 @@
+[
+  {
+    "file": "Alice.blend",
+    "bytes": 75295124,
+    "sha": "8dde23d6c9581bfd38bfff7aeaf40ca8096d355f55caedb17c019799838adf3d"
+  },
+  {
+    "file": "Rabbit.blend",
+    "bytes": 92758076,
+    "sha": "f0960a57feb53d1b0e0ce1ab2c1073bd1dc638224f1b9982c7ab661632e9ab37"
+  },
+  {
+    "file": "Linked.blend",
+    "bytes": 66739878,
+    "sha": "8fd31f8536e6db1ac3235808c5453620d9278c6c86ac4b701686fd395855c5f1"
+  }
+]
